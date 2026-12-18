@@ -1,0 +1,53 @@
+{
+  "id": "risk",
+  "title": "Risk",
+  "year": 1957,
+  "developer": "Albert Lamorisse",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Глобальная настольная стратегия завоевания территорий кубиками и картами.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.7,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.6,
+    "spatial": 0.7,
+    "random": 0.6,
+    "prog": 0.3,
+    "conflict": 0.9,
+    "coop": 0.2,
+    "social": 0.6,
+    "construct": 0.2,
+    "explore": 0.2,
+    "goals": 0.3,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.3,
+    "variety": 0.6,
+    "continuous": 0,
+    "timepressure": 0.2
+  },
+  "rationale": "Стратегия и противостояние; случайность боёв (кубики) влияет на типичную партию; дипломатия за столом — социальная механика умеренная; история низкая (поле видимо).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Risk_(game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 80000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

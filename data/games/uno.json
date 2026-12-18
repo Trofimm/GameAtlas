@@ -1,0 +1,53 @@
+{
+  "id": "uno",
+  "title": "UNO",
+  "year": 1971,
+  "developer": "Merle Robbins",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "card"
+  ],
+  "modes": [
+    "pvp",
+    "local",
+    "party"
+  ],
+  "description": "Карточная игра: сброс карт по цвету/номиналу, специальные карты, цель — избавиться от руки.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.2,
+    "decspace": 0.4,
+    "info": 0.5,
+    "history": 0.2,
+    "res": 0.2,
+    "spatial": 0.1,
+    "random": 0.7,
+    "prog": 0,
+    "conflict": 0.7,
+    "coop": 0.1,
+    "social": 0.3,
+    "construct": 0.1,
+    "explore": 0.1,
+    "goals": 0.1,
+    "react": 0.1,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.3,
+    "variety": 0.5,
+    "continuous": 0.2,
+    "timepressure": 0.2
+  },
+  "rationale": "Случайность раздачи и добора сильно влияет на типичную партию; скрытые руки; тактика минимальна; прогрессии нет; социальность минимальна (нет переговоров).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Uno_(card_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 200000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "just-dance",
+  "title": "Just Dance",
+  "year": 2009,
+  "developer": "Ubisoft Paris",
+  "platforms": [
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "other"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "local",
+    "online"
+  ],
+  "description": "Танцевальная ритм-игра: повторение хореографии за персонажами под музыку.",
+  "features": {
+    "tact": 0.1,
+    "strat": 0.1,
+    "decspace": 0.2,
+    "info": 0.1,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 0.4,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 0.2,
+    "coop": 0.4,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.1,
+    "goals": 0.2,
+    "react": 0.7,
+    "motor": 0.9,
+    "precision": 0.7,
+    "dynamic": 0.7,
+    "variety": 0.3,
+    "continuous": 0.8,
+    "timepressure": 0.4
+  },
+  "rationale": "Чистая моторика и ритм; планирование и противостояние минимальны; прогрессии нет; случайность минимальна (хореография фиксирована).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Just_Dance_(video_game_series)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 300000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "checkers",
+  "title": "Шашки (русские)",
+  "year": 1800,
+  "developer": "историческая система",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Абстрактная игра на доске 8×8 с обязательными взятиями и дамками.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.7,
+    "decspace": 0.6,
+    "info": 0,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 0.7,
+    "random": 0,
+    "prog": 0,
+    "conflict": 0.9,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0,
+    "explore": 0,
+    "goals": 0,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.2,
+    "variety": 0.5,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Как шахматы: полная информация, история минимальна (позиция видима), тактика/стратегия цепочек взятий; случайность отсутствует; вариативность траекторий умеренно-высокая.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Russian_checkers"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

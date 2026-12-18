@@ -1,0 +1,55 @@
+{
+  "id": "baldurs-gate-3",
+  "title": "Baldur's Gate 3",
+  "year": 2023,
+  "developer": "Larian Studios",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
+  "description": "Ролевая игра по правилам D&D 5e: пошаговый бой, кубики, диалоги и кооператив до четырёх игроков.",
+  "features": {
+    "tact": 0.9,
+    "strat": 0.7,
+    "decspace": 0.9,
+    "info": 0.6,
+    "history": 0.4,
+    "res": 0.6,
+    "spatial": 0.7,
+    "random": 0.4,
+    "prog": 0.8,
+    "conflict": 0.7,
+    "coop": 0.6,
+    "social": 0.4,
+    "construct": 0.7,
+    "explore": 0.8,
+    "goals": 0.8,
+    "react": 0.2,
+    "motor": 0.2,
+    "precision": 0.3,
+    "dynamic": 0.3,
+    "variety": 0.9,
+    "continuous": 0.2,
+    "timepressure": 0.2
+  },
+  "rationale": "Высокая тактика (позиция, действия, кубики) и пространство решений; случайность — броски, влияющие на типичный бой; история умеренная (контекст квестов частично не восстановим); кооперация значима, но кампания проходится и соло.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 800000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

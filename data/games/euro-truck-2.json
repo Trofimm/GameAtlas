@@ -1,0 +1,53 @@
+{
+  "id": "euro-truck-2",
+  "title": "Euro Truck Simulator 2",
+  "year": 2012,
+  "developer": "SCS Software",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "simulation",
+    "management"
+  ],
+  "modes": [
+    "single",
+    "online"
+  ],
+  "description": "Симулятор дальнобойщика: рейсы, экономика компании, вождение по Европе.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.5,
+    "decspace": 0.4,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.6,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.6,
+    "conflict": 0.2,
+    "coop": 0.2,
+    "social": 0.1,
+    "construct": 0.4,
+    "explore": 0.4,
+    "goals": 0.6,
+    "react": 0.5,
+    "motor": 0.6,
+    "precision": 0.6,
+    "dynamic": 0.4,
+    "variety": 0.4,
+    "continuous": 0.9,
+    "timepressure": 0.3
+  },
+  "rationale": "Непрерывное вождение и менеджмент ресурсов (топливо, усталость, деньги); прогрессия — гараж и сотрудники, накопительная; история низкая; случайность минимальна (трафик).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Euro_Truck_Simulator_2"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 300000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

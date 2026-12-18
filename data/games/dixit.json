@@ -1,0 +1,53 @@
+{
+  "id": "dixit",
+  "title": "Dixit",
+  "year": 2008,
+  "developer": "Jean-Louis Roubira",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "social"
+  ],
+  "modes": [
+    "party",
+    "local"
+  ],
+  "description": "Игра ассоциаций по сюрреалистичным картам: рассказчик даёт подсказку, остальные подбирают карты.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.2,
+    "decspace": 0.6,
+    "info": 0.7,
+    "history": 0.2,
+    "res": 0.1,
+    "spatial": 0.2,
+    "random": 0.2,
+    "prog": 0,
+    "conflict": 0.5,
+    "coop": 0.4,
+    "social": 0.7,
+    "construct": 0.2,
+    "explore": 0.3,
+    "goals": 0.4,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.5,
+    "continuous": 0.2,
+    "timepressure": 0.2
+  },
+  "rationale": "Социальное взаимодействие (убеждение, чтение намёков) и ассоциативная неопределённость; история низкая; случайность минимальна; кооперация отсутствует (конкурс).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dixit_(card_game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

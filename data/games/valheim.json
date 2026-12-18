@@ -1,0 +1,55 @@
+{
+  "id": "valheim",
+  "title": "Valheim",
+  "year": 2021,
+  "developer": "Iron Gate Studio",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "sandbox",
+    "simulation"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
+  "description": "Выживание в скандинавском чистилище: строительство баз, крафт, боссы, кооператив до 10 игроков.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.8,
+    "spatial": 0.8,
+    "random": 0.3,
+    "prog": 0.8,
+    "conflict": 0.5,
+    "coop": 0.6,
+    "social": 0.1,
+    "construct": 0.9,
+    "explore": 0.8,
+    "goals": 0.7,
+    "react": 0.5,
+    "motor": 0.5,
+    "precision": 0.5,
+    "dynamic": 0.5,
+    "variety": 0.7,
+    "continuous": 0.6,
+    "timepressure": 0.3
+  },
+  "rationale": "Конструирование баз и исследование биомов; кооперация значима (совместные постройки и боссы), но играется и соло; история низкая; прогрессия — экипировка и улучшения.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Valheim"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 300000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

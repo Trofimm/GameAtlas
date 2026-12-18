@@ -1,0 +1,53 @@
+{
+  "id": "guitar-hero",
+  "title": "Guitar Hero",
+  "year": 2005,
+  "developer": "Harmonix",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "other"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local"
+  ],
+  "description": "Ритм-игра с гитарным контроллером: ноты на дорожке, тайминг и серии.",
+  "features": {
+    "tact": 0.2,
+    "strat": 0.1,
+    "decspace": 0.2,
+    "info": 0.1,
+    "history": 0.1,
+    "res": 0.2,
+    "spatial": 0.4,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 0.3,
+    "coop": 0.2,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.1,
+    "goals": 0.1,
+    "react": 0.9,
+    "motor": 0.8,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.3,
+    "continuous": 0.8,
+    "timepressure": 0.6
+  },
+  "rationale": "Реакция, точность и моторика доминируют; планирование минимально; прогрессии нет; случайность отсутствует (трек фиксирован).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Guitar_Hero"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

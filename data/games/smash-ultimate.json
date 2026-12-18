@@ -1,0 +1,53 @@
+{
+  "id": "smash-ultimate",
+  "title": "Super Smash Bros. Ultimate",
+  "year": 2018,
+  "developer": "Bandai Namco / Sora Ltd.",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "local",
+    "online"
+  ],
+  "description": "Платформенный файтинг: выбивание соперников с арены, проценты урона, огромная ростер-сборка.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.4,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.2,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 1,
+    "coop": 0.2,
+    "social": 0.1,
+    "construct": 0.3,
+    "explore": 0.2,
+    "goals": 0.2,
+    "react": 0.9,
+    "motor": 1,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.5,
+    "continuous": 0.9,
+    "timepressure": 0.6
+  },
+  "rationale": "Предельные моторика/точность/реакция и противостояние; тактика чтения и edge-guarding; прогрессии внутри матча нет; случайность минимальна (предметы опциональны).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Super_Smash_Bros._Ultimate"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 600000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

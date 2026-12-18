@@ -1,0 +1,53 @@
+{
+  "id": "witcher-3",
+  "title": "The Witcher 3: Wild Hunt",
+  "year": 2015,
+  "developer": "CD Projekt Red",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Сюжетная ролевая игра с открытым миром: расследования, выбор в диалогах, бой на мечах и знаках.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.4,
+    "history": 0.3,
+    "res": 0.6,
+    "spatial": 0.6,
+    "random": 0.2,
+    "prog": 0.7,
+    "conflict": 0.6,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.5,
+    "explore": 0.8,
+    "goals": 0.7,
+    "react": 0.6,
+    "motor": 0.6,
+    "precision": 0.7,
+    "dynamic": 0.7,
+    "variety": 0.7,
+    "continuous": 0.6,
+    "timepressure": 0.3
+  },
+  "rationale": "Исследование и свобода маршрута высоки, но сюжет задаёт цели; история умеренная (часть выборов и контекста не восстановима из состояния); прогрессия накопительная; социальные механики — диалоги с выбором, не переговоры с игроками.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 1000000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

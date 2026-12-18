@@ -1,0 +1,53 @@
+{
+  "id": "pandemic",
+  "title": "Pandemic",
+  "year": 2008,
+  "developer": "Matt Leacock",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "coop",
+    "local"
+  ],
+  "description": "Кооперативная настольная игра: команда специалистов сдерживает четыре эпидемии по всему миру.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.7,
+    "decspace": 0.7,
+    "info": 0.5,
+    "history": 0.3,
+    "res": 0.6,
+    "spatial": 0.7,
+    "random": 0.6,
+    "prog": 0,
+    "conflict": 0.2,
+    "coop": 1,
+    "social": 0.3,
+    "construct": 0.3,
+    "explore": 0.3,
+    "goals": 0.2,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.4,
+    "variety": 0.6,
+    "continuous": 0,
+    "timepressure": 0.4
+  },
+  "rationale": "Кооперация системно обязательна (общая победа/поражение, роли); тактика и планирование; случайность карт инфекций влияет на типичную партию; история умеренная (колоды и вспышки частично требуют памяти).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pandemic_(board_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 80000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

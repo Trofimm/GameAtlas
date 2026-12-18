@@ -1,0 +1,54 @@
+{
+  "id": "pubg",
+  "title": "PUBG: Battlegrounds",
+  "year": 2017,
+  "developer": "PUBG Studios",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "shooter"
+  ],
+  "modes": [
+    "pvp",
+    "online"
+  ],
+  "description": "Реалистичная королевская битва: высадка, лут, сужающаяся зона, последний выживший.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.6,
+    "decspace": 0.6,
+    "info": 0.8,
+    "history": 0.2,
+    "res": 0.6,
+    "spatial": 0.7,
+    "random": 0.2,
+    "prog": 0.1,
+    "conflict": 0.9,
+    "coop": 0.3,
+    "social": 0.1,
+    "construct": 0.1,
+    "explore": 0.3,
+    "goals": 0.2,
+    "react": 0.9,
+    "motor": 0.8,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.6,
+    "continuous": 0.7,
+    "timepressure": 0.6
+  },
+  "rationale": "Высокая информационная неопределённость (позиции врагов скрыты) и случайность лута/зоны; конструирования нет, кооперация в отряде умеренная; исполнение предельное.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/PUBG:_Battlegrounds"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 2500000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

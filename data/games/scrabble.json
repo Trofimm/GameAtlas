@@ -1,0 +1,53 @@
+{
+  "id": "scrabble",
+  "title": "Scrabble (Эрудит)",
+  "year": 1938,
+  "developer": "Alfred Butts",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "social"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Составление слов на поле из букв-фишек с подсчётом очков.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.4,
+    "decspace": 0.7,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.4,
+    "spatial": 0.6,
+    "random": 0.4,
+    "prog": 0,
+    "conflict": 0.7,
+    "coop": 0.1,
+    "social": 0.2,
+    "construct": 0.6,
+    "explore": 0.2,
+    "goals": 0.2,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.2,
+    "variety": 0.6,
+    "continuous": 0,
+    "timepressure": 0.2
+  },
+  "rationale": "Пространственное мышление (размещение слов) и пространство решений (словарь); случайность добора букв; история низкая (поле видимо); противостояние по очкам.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Scrabble"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 150000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

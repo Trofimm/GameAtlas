@@ -1,0 +1,53 @@
+{
+  "id": "ticket-to-ride",
+  "title": "Ticket to Ride",
+  "year": 2004,
+  "developer": "Alan R. Moon",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Настольная игра о железнодорожных маршрутах: сбор карт вагонов и занятие линий на карте.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.7,
+    "decspace": 0.6,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.5,
+    "spatial": 0.8,
+    "random": 0.4,
+    "prog": 0,
+    "conflict": 0.6,
+    "coop": 0.1,
+    "social": 0.2,
+    "construct": 0.4,
+    "explore": 0.2,
+    "goals": 0.2,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.5,
+    "continuous": 0,
+    "timepressure": 0.2
+  },
+  "rationale": "Стратегия маршрутов и пространство решений; скрытые цели (информационная неопределённость); история низкая; случайность добора карт умеренная; противостояние косвенное (блокировка).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Ticket_to_Ride_(board_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

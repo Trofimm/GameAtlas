@@ -1,0 +1,53 @@
+{
+  "id": "hollow-knight",
+  "title": "Hollow Knight",
+  "year": 2017,
+  "developer": "Team Cherry",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Метроидвания: исследование связанного подземного мира, точный бой с боссами, амулеты.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.3,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.4,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0,
+    "construct": 0.3,
+    "explore": 0.9,
+    "goals": 0.5,
+    "react": 0.8,
+    "motor": 0.8,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.6,
+    "continuous": 0.7,
+    "timepressure": 0.3
+  },
+  "rationale": "Исследование и исполнение доминируют; прогрессия — способности и амулеты, умеренная; история низкая (карта и состояние видимы); случайность минимальна.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Hollow_Knight"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 150000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

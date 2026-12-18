@@ -1,0 +1,53 @@
+{
+  "id": "hanabi",
+  "title": "Hanabi",
+  "year": 2010,
+  "developer": "Antoine Bauza",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "card",
+    "board"
+  ],
+  "modes": [
+    "coop",
+    "local"
+  ],
+  "description": "Кооперативный пасьянс фейерверков: свои карты не видишь, партнёры дают ограниченные подсказки.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.5,
+    "decspace": 0.6,
+    "info": 0.9,
+    "history": 0.5,
+    "res": 0.3,
+    "spatial": 0.1,
+    "random": 0.2,
+    "prog": 0,
+    "conflict": 0.1,
+    "coop": 0.9,
+    "social": 0.6,
+    "construct": 0.1,
+    "explore": 0.1,
+    "goals": 0.1,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.4,
+    "continuous": 0,
+    "timepressure": 0.3
+  },
+  "rationale": "Информационная неопределённость предельная (своя рука скрыта от себя); история высокая (смысл прошлых подсказок не восстановим из текущего состояния); кооперация обязательна; ограниченные подсказки — социальная механика координации.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Hanabi_(card_game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 15000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

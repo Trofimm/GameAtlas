@@ -1,0 +1,53 @@
+{
+  "id": "catan",
+  "title": "Catan (Колонизаторы)",
+  "year": 1995,
+  "developer": "Klaus Teuber",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Настольная стратегия о колонизации острова: добыча ресурсов по кубикам, торговля и строительство.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.7,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.9,
+    "spatial": 0.7,
+    "random": 0.6,
+    "prog": 0.6,
+    "conflict": 0.7,
+    "coop": 0.2,
+    "social": 0.8,
+    "construct": 0.5,
+    "explore": 0.3,
+    "goals": 0.3,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.6,
+    "continuous": 0,
+    "timepressure": 0.2
+  },
+  "rationale": "Ресурсы и торговля (обмен с игроками — социальная механика); случайность кубиков влияет на типичную партию; история низкая (поле и карты ресурсов видимы); прогрессия — постройки на поле.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Catan"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 150000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

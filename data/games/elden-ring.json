@@ -1,0 +1,54 @@
+{
+  "id": "elden-ring",
+  "title": "Elden Ring",
+  "year": 2022,
+  "developer": "FromSoftware",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "rpg"
+  ],
+  "modes": [
+    "single",
+    "online"
+  ],
+  "description": "Экшен-RPG в открытом мире: тяжёлый бой, билды, исследование без маркеров, опциональный кооператив и вторжения.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.5,
+    "history": 0.2,
+    "res": 0.6,
+    "spatial": 0.8,
+    "random": 0.2,
+    "prog": 0.8,
+    "conflict": 0.8,
+    "coop": 0.2,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.9,
+    "goals": 0.7,
+    "react": 0.8,
+    "motor": 0.7,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.7,
+    "continuous": 0.7,
+    "timepressure": 0.4
+  },
+  "rationale": "Как Dark Souls, но с открытым миром: исследование выше, история низкая (состояние видимо); прогрессия — уровни и снаряжение; кооперация опциональна и системно не обязательна.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Elden_Ring"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 1200000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

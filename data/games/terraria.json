@@ -1,0 +1,57 @@
+{
+  "id": "terraria",
+  "title": "Terraria",
+  "year": 2011,
+  "developer": "Re-Logic",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "sandbox",
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
+  "description": "2D-песочница: добыча, крафт, строительство, боссы и исследование подземелий.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.5,
+    "decspace": 0.8,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.7,
+    "spatial": 0.8,
+    "random": 0.3,
+    "prog": 0.8,
+    "conflict": 0.5,
+    "coop": 0.4,
+    "social": 0.1,
+    "construct": 0.9,
+    "explore": 0.9,
+    "goals": 0.8,
+    "react": 0.6,
+    "motor": 0.6,
+    "precision": 0.6,
+    "dynamic": 0.6,
+    "variety": 0.8,
+    "continuous": 0.6,
+    "timepressure": 0.3
+  },
+  "rationale": "Конструирование и исследование доминируют (как Minecraft в 2D); прогрессия через снаряжение и боссов; история низкая (мир сохранён и видим); случайность — генерация мира и лут.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Terraria"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 600000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

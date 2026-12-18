@@ -1,0 +1,55 @@
+{
+  "id": "balatro",
+  "title": "Balatro",
+  "year": 2024,
+  "developer": "LocalThunk",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "card",
+    "roguelike",
+    "strategy"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Покерный рогалик: собираешь джокеры и улучшаешь колоду, чтобы набирать очки против слепых ставок.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.7,
+    "decspace": 0.8,
+    "info": 0.4,
+    "history": 0.3,
+    "res": 0.6,
+    "spatial": 0.2,
+    "random": 0.7,
+    "prog": 0.7,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0,
+    "construct": 0.9,
+    "explore": 0.3,
+    "goals": 0.3,
+    "react": 0.1,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.2,
+    "variety": 0.9,
+    "continuous": 0,
+    "timepressure": 0.2
+  },
+  "rationale": "Конструирование сборки (джокеры, улучшения карт) и тактика подсчёта; случайность добора влияет на типичный забег; прогрессия накопительная внутри забега; история умеренная (состояние видимо, но порядок колоды скрыт).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Balatro"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 150000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

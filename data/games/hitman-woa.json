@@ -1,0 +1,54 @@
+{
+  "id": "hitman-woa",
+  "title": "Hitman: World of Assassination",
+  "year": 2021,
+  "developer": "IO Interactive",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "puzzle",
+    "simulation"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Стелс-песочница убийств: открытые уровни, маскировки, сотни способов устранить цель.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.6,
+    "decspace": 0.9,
+    "info": 0.6,
+    "history": 0.2,
+    "res": 0.3,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.3,
+    "conflict": 0.5,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.5,
+    "explore": 0.7,
+    "goals": 0.8,
+    "react": 0.4,
+    "motor": 0.4,
+    "precision": 0.6,
+    "dynamic": 0.4,
+    "variety": 0.8,
+    "continuous": 0.5,
+    "timepressure": 0.3
+  },
+  "rationale": "Пространство решений и тактика планирования доминируют (системные возможности уровня); свобода целей и способов; история низкая (состояние видимо); случайность минимальна (поведение NPC детерминировано).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Hitman:_World_of_Assassination"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 150000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

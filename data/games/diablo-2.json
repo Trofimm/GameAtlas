@@ -1,0 +1,55 @@
+{
+  "id": "diablo-2",
+  "title": "Diablo II",
+  "year": 2000,
+  "developer": "Blizzard North",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "action"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
+  "description": "Экшен-RPG о зачистке подземелий и луте: билды, деревья навыков, торговля.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.6,
+    "spatial": 0.5,
+    "random": 0.5,
+    "prog": 1,
+    "conflict": 0.7,
+    "coop": 0.4,
+    "social": 0.1,
+    "construct": 0.8,
+    "explore": 0.5,
+    "goals": 0.5,
+    "react": 0.7,
+    "motor": 0.7,
+    "precision": 0.6,
+    "dynamic": 0.8,
+    "variety": 0.8,
+    "continuous": 0.7,
+    "timepressure": 0.4
+  },
+  "rationale": "Прогрессия (уровни, билд, снаряжение) — определяющая; случайность лута высока и влияет на типичную игру; история низкая; кооперация опциональна; исполнение умеренное (клик-бой).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Diablo_II"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 200000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "wingspan",
+  "title": "Wingspan",
+  "year": 2019,
+  "developer": "Elizabeth Hargrave",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local",
+    "single"
+  ],
+  "description": "Настольная игра о птицах: движок из карт, кормление, яйца и среды обитания.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.7,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.7,
+    "spatial": 0.3,
+    "random": 0.4,
+    "prog": 0.6,
+    "conflict": 0.5,
+    "coop": 0.1,
+    "social": 0.2,
+    "construct": 0.9,
+    "explore": 0.4,
+    "goals": 0.3,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.6,
+    "continuous": 0,
+    "timepressure": 0.2
+  },
+  "rationale": "Конструирование движка (карты усиливают друг друга) и ресурсы; прогрессия накопительная внутри партии; история низкая; случайность добора и кубиков корма умеренная.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Wingspan_(board_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

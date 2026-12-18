@@ -1,0 +1,54 @@
+{
+  "id": "cuphead",
+  "title": "Cuphead",
+  "year": 2017,
+  "developer": "Studio MDHR",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "local"
+  ],
+  "description": "Ран-энд-ган и боссы в стиле мультфильмов 1930-х: паттерны, тайминги, параллель и уклонение.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.2,
+    "decspace": 0.4,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.2,
+    "spatial": 0.6,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 0.8,
+    "coop": 0.4,
+    "social": 0,
+    "construct": 0.1,
+    "explore": 0.2,
+    "goals": 0.1,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 1,
+    "dynamic": 0.9,
+    "variety": 0.4,
+    "continuous": 0.8,
+    "timepressure": 0.5
+  },
+  "rationale": "Предельная точность и реакция; случайность минимальна (паттерны детерминированы); прогрессия — открытие уровней, не накопительные возможности; кооперация опциональна.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Cuphead"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

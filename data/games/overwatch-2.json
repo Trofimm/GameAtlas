@@ -1,0 +1,55 @@
+{
+  "id": "overwatch-2",
+  "title": "Overwatch 2",
+  "year": 2022,
+  "developer": "Blizzard Entertainment",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "online",
+    "coop"
+  ],
+  "description": "Командный геройский шутер 5 на 5: роли, способности, контроль точек и сопровождение.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.6,
+    "history": 0.2,
+    "res": 0.3,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.2,
+    "conflict": 0.9,
+    "coop": 0.8,
+    "social": 0.1,
+    "construct": 0.2,
+    "explore": 0.2,
+    "goals": 0.2,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.6,
+    "continuous": 0.9,
+    "timepressure": 0.6
+  },
+  "rationale": "Кооперация системно обязательна (роли и синергия способностей); прогрессия внутри матча отсутствует (способности фиксированы); случайность минимальна; исполнение предельное.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Overwatch_2"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 1500000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

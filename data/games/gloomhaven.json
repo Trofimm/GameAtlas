@@ -1,0 +1,54 @@
+{
+  "id": "gloomhaven",
+  "title": "Gloomhaven",
+  "year": 2017,
+  "developer": "Isaac Childres",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "rpg",
+    "strategy"
+  ],
+  "modes": [
+    "coop",
+    "local"
+  ],
+  "description": "Кооперативная кампания наемников: тактические бои картами без кубиков, развитие персонажей и города.",
+  "features": {
+    "tact": 0.9,
+    "strat": 0.7,
+    "decspace": 0.8,
+    "info": 0.6,
+    "history": 0.5,
+    "res": 0.6,
+    "spatial": 0.7,
+    "random": 0.5,
+    "prog": 0.8,
+    "conflict": 0.6,
+    "coop": 0.8,
+    "social": 0.2,
+    "construct": 0.7,
+    "explore": 0.7,
+    "goals": 0.5,
+    "react": 0.1,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.4,
+    "variety": 0.8,
+    "continuous": 0,
+    "timepressure": 0.3
+  },
+  "rationale": "Высокая тактика (карты действий, инициатива, позиция); кооперация обязательна; история умеренно-высокая (кампания и события частично не восстановимы); прогрессия персонажей накопительная; случайность — модификаторы атак.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Gloomhaven"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

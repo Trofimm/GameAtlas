@@ -1,0 +1,56 @@
+{
+  "id": "fortnite",
+  "title": "Fortnite (Battle Royale)",
+  "year": 2017,
+  "developer": "Epic Games",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "online",
+    "coop"
+  ],
+  "description": "Королевская битва со строительством: 100 игроков, сужающаяся зона, сбор ресурсов и мгновенные постройки.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.7,
+    "history": 0.2,
+    "res": 0.6,
+    "spatial": 0.7,
+    "random": 0.2,
+    "prog": 0.3,
+    "conflict": 0.9,
+    "coop": 0.4,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.3,
+    "goals": 0.3,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.7,
+    "continuous": 0.8,
+    "timepressure": 0.7
+  },
+  "rationale": "Случайность — лут и зона (события в ходе матча, не только старт); строительство — системное конструирование в бою; история низкая (состояние видимо), прогрессия внутри матча минимальна (уровни аккаунта — не прогрессия правил).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Fortnite"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 6000000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

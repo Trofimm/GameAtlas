@@ -1,0 +1,52 @@
+{
+  "id": "reversi",
+  "title": "Реверси (Отелло)",
+  "year": 1971,
+  "developer": "Goro Hasegawa",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Абстрактная игра на поле 8×8: переворот фишек соперника захватом между своими.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.8,
+    "decspace": 0.6,
+    "info": 0,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 0.7,
+    "random": 0,
+    "prog": 0,
+    "conflict": 0.9,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0,
+    "goals": 0,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.3,
+    "variety": 0.5,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Полная информация, история минимальна; стратегия углов и мобильности; случайность отсутствует; вариативность траекторий высокая.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Reversi"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

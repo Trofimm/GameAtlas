@@ -1,0 +1,55 @@
+{
+  "id": "mario-kart-8",
+  "title": "Mario Kart 8 Deluxe",
+  "year": 2017,
+  "developer": "Nintendo EPD",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "sports",
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "coop",
+    "local",
+    "online"
+  ],
+  "description": "Аркадные гонки с предметами: дрифт, трассы, случайные бонусы, до 12 игроков.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.3,
+    "decspace": 0.5,
+    "info": 0.4,
+    "history": 0.1,
+    "res": 0.2,
+    "spatial": 0.8,
+    "random": 0.7,
+    "prog": 0.1,
+    "conflict": 0.8,
+    "coop": 0.3,
+    "social": 0.1,
+    "construct": 0.1,
+    "explore": 0.2,
+    "goals": 0.2,
+    "react": 0.8,
+    "motor": 0.8,
+    "precision": 0.8,
+    "dynamic": 0.9,
+    "variety": 0.6,
+    "continuous": 0.9,
+    "timepressure": 0.6
+  },
+  "rationale": "Случайность предметов сильно влияет на типичную гонку (не только старт); моторика и точность дрифта; прогрессии внутри заезда нет; противостояние высокое.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Mario_Kart_8_Deluxe"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 800000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

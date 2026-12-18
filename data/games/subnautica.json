@@ -1,0 +1,54 @@
+{
+  "id": "subnautica",
+  "title": "Subnautica",
+  "year": 2018,
+  "developer": "Unknown Worlds",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "adventure",
+    "simulation",
+    "sandbox"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Выживание и исследование океана чужой планеты: сканирование, крафт, базы, тайна сюжета.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.6,
+    "history": 0.2,
+    "res": 0.7,
+    "spatial": 0.8,
+    "random": 0.2,
+    "prog": 0.5,
+    "conflict": 0.3,
+    "coop": 0,
+    "social": 0,
+    "construct": 0.6,
+    "explore": 1,
+    "goals": 0.7,
+    "react": 0.4,
+    "motor": 0.4,
+    "precision": 0.4,
+    "dynamic": 0.5,
+    "variety": 0.7,
+    "continuous": 0.6,
+    "timepressure": 0.3
+  },
+  "rationale": "Исследование — определяющая ось (новые биомы, существа, технологии); информационная неопределённость высока (неизвестный мир); история низкая; конструирование баз умеренное.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Subnautica"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 150000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

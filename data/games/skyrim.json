@@ -1,0 +1,54 @@
+{
+  "id": "skyrim",
+  "title": "The Elder Scrolls V: Skyrim",
+  "year": 2011,
+  "developer": "Bethesda Game Studios",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "adventure",
+    "sandbox"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Открытая ролевая песочница: квесты, прокачка, крафт, исследование мира без жёсткого маршрута.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.5,
+    "decspace": 0.8,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.6,
+    "spatial": 0.7,
+    "random": 0.2,
+    "prog": 0.8,
+    "conflict": 0.5,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.9,
+    "goals": 0.9,
+    "react": 0.5,
+    "motor": 0.5,
+    "precision": 0.6,
+    "dynamic": 0.6,
+    "variety": 0.8,
+    "continuous": 0.6,
+    "timepressure": 0.2
+  },
+  "rationale": "Исследование и свобода целей доминируют; прогрессия накопительная (уровни, навыки, снаряжение); история низкая — мир и квесты отслеживаются игрой; случайность умеренная (лут, встречи).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Elder_Scrolls_V:_Skyrim"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 1500000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

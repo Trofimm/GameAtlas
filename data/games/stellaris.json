@@ -1,0 +1,55 @@
+{
+  "id": "stellaris",
+  "title": "Stellaris",
+  "year": 2016,
+  "developer": "Paradox Development Studio",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "strategy",
+    "simulation"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
+  "description": "Глобальная космическая стратегия в реальном времени с паузой: исследование, колонизация, дипломатия, войны.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.9,
+    "decspace": 0.9,
+    "info": 0.7,
+    "history": 0.4,
+    "res": 0.9,
+    "spatial": 0.8,
+    "random": 0.4,
+    "prog": 0.8,
+    "conflict": 0.7,
+    "coop": 0.2,
+    "social": 0.5,
+    "construct": 0.7,
+    "explore": 0.8,
+    "goals": 0.8,
+    "react": 0.1,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.3,
+    "variety": 0.8,
+    "continuous": 0.4,
+    "timepressure": 0.2
+  },
+  "rationale": "Стратегия и ресурсы доминируют; исследование галактики — выраженная ось; история умеренная (дипломатический контекст частично не восстановим); дипломатия с ИИ — социальная механика умеренно.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Stellaris_(video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 200000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "wii-sports",
+  "title": "Wii Sports",
+  "year": 2006,
+  "developer": "Nintendo EAD",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "sports",
+    "simulation"
+  ],
+  "modes": [
+    "pvp",
+    "coop",
+    "local"
+  ],
+  "description": "Сборник спортивных мини-игр с управлением движениями: теннис, боулинг, бокс, гольф, бейсбол.",
+  "features": {
+    "tact": 0.2,
+    "strat": 0.2,
+    "decspace": 0.3,
+    "info": 0.1,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 0.5,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 0.6,
+    "coop": 0.3,
+    "social": 0.1,
+    "construct": 0.1,
+    "explore": 0.1,
+    "goals": 0.2,
+    "react": 0.6,
+    "motor": 0.8,
+    "precision": 0.7,
+    "dynamic": 0.6,
+    "variety": 0.3,
+    "continuous": 0.7,
+    "timepressure": 0.3
+  },
+  "rationale": "Моторика и точность движений доминируют; планирование минимально; случайность умеренная (физика мяча); прогрессии нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Wii_Sports"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 300000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}
