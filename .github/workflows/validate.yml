@@ -27,7 +27,7 @@ jobs:
 
       # Автомердж только для PR, затрагивающих исключительно data/games/**.
       # PR с изменениями кода остаются на ручной просмотр.
-      - name: Auto-merge game-only PRs
+      - name: Auto-merge game-only PRs and rebuild data
         if: success()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -40,3 +40,14 @@ jobs:
             exit 0
           fi
           gh pr merge "$PR" --squash --delete-branch
+          # Пересборка агрегата и API в ТОМ ЖЕ запуске: мерж, сделанный
+          # токеном GITHUB_TOKEN, не порождает новые workflow (защита от
+          # рекурсии), поэтому отдельный rebuild.yml на него не среагирует.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          node tools/build_data.mjs
+          git add data/games.json api/
+          git diff --cached --quiet || git commit -m "chore: rebuild data and api [skip ci]"
+          git push origin main
