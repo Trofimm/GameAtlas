@@ -125,12 +125,17 @@ console.log("  повторное построение даёт ту же про
 console.log("\nЗафиксированная проекция:");
 const saved = JSON.parse(readFileSync(new URL("../data/projection.json", import.meta.url), "utf8"));
 const frozenModel = buildModel(raw.games, saved);
+// Координаты из файла проверяются только для игр, есть в проекции;
+// новые игры (база выросла) размещаются out-of-sample и в файле отсутствуют.
 const coordsFromFile = frozenModel.games.every((g, i) => {
   const j = saved.ids.indexOf(g.id);
-  return j >= 0 && frozenModel.coords[i][0] === saved.coords[j][0] && frozenModel.coords[i][1] === saved.coords[j][1];
+  if (j < 0) return true;
+  return frozenModel.coords[i][0] === saved.coords[j][0] && frozenModel.coords[i][1] === saved.coords[j][1];
 });
-console.log("  все координаты взяты из файла:", coordsFromFile, "| frozen:", frozenModel.projection.frozen);
+const extendedCount = frozenModel.games.filter((g) => !saved.ids.includes(g.id)).length;
+console.log("  координаты известных игр из файла:", coordsFromFile, "| frozen:", frozenModel.projection.frozen, "| новых out-of-sample:", extendedCount);
 if (!coordsFromFile || !frozenModel.projection.frozen) throw new Error("Зафиксированная проекция не использована");
+if (frozenModel.projection.extended !== extendedCount) throw new Error("Счётчик out-of-sample не совпадает");
 
 const subset = { ...saved, ids: saved.ids.slice(0, 100), coords: saved.coords.slice(0, 100) };
 const extModel = buildModel(raw.games, subset);
