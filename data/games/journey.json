@@ -1,0 +1,54 @@
+{
+  "id": "journey",
+  "title": "Journey",
+  "year": 2012,
+  "developer": "thatgamecompany",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "adventure"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
+  "description": "Медитативное путешествие к горе с анонимным кооперативом без текста и интерфейса.",
+  "features": {
+    "tact": 0.2,
+    "strat": 0.2,
+    "decspace": 0.4,
+    "info": 0.4,
+    "history": 0.4,
+    "res": 0.2,
+    "spatial": 0.5,
+    "random": 0.2,
+    "prog": 0.4,
+    "conflict": 0.3,
+    "coop": 0.3,
+    "social": 0.2,
+    "construct": 0,
+    "explore": 0.9,
+    "goals": 0.4,
+    "react": 0.4,
+    "motor": 0.4,
+    "precision": 0.4,
+    "dynamic": 0.4,
+    "variety": 0.4,
+    "continuous": 0.6,
+    "timepressure": 0.2
+  },
+  "rationale": "Исследование и эмоциональная непрерывность доминируют; кооператив опционален и системно не обязателен, ресурсов и конструирования почти нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Journey_(video_game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 5000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

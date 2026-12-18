@@ -1,0 +1,434 @@
+/**
+ * Инспектор: карточка выбранного объекта.
+ *
+ * Для игры — метаданные, профиль 22 характеристик, источники,
+ * обоснование и ближайшие соседи в исходном пространстве.
+ * Для кластера — состав и возможность исследовать содержимое.
+ * Для гипотезы — явно помеченный статус гипотезы и происхождение.
+ */
+
+import { FEATURES } from "../core/features.js";
+import { buildDesignPrompt } from "../core/hypotheses.js";
+import { neighborsOf } from "./state.js";
+
+/** Профиль характеристик сгруппированными блоками. */
+export function renderProfile(container, vector, options = {}) {
+  const { deltas = null, hypothesis = false } = options;
+  container.innerHTML = "";
+
+  const groups = new Map();
+  FEATURES.forEach((feature, i) => {
+    if (!groups.has(feature.group)) groups.set(feature.group, []);
+    groups.get(feature.group).push({ feature, i });
+  });
+
+  for (const [group, items] of groups) {
+    const title = document.createElement("div");
+    title.className = "group-title";
+    title.textContent = group;
+    container.appendChild(title);
+
+    for (const { feature, i } of items) {
+      const row = document.createElement("div");
+      row.className = "bar-row";
+
+      const delta = deltas ? deltas[i] : 0;
+      const deltaText =
+        deltas && Math.abs(delta) > 0.005
+          ? `<span class="bar-delta ${delta > 0 ? "up" : "down"}">${delta > 0 ? "+" : ""}${delta.toFixed(2)}</span>`
+          : "";
+
+      row.innerHTML = `
+        <span class="name" title="${escapeHtml(feature.label)}">${escapeHtml(feature.short)}</span>
+        <span class="val">${vector[i].toFixed(2)} ${deltaText}</span>
+        <span class="bar-track"><span class="bar-fill ${hypothesis ? "hypo" : ""}" style="width:${(vector[i] * 100).toFixed(1)}%"></span></span>
+      `;
+      container.appendChild(row);
+    }
+  }
+}
+
+/** Карточка игровой системы. */
+export function renderGameCard(root, state, index, onSelect) {
+  const { model } = state;
+  const game = model.games[index];
+
+  root.innerHTML = "";
+
+  const head = document.createElement("div");
+  head.className = "card-head";
+  head.innerHTML = `
+    <div>
+      <div class="card-title">${escapeHtml(game.title)}</div>
+      <div class="card-sub">${game.year > 0 ? `${game.year} год` : `${Math.abs(game.year)} г. до н.э.`} · ${escapeHtml(game.developer)}</div>
+    </div>
+    <button class="btn ghost small card-close" data-close title="Закрыть">✕</button>
+  `;
+  root.appendChild(head);
+
+  head.querySelector("[data-close]").addEventListener("click", () => {
+    state.selection = null;
+    onSelect(null);
+  });
+
+  const tags = document.createElement("div");
+  tags.className = "chips";
+  tags.style.marginBottom = "10px";
+  tags.innerHTML = game.genres.map((g) => `<span class="tag">${escapeHtml(g)}</span>`).join("");
+  root.appendChild(tags);
+
+  const desc = document.createElement("p");
+  desc.className = "desc";
+  desc.textContent = game.description;
+  root.appendChild(desc);
+
+  // Метаданные.
+  const parentGame = game.parent ? model.games.find((g) => g.id === game.parent) : null;
+  const meta = document.createElement("dl");
+  meta.className = "kv";
+  meta.innerHTML = `
+    <dt>Платформы</dt><dd>${escapeHtml(game.platforms.join(", ") || "—")}</dd>
+    <dt>Режимы</dt><dd>${escapeHtml(game.modes.join(", ") || "—")}</dd>
+    ${game.mode ? `<dt>Вариант</dt><dd>${escapeHtml(game.mode)}</dd>` : ""}
+    ${parentGame ? `<dt>Базовая игра</dt><dd><a href="#" data-parent style="color:var(--accent)">${escapeHtml(parentGame.title)}</a></dd>` : ""}
+    <dt>Уверенность</dt><dd>${game.confidence !== null ? `${(game.confidence * 100).toFixed(0)}%` : "—"}</dd>
+    <dt>Модель</dt><dd>${escapeHtml(model.modelVersion)}</dd>
+  `;
+  root.appendChild(meta);
+
+  const parentLink = meta.querySelector("[data-parent]");
+  if (parentLink && parentGame) {
+    parentLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      state.selection = { type: "game", index: parentGame.index };
+      onSelect(state.selection);
+    });
+  }
+
+  // Активность — отдельный слой, не влияющий на положение точки.
+  if (game.activity?.hours) {
+    const act = document.createElement("div");
+    act.className = "section";
+    act.innerHTML = `
+      <div class="section-title">Игровая активность</div>
+      <div class="kv">
+        <dt>Время</dt><dd>${formatHours(game.activity.hours)} человеко-часов</dd>
+        <dt>Период</dt><dd>${escapeHtml(game.activity.period)}</dd>
+        <dt>Источник</dt><dd>${escapeHtml(game.activity.source)}</dd>
+        <dt>Охват</dt><dd>${escapeHtml(game.activity.coverage)}</dd>
+      </div>
+    `;
+    root.appendChild(act);
+  }
+
+  // Профиль характеристик.
+  const profileSection = document.createElement("div");
+  profileSection.className = "section";
+  profileSection.innerHTML = `<div class="section-title">Профиль характеристик</div>`;
+  const profile = document.createElement("div");
+  profileSection.appendChild(profile);
+  root.appendChild(profileSection);
+  renderProfile(profile, game.vector);
+
+  // Ближайшие соседи — расстояние считается в 22-мерном пространстве.
+  const neighbors = neighborsOf(state, index, 6);
+  const neighborSection = document.createElement("div");
+  neighborSection.className = "section";
+  neighborSection.innerHTML = `<div class="section-title">Ближайшие системы по правилам</div>`;
+
+  for (const [rank, neighbor] of neighbors.entries()) {
+    const row = document.createElement("div");
+    row.className = "neighbor";
+    row.innerHTML = `
+      <span class="rank">${rank + 1}</span>
+      <span class="name">${escapeHtml(neighbor.game.title)}</span>
+      <span class="dist">${neighbor.distance.toFixed(3)}</span>
+    `;
+    row.addEventListener("click", () => {
+      state.selection = { type: "game", index: neighbor.index };
+      onSelect(state.selection);
+    });
+    neighborSection.appendChild(row);
+  }
+  root.appendChild(neighborSection);
+
+  // Обоснование и источники.
+  if (game.rationale) {
+    const section = document.createElement("div");
+    section.className = "section";
+    section.innerHTML = `<div class="section-title">Обоснование профиля</div>`;
+    const note = document.createElement("div");
+    note.className = "note";
+    note.textContent = game.rationale;
+    section.appendChild(note);
+    root.appendChild(section);
+  }
+
+  if (game.sources.length) {
+    const section = document.createElement("div");
+    section.className = "section";
+    section.innerHTML = `<div class="section-title">Источники</div>`;
+    const list = document.createElement("div");
+    list.className = "src-list";
+    for (const url of game.sources) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = url.replace(/^https?:\/\//, "");
+      list.appendChild(a);
+    }
+    section.appendChild(list);
+    root.appendChild(section);
+  }
+}
+
+/** Карточка кластера: состав и вход в содержимое. */
+export function renderClusterCard(root, state, cluster, onSelect) {
+  const { model } = state;
+
+  root.innerHTML = "";
+
+  const head = document.createElement("div");
+  head.className = "card-head";
+  head.innerHTML = `
+    <div>
+      <div class="card-title">Кластер · ${cluster.members.length} систем</div>
+      <div class="card-sub">Высота слияния ${cluster.height.toFixed(3)} в 22-мерном пространстве</div>
+    </div>
+    <button class="btn ghost small card-close" data-close title="Закрыть">✕</button>
+  `;
+  root.appendChild(head);
+  head.querySelector("[data-close]").addEventListener("click", () => {
+    state.selection = null;
+    onSelect(null);
+  });
+
+  const note = document.createElement("div");
+  note.className = "callout";
+  note.textContent =
+    "Границы кластеров мягкие: системы могут относиться к нескольким смысловым областям. Название задаёт человек, геометрия определяется данными.";
+  root.appendChild(note);
+
+  const totalHours = cluster.members.reduce((acc, i) => acc + (model.games[i].activity?.hours ?? 0), 0);
+  const knownCount = cluster.members.filter((i) => model.games[i].activity?.hours).length;
+  const act = document.createElement("dl");
+  act.className = "kv";
+  act.style.marginTop = "10px";
+  act.innerHTML = `
+    <dt>Активность</dt><dd>${totalHours ? `${formatHours(totalHours)} человеко-часов` : "нет данных"}</dd>
+    <dt>С данными</dt><dd>${knownCount} из ${cluster.members.length} систем</dd>
+  `;
+  root.appendChild(act);
+
+  const section = document.createElement("div");
+  section.className = "section";
+  section.innerHTML = `<div class="section-title">Содержимое</div>`;
+
+  const sorted = [...cluster.members].sort(
+    (a, b) => model.games[a].title.localeCompare(model.games[b].title, "ru"),
+  );
+
+  for (const index of sorted) {
+    const game = model.games[index];
+    const row = document.createElement("div");
+    row.className = "neighbor";
+    row.innerHTML = `
+      <span class="rank">·</span>
+      <span class="name">${escapeHtml(game.title)}</span>
+      <span class="dist">${game.year > 0 ? game.year : `−${Math.abs(game.year)}`}</span>
+    `;
+    row.addEventListener("click", () => {
+      state.selection = { type: "game", index };
+      onSelect(state.selection);
+    });
+    section.appendChild(row);
+  }
+  root.appendChild(section);
+}
+
+/** Карточка гипотетической системы. */
+export function renderHypothesisCard(root, state, hypothesis, onSelect) {
+  const { model } = state;
+
+  root.innerHTML = "";
+
+  const head = document.createElement("div");
+  head.className = "card-head";
+  head.innerHTML = `
+    <div>
+      <div class="card-title">${escapeHtml(hypothesis.title)}</div>
+      <div class="card-sub">Гипотеза · не существует как игра</div>
+    </div>
+    <button class="btn ghost small card-close" data-close title="Закрыть">✕</button>
+  `;
+  root.appendChild(head);
+  head.querySelector("[data-close]").addEventListener("click", () => {
+    state.selection = null;
+    onSelect(null);
+  });
+
+  const warning = document.createElement("div");
+  warning.className = "callout purple";
+  warning.textContent =
+    "Это гипотеза о возможной игровой системе, а не описание существующей игры.";
+  root.appendChild(warning);
+
+  // Происхождение.
+  const origin = document.createElement("div");
+  origin.className = "section";
+  origin.innerHTML = `<div class="section-title">Происхождение</div>`;
+
+  const originList = document.createElement("div");
+  originList.className = "src-list";
+  for (const sourceIndex of hypothesis.origins) {
+    const game = model.games[sourceIndex];
+    if (!game) continue;
+    const row = document.createElement("div");
+    row.className = "neighbor";
+    row.innerHTML = `
+      <span class="rank">·</span>
+      <span class="name">${escapeHtml(game.title)}</span>
+      <span class="dist">${game.year > 0 ? game.year : ""}</span>
+    `;
+    row.addEventListener("click", () => {
+      state.selection = { type: "game", index: sourceIndex };
+      onSelect(state.selection);
+    });
+    originList.appendChild(row);
+  }
+  origin.appendChild(originList);
+  root.appendChild(origin);
+
+  // Что изменено.
+  const changedSection = document.createElement("div");
+  changedSection.className = "section";
+  changedSection.innerHTML = `<div class="section-title">Изменённые характеристики</div>`;
+  const changedList = document.createElement("div");
+  changedList.className = "desc";
+  changedList.textContent = hypothesis.changed
+    .map((i) => `${FEATURES[i].label} → ${hypothesis.vector[i].toFixed(2)}`)
+    .join("; ");
+  changedList.style.color = "var(--muted)";
+  changedSection.appendChild(changedList);
+  root.appendChild(changedSection);
+
+  // Профиль с дельтами относительно исходной системы.
+  const profileSection = document.createElement("div");
+  profileSection.className = "section";
+  profileSection.innerHTML = `<div class="section-title">Профиль характеристик</div>`;
+  const profile = document.createElement("div");
+  profileSection.appendChild(profile);
+  root.appendChild(profileSection);
+  renderProfile(profile, hypothesis.vector, { deltas: hypothesis.deltas, hypothesis: true });
+
+  // Почему комбинация необычна.
+  const whySection = document.createElement("div");
+  whySection.className = "section";
+  whySection.innerHTML = `<div class="section-title">Почему это необычно</div>`;
+
+  const stats = document.createElement("div");
+  stats.className = "kv";
+  stats.innerHTML = `
+    <dt>До ближайшей</dt><dd>${hypothesis.novelty.nearestDistance.toFixed(3)}</dd>
+    <dt>Средняя дистанция</dt><dd>${hypothesis.novelty.meanDistance.toFixed(3)}</dd>
+    <dt>Ближайшая система</dt><dd>${escapeHtml(hypothesis.novelty.nearestGame ?? "—")}</dd>
+    <dt>Задействовано осей</dt><dd>${hypothesis.novelty.activeAxes} из 22</dd>
+  `;
+  whySection.appendChild(stats);
+  root.appendChild(whySection);
+
+  // Возможные противоречия правил.
+  if (hypothesis.tensions?.length) {
+    const tensionSection = document.createElement("div");
+    tensionSection.className = "section";
+    tensionSection.innerHTML = `<div class="section-title">Возможные противоречия правил</div>`;
+    for (const tension of hypothesis.tensions) {
+      const row = document.createElement("div");
+      row.className = "note";
+      row.style.marginBottom = "6px";
+      row.textContent = `${tension.a} × ${tension.b} — редкое сочетание (напряжение ${(tension.tension * 100).toFixed(0)}%)`;
+      tensionSection.appendChild(row);
+    }
+    root.appendChild(tensionSection);
+  }
+
+  // Сильные стороны.
+  if (hypothesis.strengths?.length) {
+    const strengthSection = document.createElement("div");
+    strengthSection.className = "section";
+    strengthSection.innerHTML = `<div class="section-title">Предполагаемые сильные стороны</div>`;
+    for (const strength of hypothesis.strengths) {
+      const row = document.createElement("div");
+      row.className = "note";
+      row.style.marginBottom = "6px";
+      row.textContent = strength;
+      strengthSection.appendChild(row);
+    }
+    root.appendChild(strengthSection);
+  }
+
+  // Копирование промпта для внешнего ИИ: придумать правила по этому профилю.
+  const promptSection = document.createElement("div");
+  promptSection.className = "section";
+  const promptBtn = document.createElement("button");
+  promptBtn.className = "btn primary";
+  promptBtn.textContent = "Скопировать промпт";
+  promptBtn.title = "Промпт для любого ИИ: придумать правила новой игры по этому профилю";
+  promptBtn.addEventListener("click", async () => {
+    const ok = await copyText(buildDesignPrompt(hypothesis.vector, model.games, model.vectors));
+    promptBtn.textContent = ok ? "Скопировано ✓" : "Не удалось скопировать";
+    setTimeout(() => {
+      promptBtn.textContent = "Скопировать промпт";
+    }, 2000);
+  });
+  const hint = document.createElement("div");
+  hint.className = "desc";
+  hint.style.marginTop = "6px";
+  hint.textContent =
+    "Вставьте промпт в любой ИИ-чат — он попытается придумать правила новой игры по этим характеристикам.";
+  promptSection.appendChild(promptBtn);
+  promptSection.appendChild(hint);
+  root.appendChild(promptSection);
+}
+
+/** Копирование в буфер обмена с запасным вариантом для старых браузеров. */
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // переходим к запасному варианту
+    }
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {
+    ok = false;
+  }
+  ta.remove();
+  return ok;
+}
+
+function formatHours(hours) {
+  if (hours >= 1_000_000_000) return `${(hours / 1_000_000_000).toFixed(1)} млрд`;
+  if (hours >= 1_000_000) return `${(hours / 1_000_000).toFixed(1)} млн`;
+  if (hours >= 1000) return `${(hours / 1000).toFixed(0)} тыс.`;
+  return String(hours);
+}
+
+export function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}

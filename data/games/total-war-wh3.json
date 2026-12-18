@@ -1,0 +1,54 @@
+{
+  "id": "total-war-wh3",
+  "title": "Total War: Warhammer III",
+  "year": 2022,
+  "developer": "Creative Assembly",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "strategy",
+    "rts"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
+  "description": "Глобальная пошаговая стратегия с масштабируемыми сражениями в реальном времени.",
+  "features": {
+    "tact": 0.9,
+    "strat": 0.9,
+    "decspace": 0.8,
+    "info": 0.6,
+    "history": 0.4,
+    "res": 0.8,
+    "spatial": 0.9,
+    "random": 0.3,
+    "prog": 0.8,
+    "conflict": 1,
+    "coop": 0.2,
+    "social": 0.5,
+    "construct": 0.5,
+    "explore": 0.5,
+    "goals": 0.7,
+    "react": 0.4,
+    "motor": 0.4,
+    "precision": 0.5,
+    "dynamic": 0.6,
+    "variety": 0.7,
+    "continuous": 0.5,
+    "timepressure": 0.4
+  },
+  "rationale": "Кампания и тактический бой: состояние кампании отслеживается, дипломатический контекст важен умеренно; высокая пространственная ось и противостояние.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Total_War:_Warhammer_III"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 80000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

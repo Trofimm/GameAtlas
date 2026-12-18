@@ -1,0 +1,56 @@
+{
+  "id": "hearthstone",
+  "title": "Hearthstone",
+  "year": 2014,
+  "developer": "Blizzard Entertainment",
+  "platforms": [
+    "PC",
+    "Mobile"
+  ],
+  "genres": [
+    "card",
+    "deckbuilder",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "single",
+    "online"
+  ],
+  "description": "Цифровой колодостроитель: поочерёдные ходы картами из собранных колод.",
+  "features": {
+    "tact": 0.9,
+    "strat": 0.6,
+    "decspace": 0.7,
+    "info": 0.6,
+    "history": 0.4,
+    "res": 0.5,
+    "spatial": 0.4,
+    "random": 0.8,
+    "prog": 0.6,
+    "conflict": 1,
+    "coop": 0,
+    "social": 0.2,
+    "construct": 0.8,
+    "explore": 0.2,
+    "goals": 0.3,
+    "react": 0.2,
+    "motor": 0.1,
+    "precision": 0.3,
+    "dynamic": 0.3,
+    "variety": 0.7,
+    "continuous": 0,
+    "timepressure": 0.2
+  },
+  "rationale": "Тактика и конструирование колоды при высокой случайности добора. Стол и кладбище видны; знание колоды соперника по сыгранным картам требует умеренной памяти.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Hearthstone"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 1500000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,3259 @@
+{
+  "modelVersion": "profile-1.1.0",
+  "generatedWithSeed": 42,
+  "note": "Гипотезы о возможных игровых системах, не существующие игры. Возьмите вектор, подставьте в api/prompt.txt, спроектируйте правила. Если придумаете игру по мотивам — добавьте её профиль через PR (см. AGENTS.md).",
+  "ideas": [
+    {
+      "id": "mut-age-of-empires-2",
+      "kind": "mutation",
+      "vector": [
+        0.7,
+        0.8,
+        0.7,
+        0.45,
+        0.3,
+        0.8,
+        0.75,
+        0.1,
+        0.6,
+        0.83,
+        0.2,
+        0.01,
+        0.5,
+        0.33,
+        0.34,
+        0.7,
+        0.7,
+        0.7,
+        0.89,
+        0.5,
+        0.7,
+        0.7
+      ],
+      "origins": [
+        "age-of-empires-2"
+      ],
+      "nearest": {
+        "id": "age-of-empires-2",
+        "title": "Age of Empires II",
+        "distance": 0.407
+      }
+    },
+    {
+      "id": "mut-among-us",
+      "kind": "mutation",
+      "vector": [
+        0.37,
+        0.36,
+        0.5,
+        0.9,
+        0.4,
+        0.29,
+        0.5,
+        0.38,
+        0,
+        0.69,
+        0.6,
+        1,
+        0.44,
+        0,
+        0.3,
+        0.3,
+        0.3,
+        0.2,
+        0.6,
+        0.6,
+        0.5,
+        0.4
+      ],
+      "origins": [
+        "among-us"
+      ],
+      "nearest": {
+        "id": "among-us",
+        "title": "Among Us",
+        "distance": 0.492
+      }
+    },
+    {
+      "id": "mut-animal-crossing",
+      "kind": "mutation",
+      "vector": [
+        0.2,
+        0.53,
+        0.7,
+        0.61,
+        0.3,
+        0.6,
+        0.91,
+        0.4,
+        0.8,
+        0.1,
+        0.2,
+        0.48,
+        0.7,
+        0.6,
+        0.9,
+        0.13,
+        0.3,
+        0.3,
+        0.35,
+        0.75,
+        0.39,
+        0.1
+      ],
+      "origins": [
+        "animal-crossing"
+      ],
+      "nearest": {
+        "id": "animal-crossing",
+        "title": "Animal Crossing: New Horizons",
+        "distance": 0.41
+      }
+    },
+    {
+      "id": "mut-baba-is-you",
+      "kind": "mutation",
+      "vector": [
+        0.5,
+        0.5,
+        0.7,
+        0.46,
+        0.13,
+        0.3,
+        0.8,
+        0.2,
+        0.1,
+        0.19,
+        0.07,
+        0,
+        0.8,
+        0.5,
+        0.7,
+        0.35,
+        0.2,
+        0.3,
+        0.2,
+        0.5,
+        0.3,
+        0.16
+      ],
+      "origins": [
+        "baba-is-you"
+      ],
+      "nearest": {
+        "id": "baba-is-you",
+        "title": "Baba Is You",
+        "distance": 0.209
+      }
+    },
+    {
+      "id": "mut-backgammon",
+      "kind": "mutation",
+      "vector": [
+        0.58,
+        0.5,
+        0.5,
+        0,
+        0.16,
+        0.3,
+        0.61,
+        0.84,
+        0,
+        1,
+        0,
+        0.2,
+        0,
+        0,
+        0,
+        0,
+        0.1,
+        0.2,
+        0.5,
+        0.5,
+        0,
+        0.03
+      ],
+      "origins": [
+        "backgammon"
+      ],
+      "nearest": {
+        "id": "backgammon",
+        "title": "Нарды",
+        "distance": 0.202
+      }
+    },
+    {
+      "id": "mut-beat-saber",
+      "kind": "mutation",
+      "vector": [
+        0.3,
+        0.2,
+        0.3,
+        0.52,
+        0.32,
+        0.2,
+        0.6,
+        0.2,
+        0.14,
+        0,
+        0,
+        0,
+        0,
+        0.1,
+        0.4,
+        1,
+        0.9,
+        0.71,
+        0.8,
+        0.5,
+        1,
+        0.7
+      ],
+      "origins": [
+        "beat-saber"
+      ],
+      "nearest": {
+        "id": "beat-saber",
+        "title": "Beat Saber",
+        "distance": 0.486
+      }
+    },
+    {
+      "id": "mut-botw",
+      "kind": "mutation",
+      "vector": [
+        0.6,
+        0.6,
+        0.8,
+        0.38,
+        0.3,
+        0.7,
+        0.8,
+        0.46,
+        0.7,
+        0.42,
+        0,
+        0.1,
+        0.7,
+        0.69,
+        1,
+        0.6,
+        0.6,
+        0.6,
+        0.75,
+        0.59,
+        0.64,
+        0.3
+      ],
+      "origins": [
+        "botw"
+      ],
+      "nearest": {
+        "id": "botw",
+        "title": "The Legend of Zelda: Breath of the Wild",
+        "distance": 0.556
+      }
+    },
+    {
+      "id": "mut-carcassonne",
+      "kind": "mutation",
+      "vector": [
+        0.7,
+        0.5,
+        0.7,
+        0,
+        0.2,
+        0.66,
+        0.88,
+        0.46,
+        0,
+        0.38,
+        0,
+        0.16,
+        0.59,
+        0.3,
+        0.2,
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.5,
+        0,
+        0.1
+      ],
+      "origins": [
+        "carcassonne"
+      ],
+      "nearest": {
+        "id": "carcassonne",
+        "title": "Каркассон",
+        "distance": 0.405
+      }
+    },
+    {
+      "id": "mut-celeste",
+      "kind": "mutation",
+      "vector": [
+        0.4,
+        0.38,
+        0.44,
+        0.25,
+        0.2,
+        0.4,
+        0.6,
+        0,
+        0.2,
+        0,
+        0,
+        0,
+        0.14,
+        0.5,
+        0.33,
+        0.8,
+        0.9,
+        1,
+        0.7,
+        0.4,
+        0.6,
+        0.47
+      ],
+      "origins": [
+        "celeste"
+      ],
+      "nearest": {
+        "id": "celeste",
+        "title": "Celeste",
+        "distance": 0.359
+      }
+    },
+    {
+      "id": "mut-chess",
+      "kind": "mutation",
+      "vector": [
+        0.8,
+        0.9,
+        0.9,
+        0,
+        0.2,
+        0.1,
+        0.77,
+        0,
+        0,
+        1,
+        0,
+        0.1,
+        0,
+        0,
+        0.22,
+        0,
+        0.3,
+        0.3,
+        0.2,
+        0.73,
+        0,
+        0.16
+      ],
+      "origins": [
+        "chess"
+      ],
+      "nearest": {
+        "id": "chess",
+        "title": "Шахматы",
+        "distance": 0.329
+      }
+    },
+    {
+      "id": "mut-cities-skylines-2",
+      "kind": "mutation",
+      "vector": [
+        0.27,
+        0.7,
+        0.7,
+        0.25,
+        0.3,
+        0.8,
+        0.9,
+        0.2,
+        0.61,
+        0.35,
+        0,
+        0.37,
+        0.9,
+        0.27,
+        0.7,
+        0.4,
+        0.3,
+        0.3,
+        0.3,
+        0.6,
+        0.5,
+        0.2
+      ],
+      "origins": [
+        "cities-skylines-2"
+      ],
+      "nearest": {
+        "id": "cities-skylines-2",
+        "title": "Cities: Skylines II",
+        "distance": 0.552
+      }
+    },
+    {
+      "id": "mut-civ6",
+      "kind": "mutation",
+      "vector": [
+        0.77,
+        0.77,
+        0.86,
+        0.6,
+        0.4,
+        0.71,
+        0.8,
+        0.62,
+        0.9,
+        0.8,
+        0.2,
+        0.6,
+        0.8,
+        0.7,
+        0.8,
+        0.1,
+        0,
+        0.09,
+        0.1,
+        0.7,
+        0.12,
+        0.1
+      ],
+      "origins": [
+        "civ6"
+      ],
+      "nearest": {
+        "id": "civ6",
+        "title": "Civilization VI",
+        "distance": 0.43
+      }
+    },
+    {
+      "id": "mut-codenames",
+      "kind": "mutation",
+      "vector": [
+        0.6,
+        0.4,
+        0.53,
+        0.8,
+        0.4,
+        0.31,
+        0.4,
+        0.3,
+        0,
+        0.7,
+        0.7,
+        0.5,
+        0.12,
+        0.21,
+        0.15,
+        0,
+        0,
+        0.1,
+        0.4,
+        0.5,
+        0.11,
+        0.3
+      ],
+      "origins": [
+        "codenames"
+      ],
+      "nearest": {
+        "id": "codenames",
+        "title": "Codenames",
+        "distance": 0.233
+      }
+    },
+    {
+      "id": "mut-counter-strike-2",
+      "kind": "mutation",
+      "vector": [
+        0.7,
+        0.4,
+        0.5,
+        0.71,
+        0.31,
+        0.6,
+        0.7,
+        0.09,
+        0.1,
+        1,
+        0.62,
+        0.2,
+        0.4,
+        0.37,
+        0.33,
+        1,
+        1,
+        1,
+        1,
+        0.5,
+        0.8,
+        0.68
+      ],
+      "origins": [
+        "counter-strike-2"
+      ],
+      "nearest": {
+        "id": "counter-strike-2",
+        "title": "Counter-Strike 2",
+        "distance": 0.286
+      }
+    },
+    {
+      "id": "mut-dark-souls",
+      "kind": "mutation",
+      "vector": [
+        0.73,
+        0.5,
+        0.6,
+        0.5,
+        0.27,
+        0.6,
+        0.6,
+        0.4,
+        0.67,
+        0.67,
+        0.19,
+        0.2,
+        0.57,
+        0.8,
+        0.6,
+        1,
+        0.7,
+        0.9,
+        0.8,
+        0.6,
+        0.8,
+        0.5
+      ],
+      "origins": [
+        "dark-souls"
+      ],
+      "nearest": {
+        "id": "dark-souls",
+        "title": "Dark Souls",
+        "distance": 0.306
+      }
+    },
+    {
+      "id": "mut-disco-elysium",
+      "kind": "mutation",
+      "vector": [
+        0.5,
+        0.44,
+        0.8,
+        0.48,
+        0.5,
+        0.4,
+        0.4,
+        0.5,
+        0.6,
+        0.4,
+        0,
+        0.9,
+        0.5,
+        0.8,
+        0.64,
+        0.1,
+        0.1,
+        0.13,
+        0.55,
+        0.9,
+        0.3,
+        0.3
+      ],
+      "origins": [
+        "disco-elysium"
+      ],
+      "nearest": {
+        "id": "disco-elysium",
+        "title": "Disco Elysium",
+        "distance": 0.47
+      }
+    },
+    {
+      "id": "mut-dnd",
+      "kind": "mutation",
+      "vector": [
+        0.7,
+        0.6,
+        0.9,
+        0.7,
+        0.7,
+        0.5,
+        0.74,
+        0.7,
+        1,
+        0.5,
+        0.8,
+        0.5,
+        0.8,
+        1,
+        0.9,
+        0.1,
+        0.1,
+        0.2,
+        0.5,
+        0.98,
+        0.3,
+        0.3
+      ],
+      "origins": [
+        "dnd"
+      ],
+      "nearest": {
+        "id": "dnd",
+        "title": "Dungeons & Dragons",
+        "distance": 0.512
+      }
+    },
+    {
+      "id": "mut-dominion",
+      "kind": "mutation",
+      "vector": [
+        0.55,
+        0.67,
+        0.7,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.6,
+        0.84,
+        0.4,
+        0,
+        0.35,
+        0.8,
+        0.27,
+        0.3,
+        0,
+        0,
+        0.2,
+        0.33,
+        0.6,
+        0,
+        0.2
+      ],
+      "origins": [
+        "dominion"
+      ],
+      "nearest": {
+        "id": "dominion",
+        "title": "Доминион",
+        "distance": 0.314
+      }
+    },
+    {
+      "id": "mut-doom",
+      "kind": "mutation",
+      "vector": [
+        0.6,
+        0.3,
+        0.5,
+        0.25,
+        0.2,
+        0.39,
+        0.7,
+        0.29,
+        0.2,
+        0.8,
+        0,
+        0,
+        0,
+        0.6,
+        0.3,
+        1,
+        0.8,
+        0.8,
+        0.9,
+        0.44,
+        0.61,
+        0.79
+      ],
+      "origins": [
+        "doom"
+      ],
+      "nearest": {
+        "id": "doom",
+        "title": "DOOM",
+        "distance": 0.295
+      }
+    },
+    {
+      "id": "mut-dota-2",
+      "kind": "mutation",
+      "vector": [
+        0.9,
+        0.8,
+        0.9,
+        0.7,
+        0.4,
+        0.8,
+        0.8,
+        0.2,
+        0.8,
+        1,
+        0.84,
+        0.09,
+        0.91,
+        0.19,
+        0.48,
+        0.9,
+        0.9,
+        0.9,
+        0.69,
+        0.53,
+        0.9,
+        0.7
+      ],
+      "origins": [
+        "dota-2"
+      ],
+      "nearest": {
+        "id": "dota-2",
+        "title": "Dota 2",
+        "distance": 0.439
+      }
+    },
+    {
+      "id": "mut-dwarf-fortress",
+      "kind": "mutation",
+      "vector": [
+        0.5,
+        0.63,
+        0.9,
+        0.7,
+        0.54,
+        0.9,
+        0.9,
+        0.65,
+        0.9,
+        0.5,
+        0.04,
+        0.2,
+        1,
+        0.8,
+        1,
+        0.3,
+        0.2,
+        0.54,
+        0.6,
+        0.95,
+        0.74,
+        0.2
+      ],
+      "origins": [
+        "dwarf-fortress"
+      ],
+      "nearest": {
+        "id": "dwarf-fortress",
+        "title": "Dwarf Fortress",
+        "distance": 0.463
+      }
+    },
+    {
+      "id": "mut-eu4",
+      "kind": "mutation",
+      "vector": [
+        0.5,
+        0.96,
+        0.9,
+        0.7,
+        0.65,
+        0.9,
+        0.8,
+        0.36,
+        0.86,
+        0.72,
+        0.1,
+        0.43,
+        0.6,
+        0.6,
+        0.8,
+        0.14,
+        0.1,
+        0.1,
+        0.2,
+        0.8,
+        0.43,
+        0.2
+      ],
+      "origins": [
+        "eu4"
+      ],
+      "nearest": {
+        "id": "eu4",
+        "title": "Europa Universalis IV",
+        "distance": 0.422
+      }
+    },
+    {
+      "id": "mut-eve-online",
+      "kind": "mutation",
+      "vector": [
+        0.6,
+        0.9,
+        0.9,
+        0.8,
+        0.7,
+        0.72,
+        0.52,
+        0.56,
+        0.9,
+        0.87,
+        0.9,
+        1,
+        0.6,
+        0.8,
+        0.9,
+        0.28,
+        0.46,
+        0.4,
+        0.5,
+        0.9,
+        0.8,
+        0.25
+      ],
+      "origins": [
+        "eve-online"
+      ],
+      "nearest": {
+        "id": "eve-online",
+        "title": "EVE Online",
+        "distance": 0.387
+      }
+    },
+    {
+      "id": "mut-factorio",
+      "kind": "mutation",
+      "vector": [
+        0.4,
+        0.8,
+        0.64,
+        0.4,
+        0.34,
+        0.97,
+        0.9,
+        0.2,
+        0.9,
+        0.2,
+        0.3,
+        0.1,
+        1,
+        0.7,
+        0.8,
+        0.36,
+        0.41,
+        0.3,
+        0.43,
+        0.6,
+        0.6,
+        0.2
+      ],
+      "origins": [
+        "factorio"
+      ],
+      "nearest": {
+        "id": "factorio",
+        "title": "Factorio",
+        "distance": 0.155
+      }
+    },
+    {
+      "id": "mut-fifa-23",
+      "kind": "mutation",
+      "vector": [
+        0.69,
+        0.72,
+        0.6,
+        0.3,
+        0.27,
+        0.3,
+        0.73,
+        0.2,
+        0.28,
+        0.9,
+        0.2,
+        0.1,
+        0.31,
+        0.2,
+        0.4,
+        0.8,
+        0.8,
+        0.8,
+        0.9,
+        0.45,
+        0.9,
+        0.89
+      ],
+      "origins": [
+        "fifa-23"
+      ],
+      "nearest": {
+        "id": "fifa-23",
+        "title": "EA Sports FC (FIFA 23)",
+        "distance": 0.309
+      }
+    },
+    {
+      "id": "mut-ftl",
+      "kind": "mutation",
+      "vector": [
+        0.8,
+        0.7,
+        0.7,
+        0.7,
+        0.66,
+        0.77,
+        0.6,
+        0.7,
+        0.69,
+        1,
+        0,
+        0.1,
+        0.78,
+        0.6,
+        0.6,
+        0.5,
+        0.4,
+        0.5,
+        0.6,
+        0.8,
+        0.36,
+        0.5
+      ],
+      "origins": [
+        "ftl"
+      ],
+      "nearest": {
+        "id": "ftl",
+        "title": "FTL: Faster Than Light",
+        "distance": 0.378
+      }
+    },
+    {
+      "id": "mut-go",
+      "kind": "mutation",
+      "vector": [
+        0.8,
+        0.91,
+        0.9,
+        0,
+        0.2,
+        0.1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.04,
+        0.1,
+        0.14,
+        0.2,
+        0.6,
+        0.27,
+        0.05
+      ],
+      "origins": [
+        "go"
+      ],
+      "nearest": {
+        "id": "go",
+        "title": "Го",
+        "distance": 0.319
+      }
+    },
+    {
+      "id": "mut-gran-turismo-7",
+      "kind": "mutation",
+      "vector": [
+        0.5,
+        0.4,
+        0.4,
+        0.2,
+        0.2,
+        0.4,
+        0.56,
+        0.2,
+        0.65,
+        0.59,
+        0.47,
+        0.1,
+        0.4,
+        0.3,
+        0.44,
+        0.8,
+        0.9,
+        0.9,
+        0.8,
+        0.5,
+        0.9,
+        0.56
+      ],
+      "origins": [
+        "gran-turismo-7"
+      ],
+      "nearest": {
+        "id": "gran-turismo-7",
+        "title": "Gran Turismo 7",
+        "distance": 0.511
+      }
+    },
+    {
+      "id": "mut-hades",
+      "kind": "mutation",
+      "vector": [
+        0.6,
+        0.51,
+        0.6,
+        0.5,
+        0.3,
+        0.76,
+        0.6,
+        0.7,
+        1,
+        0.8,
+        0.1,
+        0.2,
+        0.7,
+        0.6,
+        0.5,
+        1,
+        0.71,
+        0.89,
+        0.76,
+        1,
+        0.7,
+        0.4
+      ],
+      "origins": [
+        "hades"
+      ],
+      "nearest": {
+        "id": "hades",
+        "title": "Hades",
+        "distance": 0.34
+      }
+    },
+    {
+      "id": "mut-hearthstone",
+      "kind": "mutation",
+      "vector": [
+        1,
+        0.6,
+        0.7,
+        0.6,
+        0.44,
+        0.5,
+        0.48,
+        0.8,
+        0.73,
+        0.93,
+        0,
+        0,
+        0.78,
+        0.2,
+        0.3,
+        0.2,
+        0.1,
+        0.3,
+        0.3,
+        0.7,
+        0,
+        0.11
+      ],
+      "origins": [
+        "hearthstone"
+      ],
+      "nearest": {
+        "id": "hearthstone",
+        "title": "Hearthstone",
+        "distance": 0.299
+      }
+    },
+    {
+      "id": "mut-into-the-breach",
+      "kind": "mutation",
+      "vector": [
+        1,
+        0.5,
+        0.6,
+        0.25,
+        0.22,
+        0.3,
+        0.8,
+        0.33,
+        0.5,
+        0.8,
+        0,
+        0,
+        0.4,
+        0.26,
+        0.4,
+        0,
+        0.1,
+        0.5,
+        0.2,
+        0.51,
+        0,
+        0.1
+      ],
+      "origins": [
+        "into-the-breach"
+      ],
+      "nearest": {
+        "id": "into-the-breach",
+        "title": "Into the Breach",
+        "distance": 0.266
+      }
+    },
+    {
+      "id": "mut-journey",
+      "kind": "mutation",
+      "vector": [
+        0.2,
+        0.2,
+        0.53,
+        0.4,
+        0.4,
+        0.2,
+        0.28,
+        0.2,
+        0.4,
+        0.3,
+        0.29,
+        0.2,
+        0,
+        1,
+        0.4,
+        0.4,
+        0.75,
+        0.4,
+        0.7,
+        0.4,
+        0.93,
+        0.08
+      ],
+      "origins": [
+        "journey"
+      ],
+      "nearest": {
+        "id": "journey",
+        "title": "Journey",
+        "distance": 0.639
+      }
+    },
+    {
+      "id": "mut-league-of-legends",
+      "kind": "mutation",
+      "vector": [
+        0.68,
+        0.7,
+        0.8,
+        0.7,
+        0.67,
+        0.7,
+        0.7,
+        0.2,
+        0.74,
+        0.9,
+        0.8,
+        0.3,
+        0.81,
+        0.18,
+        0.5,
+        0.9,
+        1,
+        0.9,
+        0.78,
+        0.63,
+        0.9,
+        0.7
+      ],
+      "origins": [
+        "league-of-legends"
+      ],
+      "nearest": {
+        "id": "league-of-legends",
+        "title": "League of Legends",
+        "distance": 0.379
+      }
+    },
+    {
+      "id": "mut-left-4-dead-2",
+      "kind": "mutation",
+      "vector": [
+        0.5,
+        0.3,
+        0.5,
+        0.49,
+        0.38,
+        0.82,
+        0.7,
+        0.52,
+        0.2,
+        0.62,
+        0.9,
+        0.2,
+        0.2,
+        0.5,
+        0.4,
+        0.9,
+        0.8,
+        0.8,
+        0.59,
+        0.6,
+        0.7,
+        0.37
+      ],
+      "origins": [
+        "left-4-dead-2"
+      ],
+      "nearest": {
+        "id": "left-4-dead-2",
+        "title": "Left 4 Dead 2",
+        "distance": 0.621
+      }
+    },
+    {
+      "id": "mut-mafia",
+      "kind": "mutation",
+      "vector": [
+        0.5,
+        0.11,
+        0.6,
+        0.9,
+        0.5,
+        0.12,
+        0.3,
+        0.25,
+        0,
+        0.9,
+        0.53,
+        0.79,
+        0.2,
+        0.2,
+        0.2,
+        0.06,
+        0.2,
+        0.2,
+        0.5,
+        0.72,
+        0.4,
+        0.26
+      ],
+      "origins": [
+        "mafia"
+      ],
+      "nearest": {
+        "id": "mafia",
+        "title": "Мафия",
+        "distance": 0.459
+      }
+    },
+    {
+      "id": "mut-mario",
+      "kind": "mutation",
+      "vector": [
+        0.4,
+        0.2,
+        0.4,
+        0.2,
+        0.08,
+        0.2,
+        0.7,
+        0,
+        0.1,
+        0,
+        0,
+        0,
+        0,
+        0.39,
+        0.2,
+        0.75,
+        0.9,
+        0.9,
+        0.64,
+        0.3,
+        0.43,
+        0.5
+      ],
+      "origins": [
+        "mario"
+      ],
+      "nearest": {
+        "id": "mario",
+        "title": "Super Mario Bros.",
+        "distance": 0.241
+      }
+    },
+    {
+      "id": "mut-minecraft",
+      "kind": "mutation",
+      "vector": [
+        0.4,
+        0.6,
+        0.9,
+        0.4,
+        0.51,
+        0.79,
+        0.9,
+        0.3,
+        0.98,
+        0.4,
+        0.23,
+        0.3,
+        0.7,
+        1,
+        1,
+        0.5,
+        0.48,
+        0.5,
+        0.71,
+        0.8,
+        0.6,
+        0.2
+      ],
+      "origins": [
+        "minecraft"
+      ],
+      "nearest": {
+        "id": "minecraft",
+        "title": "Minecraft (Survival)",
+        "distance": 0.516
+      }
+    },
+    {
+      "id": "mut-minecraft-creative",
+      "kind": "mutation",
+      "vector": [
+        0.2,
+        0.35,
+        1,
+        0.1,
+        0.1,
+        0.03,
+        1,
+        0.1,
+        0.1,
+        0,
+        0.2,
+        0.1,
+        1,
+        0.2,
+        1,
+        0.2,
+        0.3,
+        0.3,
+        0.34,
+        0.8,
+        0.31,
+        0
+      ],
+      "origins": [
+        "minecraft-creative"
+      ],
+      "nearest": {
+        "id": "minecraft-creative",
+        "title": "Minecraft (Creative)",
+        "distance": 0.457
+      }
+    },
+    {
+      "id": "mut-monopoly",
+      "kind": "mutation",
+      "vector": [
+        0.25,
+        0.44,
+        0.53,
+        0.2,
+        0.3,
+        0.7,
+        0.15,
+        0.6,
+        0.5,
+        0.74,
+        0,
+        0.6,
+        0,
+        0,
+        0,
+        0,
+        0.12,
+        0.1,
+        0.4,
+        0.5,
+        0.2,
+        0
+      ],
+      "origins": [
+        "monopoly"
+      ],
+      "nearest": {
+        "id": "monopoly",
+        "title": "Монополия",
+        "distance": 0.418
+      }
+    },
+    {
+      "id": "mut-mtg",
+      "kind": "mutation",
+      "vector": [
+        0.9,
+        0.8,
+        0.98,
+        0.45,
+        0.5,
+        0.7,
+        0.5,
+        0.7,
+        0.6,
+        1,
+        0,
+        0.2,
+        0.87,
+        0.2,
+        0.62,
+        0.1,
+        0.1,
+        0.1,
+        0.3,
+        0.9,
+        0,
+        0.39
+      ],
+      "origins": [
+        "mtg"
+      ],
+      "nearest": {
+        "id": "mtg",
+        "title": "Magic: The Gathering",
+        "distance": 0.455
+      }
+    },
+    {
+      "id": "mut-obra-dinn",
+      "kind": "mutation",
+      "vector": [
+        0.75,
+        0.5,
+        0.67,
+        0.9,
+        0.3,
+        0.2,
+        0.6,
+        0.3,
+        0.2,
+        0.1,
+        0.09,
+        0.21,
+        0.3,
+        0.8,
+        0.29,
+        0.2,
+        0.29,
+        0.53,
+        0.2,
+        0.48,
+        0.3,
+        0.2
+      ],
+      "origins": [
+        "obra-dinn"
+      ],
+      "nearest": {
+        "id": "obra-dinn",
+        "title": "Return of the Obra Dinn",
+        "distance": 0.408
+      }
+    },
+    {
+      "id": "mut-outer-wilds",
+      "kind": "mutation",
+      "vector": [
+        0.4,
+        0.67,
+        0.71,
+        0.9,
+        0.9,
+        0.39,
+        0.99,
+        0.2,
+        0.2,
+        0,
+        0.26,
+        0.21,
+        0.4,
+        1,
+        0.7,
+        0.3,
+        0.4,
+        0.4,
+        0.3,
+        0.3,
+        0.5,
+        0.44
+      ],
+      "origins": [
+        "outer-wilds"
+      ],
+      "nearest": {
+        "id": "outer-wilds",
+        "title": "Outer Wilds",
+        "distance": 0.343
+      }
+    },
+    {
+      "id": "mut-overcooked-2",
+      "kind": "mutation",
+      "vector": [
+        0.43,
+        0.23,
+        0.5,
+        0.3,
+        0.2,
+        0.39,
+        0.6,
+        0,
+        0.3,
+        0.3,
+        1,
+        0.01,
+        0.2,
+        0.2,
+        0.4,
+        0.7,
+        0.7,
+        0.88,
+        0.8,
+        0.59,
+        0.8,
+        1
+      ],
+      "origins": [
+        "overcooked-2"
+      ],
+      "nearest": {
+        "id": "overcooked-2",
+        "title": "Overcooked! 2",
+        "distance": 0.413
+      }
+    },
+    {
+      "id": "mut-papers-please",
+      "kind": "mutation",
+      "vector": [
+        0.5,
+        0.26,
+        0.6,
+        0.53,
+        0.4,
+        0.5,
+        0.4,
+        0.4,
+        0.32,
+        0.4,
+        0.1,
+        0.4,
+        0.3,
+        0.4,
+        0.4,
+        0.4,
+        0.52,
+        0.69,
+        0.4,
+        0.5,
+        0.5,
+        0.78
+      ],
+      "origins": [
+        "papers-please"
+      ],
+      "nearest": {
+        "id": "papers-please",
+        "title": "Papers, Please",
+        "distance": 0.298
+      }
+    },
+    {
+      "id": "mut-pokemon-red",
+      "kind": "mutation",
+      "vector": [
+        0.62,
+        0.6,
+        0.7,
+        0.4,
+        0.22,
+        0.6,
+        0.6,
+        0.5,
+        1,
+        0.7,
+        0.2,
+        0.43,
+        0.8,
+        0.7,
+        0.6,
+        0.4,
+        0.22,
+        0.5,
+        0.61,
+        0.8,
+        0.48,
+        0.21
+      ],
+      "origins": [
+        "pokemon-red"
+      ],
+      "nearest": {
+        "id": "pokemon-red",
+        "title": "Pokémon Red / Blue",
+        "distance": 0.347
+      }
+    },
+    {
+      "id": "mut-poker",
+      "kind": "mutation",
+      "vector": [
+        0.7,
+        0.6,
+        0.7,
+        0.9,
+        0.5,
+        0.55,
+        0.27,
+        0.7,
+        0,
+        1,
+        0,
+        0.04,
+        0.02,
+        0,
+        0,
+        0.16,
+        0.1,
+        0.25,
+        0.5,
+        0.16,
+        0,
+        0.42
+      ],
+      "origins": [
+        "poker"
+      ],
+      "nearest": {
+        "id": "poker",
+        "title": "Покер (техасский холдем)",
+        "distance": 0.423
+      }
+    },
+    {
+      "id": "mut-portal-2",
+      "kind": "mutation",
+      "vector": [
+        0.3,
+        0.3,
+        0.6,
+        0.3,
+        0.2,
+        0.38,
+        1,
+        0.1,
+        0.56,
+        0.4,
+        0,
+        0.1,
+        0.2,
+        0.6,
+        0.45,
+        0.57,
+        0.4,
+        0.57,
+        0.3,
+        0.4,
+        0.4,
+        0.33
+      ],
+      "origins": [
+        "portal-2"
+      ],
+      "nearest": {
+        "id": "portal-2",
+        "title": "Portal 2 (одиночная кампания)",
+        "distance": 0.366
+      }
+    },
+    {
+      "id": "mut-portal-2-coop",
+      "kind": "mutation",
+      "vector": [
+        0.61,
+        0.3,
+        0.6,
+        0.1,
+        0.2,
+        0.2,
+        0.79,
+        0.1,
+        0.2,
+        0.31,
+        0.9,
+        0.3,
+        0.3,
+        0.5,
+        0.12,
+        0.18,
+        0.4,
+        0.69,
+        0.3,
+        0.4,
+        0.4,
+        0.3
+      ],
+      "origins": [
+        "portal-2-coop"
+      ],
+      "nearest": {
+        "id": "portal-2-coop",
+        "title": "Portal 2 (кооперативная кампания)",
+        "distance": 0.506
+      }
+    },
+    {
+      "id": "mut-rimworld",
+      "kind": "mutation",
+      "vector": [
+        0.6,
+        0.54,
+        0.8,
+        0.7,
+        0.5,
+        0.8,
+        0.8,
+        0.64,
+        0.8,
+        0.53,
+        0.1,
+        0.2,
+        0.9,
+        0.8,
+        0.93,
+        0.46,
+        0.32,
+        0.4,
+        0.4,
+        0.8,
+        0.5,
+        0.2
+      ],
+      "origins": [
+        "rimworld"
+      ],
+      "nearest": {
+        "id": "rimworld",
+        "title": "RimWorld",
+        "distance": 0.327
+      }
+    },
+    {
+      "id": "mut-rocket-league",
+      "kind": "mutation",
+      "vector": [
+        0.6,
+        0.4,
+        0.5,
+        0.2,
+        0.2,
+        0.2,
+        0.78,
+        0,
+        0.06,
+        0.93,
+        0.7,
+        0.3,
+        0.31,
+        0.2,
+        0.4,
+        0.9,
+        1,
+        1,
+        1,
+        0.78,
+        0.88,
+        0.9
+      ],
+      "origins": [
+        "rocket-league"
+      ],
+      "nearest": {
+        "id": "rocket-league",
+        "title": "Rocket League",
+        "distance": 0.291
+      }
+    },
+    {
+      "id": "mut-sekiro",
+      "kind": "mutation",
+      "vector": [
+        0.7,
+        0.57,
+        0.18,
+        0.4,
+        0.2,
+        0.4,
+        0.6,
+        0.3,
+        0.93,
+        0.9,
+        0,
+        0.1,
+        0.5,
+        0.6,
+        0.35,
+        1,
+        0.8,
+        1,
+        1,
+        0.5,
+        0.7,
+        0.6
+      ],
+      "origins": [
+        "sekiro"
+      ],
+      "nearest": {
+        "id": "sekiro",
+        "title": "Sekiro: Shadows Die Twice",
+        "distance": 0.492
+      }
+    },
+    {
+      "id": "mut-slay-the-spire",
+      "kind": "mutation",
+      "vector": [
+        0.87,
+        0.56,
+        0.8,
+        0.6,
+        0.4,
+        0.6,
+        0.5,
+        0.7,
+        0.48,
+        0.8,
+        0,
+        0.1,
+        0.8,
+        0.3,
+        0.27,
+        0.1,
+        0.17,
+        0.3,
+        0.3,
+        1,
+        0.07,
+        0.02
+      ],
+      "origins": [
+        "slay-the-spire"
+      ],
+      "nearest": {
+        "id": "slay-the-spire",
+        "title": "Slay the Spire",
+        "distance": 0.449
+      }
+    },
+    {
+      "id": "mut-starcraft-2",
+      "kind": "mutation",
+      "vector": [
+        0.8,
+        0.9,
+        0.95,
+        0.8,
+        0.4,
+        0.9,
+        0.8,
+        0.1,
+        0.49,
+        1,
+        0.11,
+        0.1,
+        0.6,
+        0.3,
+        0.4,
+        0.57,
+        0.9,
+        0.9,
+        0.8,
+        0.54,
+        0.61,
+        0.9
+      ],
+      "origins": [
+        "starcraft-2"
+      ],
+      "nearest": {
+        "id": "starcraft-2",
+        "title": "StarCraft II",
+        "distance": 0.426
+      }
+    },
+    {
+      "id": "mut-stardew-valley",
+      "kind": "mutation",
+      "vector": [
+        0.3,
+        0.5,
+        0.39,
+        0.4,
+        0.3,
+        0.7,
+        0.6,
+        0.33,
+        0.9,
+        0.2,
+        0.23,
+        0.6,
+        0.7,
+        0.7,
+        0.9,
+        0.2,
+        0.4,
+        0.4,
+        0.49,
+        0.7,
+        0.5,
+        0.17
+      ],
+      "origins": [
+        "stardew-valley"
+      ],
+      "nearest": {
+        "id": "stardew-valley",
+        "title": "Stardew Valley",
+        "distance": 0.46
+      }
+    },
+    {
+      "id": "mut-street-fighter-6",
+      "kind": "mutation",
+      "vector": [
+        0.64,
+        0.3,
+        0.6,
+        0.3,
+        0.09,
+        0.2,
+        0.6,
+        0.1,
+        0.2,
+        1,
+        0.1,
+        0.1,
+        0.2,
+        0.23,
+        0.3,
+        1,
+        0.9,
+        0.9,
+        0.9,
+        0.34,
+        0.8,
+        0.58
+      ],
+      "origins": [
+        "street-fighter-6"
+      ],
+      "nearest": {
+        "id": "street-fighter-6",
+        "title": "Street Fighter 6",
+        "distance": 0.284
+      }
+    },
+    {
+      "id": "mut-teamfight-tactics",
+      "kind": "mutation",
+      "vector": [
+        0.93,
+        0.7,
+        0.55,
+        0.41,
+        0.4,
+        0.74,
+        0.57,
+        0.8,
+        0.7,
+        0.9,
+        0,
+        0.1,
+        0.8,
+        0.2,
+        0.4,
+        0.37,
+        0.2,
+        0.3,
+        0.6,
+        0.8,
+        0.58,
+        0.4
+      ],
+      "origins": [
+        "teamfight-tactics"
+      ],
+      "nearest": {
+        "id": "teamfight-tactics",
+        "title": "Teamfight Tactics",
+        "distance": 0.351
+      }
+    },
+    {
+      "id": "mut-tetris",
+      "kind": "mutation",
+      "vector": [
+        0.61,
+        0.2,
+        0.3,
+        0.1,
+        0.2,
+        0.1,
+        0.8,
+        0.5,
+        0.1,
+        0,
+        0.28,
+        0,
+        0.01,
+        0,
+        0,
+        0.59,
+        0.19,
+        0.8,
+        0.7,
+        0.52,
+        0.6,
+        0.68
+      ],
+      "origins": [
+        "tetris"
+      ],
+      "nearest": {
+        "id": "tetris",
+        "title": "Тетрис",
+        "distance": 0.534
+      }
+    },
+    {
+      "id": "mut-the-sims-4",
+      "kind": "mutation",
+      "vector": [
+        0.29,
+        0.4,
+        0.77,
+        0.4,
+        0.4,
+        0.62,
+        0.76,
+        0.4,
+        0.7,
+        0.2,
+        0.04,
+        0.51,
+        0.8,
+        0.59,
+        1,
+        0.2,
+        0.3,
+        0.32,
+        0.3,
+        0.7,
+        0.5,
+        0.2
+      ],
+      "origins": [
+        "the-sims-4"
+      ],
+      "nearest": {
+        "id": "the-sims-4",
+        "title": "The Sims 4",
+        "distance": 0.342
+      }
+    },
+    {
+      "id": "mut-the-witness",
+      "kind": "mutation",
+      "vector": [
+        0.29,
+        0.4,
+        0.6,
+        0.68,
+        0.2,
+        0.19,
+        0.8,
+        0.1,
+        0.2,
+        0.1,
+        0.1,
+        0.1,
+        0.3,
+        0.9,
+        0.63,
+        0.2,
+        0.3,
+        0.4,
+        0.13,
+        0.3,
+        0.4,
+        0.07
+      ],
+      "origins": [
+        "the-witness"
+      ],
+      "nearest": {
+        "id": "the-witness",
+        "title": "The Witness",
+        "distance": 0.228
+      }
+    },
+    {
+      "id": "mut-total-war-wh3",
+      "kind": "mutation",
+      "vector": [
+        0.9,
+        0.62,
+        0.8,
+        0.6,
+        0.4,
+        0.6,
+        0.9,
+        0.3,
+        0.8,
+        1,
+        0.2,
+        0.5,
+        0.56,
+        0.5,
+        0.8,
+        0.4,
+        0.57,
+        0.5,
+        0.63,
+        0.66,
+        0.5,
+        0.4
+      ],
+      "origins": [
+        "total-war-wh3"
+      ],
+      "nearest": {
+        "id": "total-war-wh3",
+        "title": "Total War: Warhammer III",
+        "distance": 0.406
+      }
+    },
+    {
+      "id": "mut-vampire-survivors",
+      "kind": "mutation",
+      "vector": [
+        0.33,
+        0.3,
+        0.56,
+        0.25,
+        0.2,
+        0.33,
+        0.6,
+        0.8,
+        0.9,
+        0.7,
+        0,
+        0,
+        0.7,
+        0.3,
+        0.5,
+        0.84,
+        0.6,
+        0.5,
+        0.72,
+        0.7,
+        0.8,
+        0.4
+      ],
+      "origins": [
+        "vampire-survivors"
+      ],
+      "nearest": {
+        "id": "vampire-survivors",
+        "title": "Vampire Survivors",
+        "distance": 0.421
+      }
+    },
+    {
+      "id": "mut-wow",
+      "kind": "mutation",
+      "vector": [
+        0.81,
+        0.69,
+        0.8,
+        0.45,
+        0.4,
+        0.7,
+        0.7,
+        0.4,
+        1,
+        0.7,
+        0.9,
+        0.8,
+        0.64,
+        1,
+        0.7,
+        0.35,
+        0.6,
+        0.74,
+        0.7,
+        0.7,
+        0.56,
+        0.5
+      ],
+      "origins": [
+        "wow"
+      ],
+      "nearest": {
+        "id": "wow",
+        "title": "World of Warcraft",
+        "distance": 0.44
+      }
+    },
+    {
+      "id": "mut-xcom-2",
+      "kind": "mutation",
+      "vector": [
+        1,
+        0.7,
+        0.8,
+        0.7,
+        0.4,
+        0.6,
+        0.7,
+        0.5,
+        0.9,
+        0.8,
+        0,
+        0.1,
+        0.56,
+        0.41,
+        0.5,
+        0.54,
+        0.1,
+        0.68,
+        0.3,
+        0.67,
+        0.09,
+        0.1
+      ],
+      "origins": [
+        "xcom-2"
+      ],
+      "nearest": {
+        "id": "xcom-2",
+        "title": "XCOM 2",
+        "distance": 0.451
+      }
+    },
+    {
+      "id": "comb-0",
+      "kind": "combination",
+      "vector": [
+        0.45,
+        0.3,
+        0.65,
+        0.85,
+        0.76,
+        0.4,
+        0.8,
+        0.28,
+        0.25,
+        0.2,
+        0.2,
+        0.28,
+        0.38,
+        0.62,
+        0.4,
+        0.35,
+        0.4,
+        0.4,
+        0.4,
+        0.42,
+        0.5,
+        0.67
+      ],
+      "origins": [
+        "papers-please",
+        "outer-wilds"
+      ],
+      "nearest": {
+        "id": "outer-wilds",
+        "title": "Outer Wilds",
+        "distance": 0.656
+      }
+    },
+    {
+      "id": "comb-1",
+      "kind": "combination",
+      "vector": [
+        0.43,
+        0.75,
+        0.69,
+        0.9,
+        0.47,
+        0.9,
+        0.66,
+        0.4,
+        0.26,
+        0.8,
+        0.1,
+        1,
+        0.44,
+        0.37,
+        0.8,
+        0.16,
+        0.3,
+        0.3,
+        0.31,
+        0.69,
+        0.45,
+        0.2
+      ],
+      "origins": [
+        "among-us",
+        "eu4"
+      ],
+      "nearest": {
+        "id": "eu4",
+        "title": "Europa Universalis IV",
+        "distance": 0.828
+      }
+    },
+    {
+      "id": "comb-2",
+      "kind": "combination",
+      "vector": [
+        0.72,
+        0.86,
+        0.76,
+        0.12,
+        0.2,
+        0.1,
+        0.86,
+        0.37,
+        0,
+        0.7,
+        0,
+        0.15,
+        0.4,
+        0.3,
+        0.1,
+        0,
+        0.1,
+        0.2,
+        0.25,
+        0.5,
+        0,
+        0.1
+      ],
+      "origins": [
+        "carcassonne",
+        "chess"
+      ],
+      "nearest": {
+        "id": "carcassonne",
+        "title": "Каркассон",
+        "distance": 0.55
+      }
+    },
+    {
+      "id": "comb-3",
+      "kind": "combination",
+      "vector": [
+        0.68,
+        0.6,
+        0.72,
+        0.5,
+        0.3,
+        0.6,
+        0.62,
+        0.5,
+        0.9,
+        0.77,
+        0.2,
+        0.54,
+        0.8,
+        0.7,
+        0.8,
+        0,
+        0.31,
+        0,
+        0.1,
+        0.71,
+        0.14,
+        0.2
+      ],
+      "origins": [
+        "civ6",
+        "pokemon-red"
+      ],
+      "nearest": {
+        "id": "civ6",
+        "title": "Civilization VI",
+        "distance": 0.679
+      }
+    },
+    {
+      "id": "comb-4",
+      "kind": "combination",
+      "vector": [
+        0.4,
+        0.73,
+        0.7,
+        0.4,
+        0.3,
+        0.6,
+        0.6,
+        0.33,
+        0.86,
+        0.45,
+        0.3,
+        0.2,
+        0.82,
+        0.75,
+        0.75,
+        0.77,
+        0.4,
+        0.37,
+        0.4,
+        0.6,
+        0.6,
+        0.1
+      ],
+      "origins": [
+        "factorio",
+        "dark-souls"
+      ],
+      "nearest": {
+        "id": "factorio",
+        "title": "Factorio",
+        "distance": 0.676
+      }
+    },
+    {
+      "id": "comb-5",
+      "kind": "combination",
+      "vector": [
+        0.5,
+        0.2,
+        0.3,
+        0.9,
+        0.41,
+        0.11,
+        0.47,
+        0.4,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.1,
+        0.2,
+        0.38,
+        0.6,
+        0.58,
+        0.61,
+        0.51,
+        0.52,
+        0.46
+      ],
+      "origins": [
+        "mafia",
+        "tetris"
+      ],
+      "nearest": {
+        "id": "papers-please",
+        "title": "Papers, Please",
+        "distance": 1.149
+      }
+    },
+    {
+      "id": "comb-6",
+      "kind": "combination",
+      "vector": [
+        0.3,
+        0.36,
+        0.6,
+        0.1,
+        0.1,
+        0.24,
+        0.8,
+        0.25,
+        0.3,
+        0,
+        0,
+        0,
+        0.4,
+        0.1,
+        0.4,
+        0.9,
+        0.73,
+        0.58,
+        0.65,
+        0.5,
+        0.5,
+        0.23
+      ],
+      "origins": [
+        "beat-saber",
+        "into-the-breach"
+      ],
+      "nearest": {
+        "id": "mario",
+        "title": "Super Mario Bros.",
+        "distance": 0.853
+      }
+    },
+    {
+      "id": "comb-7",
+      "kind": "combination",
+      "vector": [
+        0.59,
+        0.2,
+        0.43,
+        0.3,
+        0.2,
+        0.37,
+        0.6,
+        0.3,
+        0.46,
+        0,
+        0.05,
+        0,
+        0.43,
+        0.6,
+        0.43,
+        0.88,
+        0.8,
+        1,
+        0.72,
+        0.41,
+        0.6,
+        0.3
+      ],
+      "origins": [
+        "sekiro",
+        "celeste"
+      ],
+      "nearest": {
+        "id": "celeste",
+        "title": "Celeste",
+        "distance": 0.68
+      }
+    },
+    {
+      "id": "comb-8",
+      "kind": "combination",
+      "vector": [
+        0.37,
+        0.4,
+        0.67,
+        0.67,
+        0.3,
+        0.51,
+        0.4,
+        0.32,
+        0.25,
+        0.7,
+        0.41,
+        0.54,
+        0.7,
+        0.37,
+        0.53,
+        0.05,
+        0.3,
+        0.22,
+        0.4,
+        0.59,
+        0.29,
+        0.22
+      ],
+      "origins": [
+        "codenames",
+        "animal-crossing"
+      ],
+      "nearest": {
+        "id": "codenames",
+        "title": "Codenames",
+        "distance": 0.887
+      }
+    },
+    {
+      "id": "comb-9",
+      "kind": "combination",
+      "vector": [
+        0.23,
+        0.39,
+        0.7,
+        0.19,
+        0.2,
+        0.24,
+        1,
+        0.1,
+        0.23,
+        0.18,
+        0,
+        0.1,
+        0.4,
+        0.58,
+        0.79,
+        0.4,
+        0.4,
+        0.39,
+        0.1,
+        0.52,
+        0.47,
+        0.15
+      ],
+      "origins": [
+        "portal-2",
+        "minecraft-creative"
+      ],
+      "nearest": {
+        "id": "portal-2",
+        "title": "Portal 2 (одиночная кампания)",
+        "distance": 0.544
+      }
+    },
+    {
+      "id": "comb-10",
+      "kind": "combination",
+      "vector": [
+        0.5,
+        0.27,
+        0.3,
+        0.16,
+        0.2,
+        0.1,
+        0.72,
+        0.11,
+        0.25,
+        0.8,
+        0.11,
+        0,
+        0,
+        0.08,
+        0.4,
+        0.7,
+        0.6,
+        0.9,
+        0.73,
+        0.6,
+        0.8,
+        0.73
+      ],
+      "origins": [
+        "gran-turismo-7",
+        "tetris"
+      ],
+      "nearest": {
+        "id": "fifa-23",
+        "title": "EA Sports FC (FIFA 23)",
+        "distance": 0.705
+      }
+    },
+    {
+      "id": "comb-11",
+      "kind": "combination",
+      "vector": [
+        0.75,
+        0.69,
+        0.56,
+        0,
+        0.2,
+        0.1,
+        0.81,
+        0,
+        0,
+        0.91,
+        0,
+        0.05,
+        0.4,
+        0.3,
+        0.4,
+        0.8,
+        0.47,
+        0.76,
+        0.75,
+        0.53,
+        0.59,
+        0.17
+      ],
+      "origins": [
+        "gran-turismo-7",
+        "go"
+      ],
+      "nearest": {
+        "id": "fifa-23",
+        "title": "EA Sports FC (FIFA 23)",
+        "distance": 0.969
+      }
+    },
+    {
+      "id": "unusual-0",
+      "kind": "unusual",
+      "vector": [
+        0.45,
+        0.99,
+        0.7,
+        0.5,
+        0.5,
+        0.6,
+        0.17,
+        1,
+        0,
+        1,
+        0,
+        0.2,
+        0,
+        0.3,
+        0,
+        0.2,
+        0.1,
+        0.2,
+        0.35,
+        0.5,
+        0,
+        0.3
+      ],
+      "origins": [
+        "poker"
+      ],
+      "nearest": {
+        "id": "poker",
+        "title": "Покер (техасский холдем)",
+        "distance": 0.79
+      }
+    },
+    {
+      "id": "unusual-1",
+      "kind": "unusual",
+      "vector": [
+        0.7,
+        0.2,
+        0.9,
+        0.7,
+        0.37,
+        0.5,
+        0.18,
+        0.7,
+        0.9,
+        0.5,
+        0.9,
+        1,
+        0.8,
+        0.9,
+        0.9,
+        0.1,
+        0.1,
+        0.2,
+        0.4,
+        1,
+        0,
+        0.58
+      ],
+      "origins": [
+        "dnd"
+      ],
+      "nearest": {
+        "id": "dnd",
+        "title": "Dungeons & Dragons",
+        "distance": 0.747
+      }
+    },
+    {
+      "id": "unusual-2",
+      "kind": "unusual",
+      "vector": [
+        0.7,
+        0.27,
+        0.9,
+        0.7,
+        1,
+        0.5,
+        0.83,
+        1,
+        0.9,
+        0.5,
+        0.9,
+        1,
+        0.8,
+        0.9,
+        0.9,
+        0.1,
+        0.1,
+        0,
+        0.4,
+        1,
+        0.3,
+        0.3
+      ],
+      "origins": [
+        "dnd"
+      ],
+      "nearest": {
+        "id": "dnd",
+        "title": "Dungeons & Dragons",
+        "distance": 0.676
+      }
+    },
+    {
+      "id": "unusual-3",
+      "kind": "unusual",
+      "vector": [
+        0.4,
+        0.2,
+        0.74,
+        0,
+        0.2,
+        0.2,
+        0.6,
+        0,
+        0.2,
+        0,
+        0,
+        0,
+        0,
+        0.9,
+        0.3,
+        0.47,
+        0.9,
+        1,
+        0.56,
+        0.4,
+        0.28,
+        0.3
+      ],
+      "origins": [
+        "celeste"
+      ],
+      "nearest": {
+        "id": "celeste",
+        "title": "Celeste",
+        "distance": 0.733
+      }
+    },
+    {
+      "id": "unusual-4",
+      "kind": "unusual",
+      "vector": [
+        0.5,
+        0.01,
+        0.6,
+        0.2,
+        0.2,
+        0.2,
+        1,
+        0.1,
+        0.2,
+        0.45,
+        1,
+        0.03,
+        0.3,
+        0.25,
+        0.02,
+        0.15,
+        0.4,
+        0.6,
+        0.3,
+        0.4,
+        0.4,
+        0.3
+      ],
+      "origins": [
+        "portal-2-coop"
+      ],
+      "nearest": {
+        "id": "portal-2-coop",
+        "title": "Portal 2 (кооперативная кампания)",
+        "distance": 0.747
+      }
+    },
+    {
+      "id": "unusual-5",
+      "kind": "unusual",
+      "vector": [
+        0.6,
+        0.4,
+        0.6,
+        0.8,
+        0.3,
+        0.2,
+        0.4,
+        0.3,
+        0.38,
+        1,
+        0.7,
+        0.5,
+        0.49,
+        0.2,
+        0.59,
+        0,
+        0.1,
+        0.3,
+        0.4,
+        0.5,
+        0.06,
+        0
+      ],
+      "origins": [
+        "codenames"
+      ],
+      "nearest": {
+        "id": "codenames",
+        "title": "Codenames",
+        "distance": 0.79
+      }
+    },
+    {
+      "id": "unusual-6",
+      "kind": "unusual",
+      "vector": [
+        0.6,
+        0.3,
+        0.5,
+        0.4,
+        0.2,
+        0.09,
+        0.9,
+        0.1,
+        0.5,
+        0.8,
+        0,
+        0.39,
+        0,
+        0.6,
+        0.3,
+        1,
+        0.8,
+        0.8,
+        0.9,
+        0.4,
+        0.99,
+        0.96
+      ],
+      "origins": [
+        "doom"
+      ],
+      "nearest": {
+        "id": "doom",
+        "title": "DOOM",
+        "distance": 0.734
+      }
+    },
+    {
+      "id": "unusual-7",
+      "kind": "unusual",
+      "vector": [
+        0.4,
+        0.44,
+        0.65,
+        0.2,
+        0.2,
+        0.2,
+        0.6,
+        0,
+        0.54,
+        0,
+        0,
+        0,
+        0,
+        0.36,
+        0.3,
+        0.6,
+        0.9,
+        1,
+        0.7,
+        0.03,
+        0.6,
+        0
+      ],
+      "origins": [
+        "celeste"
+      ],
+      "nearest": {
+        "id": "celeste",
+        "title": "Celeste",
+        "distance": 0.719
+      }
+    },
+    {
+      "id": "unusual-8",
+      "kind": "unusual",
+      "vector": [
+        0.7,
+        0.95,
+        0.9,
+        0.7,
+        0.7,
+        0.5,
+        0.5,
+        0.7,
+        0.9,
+        0.32,
+        0.9,
+        0.75,
+        0.8,
+        0.9,
+        0.9,
+        0.36,
+        0.1,
+        0,
+        0.4,
+        0.9,
+        0.46,
+        0.69
+      ],
+      "origins": [
+        "dnd"
+      ],
+      "nearest": {
+        "id": "dnd",
+        "title": "Dungeons & Dragons",
+        "distance": 0.678
+      }
+    },
+    {
+      "id": "unusual-9",
+      "kind": "unusual",
+      "vector": [
+        0.12,
+        0.4,
+        0.6,
+        0.74,
+        0.5,
+        0.2,
+        0.3,
+        0.2,
+        0,
+        0.9,
+        0.6,
+        0.75,
+        0.43,
+        0.2,
+        0.46,
+        0.2,
+        0.57,
+        0,
+        0.5,
+        0.5,
+        0.4,
+        0.3
+      ],
+      "origins": [
+        "mafia"
+      ],
+      "nearest": {
+        "id": "mafia",
+        "title": "Мафия",
+        "distance": 0.733
+      }
+    },
+    {
+      "id": "unusual-10",
+      "kind": "unusual",
+      "vector": [
+        0.6,
+        0.4,
+        0.6,
+        0.42,
+        0.3,
+        0.2,
+        0.21,
+        0.3,
+        0,
+        0.92,
+        0.33,
+        0.86,
+        0.2,
+        0.2,
+        0.2,
+        0,
+        0.1,
+        0.1,
+        0.4,
+        0.5,
+        0.46,
+        0.06
+      ],
+      "origins": [
+        "codenames"
+      ],
+      "nearest": {
+        "id": "mafia",
+        "title": "Мафия",
+        "distance": 0.722
+      }
+    },
+    {
+      "id": "unusual-11",
+      "kind": "unusual",
+      "vector": [
+        0.7,
+        0.4,
+        0.5,
+        0.4,
+        0.2,
+        0.14,
+        0.6,
+        0.46,
+        0.7,
+        0.9,
+        0.1,
+        0.1,
+        0.5,
+        0.33,
+        0.88,
+        1,
+        0.8,
+        1,
+        0.9,
+        0.5,
+        0.3,
+        0.6
+      ],
+      "origins": [
+        "sekiro"
+      ],
+      "nearest": {
+        "id": "sekiro",
+        "title": "Sekiro: Shadows Die Twice",
+        "distance": 0.737
+      }
+    },
+    {
+      "id": "unusual-12",
+      "kind": "unusual",
+      "vector": [
+        0.41,
+        0.3,
+        0.6,
+        0,
+        0.2,
+        0.2,
+        0.6,
+        0.1,
+        0.02,
+        1,
+        0.1,
+        0.1,
+        0,
+        0.2,
+        0.3,
+        0.53,
+        0.9,
+        0.9,
+        0.9,
+        0.4,
+        0.49,
+        0.8
+      ],
+      "origins": [
+        "street-fighter-6"
+      ],
+      "nearest": {
+        "id": "street-fighter-6",
+        "title": "Street Fighter 6",
+        "distance": 0.694
+      }
+    },
+    {
+      "id": "unusual-13",
+      "kind": "unusual",
+      "vector": [
+        0.7,
+        0.3,
+        0.6,
+        0.04,
+        0.2,
+        0.2,
+        0.6,
+        0.1,
+        0.46,
+        1,
+        0.1,
+        0.1,
+        0,
+        0.2,
+        0.51,
+        0.59,
+        0.9,
+        0.9,
+        0.9,
+        0.09,
+        0.8,
+        1
+      ],
+      "origins": [
+        "street-fighter-6"
+      ],
+      "nearest": {
+        "id": "street-fighter-6",
+        "title": "Street Fighter 6",
+        "distance": 0.67
+      }
+    },
+    {
+      "id": "unusual-14",
+      "kind": "unusual",
+      "vector": [
+        0.89,
+        0.85,
+        0.5,
+        0.1,
+        0.2,
+        0,
+        0.6,
+        1,
+        0,
+        1,
+        0,
+        0.2,
+        0,
+        0,
+        0,
+        0,
+        0.1,
+        0.04,
+        0.5,
+        0.5,
+        0,
+        0.2
+      ],
+      "origins": [
+        "backgammon"
+      ],
+      "nearest": {
+        "id": "backgammon",
+        "title": "Нарды",
+        "distance": 0.605
+      }
+    }
+  ]
+}

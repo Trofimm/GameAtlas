@@ -1,0 +1,54 @@
+{
+  "id": "wow",
+  "title": "World of Warcraft",
+  "year": 2004,
+  "developer": "Blizzard Entertainment",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rpg"
+  ],
+  "modes": [
+    "mmo",
+    "coop",
+    "pvp",
+    "online"
+  ],
+  "description": "Массовая многопользовательская ролевая игра с прокачкой, рейдами и экономикой сервера.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.6,
+    "decspace": 0.8,
+    "info": 0.6,
+    "history": 0.4,
+    "res": 0.7,
+    "spatial": 0.7,
+    "random": 0.4,
+    "prog": 1,
+    "conflict": 0.7,
+    "coop": 0.9,
+    "social": 0.8,
+    "construct": 0.7,
+    "explore": 0.8,
+    "goals": 0.7,
+    "react": 0.6,
+    "motor": 0.6,
+    "precision": 0.7,
+    "dynamic": 0.7,
+    "variety": 0.7,
+    "continuous": 0.8,
+    "timepressure": 0.5
+  },
+  "rationale": "Прогрессия персонажа и социальные механики (гильдии, торговля) удерживают игрока. Квесты, достижения и локации отслеживаются; рейды требуют кооперации и точности.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/World_of_Warcraft"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 3000000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "age-of-empires-2",
+  "title": "Age of Empires II",
+  "year": 1999,
+  "developer": "Ensemble Studios",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rts",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "coop",
+    "online"
+  ],
+  "description": "Историческая стратегия в реальном времени: добыча ресурсов, развитие веков и армия.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.8,
+    "decspace": 0.7,
+    "info": 0.7,
+    "history": 0.3,
+    "res": 0.8,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.6,
+    "conflict": 0.9,
+    "coop": 0.2,
+    "social": 0.3,
+    "construct": 0.5,
+    "explore": 0.3,
+    "goals": 0.4,
+    "react": 0.7,
+    "motor": 0.7,
+    "precision": 0.7,
+    "dynamic": 0.8,
+    "variety": 0.5,
+    "continuous": 0.7,
+    "timepressure": 0.7
+  },
+  "rationale": "Близка к StarCraft, но с более выраженной экономикой долгого развития: эпохи и технологии дают накопительную прогрессию; разведка требует умеренной памяти.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Age_of_Empires_II"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 600000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

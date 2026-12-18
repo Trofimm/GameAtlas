@@ -1,0 +1,54 @@
+{
+  "id": "codenames",
+  "title": "Codenames",
+  "year": 2015,
+  "developer": "Vlaada Chvátil / Czech Games Edition",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "social"
+  ],
+  "modes": [
+    "party",
+    "coop",
+    "pvp"
+  ],
+  "description": "Командная игра на ассоциации: капитан подсказывает одним словом несколько слов на столе.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.8,
+    "history": 0.3,
+    "res": 0.2,
+    "spatial": 0.4,
+    "random": 0.3,
+    "prog": 0,
+    "conflict": 0.7,
+    "coop": 0.7,
+    "social": 0.5,
+    "construct": 0.2,
+    "explore": 0.2,
+    "goals": 0.2,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.4,
+    "variety": 0.5,
+    "continuous": 0.2,
+    "timepressure": 0.3
+  },
+  "rationale": "Коллективная работа с ассоциативной информацией: подсказка капитана — координация, а не переговоры/убеждение. Прошлые подсказки частично важны, поле открыто.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Codenames_(game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 60000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

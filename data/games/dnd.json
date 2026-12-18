@@ -1,0 +1,53 @@
+{
+  "id": "dnd",
+  "title": "Dungeons & Dragons",
+  "year": 1974,
+  "developer": "TSR / Wizards of the Coast",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "rpg"
+  ],
+  "modes": [
+    "coop",
+    "local",
+    "party"
+  ],
+  "description": "Совместное ролевое приключение под руководством ведущего с бросками кубиков и свободной импровизацией.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.6,
+    "decspace": 0.9,
+    "info": 0.7,
+    "history": 0.7,
+    "res": 0.5,
+    "spatial": 0.5,
+    "random": 0.7,
+    "prog": 0.9,
+    "conflict": 0.5,
+    "coop": 0.9,
+    "social": 0.9,
+    "construct": 0.8,
+    "explore": 0.9,
+    "goals": 0.9,
+    "react": 0.1,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.4,
+    "variety": 0.9,
+    "continuous": 0.3,
+    "timepressure": 0.3
+  },
+  "rationale": "Максимальная свобода целей, исследование и социальное взаимодействие. Часть контекста кампании не восстановима из листов персонажей и состояния мира, но многое записано — зависимость высокая, но не предельная.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dungeons_%26_Dragons"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 2000000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

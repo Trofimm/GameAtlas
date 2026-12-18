@@ -1,0 +1,52 @@
+{
+  "id": "outer-wilds",
+  "title": "Outer Wilds",
+  "year": 2019,
+  "developer": "Mobius Digital / Annapurna",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Исследование солнечной системы с 22-минутной петлёй времени и знанием как единственным прогрессом.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.9,
+    "history": 0.9,
+    "res": 0.3,
+    "spatial": 0.8,
+    "random": 0.2,
+    "prog": 0.2,
+    "conflict": 0.2,
+    "coop": 0.2,
+    "social": 0.2,
+    "construct": 0.4,
+    "explore": 1,
+    "goals": 0.7,
+    "react": 0.3,
+    "motor": 0.4,
+    "precision": 0.4,
+    "dynamic": 0.3,
+    "variety": 0.3,
+    "continuous": 0.5,
+    "timepressure": 0.4
+  },
+  "rationale": "Знания из прошлых 22-минутных циклов непосредственно используются в следующих при сбросе мира — эталон высокой зависимости от истории. Исследование — единственная ось развития.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Outer_Wilds"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 15000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

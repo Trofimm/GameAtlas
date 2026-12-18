@@ -1,0 +1,52 @@
+{
+  "id": "beat-saber",
+  "title": "Beat Saber",
+  "year": 2019,
+  "developer": "Beat Games",
+  "platforms": [
+    "VR"
+  ],
+  "genres": [
+    "other"
+  ],
+  "modes": [
+    "single",
+    "pvp"
+  ],
+  "description": "Ритм-игра: удары световыми мечами по блокам в такт музыке.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.2,
+    "decspace": 0.3,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.2,
+    "spatial": 0.6,
+    "random": 0.2,
+    "prog": 0.1,
+    "conflict": 0,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.1,
+    "goals": 0.4,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.7
+  },
+  "rationale": "Практически чистая ось исполнения и ритма: планирование, противостояние, прогрессия и исследование отсутствуют.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Beat_Saber"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

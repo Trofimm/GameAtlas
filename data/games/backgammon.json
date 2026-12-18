@@ -1,0 +1,52 @@
+{
+  "id": "backgammon",
+  "title": "Нарды",
+  "year": 1600,
+  "developer": "историческая система",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Гонка шашек по доске, где броски кубиков задают доступные ходы.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.5,
+    "decspace": 0.5,
+    "info": 0.1,
+    "history": 0.2,
+    "res": 0.3,
+    "spatial": 0.6,
+    "random": 0.8,
+    "prog": 0,
+    "conflict": 1,
+    "coop": 0,
+    "social": 0.2,
+    "construct": 0,
+    "explore": 0,
+    "goals": 0,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.5,
+    "variety": 0.5,
+    "continuous": 0,
+    "timepressure": 0.2
+  },
+  "rationale": "Позиция и оставшиеся шашки содержат основную информацию; кубики задают высокую случайность типичной партии, а не только начальной расстановки.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Backgammon"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 500000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

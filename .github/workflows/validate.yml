@@ -1,0 +1,42 @@
+name: Validate and merge game profiles
+
+on:
+  pull_request:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate profiles
+        run: node tools/validate_games.mjs
+
+      - name: Core checks
+        run: |
+          node tools/imports_check.mjs
+          node tools/core_check.mjs
+          node tools/ui_check.mjs
+
+      # Автомердж только для PR, затрагивающих исключительно data/games/**.
+      # PR с изменениями кода остаются на ручной просмотр.
+      - name: Auto-merge game-only PRs
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          files=$(gh pr diff "$PR" --name-only)
+          echo "$files"
+          if echo "$files" | grep -qv '^data/games/'; then
+            echo "PR затрагивает не только data/games — автоматический мерж пропущен."
+            exit 0
+          fi
+          gh pr merge "$PR" --squash --delete-branch

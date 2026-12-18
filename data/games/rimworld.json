@@ -1,0 +1,54 @@
+{
+  "id": "rimworld",
+  "title": "RimWorld",
+  "year": 2018,
+  "developer": "Ludeon Studios",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "simulation",
+    "management"
+  ],
+  "modes": [
+    "single",
+    "coop"
+  ],
+  "description": "Менеджер колонии корабельных выживших с ИИ-рассказчиком, генерирующим события.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.7,
+    "decspace": 0.8,
+    "info": 0.6,
+    "history": 0.5,
+    "res": 0.8,
+    "spatial": 0.8,
+    "random": 0.7,
+    "prog": 0.8,
+    "conflict": 0.6,
+    "coop": 0.1,
+    "social": 0.2,
+    "construct": 0.9,
+    "explore": 0.6,
+    "goals": 0.8,
+    "react": 0.4,
+    "motor": 0.3,
+    "precision": 0.4,
+    "dynamic": 0.4,
+    "variety": 0.8,
+    "continuous": 0.5,
+    "timepressure": 0.2
+  },
+  "rationale": "Конструирование базы, управление людьми и событийная случайность. Колония видна, но прошлые события и отношения частично требуют памяти; одиночный менеджер.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/RimWorld"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

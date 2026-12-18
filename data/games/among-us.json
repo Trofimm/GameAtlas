@@ -1,0 +1,55 @@
+{
+  "id": "among-us",
+  "title": "Among Us",
+  "year": 2018,
+  "developer": "Innersloth",
+  "platforms": [
+    "PC",
+    "Mobile",
+    "Console"
+  ],
+  "genres": [
+    "social"
+  ],
+  "modes": [
+    "online",
+    "local",
+    "party"
+  ],
+  "description": "Многопользовательская детективная игра: экипаж выполняет задачи, диверсанты скрывают убийства.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.3,
+    "decspace": 0.5,
+    "info": 0.9,
+    "history": 0.4,
+    "res": 0.3,
+    "spatial": 0.5,
+    "random": 0.2,
+    "prog": 0,
+    "conflict": 0.9,
+    "coop": 0.6,
+    "social": 1,
+    "construct": 0.2,
+    "explore": 0.3,
+    "goals": 0.3,
+    "react": 0.3,
+    "motor": 0.3,
+    "precision": 0.3,
+    "dynamic": 0.6,
+    "variety": 0.6,
+    "continuous": 0.5,
+    "timepressure": 0.4
+  },
+  "rationale": "Скрытая информация и убеждение, как в Мафии; случайность — в основном раздача ролей. Задачи экипажа параллельны и индивидуальны, совместные действия системно значимы умеренно.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Among_Us"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 1500000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

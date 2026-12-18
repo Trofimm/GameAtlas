@@ -1,0 +1,54 @@
+{
+  "id": "the-witness",
+  "title": "The Witness",
+  "year": 2016,
+  "developer": "Thekla, Inc.",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "puzzle",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Головоломки на острове, где правила открываются игроку без объяснений.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.5,
+    "history": 0.2,
+    "res": 0.2,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.2,
+    "conflict": 0.1,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.3,
+    "explore": 0.9,
+    "goals": 0.6,
+    "react": 0.2,
+    "motor": 0.3,
+    "precision": 0.4,
+    "dynamic": 0.2,
+    "variety": 0.3,
+    "continuous": 0.4,
+    "timepressure": 0.1
+  },
+  "rationale": "Исследование и вывод правил вместо исполнения. Остров видим; усвоенные правила — знание игрока, а не накопительные возможности персонажа.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Witness"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 10000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

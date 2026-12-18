@@ -1,0 +1,53 @@
+{
+  "id": "cities-skylines-2",
+  "title": "Cities: Skylines II",
+  "year": 2023,
+  "developer": "Colossal Orders",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "simulation",
+    "management"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Градостроительный симулятор: зоны, транспорт, услуги и рост населения.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.7,
+    "decspace": 0.7,
+    "info": 0.4,
+    "history": 0.3,
+    "res": 0.8,
+    "spatial": 0.9,
+    "random": 0.2,
+    "prog": 0.7,
+    "conflict": 0.1,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.9,
+    "explore": 0.6,
+    "goals": 0.7,
+    "react": 0.3,
+    "motor": 0.3,
+    "precision": 0.3,
+    "dynamic": 0.3,
+    "variety": 0.6,
+    "continuous": 0.5,
+    "timepressure": 0.2
+  },
+  "rationale": "Пространственное планирование и конструирование инфраструктуры; город полностью видим, противостояние и случайность низкие, одиночная игра.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Cities:_Skylines_II"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

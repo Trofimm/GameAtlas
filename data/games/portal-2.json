@@ -1,0 +1,55 @@
+{
+  "id": "portal-2",
+  "title": "Portal 2 (одиночная кампания)",
+  "year": 2011,
+  "developer": "Valve",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "puzzle",
+    "adventure"
+  ],
+  "modes": [
+    "single",
+    "coop"
+  ],
+  "description": "Одиночная кампания: головоломки с портальной пушкой в испытательных камерах Aperture Science.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.3,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.3,
+    "spatial": 1,
+    "random": 0.1,
+    "prog": 0.4,
+    "conflict": 0.4,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.4,
+    "explore": 0.6,
+    "goals": 0.5,
+    "react": 0.4,
+    "motor": 0.4,
+    "precision": 0.5,
+    "dynamic": 0.3,
+    "variety": 0.4,
+    "continuous": 0.4,
+    "timepressure": 0.2
+  },
+  "rationale": "Одиночная кампания: предельное пространственное мышление при низкой случайности и почти полном отсутствии давления времени; кооператив вынесен в отдельный профиль.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Portal_2"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 14000000,
+    "period": "2025",
+    "source": "оценка суммарных часов Portal 2 (~20 млн); доля одиночной кампании ~70% — приблизительно",
+    "coverage": "мир, все платформы (приблизительно)"
+  },
+  "mode": "single"
+}

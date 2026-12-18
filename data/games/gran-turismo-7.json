@@ -1,0 +1,54 @@
+{
+  "id": "gran-turismo-7",
+  "title": "Gran Turismo 7",
+  "year": 2022,
+  "developer": "Polyphony Digital",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "simulation",
+    "sports"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
+  "description": "Симулятор автоспорта с тонкой настройкой машин и трассами разной сложности.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.4,
+    "decspace": 0.4,
+    "info": 0.2,
+    "history": 0.2,
+    "res": 0.4,
+    "spatial": 0.7,
+    "random": 0,
+    "prog": 0.5,
+    "conflict": 0.8,
+    "coop": 0.2,
+    "social": 0.1,
+    "construct": 0.4,
+    "explore": 0.3,
+    "goals": 0.4,
+    "react": 0.8,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.5,
+    "continuous": 0.9,
+    "timepressure": 0.8
+  },
+  "rationale": "Точность и моторика доминируют; настройка машины — умеренное конструирование, коллекция и апгрейды дают накопительную прогрессию вне заезда.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Gran_Turismo_7"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 60000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

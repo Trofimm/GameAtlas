@@ -1,0 +1,56 @@
+{
+  "id": "minecraft",
+  "title": "Minecraft (Survival)",
+  "year": 2011,
+  "developer": "Mojang Studios",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "sandbox"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
+  "description": "Выживание в блочном мире: добыча, крафт, строительство и защита без заданной цели (стандартная конфигурация Survival).",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.6,
+    "decspace": 0.9,
+    "info": 0.4,
+    "history": 0.3,
+    "res": 0.8,
+    "spatial": 0.9,
+    "random": 0.3,
+    "prog": 0.8,
+    "conflict": 0.4,
+    "coop": 0.2,
+    "social": 0.3,
+    "construct": 1,
+    "explore": 1,
+    "goals": 1,
+    "react": 0.5,
+    "motor": 0.5,
+    "precision": 0.5,
+    "dynamic": 0.4,
+    "variety": 0.8,
+    "continuous": 0.6,
+    "timepressure": 0.2
+  },
+  "rationale": "Survival: эталон конструирования, исследования и свободы целей. Мир полностью сохранён и видим — накопление результатов не требует памяти о действиях; торговля с жителями — обменная механика.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Minecraft"
+  ],
+  "confidence": 0.95,
+  "activity": {
+    "hours": 14000000000,
+    "period": "2025",
+    "source": "оценка суммарных часов Minecraft (~20 млрд); доля Survival ~70% — приблизительно",
+    "coverage": "мир, все платформы (приблизительно)"
+  },
+  "mode": "Survival"
+}

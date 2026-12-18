@@ -1,0 +1,55 @@
+{
+  "id": "civ6",
+  "title": "Civilization VI",
+  "year": 2016,
+  "developer": "Firaxis Games",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
+  "description": "Пошаговая стратегия о развитии цивилизации от древности до будущего на гексагональной карте.",
+  "features": {
+    "tact": 0.6,
+    "strat": 1,
+    "decspace": 0.9,
+    "info": 0.6,
+    "history": 0.4,
+    "res": 0.9,
+    "spatial": 0.8,
+    "random": 0.4,
+    "prog": 0.9,
+    "conflict": 0.8,
+    "coop": 0.2,
+    "social": 0.6,
+    "construct": 0.8,
+    "explore": 0.7,
+    "goals": 0.8,
+    "react": 0,
+    "motor": 0,
+    "precision": 0,
+    "dynamic": 0.1,
+    "variety": 0.7,
+    "continuous": 0.1,
+    "timepressure": 0.1
+  },
+  "rationale": "Эталон долгосрочной стратегии и управления ресурсами. Карта, технологии и отношения отслеживаются интерфейсом; дипломатическая память важна умеренно.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Civilization_VI"
+  ],
+  "confidence": 0.95,
+  "activity": {
+    "hours": 300000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

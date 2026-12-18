@@ -1,0 +1,54 @@
+{
+  "id": "papers-please",
+  "title": "Papers, Please",
+  "year": 2013,
+  "developer": "Lucas Pope",
+  "platforms": [
+    "PC",
+    "Mobile"
+  ],
+  "genres": [
+    "simulation",
+    "puzzle",
+    "narrative"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Симулятор пограничника: проверка документов под таймером и с финансовым давлением.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.3,
+    "decspace": 0.6,
+    "info": 0.8,
+    "history": 0.4,
+    "res": 0.5,
+    "spatial": 0.4,
+    "random": 0.4,
+    "prog": 0.3,
+    "conflict": 0.4,
+    "coop": 0.1,
+    "social": 0.4,
+    "construct": 0.3,
+    "explore": 0.4,
+    "goals": 0.4,
+    "react": 0.4,
+    "motor": 0.4,
+    "precision": 0.7,
+    "dynamic": 0.4,
+    "variety": 0.5,
+    "continuous": 0.5,
+    "timepressure": 0.8
+  },
+  "rationale": "Информационная неопределённость и жёсткое давление времени. Правила и прошлые контакты/сюжетные нити частично требуют памяти; заработок тратится на семью.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Papers,_Please"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 10000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

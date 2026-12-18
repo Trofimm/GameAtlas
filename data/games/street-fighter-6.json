@@ -1,0 +1,54 @@
+{
+  "id": "street-fighter-6",
+  "title": "Street Fighter 6",
+  "year": 2023,
+  "developer": "Capcom",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "single",
+    "online"
+  ],
+  "description": "Файтинг один на один с комбо, выучиванием приёмов и чтением соперника.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.3,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.2,
+    "spatial": 0.6,
+    "random": 0.1,
+    "prog": 0.2,
+    "conflict": 1,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.2,
+    "explore": 0.2,
+    "goals": 0.3,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.4,
+    "continuous": 0.8,
+    "timepressure": 0.8
+  },
+  "rationale": "Исполнение и чтение соперника. Шкалы и здоровье видны; комбо и тайминги — навык игрока, накопительного развития возможностей в матче нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Street_Fighter_6"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 60000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

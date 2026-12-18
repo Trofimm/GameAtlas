@@ -1,0 +1,55 @@
+{
+  "id": "pokemon-red",
+  "title": "Pokémon Red / Blue",
+  "year": 1996,
+  "developer": "Game Freak",
+  "platforms": [
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "rpg",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
+  "description": "Ролевая игра о сборе и прокачке существ с пошаговыми боями и обменом между игроками.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.6,
+    "decspace": 0.6,
+    "info": 0.4,
+    "history": 0.3,
+    "res": 0.6,
+    "spatial": 0.6,
+    "random": 0.5,
+    "prog": 1,
+    "conflict": 0.7,
+    "coop": 0.2,
+    "social": 0.3,
+    "construct": 0.8,
+    "explore": 0.7,
+    "goals": 0.6,
+    "react": 0.4,
+    "motor": 0.4,
+    "precision": 0.5,
+    "dynamic": 0.4,
+    "variety": 0.8,
+    "continuous": 0.4,
+    "timepressure": 0.2
+  },
+  "rationale": "Прогрессия и конструирование команды — центральные оси. Команда и состояние видимы; обмен — обменная механика, но типичная игра одиночная.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red_and_Blue"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

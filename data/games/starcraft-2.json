@@ -1,0 +1,54 @@
+{
+  "id": "starcraft-2",
+  "title": "StarCraft II",
+  "year": 2010,
+  "developer": "Blizzard Entertainment",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rts",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "coop",
+    "online"
+  ],
+  "description": "Компьютерная стратегия в реальном времени: экономика, разведка и микроконтроль войск.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.9,
+    "decspace": 0.8,
+    "info": 0.8,
+    "history": 0.4,
+    "res": 0.9,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.5,
+    "conflict": 1,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.3,
+    "goals": 0.4,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.6,
+    "continuous": 0.8,
+    "timepressure": 0.9
+  },
+  "rationale": "Глубокая стратегия и полная требовательность к исполнению в реальном времени. Данные разведки о строящемся враге не восстановимы из текущего обзора — умеренная зависимость от истории.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/StarCraft_II"
+  ],
+  "confidence": 0.95,
+  "activity": {
+    "hours": 800000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

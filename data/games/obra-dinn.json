@@ -1,0 +1,53 @@
+{
+  "id": "obra-dinn",
+  "title": "Return of the Obra Dinn",
+  "year": 2018,
+  "developer": "Lucas Pope",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "puzzle",
+    "narrative"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Детективная головоломка: восстановить судьбу экипажа по трёхмерным «Moment of Death».",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.9,
+    "history": 0.3,
+    "res": 0.2,
+    "spatial": 0.6,
+    "random": 0.3,
+    "prog": 0.2,
+    "conflict": 0.1,
+    "coop": 0.1,
+    "social": 0.3,
+    "construct": 0.3,
+    "explore": 0.8,
+    "goals": 0.5,
+    "react": 0.2,
+    "motor": 0.2,
+    "precision": 0.3,
+    "dynamic": 0.2,
+    "variety": 0.3,
+    "continuous": 0.3,
+    "timepressure": 0.2
+  },
+  "rationale": "Чистая работа с неполной информацией и логическим выводом; сцены можно пересматривать, книга судеб отслеживает решённое; оси исполнения низкие.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Return_of_the_Obra_Dinn"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 5000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,6 @@
+.qwen/
+__pycache__/
+*.pyc
+node_modules/
+Thumbs.db
+desktop.ini

@@ -1,0 +1,54 @@
+{
+  "id": "vampire-survivors",
+  "title": "Vampire Survivors",
+  "year": 2022,
+  "developer": "poncle",
+  "platforms": [
+    "PC",
+    "Mobile",
+    "Console"
+  ],
+  "modes": [
+    "single"
+  ],
+  "genres": [
+    "roguelike",
+    "action"
+  ],
+  "description": "Автоматическая атака: персонаж атакует сам, игрок только перемещается и выбирает улучшения.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.3,
+    "decspace": 0.4,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.5,
+    "spatial": 0.6,
+    "random": 0.8,
+    "prog": 0.9,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0,
+    "construct": 0.7,
+    "explore": 0.4,
+    "goals": 0.5,
+    "react": 0.6,
+    "motor": 0.6,
+    "precision": 0.5,
+    "dynamic": 0.9,
+    "variety": 0.7,
+    "continuous": 0.8,
+    "timepressure": 0.4
+  },
+  "rationale": "Решения сведены к перемещению и выбору апгрейдов при высокой динамичности; сборка видна на экране, история не требуется.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vampire_Survivors"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

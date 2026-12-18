@@ -1,0 +1,54 @@
+{
+  "id": "hades",
+  "title": "Hades",
+  "year": 2020,
+  "developer": "Supergiant Games",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "roguelike",
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Экшен-рогалик с постоянным прогрессом между попытками и нарративом, продвигающимся со смертью.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.5,
+    "history": 0.3,
+    "res": 0.6,
+    "spatial": 0.6,
+    "random": 0.7,
+    "prog": 0.9,
+    "conflict": 0.8,
+    "coop": 0.1,
+    "social": 0.2,
+    "construct": 0.7,
+    "explore": 0.6,
+    "goals": 0.5,
+    "react": 0.8,
+    "motor": 0.8,
+    "precision": 0.8,
+    "dynamic": 0.8,
+    "variety": 0.9,
+    "continuous": 0.7,
+    "timepressure": 0.4
+  },
+  "rationale": "Связка реакции и точности с прогрессией и вариативностью забегов. Состояние забега и мета-прогресс видны; нарративная память вторична.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Hades_(video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

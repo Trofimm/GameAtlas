@@ -1,0 +1,54 @@
+{
+  "id": "dota-2",
+  "title": "Dota 2",
+  "year": 2013,
+  "developer": "Valve",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "strategy",
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "online",
+    "coop"
+  ],
+  "description": "Командная MOBA-битва на одной карте с выбором героя, предметами и разрушением базы.",
+  "features": {
+    "tact": 0.9,
+    "strat": 0.8,
+    "decspace": 0.9,
+    "info": 0.7,
+    "history": 0.4,
+    "res": 0.8,
+    "spatial": 0.8,
+    "random": 0.2,
+    "prog": 0.8,
+    "conflict": 1,
+    "coop": 0.9,
+    "social": 0.3,
+    "construct": 0.8,
+    "explore": 0.3,
+    "goals": 0.5,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.8,
+    "continuous": 0.9,
+    "timepressure": 0.7
+  },
+  "rationale": "Плотная комбинация кооперации, противостояния и исполнения. Уровни/предметы видны; тайминги Рошана, байбэки и кулдауны врага требуют памяти. Голосовая координация — не механика правил.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dota_2"
+  ],
+  "confidence": 0.95,
+  "activity": {
+    "hours": 5000000000,
+    "period": "2025",
+    "source": "оценка: ~600 тыс. средний онлайн Steam × 8760 ч",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

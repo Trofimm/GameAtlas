@@ -1,0 +1,54 @@
+{
+  "id": "teamfight-tactics",
+  "title": "Teamfight Tactics",
+  "year": 2019,
+  "developer": "Riot Games",
+  "platforms": [
+    "PC",
+    "Mobile"
+  ],
+  "genres": [
+    "strategy",
+    "card"
+  ],
+  "modes": [
+    "pvp",
+    "online"
+  ],
+  "description": "Автобаттлер на восьми игроках: покупка фигур на рынке и автоматические сражения.",
+  "features": {
+    "tact": 0.9,
+    "strat": 0.7,
+    "decspace": 0.8,
+    "info": 0.6,
+    "history": 0.4,
+    "res": 0.8,
+    "spatial": 0.6,
+    "random": 0.8,
+    "prog": 0.7,
+    "conflict": 0.9,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.9,
+    "explore": 0.2,
+    "goals": 0.4,
+    "react": 0.3,
+    "motor": 0.2,
+    "precision": 0.3,
+    "dynamic": 0.6,
+    "variety": 0.8,
+    "continuous": 0.5,
+    "timepressure": 0.4
+  },
+  "rationale": "Конструирование композиции и экономика при высокой случайности рынка. Доски соперников доступны для осмотра; память о прошлых раундах умеренна.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Teamfight_Tactics"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 2000000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

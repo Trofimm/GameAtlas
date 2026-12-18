@@ -1,0 +1,55 @@
+{
+  "id": "slay-the-spire",
+  "title": "Slay the Spire",
+  "year": 2019,
+  "developer": "Mega Crit",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "roguelike",
+    "deckbuilder",
+    "card"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Рогалик-колодостроитель: подъём по башне с выбором карт и артефактов.",
+  "features": {
+    "tact": 0.9,
+    "strat": 0.7,
+    "decspace": 0.8,
+    "info": 0.6,
+    "history": 0.4,
+    "res": 0.6,
+    "spatial": 0.5,
+    "random": 0.7,
+    "prog": 0.8,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.8,
+    "explore": 0.3,
+    "goals": 0.5,
+    "react": 0.1,
+    "motor": 0.1,
+    "precision": 0.3,
+    "dynamic": 0.3,
+    "variety": 0.9,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Высокая вариативность и конструирование колоды при нулевой реакции. Колода и реликвии видны; порядок добора скрыт (случайность), прошлые решения отражены в колоде.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Slay_the_Spire"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 60000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

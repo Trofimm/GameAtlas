@@ -1,0 +1,53 @@
+{
+  "id": "celeste",
+  "title": "Celeste",
+  "year": 2018,
+  "developer": "Maddy Makes Games",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "other"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Платформер повышенной точности с режимом помощи и раздельными основными и побочными испытаниями.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.2,
+    "decspace": 0.4,
+    "info": 0.2,
+    "history": 0.2,
+    "res": 0.2,
+    "spatial": 0.6,
+    "random": 0,
+    "prog": 0.2,
+    "conflict": 0,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.5,
+    "goals": 0.3,
+    "react": 0.8,
+    "motor": 0.9,
+    "precision": 1,
+    "dynamic": 0.7,
+    "variety": 0.4,
+    "continuous": 0.6,
+    "timepressure": 0.3
+  },
+  "rationale": "Максимальная точность исполнения при отсутствии случайности. Возможности персонажа задаются сценарно; основной рост — навык игрока, что не является прогрессией.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Celeste_(video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 20000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

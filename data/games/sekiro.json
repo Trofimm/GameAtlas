@@ -1,0 +1,52 @@
+{
+  "id": "sekiro",
+  "title": "Sekiro: Shadows Die Twice",
+  "year": 2019,
+  "developer": "FromSoftware",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Экшен про парирования: бой строится на ритме ударов и точном тайминге защиты.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.4,
+    "decspace": 0.5,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.5,
+    "spatial": 0.6,
+    "random": 0.3,
+    "prog": 0.7,
+    "conflict": 0.9,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.5,
+    "explore": 0.6,
+    "goals": 0.5,
+    "react": 0.9,
+    "motor": 0.8,
+    "precision": 1,
+    "dynamic": 0.9,
+    "variety": 0.5,
+    "continuous": 0.7,
+    "timepressure": 0.6
+  },
+  "rationale": "Предельная точность и реакция: бой ближе к ритм-игре. Состояние боя полностью видно; прогрессия — дерево навыков и инструменты.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Sekiro:_Shadows_Die_Twice"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

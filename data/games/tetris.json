@@ -1,0 +1,54 @@
+{
+  "id": "tetris",
+  "title": "Тетрис",
+  "year": 1984,
+  "developer": "Алексей Пажитнов / The Tetris Company",
+  "platforms": [
+    "PC",
+    "Mobile",
+    "Console",
+    "_arcade"
+  ],
+  "genres": [
+    "puzzle"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Бесконечная укладка вращающихся фигур в игровом поле, где скорость растёт с уровнем.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.2,
+    "decspace": 0.3,
+    "info": 0.1,
+    "history": 0.2,
+    "res": 0.1,
+    "spatial": 0.8,
+    "random": 0.5,
+    "prog": 0.1,
+    "conflict": 0,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0,
+    "goals": 0,
+    "react": 0.7,
+    "motor": 0.6,
+    "precision": 0.8,
+    "dynamic": 0.7,
+    "variety": 0.6,
+    "continuous": 0.6,
+    "timepressure": 0.6
+  },
+  "rationale": "Чистое пересечение пространства, точности и давления времени. Поле и следующие фигуры видны; разнообразие траекторий высоко за счёт последовательностей фигур и решений, хотя структура формально одинакова.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Tetris"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 1000000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

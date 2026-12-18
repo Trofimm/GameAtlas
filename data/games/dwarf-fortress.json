@@ -1,0 +1,53 @@
+{
+  "id": "dwarf-fortress",
+  "title": "Dwarf Fortress",
+  "year": 2006,
+  "developer": "Bay 12 Games",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "simulation",
+    "management",
+    "sandbox"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Глубочайший симулятор крепости гномов с моделью физики, историей мира и индивидуальными потребностями.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.8,
+    "decspace": 0.9,
+    "info": 0.7,
+    "history": 0.5,
+    "res": 0.9,
+    "spatial": 0.9,
+    "random": 0.8,
+    "prog": 0.9,
+    "conflict": 0.5,
+    "coop": 0.1,
+    "social": 0.2,
+    "construct": 1,
+    "explore": 0.8,
+    "goals": 1,
+    "react": 0.3,
+    "motor": 0.2,
+    "precision": 0.3,
+    "dynamic": 0.4,
+    "variety": 0.9,
+    "continuous": 0.5,
+    "timepressure": 0.2
+  },
+  "rationale": "Предельное системное конструирование. Состояние крепости отслеживается, но история мира и события частично требуют памяти; одиночная конфигурация.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dwarf_Fortress"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

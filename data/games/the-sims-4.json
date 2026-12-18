@@ -1,0 +1,54 @@
+{
+  "id": "the-sims-4",
+  "title": "The Sims 4",
+  "year": 2014,
+  "developer": "Maxis / EA",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "simulation",
+    "life",
+    "sandbox"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Симулятор жизни: потребности, отношения, строительство домов и свободное развитие семей.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.4,
+    "decspace": 0.8,
+    "info": 0.4,
+    "history": 0.4,
+    "res": 0.5,
+    "spatial": 0.6,
+    "random": 0.4,
+    "prog": 0.7,
+    "conflict": 0.2,
+    "coop": 0.1,
+    "social": 0.7,
+    "construct": 0.8,
+    "explore": 0.4,
+    "goals": 1,
+    "react": 0.2,
+    "motor": 0.3,
+    "precision": 0.3,
+    "dynamic": 0.3,
+    "variety": 0.7,
+    "continuous": 0.5,
+    "timepressure": 0.2
+  },
+  "rationale": "Свобода целей и социальные действия (отношения через общение) при почти полном отсутствии давления. Отношения и навыки видны в интерфейсе; члены семьи — юниты.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Sims_4"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 1500000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

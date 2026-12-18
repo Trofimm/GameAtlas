@@ -1,0 +1,55 @@
+{
+  "id": "animal-crossing",
+  "title": "Animal Crossing: New Horizons",
+  "year": 2020,
+  "developer": "Nintendo EPD",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "simulation",
+    "life",
+    "sandbox"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
+  "description": "Размеренная жизнь на острове: сбор ресурсов, оформление дома, отношения с жителями и реальный календарь.",
+  "features": {
+    "tact": 0.2,
+    "strat": 0.4,
+    "decspace": 0.7,
+    "info": 0.5,
+    "history": 0.3,
+    "res": 0.6,
+    "spatial": 0.6,
+    "random": 0.4,
+    "prog": 0.8,
+    "conflict": 0.1,
+    "coop": 0.2,
+    "social": 0.6,
+    "construct": 0.7,
+    "explore": 0.6,
+    "goals": 0.9,
+    "react": 0.2,
+    "motor": 0.3,
+    "precision": 0.3,
+    "dynamic": 0.2,
+    "variety": 0.7,
+    "continuous": 0.4,
+    "timepressure": 0.1
+  },
+  "rationale": "Минимум давления и противостояния; остров и коллекции видимы, календарь реален. Дарение и общение с жителями влияют на отношения; совместная игра опциональна.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 800000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

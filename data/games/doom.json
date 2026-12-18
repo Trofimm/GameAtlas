@@ -1,0 +1,56 @@
+{
+  "id": "doom",
+  "title": "DOOM",
+  "year": 1993,
+  "developer": "id Software",
+  "platforms": [
+    "PC",
+    "_arcade",
+    "Console"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local"
+  ],
+  "description": "Быстрый шутер от первого лица с ареной, ключами и ограниченным набором ресурсов.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.3,
+    "decspace": 0.5,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.4,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.2,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.6,
+    "goals": 0.3,
+    "react": 0.9,
+    "motor": 0.8,
+    "precision": 0.8,
+    "dynamic": 0.9,
+    "variety": 0.4,
+    "continuous": 0.7,
+    "timepressure": 0.7
+  },
+  "rationale": "Скорость реакции, точность и динамичность доминируют; карта, ключи и боезапас видны, память о прошлых событиях не требуется правилами.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/DOOM_(1993_video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

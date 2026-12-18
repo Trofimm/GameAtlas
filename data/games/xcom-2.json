@@ -1,0 +1,52 @@
+{
+  "id": "xcom-2",
+  "title": "XCOM 2",
+  "year": 2016,
+  "developer": "Firaxis Games",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "strategy"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Пошаковая тактика отряда против захватчиков с постоянной прогрессией базы и постоянством рисков.",
+  "features": {
+    "tact": 1,
+    "strat": 0.7,
+    "decspace": 0.8,
+    "info": 0.7,
+    "history": 0.4,
+    "res": 0.6,
+    "spatial": 0.7,
+    "random": 0.5,
+    "prog": 0.9,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.5,
+    "explore": 0.4,
+    "goals": 0.5,
+    "react": 0.2,
+    "motor": 0.1,
+    "precision": 0.4,
+    "dynamic": 0.3,
+    "variety": 0.7,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Предельная тактика при почти нулевой реакции. База и навыки солдат видны; память о прошлых миссиях и потерях влияет на решения умеренно.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/XCOM_2"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

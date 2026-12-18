@@ -1,0 +1,53 @@
+{
+  "id": "carcassonne",
+  "title": "Каркассон",
+  "year": 2000,
+  "developer": "Klaus-Jürgen Wrede / Rio Grande Games",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Плиточная настольная игра: игроки выкладывают ландшафт и размещают фигурки на общих дорожках.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.2,
+    "history": 0.2,
+    "res": 0.4,
+    "spatial": 0.9,
+    "random": 0.5,
+    "prog": 0,
+    "conflict": 0.5,
+    "coop": 0,
+    "social": 0.2,
+    "construct": 0.4,
+    "explore": 0.3,
+    "goals": 0.2,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.3,
+    "variety": 0.5,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Доска выложена открыто и содержит всю информацию; ключевая ось — пространственное мышление, случайность вытягивания плитки влияет на ход.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Carcassonne_(board_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

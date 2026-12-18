@@ -1,0 +1,52 @@
+{
+  "id": "mafia",
+  "title": "Мафия",
+  "year": 1986,
+  "developer": "Д. Анский (по легенде)",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "social"
+  ],
+  "modes": [
+    "party",
+    "local"
+  ],
+  "description": "Социальная детективная игра, где игроки скрыто делятся на две команды и ведут диалог с обманом.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.9,
+    "history": 0.5,
+    "res": 0.2,
+    "spatial": 0.3,
+    "random": 0.2,
+    "prog": 0,
+    "conflict": 0.9,
+    "coop": 0.6,
+    "social": 1,
+    "construct": 0.2,
+    "explore": 0.2,
+    "goals": 0.2,
+    "react": 0.2,
+    "motor": 0.2,
+    "precision": 0.2,
+    "dynamic": 0.5,
+    "variety": 0.5,
+    "continuous": 0.4,
+    "timepressure": 0.3
+  },
+  "rationale": "Ядро — скрытая информация, убеждение и коалиции. Случайная раздача ролей — начальные условия; развитие типичной партии определяется обсуждениями, а не случайными событиями.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Mafia_(party_game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

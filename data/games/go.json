@@ -1,0 +1,52 @@
+{
+  "id": "go",
+  "title": "Го",
+  "year": -500,
+  "developer": "историческая система",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Абстрактная игра на доске с захватом территории, где сложность возникает из локальных отношений камней.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.9,
+    "decspace": 0.9,
+    "info": 0,
+    "history": 0.2,
+    "res": 0.1,
+    "spatial": 1,
+    "random": 0,
+    "prog": 0,
+    "conflict": 1,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0,
+    "goals": 0,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.3,
+    "dynamic": 0.2,
+    "variety": 0.6,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Текущая позиция содержит основную информацию для решений; история вторична. Максимальное пространственное мышление и огромное разнообразие траекторий партии.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Go_(game)"
+  ],
+  "confidence": 0.95,
+  "activity": {
+    "hours": 800000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

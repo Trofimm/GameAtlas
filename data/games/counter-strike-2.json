@@ -1,0 +1,53 @@
+{
+  "id": "counter-strike-2",
+  "title": "Counter-Strike 2",
+  "year": 2023,
+  "developer": "Valve",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "shooter"
+  ],
+  "modes": [
+    "pvp",
+    "online",
+    "coop"
+  ],
+  "description": "Тактический командный шутер: раунды, экономика закупок и точная стрельба.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.4,
+    "decspace": 0.5,
+    "info": 0.8,
+    "history": 0.3,
+    "res": 0.6,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 1,
+    "coop": 0.7,
+    "social": 0.2,
+    "construct": 0.4,
+    "explore": 0.3,
+    "goals": 0.4,
+    "react": 1,
+    "motor": 1,
+    "precision": 1,
+    "dynamic": 0.9,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.9
+  },
+  "rationale": "Предельные реакция, моторика и точность. Экономика раундов сбрасывается и не даёт накопительного развития возможностей; память об экономике врага умеренна.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Counter-Strike_2"
+  ],
+  "confidence": 0.95,
+  "activity": {
+    "hours": 7000000000,
+    "period": "2025",
+    "source": "оценка: ~800 тыс. средний онлайн Steam × 8760 ч",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "eu4",
+  "title": "Europa Universalis IV",
+  "year": 2013,
+  "developer": "Paradox Development Studio",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
+  "description": "Глобальная стратегия о государстве раннего Нового времени с дипломатией, войнами и колониями.",
+  "features": {
+    "tact": 0.5,
+    "strat": 1,
+    "decspace": 0.9,
+    "info": 0.7,
+    "history": 0.5,
+    "res": 0.9,
+    "spatial": 0.8,
+    "random": 0.4,
+    "prog": 0.8,
+    "conflict": 0.8,
+    "coop": 0.1,
+    "social": 0.8,
+    "construct": 0.6,
+    "explore": 0.6,
+    "goals": 0.8,
+    "react": 0.1,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.8,
+    "continuous": 0.4,
+    "timepressure": 0.2
+  },
+  "rationale": "Глобальная стратегия с дипломатией как механикой. Многое (отношения, перемирия, претензии) видно в интерфейсе; контекст прошлых войн и коалиций важен, но не предельно.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Europa_Universalis_IV"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "mtg",
+  "title": "Magic: The Gathering",
+  "year": 1993,
+  "developer": "Wizards of the Coast",
+  "platforms": [
+    "настольная",
+    "онлайн"
+  ],
+  "genres": [
+    "card",
+    "strategy",
+    "deckbuilder"
+  ],
+  "modes": [
+    "pvp",
+    "local",
+    "online"
+  ],
+  "description": "Коллекционная карточная игра со стеком ответов, ответными ходами и огромным пространством колод.",
+  "features": {
+    "tact": 0.9,
+    "strat": 0.8,
+    "decspace": 1,
+    "info": 0.7,
+    "history": 0.5,
+    "res": 0.7,
+    "spatial": 0.5,
+    "random": 0.7,
+    "prog": 0.6,
+    "conflict": 1,
+    "coop": 0,
+    "social": 0.2,
+    "construct": 0.9,
+    "explore": 0.2,
+    "goals": 0.4,
+    "react": 0.1,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.3,
+    "variety": 0.9,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Максимальное пространство решений и ответные ходы. Кладбище/стек видны, но знание колоды соперника и сайдбор-контекст требуют памяти; в типичной дуэли социальных механик почти нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Magic:_The_Gathering"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 2500000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

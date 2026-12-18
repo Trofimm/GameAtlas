@@ -1,0 +1,124 @@
+/**
+ * Проверка связки state + map + гипотез на реальных данных.
+ * Имитирует то, что делает браузер, но без canvas.
+ */
+import { readFileSync } from "node:fs";
+import { buildModel, createState, visibleIndices, neighborsOf, genreCenters } from "../src/ui/state.js";
+import { computeMarkers, pointRadius, hoursOf } from "../src/ui/map.js";
+import { placeOutOfSample } from "../src/core/projection.js";
+import { makeRandom } from "../src/core/metrics.js";
+import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions } from "../src/core/hypotheses.js";
+
+const raw = JSON.parse(readFileSync(new URL("../data/games.json", import.meta.url), "utf8"));
+
+console.log("Построение модели (проекция t-SNE + дерево Уорда)...");
+const t0 = Date.now();
+const model = buildModel(raw.games);
+console.log(`  заняло ${Date.now() - t0} мс`);
+console.log(`  игр: ${model.games.length}, жанров: ${model.genres.length}, узлов дерева: ${model.tree.nodes.length}`);
+
+const state = createState(model);
+
+// Видимость по фильтрам.
+console.log("\nФильтры:");
+console.log("  всё видимое:", visibleIndices(state).length);
+
+state.yearFrom = 2010;
+state.yearTo = 2100;
+console.log("  с 2010 года:", visibleIndices(state).length);
+
+state.yearFrom = model.yearRange[0];
+state.yearTo = model.yearRange[1];
+state.genres.add("puzzle");
+console.log("  жанр puzzle:", visibleIndices(state).length);
+state.genres.clear();
+
+// Слияние точек в маркеры на разных масштабах (окно 1200×800).
+console.log("\nАдаптивное слияние по масштабу:");
+for (const scale of [0.5, 1, 2, 4, 8]) {
+  state.view.scale = scale;
+  const { markers, points } = computeMarkers(state, 1200, 800);
+  const covered = markers.reduce((acc, m) => acc + m.members.length, 0) + points.length;
+  const top = markers.slice().sort((a, b) => b.hours - a.hours)[0];
+  console.log(
+    `  масштаб ${scale}× → маркеров ${markers.length}, точек ${points.length}, покрытие ${covered}/${model.games.length}` +
+      (top ? `, крупнейшая группа: ${top.members.length} систем / ${top.hours} ч` : ""),
+  );
+  if (covered !== model.games.length) throw new Error(`Нарушено покрытие видимых игр на масштабе ${scale}`);
+}
+state.view.scale = 1;
+
+// Размер точек по часам (лог-шкала от диапазона датасета).
+console.log("\nРазмер точек по активности:");
+console.log(`  диапазон часов: ${model.hoursExtent[0]} .. ${model.hoursExtent[1]}`);
+for (const id of ["minecraft", "chess", "counter-strike-2", "outer-wilds", "journey"]) {
+  const game = model.games.find((g) => g.id === id);
+  console.log(`  ${game.title}: ${hoursOf(game)} ч → радиус ${pointRadius(hoursOf(game), model.hoursExtent).toFixed(1)} px`);
+}
+
+// Соседи.
+console.log("\nСоседи Dota 2 (22-мерное пространство):");
+const dotaIndex = model.games.findIndex((g) => g.id === "dota-2");
+for (const n of neighborsOf(state, dotaIndex, 4)) {
+  console.log(`  ${n.game.title} — ${n.distance.toFixed(3)}`);
+}
+
+// Жанровые центры.
+const centers = genreCenters(state);
+console.log(`\nЖанровых центров: ${centers.length}`);
+console.log("  крупнейшие:", centers.sort((a, b) => b.count - a.count).slice(0, 5).map((c) => `${c.genre}(${c.count})`).join(", "));
+
+// Размещение гипотез на фиксированной карте (out-of-sample).
+console.log("\nРазмещение гипотез на фиксированной карте:");
+const factorioIndex = model.games.findIndex((g) => g.id === "factorio");
+const mutatedForPlace = mutate(model.vectors[factorioIndex], 0.3, makeRandom(5));
+const placed = placeOutOfSample(mutatedForPlace.vector, model.vectors, model.coords, 4);
+const originCoords = model.coords[factorioIndex];
+const drift = Math.hypot(placed[0] - originCoords[0], placed[1] - originCoords[1]);
+console.log(`  мутация Factorio (сила 0.3): смещение от исходной точки ${drift.toFixed(3)}`);
+if (!(drift < 0.25)) throw new Error("Гипотеза улетела далеко от исходной системы");
+const inBounds = Math.abs(placed[0]) <= 1 && Math.abs(placed[1]) <= 1;
+console.log("  координаты в пределах карты:", inBounds);
+if (!inBounds) throw new Error("Гипотеза вне границ карты");
+const samePlace = placeOutOfSample(mutatedForPlace.vector, model.vectors, model.coords, 4);
+console.log("  детерминированность размещения:", placed[0] === samePlace[0] && placed[1] === samePlace[1]);
+
+// Гипотезы.
+console.log("\nГенерация гипотез:");
+const random = makeRandom(777);
+const baseIndex = model.games.findIndex((g) => g.id === "factorio");
+
+const mutated = mutate(model.vectors[baseIndex], 0.6, random);
+const noveltyInfo = describeHypothesis(mutated.vector, model.games, model.vectors, [baseIndex]);
+console.log(`  Мутация Factorio: изменено ${mutated.changed.length} осей, до ближайшей ${noveltyInfo.nearestDistance.toFixed(3)}`);
+console.log(`  Ближайшая система: ${noveltyInfo.nearestGame}`);
+console.log(`  Задействовано осей: ${noveltyInfo.activeAxes}/22`);
+
+const tensions = detectTensions(mutated.vector, model.vectors);
+console.log(`  Противоречий: ${tensions.length}`);
+for (const t of tensions.slice(0, 2)) {
+  console.log(`    ${t.a} × ${t.b} — ${(t.tension * 100).toFixed(0)}%`);
+}
+
+const unusual = findUnusualCombinations(model.vectors, { count: 5, random: makeRandom(31) });
+console.log(`  Необычные сочетания: ${unusual.length}`);
+for (const c of unusual.slice(0, 3)) {
+  console.log(`    от ${model.games[c.origin].title}: ${c.nearestDistance.toFixed(3)}`);
+}
+
+const combo = combine(
+  [model.vectors[baseIndex], model.vectors[model.games.findIndex((g) => g.id === "chess")]],
+  0.5,
+  random,
+);
+console.log(`  Комбинация Factorio + Шахматы: изменено ${combo.changed.length} осей`);
+
+// Проверка стабильности: тот же seed должен давать тот же результат.
+console.log("\nДетерминизм:");
+const model2 = buildModel(raw.games);
+const same = model2.coords.every(
+  (c, i) => Math.abs(c[0] - model.coords[i][0]) < 1e-9 && Math.abs(c[1] - model.coords[i][1]) < 1e-9,
+);
+console.log("  повторное построение даёт ту же проекцию:", same);
+
+console.log("\nВсе проверки пройдены.");

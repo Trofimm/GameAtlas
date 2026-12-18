@@ -1,0 +1,54 @@
+{
+  "id": "ftl",
+  "title": "FTL: Faster Than Light",
+  "year": 2012,
+  "developer": "Subset Games",
+  "platforms": [
+    "PC",
+    "Mobile"
+  ],
+  "genres": [
+    "roguelike",
+    "strategy",
+    "simulation"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Рогалик об управлении космическим кораблём с прыжками и распределением энергии между системами.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.7,
+    "decspace": 0.7,
+    "info": 0.7,
+    "history": 0.4,
+    "res": 0.8,
+    "spatial": 0.6,
+    "random": 0.7,
+    "prog": 0.7,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.6,
+    "goals": 0.6,
+    "react": 0.5,
+    "motor": 0.4,
+    "precision": 0.5,
+    "dynamic": 0.6,
+    "variety": 0.8,
+    "continuous": 0.4,
+    "timepressure": 0.5
+  },
+  "rationale": "Управление ресурсами, событийная случайность и тактика с паузой. Одиночная игра: экипаж — юниты, не участники; состояние корабля видно, прошлые события важны умеренно.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 15000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "eve-online",
+  "title": "EVE Online",
+  "year": 2003,
+  "developer": "CCP Games",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "sandbox",
+    "strategy"
+  ],
+  "modes": [
+    "mmo",
+    "pvp",
+    "coop",
+    "online"
+  ],
+  "description": "Одиночная вселенная одной сессии: экономика, альянсы, войны и асинхронная социальная игра.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.9,
+    "decspace": 0.9,
+    "info": 0.8,
+    "history": 0.7,
+    "res": 0.9,
+    "spatial": 0.7,
+    "random": 0.5,
+    "prog": 0.9,
+    "conflict": 0.9,
+    "coop": 0.9,
+    "social": 1,
+    "construct": 0.8,
+    "explore": 0.8,
+    "goals": 0.9,
+    "react": 0.4,
+    "motor": 0.3,
+    "precision": 0.4,
+    "dynamic": 0.5,
+    "variety": 0.9,
+    "continuous": 0.8,
+    "timepressure": 0.3
+  },
+  "rationale": "Максимальные социальное взаимодействие (дипломатия альянсов) и свобода целей. Политика и память прошлых войн реально требуют истории; решения часто принимаются вне боя.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Eve_Online"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 300000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

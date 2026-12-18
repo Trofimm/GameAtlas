@@ -1,0 +1,54 @@
+{
+  "id": "into-the-breach",
+  "title": "Into the Breach",
+  "year": 2018,
+  "developer": "Subset Games",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "strategy",
+    "puzzle"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Пошаговая тактика на малой сетке, где ходы врага показаны заранее.",
+  "features": {
+    "tact": 1,
+    "strat": 0.5,
+    "decspace": 0.6,
+    "info": 0.1,
+    "history": 0.2,
+    "res": 0.3,
+    "spatial": 0.8,
+    "random": 0.3,
+    "prog": 0.5,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0,
+    "construct": 0.4,
+    "explore": 0.2,
+    "goals": 0.4,
+    "react": 0.1,
+    "motor": 0.1,
+    "precision": 0.5,
+    "dynamic": 0.2,
+    "variety": 0.7,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Намерения врага показаны полностью — информационная неопределённость минимальна, тактика превращается в головоломку. Сетка открыта, история не требуется.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Into_the_Breach"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 10000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

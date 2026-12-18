@@ -1,0 +1,57 @@
+{
+  "id": "stardew-valley",
+  "title": "Stardew Valley",
+  "year": 2016,
+  "developer": "ConcernedApe",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "simulation",
+    "life",
+    "rpg"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
+  "description": "Фермерский симулятор с сезонами, отношениями, шахтами и постепенным развитием хозяйства.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.4,
+    "history": 0.3,
+    "res": 0.8,
+    "spatial": 0.6,
+    "random": 0.4,
+    "prog": 0.9,
+    "conflict": 0.2,
+    "coop": 0.2,
+    "social": 0.6,
+    "construct": 0.7,
+    "explore": 0.7,
+    "goals": 0.9,
+    "react": 0.3,
+    "motor": 0.4,
+    "precision": 0.4,
+    "dynamic": 0.3,
+    "variety": 0.7,
+    "continuous": 0.5,
+    "timepressure": 0.4
+  },
+  "rationale": "Прогрессия и ресурсы в рамках игрового дня; ферма и отношения видимы. Кооперативные фермы существуют, но типичная конфигурация одиночная.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Stardew_Valley"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 300000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

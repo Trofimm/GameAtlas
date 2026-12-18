@@ -1,0 +1,54 @@
+{
+  "id": "league-of-legends",
+  "title": "League of Legends",
+  "year": 2009,
+  "developer": "Riot Games",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "strategy",
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "online",
+    "coop"
+  ],
+  "description": "MOBA с более короткими сессиями и выраженной ролью каждой линии на карте.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.7,
+    "decspace": 0.8,
+    "info": 0.7,
+    "history": 0.4,
+    "res": 0.7,
+    "spatial": 0.7,
+    "random": 0.2,
+    "prog": 0.7,
+    "conflict": 0.9,
+    "coop": 0.8,
+    "social": 0.3,
+    "construct": 0.7,
+    "explore": 0.3,
+    "goals": 0.5,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.7,
+    "continuous": 0.9,
+    "timepressure": 0.7
+  },
+  "rationale": "Та же ниша, что Dota 2, с более фиксированными ролями. Тайминги объектов и кулдауны требуют умеренной памяти; координация голосом — не социальная механика правил.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/League_of_Legends"
+  ],
+  "confidence": 0.95,
+  "activity": {
+    "hours": 8000000000,
+    "period": "2025",
+    "source": "оценка: ~120 млн MAU, ~8 млн DAU × ~1 ч/день",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

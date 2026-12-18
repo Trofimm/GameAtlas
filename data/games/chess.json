@@ -1,0 +1,53 @@
+{
+  "id": "chess",
+  "title": "Шахматы",
+  "year": 1880,
+  "developer": "историческая система",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Двухсторонняя логическая игра на доске 8×8 с полным объёмом информации и фиксированными правилами хода.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.9,
+    "decspace": 0.9,
+    "info": 0,
+    "history": 0.2,
+    "res": 0.1,
+    "spatial": 0.8,
+    "random": 0,
+    "prog": 0,
+    "conflict": 1,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0,
+    "explore": 0,
+    "goals": 0,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.3,
+    "dynamic": 0.2,
+    "variety": 0.6,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Эталон чистой тактики и стратегии при нулевой случайности. Доска содержит почти всю информацию: история нужна лишь для отдельных правил (рокировка, взятие на проходе, повторение позиции). Траектории партий крайне разнообразны.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Chess",
+    "https://www.fide.com/fide/handbook.html"
+  ],
+  "confidence": 0.95,
+  "activity": {
+    "hours": 4000000000,
+    "period": "2025",
+    "source": "оценка: ~20 млн партий/день chess.com (2 игрока, ~8 мин) + офлайн-игра",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

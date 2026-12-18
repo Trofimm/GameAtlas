@@ -1,0 +1,57 @@
+{
+  "id": "minecraft-creative",
+  "parent": "minecraft",
+  "mode": "Creative",
+  "title": "Minecraft (Creative)",
+  "year": 2011,
+  "developer": "Mojang Studios",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "sandbox"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
+  "description": "Творческий режим: неограниченные ресурсы, полёт, отсутствие угроз и голода; чистое строительство и эксперименты с механизмами.",
+  "features": {
+    "tact": 0.2,
+    "strat": 0.4,
+    "decspace": 0.9,
+    "info": 0.1,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 0.9,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 0,
+    "coop": 0.2,
+    "social": 0.1,
+    "construct": 1,
+    "explore": 0.5,
+    "goals": 1,
+    "react": 0.2,
+    "motor": 0.3,
+    "precision": 0.3,
+    "dynamic": 0.1,
+    "variety": 0.8,
+    "continuous": 0.5,
+    "timepressure": 0
+  },
+  "rationale": "Creative: ресурсы не ограничены, угроз и прогрессии нет — чистое системное конструирование и свобода целей при максимальном пространстве решений.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Minecraft"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 6000000000,
+    "period": "2025",
+    "source": "оценка суммарных часов Minecraft (~20 млрд); доля Creative ~30% — приблизительно",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "overcooked-2",
+  "title": "Overcooked! 2",
+  "year": 2018,
+  "developer": "Ghost Town Games / Team17",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "coop",
+    "local",
+    "party"
+  ],
+  "description": "Кооперативная готовка на меняющихся кухнях с общим таймером заказа.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.3,
+    "decspace": 0.5,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.4,
+    "spatial": 0.6,
+    "random": 0.2,
+    "prog": 0.3,
+    "conflict": 0.3,
+    "coop": 1,
+    "social": 0.3,
+    "construct": 0.2,
+    "explore": 0.2,
+    "goals": 0.4,
+    "react": 0.7,
+    "motor": 0.7,
+    "precision": 0.7,
+    "dynamic": 0.8,
+    "variety": 0.6,
+    "continuous": 0.8,
+    "timepressure": 1
+  },
+  "rationale": "Максимальная кооперация и давление времени. Заказы видимы; общение игроков — координация ради общей цели, а не переговоры/убеждение.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Overcooked_2"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

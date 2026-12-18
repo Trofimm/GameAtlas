@@ -1,0 +1,55 @@
+{
+  "id": "factorio",
+  "title": "Factorio",
+  "year": 2020,
+  "developer": "Wube Software",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "simulation",
+    "management",
+    "sandbox"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
+  "description": "Автоматизация производства на чужой планете: конвейеры, логистика и защита базы.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.8,
+    "decspace": 0.7,
+    "info": 0.4,
+    "history": 0.3,
+    "res": 0.9,
+    "spatial": 0.9,
+    "random": 0.2,
+    "prog": 0.9,
+    "conflict": 0.2,
+    "coop": 0.3,
+    "social": 0.1,
+    "construct": 1,
+    "explore": 0.7,
+    "goals": 0.8,
+    "react": 0.4,
+    "motor": 0.4,
+    "precision": 0.3,
+    "dynamic": 0.4,
+    "variety": 0.6,
+    "continuous": 0.6,
+    "timepressure": 0.1
+  },
+  "rationale": "Максимальное конструирование и пространственное мышление. Фабрика и ресурсы полностью отображают результат прошлых действий — история низкая; открытие технологий и свойств систем — выраженное исследование.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Factorio"
+  ],
+  "confidence": 0.95,
+  "activity": {
+    "hours": 150000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

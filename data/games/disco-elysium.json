@@ -1,0 +1,54 @@
+{
+  "id": "disco-elysium",
+  "title": "Disco Elysium",
+  "year": 2019,
+  "developer": "ZA/UM",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "adventure",
+    "narrative"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Нарративная RPG-детектив, где диалоги и внутренние голоса персонажей заменяют бой.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.4,
+    "decspace": 0.8,
+    "info": 0.8,
+    "history": 0.5,
+    "res": 0.4,
+    "spatial": 0.4,
+    "random": 0.5,
+    "prog": 0.6,
+    "conflict": 0.4,
+    "coop": 0,
+    "social": 0.9,
+    "construct": 0.5,
+    "explore": 0.8,
+    "goals": 0.6,
+    "react": 0.1,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.3,
+    "variety": 0.9,
+    "continuous": 0.3,
+    "timepressure": 0.2
+  },
+  "rationale": "Социальное взаимодействие (диалоги, убеждение) и вариативность траекторий доминируют. Часть контекста расследования не восстановима из текущего состояния; внутренние голоса — не участники.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Disco_Elysium"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

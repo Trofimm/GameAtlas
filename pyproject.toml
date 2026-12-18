@@ -1,0 +1,18 @@
+[project]
+name = "game-atlas"
+version = "0.1.0"
+description = "Game Atlas: interactive atlas of game systems"
+authors = [
+    {name = "NLP-Core-Team"}
+]
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "numpy (<2.5)",
+    "scipy (<1.14)",
+    "scikit-learn (<1.6)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
