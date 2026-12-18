@@ -254,7 +254,7 @@ export function detectTensions(vector, vectors) {
  * его и вставляет в любой ИИ-чат.
  */
 export function buildDesignPrompt(vector, games = null, vectors = null, k = 3) {
-  return designPromptText((i) => vector[i].toFixed(2), games, vectors, k);
+  return designPromptText(vector, (i) => vector[i].toFixed(2), games, vectors, k);
 }
 
 /**
@@ -262,16 +262,16 @@ export function buildDesignPrompt(vector, games = null, vectors = null, k = 3) {
  * Агент подставляет вектор гипотезы из api/ideas.json.
  */
 export function buildDesignPromptTemplate() {
-  return designPromptText(() => "X.XX");
+  return designPromptText(null, () => "X.XX");
 }
 
-function designPromptText(fmt, games = null, vectors = null, k = 3) {
+function designPromptText(vector, fmt, games = null, vectors = null, k = 3) {
   const lines = FEATURES.map(
     (f, i) => `${i + 1}. ${f.label} — ${fmt(i)}. ${f.desc}`,
   );
 
   let neighborsBlock = "";
-  if (games && vectors && vectors.length) {
+  if (vector && games && vectors && vectors.length) {
     const nearest = vectors
       .map((row, i) => ({ i, d: Math.sqrt(sqDistance(vector, row)) }))
       .sort((a, b) => a.d - b.d || a.i - b.i)

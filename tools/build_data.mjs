@@ -92,6 +92,7 @@ const schema = {
     prompt: "api/prompt.txt",
     guide: "AGENTS.md",
     llms: "llms.txt",
+    generator: "tools/make_idea.mjs",
   },
   contribution: {
     method: "pull-request",
@@ -102,9 +103,13 @@ const schema = {
 };
 writeFileSync(join(apiDir, "schema.json"), JSON.stringify(schema, null, 2) + "\n", "utf8");
 
-// Детерминированные гипотезы: мутация каждой игры + комбинации + редкие сочетания.
+// Гипотезы: мутации каждой игры (две силы), комбинации, редкие сочетания.
+// Seed по умолчанию фиксирован (воспроизводимая сборка); ротация пула
+// передаёт другой seed (см. .github/workflows/rotate-ideas.yml).
+const seedIndex = process.argv.indexOf("--seed");
+const seed = seedIndex >= 0 ? Number(process.argv[seedIndex + 1]) : 42;
 const vectors = games.map((g) => toVector(g.features));
-const random = makeRandom(42);
+const random = makeRandom(seed);
 const ideas = [];
 
 const round = (v) => v.map((x) => Math.round(x * 100) / 100);
@@ -114,24 +119,27 @@ const nearestOf = (vector) => {
 };
 
 for (let i = 0; i < games.length; i += 1) {
-  const m = mutate(vectors[i], 0.5, random);
-  ideas.push({ id: `mut-${games[i].id}`, kind: "mutation", vector: round(m.vector), origins: [games[i].id], nearest: nearestOf(m.vector) });
+  for (const strength of [0.35, 0.65]) {
+    const m = mutate(vectors[i], strength, random);
+    ideas.push({ id: `mut-${games[i].id}-${strength}`, kind: "mutation", vector: round(m.vector), origins: [games[i].id], nearest: nearestOf(m.vector) });
+  }
 }
-for (let i = 0; i < 12; i += 1) {
-  const a = Math.floor(random() * games.length);
-  let b = Math.floor(random() * games.length);
-  if (b === a) b = (b + 1) % games.length;
-  const c = combine([vectors[a], vectors[b]], 0.5, random);
-  ideas.push({ id: `comb-${i}`, kind: "combination", vector: round(c.vector), origins: [games[a].id, games[b].id], nearest: nearestOf(c.vector) });
+for (let i = 0; i < 60; i += 1) {
+  const count = 2 + Math.floor(random() * 2);
+  const picked = new Set();
+  while (picked.size < count) picked.add(Math.floor(random() * games.length));
+  const idx = [...picked];
+  const c = combine(idx.map((k) => vectors[k]), 0.3 + random() * 0.5, random);
+  ideas.push({ id: `comb-${i}`, kind: "combination", vector: round(c.vector), origins: idx.map((k) => games[k].id), nearest: nearestOf(c.vector) });
 }
-const unusual = findUnusualCombinations(vectors, { count: 15, random: makeRandom(7) });
+const unusual = findUnusualCombinations(vectors, { count: 60, random: makeRandom(seed + 7) });
 for (const [i, u] of unusual.entries()) {
   ideas.push({ id: `unusual-${i}`, kind: "unusual", vector: round(u.vector), origins: [games[u.origin].id], nearest: nearestOf(u.vector) });
 }
 
 const ideasDoc = {
   modelVersion: MODEL_VERSION,
-  generatedWithSeed: 42,
+  generatedWithSeed: seed,
   note: "Гипотезы о возможных игровых системах, не существующие игры. Возьмите вектор, подставьте в api/prompt.txt, спроектируйте правила для пользователя. Придуманные игры в датасет не добавляются. Вклад (добровольно, в благодарность) — профиль одной РЕАЛЬНОЙ игры, которой нет в data/games.json (см. AGENTS.md).",
   ideas,
 };

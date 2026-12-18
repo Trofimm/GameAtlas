@@ -200,7 +200,8 @@
     "ideas": "api/ideas.json",
     "prompt": "api/prompt.txt",
     "guide": "AGENTS.md",
-    "llms": "llms.txt"
+    "llms": "llms.txt",
+    "generator": "tools/make_idea.mjs"
   },
   "contribution": {
     "method": "pull-request",
