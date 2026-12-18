@@ -1,5 +1,19 @@
 {
   "schema": "game-atlas/dataset-1",
   "methodology": "task02-audit-v1",
-  "note": "Демонстрационный набор для прототипа. Профили характеристик составлены вручную по открытым описаниям правил и прошли аудит по TASK_02.md (2026-12-18): уточнены границы характеристик (история, социальность, случайность, прогрессия, кооперация, вариативность, исследование), Minecraft и Portal 2 разделены на самостоятельные режимы. Активность — приблизительные оценки человеко-часов за 2025 год (порядок величины, не точная статистика); человеко-часы, а не число игроков."
+  "note": "Демонстрационный набор для прототипа. Профили характеристик составлены по открытым описаниям правил и прошли аудит границ характеристик (2026-12-18): история, социальность, случайность, прогрессия, кооперация, вариативность, исследование; Minecraft и Portal 2 разделены на самостоятельные режимы. Активность — приблизительные оценки человеко-часов за 2025 год (порядок величины, не точная статистика); человеко-часы, а не число игроков.",
+  "order": [
+    "chess", "go", "backgammon", "poker", "mafia", "among-us", "monopoly",
+    "carcassonne", "dominion", "dnd", "codenames", "tetris", "mario", "celeste",
+    "doom", "dark-souls", "sekiro", "civ6", "eu4", "starcraft-2",
+    "age-of-empires-2", "total-war-wh3", "xcom-2", "into-the-breach", "ftl",
+    "slay-the-spire", "hades", "vampire-survivors", "hearthstone", "mtg",
+    "teamfight-tactics", "dota-2", "league-of-legends", "counter-strike-2",
+    "left-4-dead-2", "rocket-league", "fifa-23", "gran-turismo-7",
+    "street-fighter-6", "beat-saber", "minecraft", "minecraft-creative", "botw",
+    "factorio", "rimworld", "dwarf-fortress", "cities-skylines-2", "the-sims-4",
+    "animal-crossing", "stardew-valley", "overcooked-2", "journey", "portal-2",
+    "portal-2-coop", "the-witness", "baba-is-you", "outer-wilds", "disco-elysium",
+    "papers-please", "obra-dinn", "pokemon-red", "wow", "eve-online"
+  ]
 }

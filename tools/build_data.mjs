@@ -30,9 +30,17 @@ if (problems.length) {
   for (const p of problems) console.error("  " + p);
   process.exit(1);
 }
-games.sort((a, b) => a.id.localeCompare(b.id));
-
 const meta = JSON.parse(readFileSync(join(root, "data", "meta.json"), "utf8"));
+
+// Стабильный порядок строк: порядок из meta.order, новые игры — в конец.
+// t-SNE чувствителен к порядку строк (плавающая арифметика), поэтому
+// фиксированный порядок сохраняет карту стабильной при росте базы.
+const orderIndex = new Map((meta.order ?? []).map((id, i) => [id, i]));
+games.sort((a, b) => {
+  const ia = orderIndex.has(a.id) ? orderIndex.get(a.id) : Infinity;
+  const ib = orderIndex.has(b.id) ? orderIndex.get(b.id) : Infinity;
+  return ia - ib || a.id.localeCompare(b.id);
+});
 
 // Агрегат для сайта: одна строка на игру, ключи характеристик сохранены.
 const aggregate = {
