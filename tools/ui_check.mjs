@@ -121,4 +121,24 @@ const same = model2.coords.every(
 );
 console.log("  повторное построение даёт ту же проекцию:", same);
 
+// Зафиксированная проекция: координаты из файла, пополнение без пересчёта.
+console.log("\nЗафиксированная проекция:");
+const saved = JSON.parse(readFileSync(new URL("../data/projection.json", import.meta.url), "utf8"));
+const frozenModel = buildModel(raw.games, saved);
+const coordsFromFile = frozenModel.games.every((g, i) => {
+  const j = saved.ids.indexOf(g.id);
+  return j >= 0 && frozenModel.coords[i][0] === saved.coords[j][0] && frozenModel.coords[i][1] === saved.coords[j][1];
+});
+console.log("  все координаты взяты из файла:", coordsFromFile, "| frozen:", frozenModel.projection.frozen);
+if (!coordsFromFile || !frozenModel.projection.frozen) throw new Error("Зафиксированная проекция не использована");
+
+const subset = { ...saved, ids: saved.ids.slice(0, 100), coords: saved.coords.slice(0, 100) };
+const extModel = buildModel(raw.games, subset);
+console.log("  новые игры размещены без пересчёта:", extModel.projection.extended, "| frozen:", extModel.projection.frozen);
+if (extModel.projection.extended !== raw.games.length - 100 || !extModel.projection.frozen) throw new Error("Out-of-sample пополнение не работает");
+
+const removedModel = buildModel(raw.games.slice(0, 100), saved);
+console.log("  удаление игр вызывает пересчёт:", !removedModel.projection.frozen);
+if (removedModel.projection.frozen) throw new Error("Удаление игр должно вызывать пересчёт");
+
 console.log("\nВсе проверки пройдены.");

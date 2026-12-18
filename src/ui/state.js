@@ -10,9 +10,18 @@ import { FEATURES, FEATURE_KEYS, toVector, MODEL_VERSION } from "../core/feature
 import { pairwiseDistances, knnIndices } from "../core/metrics.js";
 import { projectTo2D } from "../core/projection.js";
 import { buildWardTree } from "../core/clustering.js";
+import { placeOutOfSample } from "../core/projection.js";
 
-/** Приводит сырой JSON датасета к внутренней модели. */
-export function buildModel(rawGames) {
+/**
+ * Приводит сырой JSON датасета к внутренней модели.
+ *
+ * savedProjection — зафиксированная проекция (data/projection.json).
+ * Если она покрывает все игры и ничего не удалено, координаты берутся
+ * из неё: карта не перестраивается при пополнении базы. Новые игры
+ * размещаются на фиксированной карте через out-of-sample. Полная
+ * пересборка — только явной командой tools/build_projection.mjs.
+ */
+export function buildModel(rawGames, savedProjection = null) {
   const games = rawGames.map((game, index) => ({
     index,
     id: game.id,
@@ -37,11 +46,35 @@ export function buildModel(rawGames) {
   const dist = pairwiseDistances(vectors);
   const neighbors = knnIndices(dist, games.length, 8);
 
-  const projection = projectTo2D(vectors, { perplexity: 20, nIter: 900, seed: 42 });
-  const coords = projection.coords;
+  let coords;
+  let projectionInfo;
 
-  // Нормируем проекцию в квадрат — удобно для стартового зума.
-  const normalized = normalizeCoords(coords);
+  const savedById =
+    savedProjection && Array.isArray(savedProjection.ids) && Array.isArray(savedProjection.coords)
+      ? new Map(savedProjection.ids.map((id, i) => [id, savedProjection.coords[i]]))
+      : null;
+  const idSet = new Set(games.map((g) => g.id));
+  const noRemovals = savedById && savedProjection.ids.every((id) => idSet.has(id));
+
+  if (savedById && noRemovals && games.every((g) => savedById.has(g.id))) {
+    // Все игры есть в зафиксированной проекции — используем её как есть.
+    coords = games.map((g) => savedById.get(g.id));
+    projectionInfo = { version: savedProjection.version ?? null, frozen: true, extended: 0 };
+  } else if (savedById && noRemovals) {
+    // База пополнена: старые точки неподвижны, новые — out-of-sample.
+    const knownIdx = games.map((g, i) => (savedById.has(g.id) ? i : -1)).filter((i) => i >= 0);
+    const knownVectors = knownIdx.map((i) => vectors[i]);
+    const knownCoords = knownIdx.map((i) => savedById.get(games[i].id));
+    coords = games.map((g, i) =>
+      savedById.has(g.id) ? savedById.get(g.id) : placeOutOfSample(vectors[i], knownVectors, knownCoords, 4),
+    );
+    projectionInfo = { version: savedProjection.version ?? null, frozen: true, extended: games.length - knownIdx.length };
+  } else {
+    // Нет зафиксированной проекции или игры удалялись — полный пересчёт.
+    const projection = projectTo2D(vectors, { perplexity: 20, nIter: 900, seed: 42 });
+    coords = normalizeCoords(projection.coords);
+    projectionInfo = { version: null, frozen: false, extended: 0 };
+  }
 
   const tree = buildWardTree(vectors);
 
@@ -57,8 +90,8 @@ export function buildModel(rawGames) {
     vectors,
     dist,
     neighbors,
-    projection,
-    coords: normalized,
+    projection: projectionInfo,
+    coords,
     tree,
     yearRange: years.length ? [Math.min(...years), Math.max(...years)] : [0, 0],
     hoursExtent: knownHours.length ? [Math.min(...knownHours), Math.max(...knownHours)] : null,

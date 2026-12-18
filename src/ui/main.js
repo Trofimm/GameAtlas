@@ -48,7 +48,17 @@ async function boot() {
     return;
   }
 
-  const model = buildModel(raw.games);
+  // Зафиксированная проекция: если файл есть, карта не перестраивается
+  // при пополнении базы. Отсутствие файла — полный пересчёт (fallback).
+  let savedProjection = null;
+  try {
+    const projResponse = await fetch("data/projection.json", { cache: "no-cache" });
+    if (projResponse.ok) savedProjection = await projResponse.json();
+  } catch {
+    savedProjection = null;
+  }
+
+  const model = buildModel(raw.games, savedProjection);
   state = createState(model);
 
   layout();
@@ -637,7 +647,7 @@ function showInfo() {
       <h3>Алгоритмы</h3>
       <table>
         <tr><th>Задача</th><th>Метод</th></tr>
-        <tr><td>Проекция</td><td>t-SNE (инициализация PCA), единственная</td></tr>
+        <tr><td>Проекция</td><td>t-SNE (инициализация PCA), зафиксирована; новые игры размещаются без пересчёта карты</td></tr>
         <tr><td>Кластеры</td><td>иерархический Уорд в 22-мерном пространстве, слияние при отдалении</td></tr>
         <tr><td>Размер точек</td><td>человеко-часы за год (оценки; площадь ∝ часам), не влияет на положение</td></tr>
         <tr><td>Гипотезы</td><td>мутация от всех игр, комбинация, поиск редких сочетаний</td></tr>
