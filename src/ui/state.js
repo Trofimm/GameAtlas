@@ -110,7 +110,6 @@ export function createState(model) {
     // Размер точек всегда отражает человеко-часы активности.
     layers: {
       clusters: true,
-      genreCenters: false,
       genreLabels: true,
       hypotheses: true,
     },
@@ -162,32 +161,51 @@ export function neighborsOf(state, index, k = 6) {
   }));
 }
 
-/** Жанровые центры: среднее положение систем каждого жанра в проекции. */
+/**
+ * Жанровые ориентиры: подпись ставится на реальную игру жанра,
+ * ближайшую к центроиду его видимых игр. Чистый центроид разбросанного
+ * жанра попадает в пустоту между кластерами — ориентир «не совпадал»
+ * с играми; привязка к якорной игре это исправляет.
+ */
 export function genreCenters(state) {
   const { model } = state;
-  const visible = new Set(visibleIndices(state));
-  const sums = new Map();
+  const visible = visibleIndices(state);
+  const members = new Map();
 
   for (const index of visible) {
-    const game = model.games[index];
-    const [x, y] = state.coords[index];
-    for (const genre of game.genres) {
-      const entry = sums.get(genre) ?? { x: 0, y: 0, count: 0 };
-      entry.x += x;
-      entry.y += y;
-      entry.count += 1;
-      sums.set(genre, entry);
+    for (const genre of model.games[index].genres) {
+      const list = members.get(genre) ?? [];
+      list.push(index);
+      members.set(genre, list);
     }
   }
 
-  return [...sums.entries()]
-    .filter(([, entry]) => entry.count >= 2)
-    .map(([genre, entry]) => ({
-      genre,
-      x: entry.x / entry.count,
-      y: entry.y / entry.count,
-      count: entry.count,
-    }));
+  const out = [];
+  for (const [genre, list] of members) {
+    if (list.length < 2) continue;
+
+    let cx = 0;
+    let cy = 0;
+    for (const i of list) {
+      cx += state.coords[i][0];
+      cy += state.coords[i][1];
+    }
+    cx /= list.length;
+    cy /= list.length;
+
+    let anchor = list[0];
+    let bestD = Infinity;
+    for (const i of list) {
+      const d = (state.coords[i][0] - cx) ** 2 + (state.coords[i][1] - cy) ** 2;
+      if (d < bestD) {
+        bestD = d;
+        anchor = i;
+      }
+    }
+
+    out.push({ genre, x: state.coords[anchor][0], y: state.coords[anchor][1], count: list.length });
+  }
+  return out;
 }
 
 /** Нормировка проекции в квадрат [-0.92, 0.92] под стартовый зум. */

@@ -22,7 +22,6 @@ export const PALETTE = {
   markerStroke: "rgba(110, 231, 249, 0.55)",
   hypothesis: "#f9a8d4",
   hypothesisStroke: "#c084fc",
-  genreCenter: "rgba(167, 139, 250, 0.85)",
   genreLabel: "rgba(196, 181, 253, 0.9)",
   label: "rgba(220, 228, 245, 0.92)",
 };
@@ -150,7 +149,8 @@ export function renderMap(ctx, state, width, height, hypotheses = []) {
 
   const { markers, points } = computeMarkers(state, width, height);
 
-  if (state.layers.genreCenters) drawGenreCenters(ctx, state, t);
+  // Жанровые подписи-ориентиры — фон, поверх них точки и подписи игр.
+  drawGenreLabels(ctx, state, t);
 
   const selected = state.selection?.type === "game" ? state.selection.index : null;
   const neighborSet = selected !== null ? new Set(model.neighbors[selected].slice(0, 5)) : null;
@@ -254,29 +254,31 @@ function drawMarker(ctx, marker) {
   ctx.textBaseline = "alphabetic";
 }
 
-/** Жанровые центры как смысловые области, а не жёсткие категории. */
-function drawGenreCenters(ctx, state, t) {
+/**
+ * Жанры — просто ориентиры: крупная подпись над якорной игрой жанра,
+ * без кругов и границ. Жанры не ограничивают расположение игр.
+ */
+function drawGenreLabels(ctx, state, t) {
+  if (!state.layers.genreLabels) return;
   const centers = genreCenters(state);
+
+  ctx.font = "600 16px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
 
   for (const center of centers) {
     const [sx, sy] = t.toScreen([center.x, center.y]);
-    const r = 8 + Math.log2(center.count + 1) * 5;
+    const ly = sy - 18;
+    const w = ctx.measureText(center.genre).width;
 
-    ctx.beginPath();
-    ctx.arc(sx, sy, r, 0, Math.PI * 2);
-    ctx.strokeStyle = PALETTE.genreCenter;
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([2, 3]);
-    ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(7, 11, 20, 0.55)";
+    ctx.fillRect(sx - w / 2 - 6, ly - 11, w + 12, 22);
 
-    if (state.layers.genreLabels) {
-      ctx.font = "12px system-ui, sans-serif";
-      ctx.fillStyle = PALETTE.genreLabel;
-      ctx.textAlign = "center";
-      ctx.fillText(center.genre, sx, sy - r - 6);
-    }
+    ctx.fillStyle = PALETTE.genreLabel;
+    ctx.fillText(center.genre, sx, ly);
   }
+
+  ctx.textBaseline = "alphabetic";
 }
 
 /**

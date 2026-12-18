@@ -236,8 +236,7 @@ function renderLayers() {
   const layers = document.getElementById("layers");
   const defs = [
     { key: "clusters", label: "Слияние при отдалении", hint: "сумма часов" },
-    { key: "genreCenters", label: "Жанровые центры" },
-    { key: "genreLabels", label: "Подписи жанров" },
+    { key: "genreLabels", label: "Жанры (ориентиры)" },
     { key: "hypotheses", label: "Гипотезы" },
   ];
 
