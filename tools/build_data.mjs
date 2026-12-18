@@ -64,12 +64,46 @@ writeFileSync(join(root, "data", "games.json"), json, "utf8");
 
 // Машинная схема модели и формат вклада.
 mkdirSync(apiDir, { recursive: true });
+
+// Калибровочные якоря: эталонные игры с низкими и высокими значениями.
+// Значения берутся из реальных профилей, чтобы не было расхождений.
+const ANCHORS = {
+  tact: ["just-dance", "into-the-breach"],
+  strat: ["tetris", "civ6"],
+  decspace: ["just-dance", "mtg"],
+  info: ["chess", "battleship"],
+  history: ["chess", "dota-2", "outer-wilds"],
+  res: ["chess", "factorio"],
+  spatial: ["hearthstone", "portal-2"],
+  random: ["chess", "backgammon"],
+  prog: ["counter-strike-2", "pokemon-red"],
+  conflict: ["minecraft-creative", "chess"],
+  coop: ["chess", "pandemic"],
+  social: ["poker", "mafia"],
+  construct: ["chess", "factorio"],
+  explore: ["chess", "outer-wilds"],
+  goals: ["chess", "minecraft"],
+  react: ["chess", "counter-strike-2"],
+  motor: ["chess", "rocket-league"],
+  precision: ["chess", "celeste"],
+  dynamic: ["chess", "rocket-league"],
+  variety: ["the-witness", "slay-the-spire"],
+  continuous: ["chess", "rocket-league"],
+  timepressure: ["chess", "overcooked-2"],
+};
+const byId = new Map(games.map((g) => [g.id, g]));
+const anchorsFor = (key) =>
+  (ANCHORS[key] ?? [])
+    .filter((id) => byId.has(id))
+    .map((id) => ({ id, title: byId.get(id).title, value: byId.get(id).features[key] }));
+
 const schema = {
   model: "game-atlas",
   modelVersion: MODEL_VERSION,
   featureCount: FEATURES.length,
   valueRange: [0, 1],
-  features: FEATURES.map((f) => ({ key: f.key, label: f.label, short: f.short, group: f.group, definition: f.desc })),
+  calibration: "Сверяйте оценки с features[].anchors: эталонные игры с низкими и высокими значениями. Если ваша игра похожа на якорь, значение должно быть близким. Не завышайте характеристику из-за косвенных эффектов другой.",
+  features: FEATURES.map((f) => ({ key: f.key, label: f.label, short: f.short, group: f.group, definition: f.desc, anchors: anchorsFor(f.key) })),
   profileFile: {
     location: "data/games/<id>.json",
     required: ["id", "title", "year", "developer", "platforms", "genres", "description", "features", "rationale", "sources", "confidence"],
