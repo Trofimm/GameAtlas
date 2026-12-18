@@ -119,9 +119,18 @@ const nearestOf = (vector) => {
 };
 
 for (let i = 0; i < games.length; i += 1) {
-  for (const strength of [0.35, 0.65]) {
-    const m = mutate(vectors[i], strength, random);
-    ideas.push({ id: `mut-${games[i].id}-${strength}`, kind: "mutation", vector: round(m.vector), origins: [games[i].id], nearest: nearestOf(m.vector) });
+  // Сила мутации — непрерывная случайная, без фиксированных ступеней.
+  for (let m = 0; m < 2; m += 1) {
+    const strength = 0.15 + random() * 0.75;
+    const res = mutate(vectors[i], strength, random);
+    ideas.push({
+      id: `mut-${games[i].id}-${m}`,
+      kind: "mutation",
+      strength: Math.round(strength * 100) / 100,
+      vector: round(res.vector),
+      origins: [games[i].id],
+      nearest: nearestOf(res.vector),
+    });
   }
 }
 for (let i = 0; i < 60; i += 1) {
