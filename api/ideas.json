@@ -7626,1124 +7626,857 @@
       }
     },
     {
+      "id": "mut-azul-0",
+      "kind": "mutation",
+      "strength": 0.84,
+      "vector": [
+        0.6,
+        0.63,
+        0.6,
+        0.37,
+        0.1,
+        0.34,
+        0.59,
+        0.24,
+        0.2,
+        0.8,
+        0,
+        0.1,
+        0.5,
+        0.1,
+        0.2,
+        0.08,
+        0,
+        0.1,
+        0.26,
+        0.6,
+        0,
+        0.1
+      ],
+      "origins": [
+        "azul"
+      ],
+      "nearest": {
+        "id": "azul",
+        "title": "Azul",
+        "distance": 0.481
+      }
+    },
+    {
+      "id": "mut-azul-1",
+      "kind": "mutation",
+      "strength": 0.56,
+      "vector": [
+        0.6,
+        0.26,
+        0.6,
+        0.2,
+        0.1,
+        0.31,
+        0.68,
+        0.24,
+        0.35,
+        0.5,
+        0,
+        0.1,
+        0.62,
+        0.1,
+        0,
+        0,
+        0,
+        0.23,
+        0.2,
+        0.6,
+        0,
+        0.1
+      ],
+      "origins": [
+        "azul"
+      ],
+      "nearest": {
+        "id": "azul",
+        "title": "Azul",
+        "distance": 0.465
+      }
+    },
+    {
       "id": "comb-0",
       "kind": "combination",
       "vector": [
         0.59,
+        0.2,
         0.3,
-        0.9,
-        0.35,
+        0.3,
+        0.25,
+        0.1,
+        0.8,
+        0.1,
         0.17,
-        0.42,
-        0.82,
-        0.34,
-        0.9,
-        0.9,
+        0.33,
+        0,
+        0.26,
+        0,
         0,
         0.09,
-        0.3,
-        0.48,
-        0.29,
-        0.42,
-        0.26,
-        0.37,
-        0.45,
-        0.55,
-        0.25,
-        0.36
+        0.7,
+        0.63,
+        0.74,
+        0.8,
+        0.52,
+        0.6,
+        0.7
       ],
       "origins": [
-        "dwarf-fortress",
-        "checkers",
-        "half-life-2"
+        "tetris",
+        "age-of-empires-2"
       ],
       "nearest": {
-        "id": "portal-2",
-        "title": "Portal 2 (одиночная кампания)",
-        "distance": 0.968
+        "id": "tetris",
+        "title": "Тетрис",
+        "distance": 0.656
       }
     },
     {
       "id": "comb-1",
       "kind": "combination",
       "vector": [
-        0.53,
         0.8,
-        0.63,
-        0.4,
-        0.1,
-        0.1,
-        0.77,
-        0.1,
-        0,
-        0.63,
+        0.6,
+        0.8,
+        0.6,
+        0.2,
         0.3,
-        0.01,
-        0.36,
-        0,
         0.7,
-        0,
+        0.4,
+        0.39,
+        0.58,
+        0.38,
         0.1,
-        0.22,
-        0.3,
-        0.53,
-        0.35,
-        0.1
+        0.7,
+        0.74,
+        0.74,
+        0.44,
+        0.4,
+        0.7,
+        0.45,
+        0.76,
+        0.5,
+        0.45
       ],
       "origins": [
-        "reversi",
-        "factorio"
+        "wow",
+        "hitman-woa"
       ],
       "nearest": {
-        "id": "ticket-to-ride",
-        "title": "Ticket to Ride",
-        "distance": 0.895
+        "id": "hitman-woa",
+        "title": "Hitman: World of Assassination",
+        "distance": 0.528
       }
     },
     {
       "id": "comb-2",
       "kind": "combination",
       "vector": [
-        0.4,
+        0.23,
         0.38,
-        0.8,
-        0.47,
-        0.31,
-        0.7,
-        0.6,
-        0.38,
-        0.39,
-        0.7,
-        0,
-        0.36,
         0.2,
-        0.46,
-        0.5,
-        0.55,
-        0.6,
-        0.45,
-        0.63,
-        0.5,
+        0.33,
+        0.18,
         0.4,
-        0.3
+        0.57,
+        0.32,
+        0.49,
+        0.41,
+        0.6,
+        0.24,
+        0.49,
+        0.45,
+        0.6,
+        0.35,
+        0.57,
+        0.52,
+        0.8,
+        0.55,
+        0.4,
+        0.36
       ],
       "origins": [
-        "mafia",
-        "vampire-survivors",
-        "terraria"
+        "valheim",
+        "disco-elysium",
+        "guitar-hero"
       ],
       "nearest": {
-        "id": "witcher-3",
-        "title": "The Witcher 3: Wild Hunt",
-        "distance": 0.813
+        "id": "euro-truck-2",
+        "title": "Euro Truck Simulator 2",
+        "distance": 0.952
       }
     },
     {
       "id": "comb-3",
       "kind": "combination",
       "vector": [
-        0.51,
-        0.72,
-        0.66,
-        0.08,
-        0.3,
-        0.21,
         0.7,
-        0.14,
-        0.3,
-        0.3,
-        0.12,
-        0.1,
+        0.48,
+        0.65,
+        0.56,
+        0.24,
+        0.4,
+        0.81,
+        0.26,
         0,
-        0.11,
-        0.4,
-        0.51,
-        0.48,
-        0.4,
+        0.76,
+        0.7,
         0.2,
-        0.48,
-        0.55,
-        0.6
+        0.4,
+        0.3,
+        0.4,
+        0.4,
+        1,
+        0.28,
+        0.65,
+        0.5,
+        0,
+        0.32
       ],
       "origins": [
-        "guitar-hero",
-        "frostpunk",
-        "chess"
+        "carcassonne",
+        "counter-strike-2"
       ],
       "nearest": {
-        "id": "portal-2",
-        "title": "Portal 2 (одиночная кампания)",
-        "distance": 1.009
+        "id": "left-4-dead-2",
+        "title": "Left 4 Dead 2",
+        "distance": 1.206
       }
     },
     {
       "id": "comb-4",
       "kind": "combination",
       "vector": [
-        0.3,
-        0.54,
-        0.84,
-        0.17,
-        0.2,
-        0.1,
-        0.71,
-        0.5,
+        0.4,
         0.7,
-        0.58,
+        0.65,
         0.1,
-        0.35,
-        0.54,
         0.3,
-        0.43,
-        0.2,
         0.3,
+        0.7,
+        0.73,
+        0.13,
+        0.56,
+        0,
+        0.1,
+        0.57,
+        0.25,
+        0.7,
+        0.22,
+        0.19,
         0.26,
-        0.24,
-        0.6,
-        0.14,
-        0.1
+        0.39,
+        0.5,
+        0.5,
+        0.2
       ],
       "origins": [
-        "the-sims-4",
-        "chess",
-        "carcassonne"
+        "backgammon",
+        "cities-skylines-2"
       ],
       "nearest": {
-        "id": "dominion",
-        "title": "Доминион",
-        "distance": 0.844
+        "id": "baba-is-you",
+        "title": "Baba Is You",
+        "distance": 0.932
       }
     },
     {
       "id": "comb-5",
       "kind": "combination",
       "vector": [
-        0.77,
-        0.68,
-        0.68,
-        0.39,
-        0.4,
-        0.8,
-        0.64,
-        0.71,
-        0.43,
-        0.94,
-        0.07,
-        0.36,
-        0.9,
+        0.35,
+        0.34,
+        0.58,
         0.2,
-        0.37,
         0.3,
-        0.17,
-        0.3,
-        0.3,
-        0.69,
-        0.19,
-        0.29
+        0.45,
+        0.61,
+        0.15,
+        0.55,
+        0,
+        0.11,
+        0,
+        0.7,
+        0.59,
+        0.7,
+        0.8,
+        0.9,
+        0.9,
+        0.7,
+        0.4,
+        0.5,
+        0.37
       ],
       "origins": [
-        "hearthstone",
-        "teamfight-tactics",
-        "risk"
+        "stardew-valley",
+        "celeste",
+        "mario"
       ],
       "nearest": {
-        "id": "hearthstone",
-        "title": "Hearthstone",
-        "distance": 0.598
+        "id": "euro-truck-2",
+        "title": "Euro Truck Simulator 2",
+        "distance": 0.925
       }
     },
     {
       "id": "comb-6",
       "kind": "combination",
       "vector": [
-        0.7,
+        0.8,
         0.3,
-        0.71,
-        0.34,
+        0.65,
+        0,
         0.2,
-        0.2,
-        0.63,
-        0.16,
-        0.76,
-        0.86,
-        0.1,
+        0.24,
+        1,
         0.1,
         0.2,
-        0.2,
-        0.74,
-        0.86,
-        0.65,
-        0.74,
-        0.65,
-        0.4,
+        0.53,
+        0,
+        0.02,
+        0.13,
         0.6,
-        0.39
+        0.29,
+        0.4,
+        0.23,
+        0.5,
+        0.3,
+        0.4,
+        0.33,
+        0.17
       ],
       "origins": [
-        "street-fighter-6",
-        "skyrim"
+        "go",
+        "portal-2"
       ],
       "nearest": {
-        "id": "sekiro",
-        "title": "Sekiro: Shadows Die Twice",
-        "distance": 0.833
+        "id": "portal-2",
+        "title": "Portal 2 (одиночная кампания)",
+        "distance": 0.684
       }
     },
     {
       "id": "comb-7",
       "kind": "combination",
       "vector": [
+        0.43,
+        0.54,
+        0.76,
         0.3,
-        0.27,
+        0.4,
         0.62,
-        0.25,
-        0.2,
-        0.4,
-        0.68,
-        0.21,
-        0.5,
-        0.3,
-        0.23,
-        0.11,
         0.6,
-        0.34,
-        0.7,
-        0.38,
         0.4,
-        0.51,
-        0.3,
-        0.48,
-        0.47,
-        0.4
+        0.63,
+        0.2,
+        0.1,
+        0.52,
+        0.84,
+        0.4,
+        1,
+        0.15,
+        0.1,
+        0.26,
+        0.2,
+        0.66,
+        0.26,
+        0.2
       ],
       "origins": [
-        "carcassonne",
-        "just-dance",
-        "subnautica"
+        "the-sims-4",
+        "wingspan"
       ],
       "nearest": {
-        "id": "portal-2",
-        "title": "Portal 2 (одиночная кампания)",
-        "distance": 0.641
+        "id": "the-sims-4",
+        "title": "The Sims 4",
+        "distance": 0.463
       }
     },
     {
       "id": "comb-8",
       "kind": "combination",
       "vector": [
-        0.42,
-        0.7,
-        0.8,
-        0.47,
-        0.1,
-        0.68,
-        0.4,
-        0.47,
-        0.46,
-        0.28,
-        0.16,
-        0.1,
-        0.66,
-        0.23,
-        0.62,
+        0.6,
+        0.59,
         0.58,
-        0.64,
-        0.61,
         0.4,
-        0.57,
-        0.72,
-        0.26
+        0.24,
+        0.49,
+        0.55,
+        0.7,
+        0.47,
+        0.75,
+        0,
+        0,
+        0,
+        0.32,
+        0.3,
+        0.18,
+        0.1,
+        0.31,
+        0.76,
+        0.48,
+        0.52,
+        0.2
       ],
       "origins": [
-        "rimworld",
-        "just-dance"
+        "balatro",
+        "doom"
       ],
       "nearest": {
-        "id": "euro-truck-2",
-        "title": "Euro Truck Simulator 2",
-        "distance": 0.845
+        "id": "backgammon",
+        "title": "Нарды",
+        "distance": 1.031
       }
     },
     {
       "id": "comb-9",
       "kind": "combination",
       "vector": [
-        0.7,
-        0.2,
-        0.4,
-        0.4,
-        0.4,
-        0.25,
+        0.6,
+        0.5,
         0.58,
-        0.28,
-        0.62,
-        0.83,
-        0.3,
-        0.14,
-        0.5,
-        0.79,
-        0.42,
+        0.49,
+        0.2,
+        0.69,
+        0.8,
+        0.18,
         0.4,
+        0.87,
+        0.39,
+        0.22,
+        0.48,
+        0.55,
         0.47,
-        1,
-        0.51,
-        0.5,
-        0.64,
-        0.35
+        0.61,
+        0.67,
+        0.57,
+        0.68,
+        0.8,
+        0.67,
+        0.2
       ],
       "origins": [
-        "journey",
-        "sekiro"
+        "stellaris",
+        "fifa-23",
+        "counter-strike-2"
       ],
       "nearest": {
-        "id": "dark-souls",
-        "title": "Dark Souls",
-        "distance": 0.863
+        "id": "witcher-3",
+        "title": "The Witcher 3: Wild Hunt",
+        "distance": 0.717
       }
     },
     {
       "id": "comb-10",
       "kind": "combination",
       "vector": [
-        0.58,
-        0.51,
-        0.75,
-        0.4,
-        0.18,
-        0.56,
-        0.69,
-        0.36,
-        0.37,
-        0.43,
-        0.14,
-        0.2,
-        0.6,
+        0.46,
+        0.31,
+        0.46,
         0.7,
-        0.47,
-        0.5,
-        0.1,
-        0.21,
-        0.1,
-        0.64,
-        0.14,
-        0.7
+        0.2,
+        0.43,
+        0.48,
+        0.2,
+        0.35,
+        0.4,
+        0,
+        0,
+        0.23,
+        0.25,
+        0.4,
+        0.9,
+        0.46,
+        0.45,
+        0.9,
+        0.56,
+        0.8,
+        0.5
       ],
       "origins": [
-        "scrabble",
-        "beat-saber",
-        "civ6"
+        "dixit",
+        "league-of-legends",
+        "beat-saber"
       ],
       "nearest": {
-        "id": "frostpunk",
-        "title": "Frostpunk",
-        "distance": 0.839
+        "id": "half-life-2",
+        "title": "Half-Life 2",
+        "distance": 0.825
       }
     },
     {
       "id": "comb-11",
       "kind": "combination",
       "vector": [
-        0.9,
-        0.49,
-        0.7,
+        0.54,
+        0.5,
         0.6,
-        0.4,
+        0.31,
         0.2,
-        0.4,
-        0.61,
+        0.47,
+        0.8,
+        0.32,
+        0.1,
         0.6,
-        0.89,
-        0.4,
-        0.08,
-        0.38,
-        0.16,
+        0.13,
+        0.1,
+        0.37,
         0.2,
-        0.4,
-        0.51,
-        0.44,
-        0.48,
-        0.3,
-        0,
-        0.32
+        0.2,
+        0.8,
+        0.8,
+        0.1,
+        0.8,
+        0.6,
+        0.67,
+        0.8
       ],
       "origins": [
-        "just-dance",
-        "hearthstone"
+        "ticket-to-ride",
+        "fifa-23"
       ],
       "nearest": {
-        "id": "hearthstone",
-        "title": "Hearthstone",
-        "distance": 0.972
+        "id": "fifa-23",
+        "title": "EA Sports FC (FIFA 23)",
+        "distance": 0.881
       }
     },
     {
       "id": "comb-12",
       "kind": "combination",
       "vector": [
-        0.26,
-        0.2,
-        0.6,
-        0.66,
-        0.27,
-        0.2,
-        0.34,
-        0.17,
-        0.01,
-        0.9,
-        0.38,
-        0.6,
-        0.03,
-        0.1,
-        0.13,
-        0.49,
-        0.8,
-        0.65,
-        0.6,
+        0.39,
         0.4,
-        0.6,
-        0.36
+        0.8,
+        0.26,
+        0.15,
+        0.52,
+        0.7,
+        0.12,
+        0.48,
+        0.51,
+        0.18,
+        0.09,
+        0.3,
+        0.52,
+        0.9,
+        0.66,
+        0.69,
+        0.65,
+        0.74,
+        0.54,
+        0.79,
+        0.4
       ],
       "origins": [
-        "mafia",
-        "guitar-hero"
+        "euro-truck-2",
+        "half-life-2",
+        "gta-v"
       ],
       "nearest": {
-        "id": "wii-sports",
-        "title": "Wii Sports",
-        "distance": 0.939
+        "id": "gta-v",
+        "title": "Grand Theft Auto V",
+        "distance": 0.289
       }
     },
     {
       "id": "comb-13",
       "kind": "combination",
       "vector": [
-        0.43,
-        0.4,
-        0.61,
-        0.54,
-        0.38,
-        0.49,
-        0.55,
         0.39,
-        0.58,
-        0.2,
-        0.16,
-        0.53,
+        0.52,
+        0.9,
+        0.84,
+        0.73,
+        0.5,
+        0.68,
         0.42,
-        0.45,
-        0.61,
-        0.41,
-        0.8,
+        0.9,
         0.3,
-        0.64,
-        0.79,
+        0.9,
+        0.43,
+        0.74,
+        0.96,
+        0.9,
+        0.33,
+        0.1,
+        0.4,
+        0.36,
         0.57,
-        0.38
+        0.48,
+        0.35
       ],
       "origins": [
-        "among-us",
-        "hades",
-        "the-sims-4"
+        "no-mans-sky",
+        "dnd",
+        "outer-wilds"
       ],
       "nearest": {
-        "id": "stardew-valley",
-        "title": "Stardew Valley",
-        "distance": 0.9
+        "id": "dnd",
+        "title": "Dungeons & Dragons",
+        "distance": 0.857
       }
     },
     {
       "id": "comb-14",
       "kind": "combination",
       "vector": [
-        0.6,
-        0.63,
-        0.76,
-        0.4,
-        0.4,
-        0.4,
-        0.72,
-        0.15,
-        0.55,
-        0.9,
-        0.47,
-        0,
+        1,
         0.7,
-        0.51,
-        0.62,
-        0.59,
-        0.24,
-        0.32,
-        0.9,
+        0.64,
+        0.6,
+        0.33,
+        0.68,
+        0.66,
+        0.41,
+        0.6,
+        0.8,
+        0,
+        0.07,
         0.4,
-        0.75,
-        0.6
+        0.2,
+        0.46,
+        0.14,
+        0.34,
+        0.5,
+        0.41,
+        0.77,
+        0.17,
+        0.37
       ],
       "origins": [
-        "league-of-legends",
-        "doom",
-        "civ6"
+        "into-the-breach",
+        "ftl"
       ],
       "nearest": {
-        "id": "witcher-3",
-        "title": "The Witcher 3: Wild Hunt",
-        "distance": 1.002
+        "id": "xcom-2",
+        "title": "XCOM 2",
+        "distance": 0.627
       }
     },
     {
       "id": "comb-15",
       "kind": "combination",
       "vector": [
-        0.67,
-        0.51,
-        0.6,
-        0.4,
-        0.23,
-        0.61,
-        0.8,
-        0.1,
-        0.6,
-        0.9,
-        0.56,
         0.3,
-        0.41,
         0.2,
-        0.4,
+        0.38,
+        0.24,
+        0.13,
+        0.2,
         0.7,
-        0.8,
+        0.2,
+        0.1,
+        1,
+        0.09,
+        0.08,
+        0.05,
+        0.1,
+        0.2,
         0.9,
+        0.93,
         0.9,
-        0.56,
-        0.83,
-        0.87
+        0.85,
+        0.5,
+        0.9,
+        0.68
       ],
       "origins": [
-        "rocket-league",
-        "age-of-empires-2"
+        "smash-ultimate",
+        "beat-saber"
       ],
       "nearest": {
-        "id": "gran-turismo-7",
-        "title": "Gran Turismo 7",
-        "distance": 0.654
+        "id": "cuphead",
+        "title": "Cuphead",
+        "distance": 0.514
       }
     },
     {
       "id": "comb-16",
       "kind": "combination",
       "vector": [
-        0.6,
-        0.45,
-        0.5,
-        0.2,
-        0.16,
-        0.51,
-        0.78,
-        0.1,
-        0.6,
-        0.2,
-        0.54,
-        0.1,
+        0.3,
         0.35,
-        0.34,
+        0.5,
+        0.4,
+        0.32,
+        0.44,
+        0.7,
+        0.38,
         0.6,
-        0.81,
-        0.6,
-        0.72,
-        1,
-        0.49,
-        0.9,
-        0.71
+        0.8,
+        0.1,
+        0.7,
+        0,
+        0.57,
+        0.63,
+        0.1,
+        0.36,
+        0.8,
+        0.3,
+        0.7,
+        0.57,
+        0.44
       ],
       "origins": [
-        "euro-truck-2",
-        "rocket-league"
+        "doom",
+        "the-sims-4",
+        "disco-elysium"
       ],
       "nearest": {
-        "id": "overcooked-2",
-        "title": "Overcooked! 2",
-        "distance": 0.837
+        "id": "papers-please",
+        "title": "Papers, Please",
+        "distance": 1.055
       }
     },
     {
       "id": "comb-17",
       "kind": "combination",
       "vector": [
-        0.5,
-        0.53,
-        0.66,
-        0.4,
+        0.64,
+        0.6,
+        0.58,
         0.2,
-        0.4,
-        0.4,
-        0.21,
-        0.65,
+        0.24,
+        0.6,
+        0.8,
+        0.1,
+        0.83,
+        0.74,
+        0.41,
+        0.1,
+        0.55,
+        0.42,
+        0.55,
         0.9,
-        0.34,
-        0.2,
-        0.7,
-        0.3,
-        0.36,
-        0.44,
-        0.63,
-        0.78,
-        0.66,
-        0.5,
+        0.62,
+        0.82,
         0.68,
-        0.57
+        0.8,
+        0.44,
+        0.54
       ],
       "origins": [
-        "dominion",
-        "gran-turismo-7",
-        "league-of-legends"
+        "pokemon-red",
+        "rocket-league"
       ],
       "nearest": {
-        "id": "diablo-2",
-        "title": "Diablo II",
-        "distance": 0.789
+        "id": "elden-ring",
+        "title": "Elden Ring",
+        "distance": 0.754
       }
     },
     {
       "id": "comb-18",
       "kind": "combination",
       "vector": [
-        0.7,
-        0.39,
-        0.6,
-        0.1,
         0.2,
-        0.22,
-        0.77,
-        0.38,
-        0.1,
-        0.84,
-        0.45,
-        0.05,
-        0.22,
+        0.3,
+        0.63,
+        0.3,
         0.14,
-        0.26,
+        0.17,
         0.75,
-        0.6,
-        0.81,
-        0.84,
-        0.6,
-        0.86,
-        0.65
+        0.1,
+        0.1,
+        0,
+        0.2,
+        0.1,
+        0.61,
+        0.35,
+        1,
+        0.2,
+        0.3,
+        0.3,
+        0.9,
+        0.4,
+        0.8,
+        0
       ],
       "origins": [
-        "fifa-23",
-        "overwatch-2",
-        "tetris"
+        "minecraft-creative",
+        "street-fighter-6"
       ],
       "nearest": {
-        "id": "fifa-23",
-        "title": "EA Sports FC (FIFA 23)",
-        "distance": 0.521
+        "id": "minecraft-creative",
+        "title": "Minecraft (Creative)",
+        "distance": 1.104
       }
     },
     {
       "id": "comb-19",
       "kind": "combination",
       "vector": [
-        0.59,
-        0.5,
-        0.5,
+        0.2,
+        0.4,
+        0.4,
+        0.4,
+        0.46,
         0.36,
-        0.31,
-        0.9,
-        0.73,
-        0.42,
+        0.46,
+        0.5,
+        0.6,
+        0.4,
+        0.12,
         0.58,
-        0.76,
-        0.9,
         0.8,
-        0.7,
-        0.54,
-        0.44,
-        0.43,
-        0.38,
-        0.37,
-        0.7,
-        0.7,
+        0.4,
+        0.62,
         0.26,
-        0.36
+        0.1,
+        0.2,
+        0.36,
+        0.9,
+        0.5,
+        0.2
       ],
       "origins": [
-        "factorio",
-        "wow",
-        "backgammon"
+        "the-sims-4",
+        "disco-elysium",
+        "journey"
       ],
       "nearest": {
-        "id": "wow",
-        "title": "World of Warcraft",
-        "distance": 1.035
+        "id": "the-sims-4",
+        "title": "The Sims 4",
+        "distance": 0.727
       }
     },
     {
       "id": "comb-20",
       "kind": "combination",
       "vector": [
-        0.84,
-        0.3,
-        0.9,
-        0.47,
-        0.24,
-        0.62,
-        0.8,
-        0.2,
-        0.73,
-        0.4,
-        0.9,
-        0.1,
-        0.8,
-        0.6,
-        0.5,
-        0.59,
-        0.57,
-        0.67,
-        0.9,
-        0.4,
-        0.5,
-        0.51
-      ],
-      "origins": [
-        "portal-2",
-        "dota-2",
-        "total-war-wh3"
-      ],
-      "nearest": {
-        "id": "valheim",
-        "title": "Valheim",
-        "distance": 0.931
-      }
-    },
-    {
-      "id": "comb-21",
-      "kind": "combination",
-      "vector": [
-        0.3,
-        0.6,
-        0.68,
-        0.4,
-        0.2,
-        0.71,
-        0.67,
-        0.5,
-        0.9,
-        0.39,
-        0.2,
-        0.6,
-        0.34,
-        0.2,
-        0.58,
-        0.16,
-        0.4,
-        0.34,
-        0.3,
+        0.91,
         0.7,
-        0.21,
+        0.8,
+        0.7,
+        0.4,
+        0.6,
+        0.22,
+        0.2,
+        0.9,
+        0.61,
+        0,
+        0.4,
+        0.5,
+        0.4,
+        0.5,
+        0,
+        0.1,
+        0.4,
+        0.25,
+        0.6,
+        0.11,
         0.2
       ],
       "origins": [
-        "risk",
-        "stardew-valley"
-      ],
-      "nearest": {
-        "id": "animal-crossing",
-        "title": "Animal Crossing: New Horizons",
-        "distance": 0.806
-      }
-    },
-    {
-      "id": "comb-22",
-      "kind": "combination",
-      "vector": [
-        0.47,
-        0.5,
-        0.61,
-        0.56,
-        0.2,
-        0.3,
-        0.8,
-        0.1,
-        0.37,
-        0.65,
-        0.08,
-        0.08,
-        0.4,
-        0.94,
-        0.61,
-        0.64,
-        0.8,
-        0.67,
-        0.55,
-        0.3,
-        0.61,
-        0.38
-      ],
-      "origins": [
-        "outer-wilds",
-        "hollow-knight"
-      ],
-      "nearest": {
-        "id": "hollow-knight",
-        "title": "Hollow Knight",
-        "distance": 0.566
-      }
-    },
-    {
-      "id": "comb-23",
-      "kind": "combination",
-      "vector": [
-        0.6,
-        0.6,
-        0.5,
-        0.33,
-        0.3,
-        0.3,
-        0.8,
-        0.49,
-        0.7,
-        0.85,
-        0,
-        0.1,
-        0.34,
-        1,
-        0,
-        0,
-        0.6,
-        0.35,
-        0.5,
-        0.8,
-        0.6,
-        0.26
-      ],
-      "origins": [
-        "botw",
-        "backgammon"
-      ],
-      "nearest": {
-        "id": "pokemon-red",
-        "title": "Pokémon Red / Blue",
-        "distance": 1.135
-      }
-    },
-    {
-      "id": "comb-24",
-      "kind": "combination",
-      "vector": [
-        0.64,
-        0.7,
-        0.85,
-        0.6,
-        0.5,
-        0.78,
-        0.75,
-        0.45,
-        0.8,
-        0.73,
-        0.8,
-        0.49,
-        0.7,
-        0.6,
-        0.67,
-        0.1,
-        0.1,
-        0.2,
-        0.3,
-        0.8,
-        0.18,
-        0.3
-      ],
-      "origins": [
-        "gloomhaven",
-        "eu4"
-      ],
-      "nearest": {
-        "id": "baldurs-gate-3",
-        "title": "Baldur's Gate 3",
-        "distance": 0.521
-      }
-    },
-    {
-      "id": "comb-25",
-      "kind": "combination",
-      "vector": [
-        0.38,
-        0.58,
-        0.78,
-        0.61,
-        0.33,
-        0.9,
-        0.72,
-        0.16,
-        0.31,
-        0.65,
-        0.2,
-        0.59,
-        0.7,
-        0.45,
-        0.68,
-        0.17,
-        0.21,
-        0.2,
-        0.5,
-        0.67,
-        0.4,
-        0
-      ],
-      "origins": [
-        "eu4",
-        "minecraft-creative",
-        "mafia"
-      ],
-      "nearest": {
-        "id": "stellaris",
-        "title": "Stellaris",
-        "distance": 0.844
-      }
-    },
-    {
-      "id": "comb-26",
-      "kind": "combination",
-      "vector": [
-        0.3,
-        0.1,
-        0.72,
-        0.1,
-        0.1,
-        0.1,
-        0.32,
-        0.2,
-        0.6,
-        0.1,
-        0.6,
-        0.52,
-        0.5,
-        0.1,
-        0.2,
-        0.31,
-        0.48,
-        0.2,
-        0.36,
-        0.55,
-        0.64,
-        0.33
-      ],
-      "origins": [
-        "just-dance",
-        "hanabi",
-        "disco-elysium"
-      ],
-      "nearest": {
-        "id": "portal-2-coop",
-        "title": "Portal 2 (кооперативная кампания)",
-        "distance": 1.179
-      }
-    },
-    {
-      "id": "comb-27",
-      "kind": "combination",
-      "vector": [
-        0.8,
-        0.9,
-        0.8,
-        0.21,
-        0.25,
-        0.32,
-        0.84,
-        0.16,
-        0.31,
-        0.95,
-        0.2,
-        0.1,
-        0,
-        0.47,
-        0.43,
-        0.8,
-        0.4,
-        0.3,
-        0.53,
-        0.6,
-        0.63,
-        0.48
-      ],
-      "origins": [
-        "chess",
-        "factorio",
-        "fifa-23"
-      ],
-      "nearest": {
-        "id": "fifa-23",
-        "title": "EA Sports FC (FIFA 23)",
-        "distance": 1.06
-      }
-    },
-    {
-      "id": "comb-28",
-      "kind": "combination",
-      "vector": [
-        0.7,
-        0.3,
-        0.66,
-        0.8,
-        0.58,
-        0.5,
-        0.4,
-        0.7,
-        0.9,
-        0.47,
-        0.38,
-        0.9,
-        0.42,
-        0.6,
-        0.4,
-        0.1,
-        0.29,
-        0.44,
-        0.4,
-        0.5,
-        0.5,
-        0.3
-      ],
-      "origins": [
-        "dnd",
-        "papers-please"
-      ],
-      "nearest": {
-        "id": "disco-elysium",
-        "title": "Disco Elysium",
-        "distance": 0.941
-      }
-    },
-    {
-      "id": "comb-29",
-      "kind": "combination",
-      "vector": [
-        0.98,
-        0.4,
-        0.57,
-        0.58,
-        0.34,
-        0.5,
-        0.63,
-        0.35,
-        0.7,
-        0.82,
-        0.1,
-        0.1,
-        0.5,
-        0.4,
-        0.5,
-        0.46,
-        0.44,
-        0.4,
-        0.3,
-        0.59,
-        0.16,
-        0.34
-      ],
-      "origins": [
         "xcom-2",
-        "sekiro"
+        "dixit"
       ],
       "nearest": {
         "id": "xcom-2",
@@ -8752,414 +8485,755 @@
       }
     },
     {
-      "id": "comb-30",
+      "id": "comb-21",
       "kind": "combination",
       "vector": [
-        0.4,
-        0.39,
-        0.71,
-        0.44,
-        0.5,
-        0.43,
-        0.68,
-        0.25,
-        0.67,
-        0.62,
-        0.1,
-        0.1,
-        0.52,
-        0.45,
-        0.57,
-        0.5,
+        0.3,
         0.49,
-        0.47,
-        0.45,
-        0.77,
-        0.6,
-        0.32
+        0.52,
+        0.24,
+        0.1,
+        0.8,
+        0.82,
+        0.2,
+        0.1,
+        0.19,
+        0.14,
+        0.05,
+        0.9,
+        0.46,
+        0.1,
+        0.33,
+        0.66,
+        0.9,
+        0.57,
+        0.46,
+        0.5,
+        0.28
       ],
       "origins": [
         "guitar-hero",
-        "terraria",
-        "eu4"
+        "cities-skylines-2"
       ],
       "nearest": {
-        "id": "witcher-3",
-        "title": "The Witcher 3: Wild Hunt",
-        "distance": 0.625
+        "id": "euro-truck-2",
+        "title": "Euro Truck Simulator 2",
+        "distance": 1.075
+      }
+    },
+    {
+      "id": "comb-22",
+      "kind": "combination",
+      "vector": [
+        1,
+        0.5,
+        0.2,
+        0.1,
+        0.1,
+        0.21,
+        0.48,
+        0.22,
+        0.5,
+        0.58,
+        0.1,
+        0,
+        0.35,
+        0.19,
+        0.32,
+        0.34,
+        0.9,
+        0.59,
+        0.48,
+        0.3,
+        0,
+        0.4
+      ],
+      "origins": [
+        "just-dance",
+        "into-the-breach"
+      ],
+      "nearest": {
+        "id": "into-the-breach",
+        "title": "Into the Breach",
+        "distance": 1.178
+      }
+    },
+    {
+      "id": "comb-23",
+      "kind": "combination",
+      "vector": [
+        0.4,
+        0.57,
+        0.61,
+        0.38,
+        0.22,
+        0.8,
+        0.8,
+        0.3,
+        0.1,
+        1,
+        0.36,
+        0.22,
+        0.47,
+        0.47,
+        0.8,
+        0.9,
+        0.9,
+        0.5,
+        0.71,
+        0.69,
+        0.6,
+        0.37
+      ],
+      "origins": [
+        "terraria",
+        "total-war-wh3",
+        "cuphead"
+      ],
+      "nearest": {
+        "id": "gta-v",
+        "title": "Grand Theft Auto V",
+        "distance": 0.935
+      }
+    },
+    {
+      "id": "comb-24",
+      "kind": "combination",
+      "vector": [
+        0.5,
+        0.27,
+        0.9,
+        0.1,
+        0.25,
+        0.5,
+        0.66,
+        0.4,
+        0.38,
+        0.73,
+        0.38,
+        0.2,
+        0.3,
+        0.5,
+        0.4,
+        0.1,
+        0.8,
+        0.8,
+        0.45,
+        0.68,
+        0.68,
+        0.3
+      ],
+      "origins": [
+        "eu4",
+        "wii-sports",
+        "left-4-dead-2"
+      ],
+      "nearest": {
+        "id": "gta-v",
+        "title": "Grand Theft Auto V",
+        "distance": 0.952
+      }
+    },
+    {
+      "id": "comb-25",
+      "kind": "combination",
+      "vector": [
+        0.9,
+        0.84,
+        1,
+        0.61,
+        0.43,
+        0.76,
+        0.5,
+        0.53,
+        0.65,
+        1,
+        0.02,
+        0.2,
+        0.5,
+        0.5,
+        0.57,
+        0.33,
+        0.3,
+        0.27,
+        0.44,
+        0.81,
+        0,
+        0.2
+      ],
+      "origins": [
+        "total-war-wh3",
+        "mtg"
+      ],
+      "nearest": {
+        "id": "xcom-2",
+        "title": "XCOM 2",
+        "distance": 0.619
+      }
+    },
+    {
+      "id": "comb-26",
+      "kind": "combination",
+      "vector": [
+        0.7,
+        0.5,
+        0.61,
+        0.21,
+        0.1,
+        0.17,
+        0.61,
+        0,
+        0,
+        0.9,
+        0.3,
+        0.1,
+        0.13,
+        0,
+        0.22,
+        0.45,
+        0.8,
+        0.2,
+        0.8,
+        0.68,
+        0.74,
+        0.6
+      ],
+      "origins": [
+        "mario-kart-8",
+        "diablo-2",
+        "checkers"
+      ],
+      "nearest": {
+        "id": "fifa-23",
+        "title": "EA Sports FC (FIFA 23)",
+        "distance": 0.907
+      }
+    },
+    {
+      "id": "comb-27",
+      "kind": "combination",
+      "vector": [
+        0.6,
+        0.47,
+        0.6,
+        0.5,
+        0.37,
+        0.47,
+        0.39,
+        0.55,
+        0.64,
+        0.1,
+        0.42,
+        0.48,
+        0.46,
+        0.2,
+        0.5,
+        0.38,
+        0.42,
+        0.1,
+        0.67,
+        0.9,
+        0.31,
+        0.3
+      ],
+      "origins": [
+        "hades",
+        "hanabi"
+      ],
+      "nearest": {
+        "id": "the-sims-4",
+        "title": "The Sims 4",
+        "distance": 1.046
+      }
+    },
+    {
+      "id": "comb-28",
+      "kind": "combination",
+      "vector": [
+        0.4,
+        0.33,
+        0.61,
+        0.51,
+        0.23,
+        0.1,
+        0.73,
+        0.4,
+        0.4,
+        0.42,
+        0.3,
+        0.1,
+        0.1,
+        0.37,
+        0.56,
+        0.34,
+        0.32,
+        0.1,
+        0.29,
+        0.8,
+        0.34,
+        0.2
+      ],
+      "origins": [
+        "battleship",
+        "portal-2",
+        "no-mans-sky"
+      ],
+      "nearest": {
+        "id": "portal-2",
+        "title": "Portal 2 (одиночная кампания)",
+        "distance": 0.906
+      }
+    },
+    {
+      "id": "comb-29",
+      "kind": "combination",
+      "vector": [
+        0.62,
+        0.56,
+        0.53,
+        0.34,
+        0.5,
+        0.43,
+        0.66,
+        0.5,
+        0.6,
+        0.4,
+        0.05,
+        0.11,
+        0.8,
+        0.16,
+        0.27,
+        0.7,
+        0.24,
+        0.2,
+        0.5,
+        0.6,
+        0,
+        0.56
+      ],
+      "origins": [
+        "frostpunk",
+        "tetris",
+        "poker"
+      ],
+      "nearest": {
+        "id": "dominion",
+        "title": "Доминион",
+        "distance": 0.912
+      }
+    },
+    {
+      "id": "comb-30",
+      "kind": "combination",
+      "vector": [
+        0.61,
+        0.5,
+        0.9,
+        0.45,
+        0.36,
+        0.8,
+        0.68,
+        0.2,
+        0.73,
+        0.86,
+        0.9,
+        0.3,
+        0.67,
+        0.47,
+        0.57,
+        0.9,
+        0.6,
+        0.9,
+        0.7,
+        0.76,
+        0.67,
+        0.59
+      ],
+      "origins": [
+        "witcher-3",
+        "dota-2"
+      ],
+      "nearest": {
+        "id": "league-of-legends",
+        "title": "League of Legends",
+        "distance": 0.634
       }
     },
     {
       "id": "comb-31",
       "kind": "combination",
       "vector": [
-        0.57,
-        0.46,
+        0.68,
+        0.45,
+        0.59,
+        0.6,
+        0.25,
+        0.2,
+        0.8,
         0.7,
+        0.8,
+        0.8,
         0.3,
-        0.2,
-        0.7,
-        0.7,
-        0.2,
+        0.1,
+        0.1,
+        0.3,
+        0.37,
+        0.65,
         0.1,
         0.7,
-        0.04,
-        0.1,
-        0.54,
-        1,
-        0.2,
-        0.64,
-        0.57,
-        0.4,
-        0.83,
-        0.62,
-        0.86,
-        0.3
+        0.9,
+        0.9,
+        0.47,
+        0.46
       ],
       "origins": [
-        "subnautica",
-        "smash-ultimate"
+        "mario-kart-8",
+        "slay-the-spire"
       ],
       "nearest": {
-        "id": "half-life-2",
-        "title": "Half-Life 2",
-        "distance": 0.876
+        "id": "ftl",
+        "title": "FTL: Faster Than Light",
+        "distance": 1.127
       }
     },
     {
       "id": "comb-32",
       "kind": "combination",
       "vector": [
-        0.56,
         0.73,
-        0.72,
-        0.8,
-        0.37,
-        0.9,
-        0.74,
-        0.46,
-        0.34,
-        0.84,
+        0.51,
+        0.65,
+        0.48,
+        0.23,
+        0.44,
+        0.6,
+        0.35,
         0.54,
-        0.2,
-        0.58,
-        0.41,
-        0.2,
-        0,
-        0.26,
-        0.4,
-        0.2,
+        1,
+        0.09,
+        0.11,
+        0.6,
+        0.59,
+        0.6,
+        0.9,
+        0.57,
+        0.9,
+        0.76,
+        0.59,
         0.7,
-        0.1,
-        0.3
+        0.8
       ],
       "origins": [
-        "eve-online",
-        "ticket-to-ride"
+        "street-fighter-6",
+        "ftl",
+        "dark-souls"
       ],
       "nearest": {
-        "id": "gloomhaven",
-        "title": "Gloomhaven",
-        "distance": 0.966
+        "id": "sekiro",
+        "title": "Sekiro: Shadows Die Twice",
+        "distance": 0.484
       }
     },
     {
       "id": "comb-33",
       "kind": "combination",
       "vector": [
-        0.8,
-        0.6,
         0.4,
-        0.2,
-        0.2,
-        0.37,
-        0.7,
-        0.16,
-        0.1,
-        0.28,
-        0.25,
-        0.17,
-        0.49,
-        0.8,
-        0.8,
-        0.4,
-        0.56,
         0.3,
-        0.7,
-        0.61,
-        0.42,
-        0.39
+        0.8,
+        0.67,
+        0.2,
+        0.34,
+        0.58,
+        0.2,
+        0.66,
+        0.5,
+        0.6,
+        0.46,
+        0.2,
+        0.58,
+        0.62,
+        0.37,
+        0.4,
+        0.45,
+        0.6,
+        0.74,
+        0.55,
+        0.4
       ],
       "origins": [
-        "hitman-woa",
-        "baldurs-gate-3",
-        "mario"
+        "skyrim",
+        "among-us"
       ],
       "nearest": {
-        "id": "hitman-woa",
-        "title": "Hitman: World of Assassination",
-        "distance": 0.895
+        "id": "gta-v",
+        "title": "Grand Theft Auto V",
+        "distance": 0.954
       }
     },
     {
       "id": "comb-34",
       "kind": "combination",
       "vector": [
-        0.54,
-        0.7,
-        0.61,
+        0.45,
+        0.36,
+        0.62,
+        0.32,
+        0.5,
+        0.51,
         0.4,
-        0.3,
-        0.8,
-        0.73,
-        0.7,
-        0.79,
-        0.24,
-        0.07,
-        0.18,
-        0.79,
+        0.2,
+        0.12,
+        0.39,
         0.6,
-        0.58,
-        0.53,
-        0.73,
-        0.8,
-        0.6,
-        0.9,
-        0.63,
-        0.35
+        0.15,
+        0,
+        0.5,
+        0.2,
+        0.34,
+        0.2,
+        0.2,
+        0.5,
+        0.5,
+        0.62,
+        0.3
       ],
       "origins": [
-        "cities-skylines-2",
-        "hades"
+        "guitar-hero",
+        "mafia",
+        "frostpunk"
       ],
       "nearest": {
-        "id": "hades",
-        "title": "Hades",
-        "distance": 0.795
+        "id": "journey",
+        "title": "Journey",
+        "distance": 0.867
       }
     },
     {
       "id": "comb-35",
       "kind": "combination",
       "vector": [
-        0.7,
-        0.45,
-        0.7,
-        0.51,
-        0.2,
-        0.6,
-        0.66,
-        0.4,
-        0,
-        0.89,
-        0.12,
-        0.2,
-        0.3,
-        0.29,
-        0.41,
-        0.61,
-        0.1,
-        0.76,
-        0.8,
         0.5,
+        0.46,
+        0.52,
+        0.1,
+        0.2,
+        0.28,
+        0.55,
         0.7,
-        0.6
+        0.1,
+        0.8,
+        0,
+        0.1,
+        0.1,
+        0,
+        0,
+        0.8,
+        0.8,
+        0.46,
+        0.68,
+        0.5,
+        0.9,
+        0.3
       ],
       "origins": [
-        "elden-ring",
-        "smash-ultimate",
-        "poker"
+        "wii-sports",
+        "poker",
+        "gran-turismo-7"
       ],
       "nearest": {
-        "id": "fifa-23",
-        "title": "EA Sports FC (FIFA 23)",
-        "distance": 0.949
+        "id": "mario-kart-8",
+        "title": "Mario Kart 8 Deluxe",
+        "distance": 0.799
       }
     },
     {
       "id": "comb-36",
       "kind": "combination",
       "vector": [
-        0.52,
-        0.51,
-        0.64,
-        0.49,
-        0.27,
+        0.6,
+        0.5,
+        0.7,
+        0.9,
+        0.38,
+        0.73,
+        0.73,
         0.4,
-        0.74,
-        0.1,
-        0.04,
+        0.49,
+        0.53,
+        0.17,
+        0.3,
         0.8,
-        0.37,
-        0.7,
-        0.34,
-        0.3,
-        0.32,
-        0.43,
-        0.7,
-        0.3,
-        0.55,
-        0.54,
-        0.43,
-        0.1
+        0.73,
+        0.66,
+        0.2,
+        0.2,
+        0.17,
+        0.18,
+        0.46,
+        0.12,
+        0.12
       ],
       "origins": [
-        "carcassonne",
-        "among-us",
-        "age-of-empires-2"
+        "obra-dinn",
+        "civ6"
       ],
       "nearest": {
-        "id": "among-us",
-        "title": "Among Us",
-        "distance": 0.891
+        "id": "stellaris",
+        "title": "Stellaris",
+        "distance": 0.85
       }
     },
     {
       "id": "comb-37",
       "kind": "combination",
       "vector": [
-        0.9,
-        0.8,
-        0.8,
-        0.68,
-        0.38,
-        0.7,
-        0.8,
-        0.2,
-        0.8,
-        0.66,
+        0.54,
         0.4,
-        0.3,
-        0.87,
-        0.44,
-        0.5,
-        0.6,
-        0.73,
-        0.69,
-        0.6,
+        0.66,
+        0.1,
+        0.2,
+        0.4,
         0.8,
+        0.33,
+        0.12,
+        0.64,
+        0,
+        0,
+        0.17,
+        0.04,
+        0.19,
+        0.7,
+        0.23,
+        0.2,
+        0.3,
         0.6,
-        0.48
+        0.31,
+        0.26
       ],
       "origins": [
-        "terraria",
-        "dota-2"
+        "disco-elysium",
+        "chess",
+        "tetris"
       ],
       "nearest": {
-        "id": "age-of-empires-2",
-        "title": "Age of Empires II",
-        "distance": 0.762
+        "id": "azul",
+        "title": "Azul",
+        "distance": 0.916
       }
     },
     {
       "id": "comb-38",
       "kind": "combination",
       "vector": [
-        0.56,
-        0.63,
-        0.66,
+        0.69,
+        0.59,
+        0.75,
+        0.33,
+        0.5,
         0.3,
+        0.5,
+        0.64,
+        0.28,
+        0.99,
+        0.05,
         0.2,
-        0.34,
-        0.7,
-        0.38,
-        0.2,
-        0.9,
+        0.3,
+        0.14,
+        0.27,
+        0.8,
         0.42,
         0.2,
-        0.2,
-        0.2,
-        0.3,
-        0.9,
-        0.9,
-        0.1,
-        0.38,
-        0.6,
-        0.3,
-        0.45
+        0.5,
+        0.5,
+        0.05,
+        0.17
       ],
       "origins": [
-        "risk",
-        "overwatch-2"
+        "fifa-23",
+        "mtg",
+        "backgammon"
       ],
       "nearest": {
-        "id": "half-life-2",
-        "title": "Half-Life 2",
-        "distance": 1.187
+        "id": "hearthstone",
+        "title": "Hearthstone",
+        "distance": 1.06
       }
     },
     {
       "id": "comb-39",
       "kind": "combination",
       "vector": [
-        0.55,
-        1,
         0.63,
-        0.2,
+        0.39,
+        0.63,
+        0.6,
         0.4,
-        0.9,
+        0.3,
         0.7,
-        0.38,
-        0.29,
-        0.08,
-        0.2,
+        0.32,
+        0.6,
+        0.8,
+        0.47,
+        0.07,
+        0.3,
         0.26,
-        0.42,
-        0.7,
-        0.49,
-        0.08,
-        0.21,
-        0.52,
-        0.53,
         0.4,
-        0.38,
-        0.3
+        0.1,
+        0.1,
+        0.49,
+        0.53,
+        0.71,
+        0.7,
+        0.22
       ],
       "origins": [
-        "civ6",
-        "mario"
+        "into-the-breach",
+        "slay-the-spire",
+        "left-4-dead-2"
       ],
       "nearest": {
-        "id": "frostpunk",
-        "title": "Frostpunk",
-        "distance": 0.894
+        "id": "hitman-woa",
+        "title": "Hitman: World of Assassination",
+        "distance": 1.104
       }
     },
     {
       "id": "comb-40",
       "kind": "combination",
       "vector": [
-        0.55,
-        0.7,
         0.6,
-        0,
-        0.15,
-        0.27,
-        0.78,
-        0.11,
-        0,
-        0.9,
-        0.02,
-        0.1,
-        0,
-        0.16,
-        0.12,
+        0.35,
+        0.6,
+        0.67,
+        0.34,
+        0.6,
+        0.62,
+        0.7,
+        0.18,
+        0.37,
+        0.38,
         0,
         0.1,
-        0.2,
-        0.2,
-        0.5,
         0,
-        0.15
+        0.17,
+        0.7,
+        0.8,
+        0.6,
+        0.57,
+        0.65,
+        0.45,
+        0.39
       ],
       "origins": [
-        "ticket-to-ride",
-        "checkers"
+        "hanabi",
+        "tetris",
+        "hades"
       ],
       "nearest": {
-        "id": "checkers",
-        "title": "Шашки (русские)",
-        "distance": 0.337
+        "id": "mario-kart-8",
+        "title": "Mario Kart 8 Deluxe",
+        "distance": 1.017
       }
     },
     {
@@ -9167,376 +9241,372 @@
       "kind": "combination",
       "vector": [
         0.6,
+        0.49,
+        0.56,
+        0.55,
         0.4,
-        0.47,
-        0.57,
-        0.3,
-        0.1,
-        0.72,
-        0.3,
-        0.1,
-        0.9,
-        0.31,
-        0.19,
-        0.3,
-        0.8,
-        0.5,
-        0.76,
-        0.8,
+        0.4,
         0.7,
-        0.2,
+        0.4,
+        0.76,
+        0.7,
+        0.13,
+        0.8,
+        0.48,
+        0.8,
         0.52,
-        0.3,
-        0.9
+        0.6,
+        0.6,
+        0.7,
+        0.7,
+        0.43,
+        0.76,
+        0.55
       ],
       "origins": [
-        "wii-sports",
-        "obra-dinn",
-        "rocket-league"
+        "doom",
+        "wow"
       ],
       "nearest": {
-        "id": "doom",
-        "title": "DOOM",
-        "distance": 1.113
+        "id": "dark-souls",
+        "title": "Dark Souls",
+        "distance": 0.775
       }
     },
     {
       "id": "comb-42",
       "kind": "combination",
       "vector": [
-        0.5,
-        0.5,
-        0.76,
-        0.4,
-        0.2,
+        0.32,
+        0.28,
+        0.6,
+        0.68,
+        0.25,
+        0.8,
+        0.68,
+        0.24,
+        0.56,
+        0.41,
+        0.26,
+        0.6,
+        0.68,
         0.3,
-        0.65,
-        0.33,
-        0.74,
-        0.2,
+        1,
+        0.5,
+        0.5,
+        0.14,
+        0.4,
+        0.72,
         0.6,
-        0.05,
-        0.83,
-        0.57,
-        0.67,
-        0.51,
-        0.47,
-        0.43,
-        0.29,
-        0.6,
-        0.55,
-        0.31
+        0.2
       ],
       "origins": [
-        "valheim",
-        "diablo-2",
-        "baba-is-you"
+        "minecraft",
+        "dixit"
       ],
       "nearest": {
-        "id": "valheim",
-        "title": "Valheim",
-        "distance": 0.709
+        "id": "the-sims-4",
+        "title": "The Sims 4",
+        "distance": 0.759
       }
     },
     {
       "id": "comb-43",
       "kind": "combination",
       "vector": [
+        0.64,
+        0.86,
+        0.71,
         0.6,
-        0.57,
+        0.36,
+        0.87,
+        0.9,
+        0.3,
+        0.82,
         0.7,
-        0.6,
-        0.32,
-        0.74,
-        0.8,
-        0.52,
-        0.8,
-        0.6,
-        0.3,
-        0.1,
-        0.81,
-        0.79,
-        0.88,
-        0.4,
-        0.3,
+        0.24,
+        0.68,
+        0.67,
+        0.5,
+        0.67,
         0.4,
         0.4,
-        0.8,
-        0.56,
-        0.2
+        0.5,
+        0.37,
+        0.64,
+        0.49,
+        0.26
       ],
       "origins": [
-        "no-mans-sky",
-        "rimworld"
+        "factorio",
+        "total-war-wh3",
+        "catan"
       ],
       "nearest": {
-        "id": "rimworld",
-        "title": "RimWorld",
-        "distance": 0.451
+        "id": "total-war-wh3",
+        "title": "Total War: Warhammer III",
+        "distance": 0.565
       }
     },
     {
       "id": "comb-44",
       "kind": "combination",
       "vector": [
-        0.6,
+        0.52,
+        0.5,
         0.3,
-        0.8,
-        0.4,
-        0.22,
-        0.4,
-        0.8,
-        0.3,
-        0.39,
-        0.8,
-        0.25,
-        0.1,
+        0.5,
         0.2,
+        0.32,
+        0.8,
+        0.37,
+        0.25,
+        0,
+        0.29,
+        0.06,
         0.6,
-        0.4,
+        0.3,
+        0.3,
+        0.83,
+        0.69,
+        0.86,
         0.9,
-        0.73,
-        0.7,
-        0.82,
-        0.4,
-        0.65,
-        0.71
+        0.66,
+        0.77,
+        0.7
       ],
       "origins": [
-        "botw",
-        "overcooked-2",
-        "doom"
+        "fortnite",
+        "tetris"
       ],
       "nearest": {
-        "id": "doom",
-        "title": "DOOM",
-        "distance": 0.569
+        "id": "beat-saber",
+        "title": "Beat Saber",
+        "distance": 0.965
       }
     },
     {
       "id": "comb-45",
       "kind": "combination",
       "vector": [
-        0.52,
-        0.5,
-        0.75,
-        0.59,
-        0.2,
         0.9,
         0.6,
-        0.4,
-        0.82,
-        0.71,
-        0.37,
-        0.32,
         0.7,
-        0.7,
-        0.2,
-        0.23,
-        0.23,
-        0.9,
-        0.2,
-        0.68,
+        0.74,
+        0.44,
+        0.54,
         0.4,
-        0.1
+        0.75,
+        0.6,
+        1,
+        0,
+        0.2,
+        0.57,
+        0,
+        0.16,
+        0.2,
+        0.1,
+        0.26,
+        0.36,
+        0.5,
+        0,
+        0.23
       ],
       "origins": [
-        "civ6",
-        "animal-crossing",
-        "overwatch-2"
+        "poker",
+        "hearthstone"
       ],
       "nearest": {
-        "id": "pokemon-red",
-        "title": "Pokémon Red / Blue",
-        "distance": 0.85
+        "id": "hearthstone",
+        "title": "Hearthstone",
+        "distance": 0.429
       }
     },
     {
       "id": "comb-46",
       "kind": "combination",
       "vector": [
-        0.4,
-        0.44,
-        0.55,
-        0.37,
-        0.13,
-        0.4,
-        0.8,
-        0.3,
-        0.45,
+        0.75,
         0.7,
+        0.6,
+        0.6,
         0.4,
+        0.27,
+        0.7,
+        0.47,
+        0.6,
+        0.96,
+        0,
         0.1,
-        0.67,
-        0.66,
-        0.2,
-        0.5,
-        0.5,
-        0.5,
         0.8,
-        0.5,
-        0.67,
-        0.34
+        0.2,
+        0.3,
+        0,
+        0.1,
+        0.23,
+        0.26,
+        0.6,
+        0,
+        0.2
       ],
       "origins": [
-        "half-life-2",
-        "valheim"
+        "checkers",
+        "hearthstone"
       ],
       "nearest": {
-        "id": "half-life-2",
-        "title": "Half-Life 2",
-        "distance": 0.798
+        "id": "hearthstone",
+        "title": "Hearthstone",
+        "distance": 0.602
       }
     },
     {
       "id": "comb-47",
       "kind": "combination",
       "vector": [
-        0.28,
-        0.15,
-        0.28,
-        0.1,
-        0.1,
-        0.2,
-        0.4,
-        0.1,
-        0.1,
-        0.2,
-        0.4,
-        0,
-        0.06,
-        0.12,
-        0.1,
-        0.85,
-        0.9,
-        0.88,
-        0.9,
-        0.3,
+        0.7,
+        0.6,
+        0.75,
         0.8,
-        0.4
+        0.7,
+        0.43,
+        0.45,
+        0.7,
+        0.69,
+        0.7,
+        0.77,
+        0.8,
+        0.2,
+        0.37,
+        0.2,
+        0.06,
+        0.1,
+        0.2,
+        0.4,
+        0.9,
+        0.2,
+        0.3
       ],
       "origins": [
-        "cuphead",
-        "just-dance"
+        "codenames",
+        "dnd"
       ],
       "nearest": {
-        "id": "guitar-hero",
-        "title": "Guitar Hero",
-        "distance": 0.364
+        "id": "gloomhaven",
+        "title": "Gloomhaven",
+        "distance": 1.075
       }
     },
     {
       "id": "comb-48",
       "kind": "combination",
       "vector": [
-        0.7,
-        0.46,
-        0.7,
-        0.4,
-        0.3,
-        0.6,
+        0.5,
+        0.5,
         0.5,
         0.3,
-        0.1,
-        0.77,
-        0.32,
-        0.45,
-        0.66,
-        0,
-        0.4,
+        0.2,
         0.3,
-        0.34,
-        0.55,
+        0.74,
+        0.1,
+        0.31,
+        0.35,
+        0.28,
+        0.3,
         0.43,
-        0.6,
+        0.5,
+        0.47,
+        0.45,
+        0.68,
+        0.3,
+        0.61,
+        0.53,
         0.56,
-        0.9
+        0.57
       ],
       "origins": [
-        "monopoly",
-        "counter-strike-2",
-        "cities-skylines-2"
+        "baba-is-you",
+        "overcooked-2",
+        "hollow-knight"
       ],
       "nearest": {
-        "id": "papers-please",
-        "title": "Papers, Please",
-        "distance": 0.921
+        "id": "portal-2",
+        "title": "Portal 2 (одиночная кампания)",
+        "distance": 0.819
       }
     },
     {
       "id": "comb-49",
       "kind": "combination",
       "vector": [
-        0.61,
         0.3,
-        0.68,
-        0,
-        0.23,
+        0.25,
+        0.42,
+        0.37,
         0.2,
-        0.77,
-        0,
-        0.07,
-        0.95,
-        0,
-        0.51,
-        0.17,
-        0.3,
-        0.3,
+        0.2,
+        0.7,
         0.22,
-        0.1,
+        0.38,
+        0,
+        0.09,
+        0.04,
+        0.7,
+        0.66,
+        0.67,
+        0.4,
+        0.4,
+        0.4,
         0.56,
-        0.2,
+        0.8,
         0.6,
-        0.5,
-        0.38
+        0.32
       ],
       "origins": [
-        "rocket-league",
-        "among-us",
-        "go"
+        "mario",
+        "no-mans-sky"
       ],
       "nearest": {
-        "id": "checkers",
-        "title": "Шашки (русские)",
-        "distance": 1.049
+        "id": "subnautica",
+        "title": "Subnautica",
+        "distance": 0.843
       }
     },
     {
       "id": "comb-50",
       "kind": "combination",
       "vector": [
-        0.55,
         0.49,
-        0.65,
-        0.1,
+        0.52,
+        0.62,
+        0.2,
         0.2,
         0.6,
         0.7,
-        0.35,
-        0.35,
+        0.27,
+        0.27,
         0.7,
-        0.15,
-        0.09,
-        0.54,
+        0.56,
+        0.21,
+        0.33,
         0.3,
-        0.42,
-        0.72,
-        0.4,
-        0.77,
-        0.7,
-        0.67,
+        0.45,
+        0.79,
         0.6,
-        0.6
+        0.85,
+        0.7,
+        0.47,
+        0.6,
+        0.5
       ],
       "origins": [
-        "tetris",
-        "pokemon-red",
-        "fortnite"
+        "mario",
+        "wow",
+        "pubg"
       ],
       "nearest": {
-        "id": "half-life-2",
-        "title": "Half-Life 2",
-        "distance": 0.763
+        "id": "left-4-dead-2",
+        "title": "Left 4 Dead 2",
+        "distance": 0.734
       }
     },
     {
@@ -9618,74 +9688,74 @@
       "id": "comb-53",
       "kind": "combination",
       "vector": [
+        0.34,
         0.4,
-        0.35,
-        0.68,
-        0.9,
-        0.22,
-        0.45,
-        0.5,
+        0.72,
         0.2,
+        0.21,
+        0.55,
         0.5,
-        0.8,
+        0.51,
+        0.5,
+        0.73,
         0.2,
         0.1,
-        0.2,
-        0.3,
+        0.08,
+        0,
         0.9,
-        0.39,
+        0.18,
         0.7,
         0.7,
         0.8,
-        0.67,
+        0.64,
         0.8,
-        0.4
+        0.2
       ],
       "origins": [
         "gta-v",
-        "among-us"
+        "monopoly"
       ],
       "nearest": {
         "id": "gta-v",
         "title": "Grand Theft Auto V",
-        "distance": 0.776
+        "distance": 0.902
       }
     },
     {
       "id": "comb-54",
       "kind": "combination",
       "vector": [
+        0.65,
+        0.62,
         0.6,
-        0.53,
-        0.7,
         0.6,
         0.36,
-        0.2,
+        0.6,
         0.77,
-        0.3,
-        0.2,
-        0.1,
-        0.1,
+        0.5,
+        1,
+        0.7,
+        0.12,
         0.25,
         0.9,
-        0.7,
-        0.75,
-        0.28,
-        0.22,
-        0.37,
-        0.35,
-        0.67,
-        0.47,
+        0.65,
+        0.77,
+        0.4,
+        0.38,
+        0.43,
+        0.4,
+        0.8,
+        0.49,
         0.2
       ],
       "origins": [
         "rimworld",
-        "obra-dinn"
+        "pokemon-red"
       ],
       "nearest": {
-        "id": "baba-is-you",
-        "title": "Baba Is You",
-        "distance": 0.563
+        "id": "pokemon-red",
+        "title": "Pokémon Red / Blue",
+        "distance": 0.371
       }
     },
     {
@@ -9693,37 +9763,37 @@
       "kind": "combination",
       "vector": [
         0.68,
-        0.5,
-        0.55,
-        0.24,
+        0.46,
+        0.6,
+        0.22,
         0.2,
         0.2,
         0.74,
         0.1,
         0.5,
         0.9,
-        0.34,
+        0.52,
         0.08,
-        0.32,
-        0.24,
+        0.33,
+        0.2,
         0.38,
         0.66,
-        0.8,
+        0.9,
         1,
         1,
         0.64,
-        0.6,
+        0.63,
         0.54
       ],
       "origins": [
-        "pubg",
+        "overwatch-2",
         "into-the-breach",
         "rocket-league"
       ],
       "nearest": {
         "id": "fifa-23",
         "title": "EA Sports FC (FIFA 23)",
-        "distance": 0.611
+        "distance": 0.668
       }
     },
     {
@@ -9731,36 +9801,36 @@
       "kind": "combination",
       "vector": [
         0.31,
-        0.3,
+        0.4,
         0.31,
+        0.5,
         0.2,
         0.2,
-        0.1,
-        0.88,
-        0.1,
+        0.72,
         0.1,
         0.1,
-        0.66,
-        0.27,
+        0.1,
+        0.15,
+        0.09,
         0.12,
         0.1,
-        0.24,
-        0.7,
-        0.7,
-        0.65,
-        0.54,
-        0.35,
+        0.3,
+        0.9,
+        0.6,
+        0.66,
+        0.56,
+        0.3,
         0.8,
-        0.3
+        0.1
       ],
       "origins": [
-        "portal-2-coop",
-        "just-dance"
+        "the-witness",
+        "guitar-hero"
       ],
       "nearest": {
-        "id": "just-dance",
-        "title": "Just Dance",
-        "distance": 0.77
+        "id": "mario",
+        "title": "Super Mario Bros.",
+        "distance": 0.824
       }
     },
     {
@@ -9771,33 +9841,33 @@
         0.46,
         0.7,
         0.4,
-        0.2,
+        0.3,
         0.66,
         0.8,
         0.31,
-        0.63,
-        0.45,
+        0.61,
+        0.52,
         0.21,
         0.1,
         0.7,
-        0.91,
-        0.9,
-        0.5,
-        0.5,
+        0.82,
+        0.7,
         0.6,
-        0.52,
-        0.8,
+        0.6,
+        0.7,
+        0.59,
+        0.79,
         0.6,
         0.2
       ],
       "origins": [
-        "skyrim",
+        "witcher-3",
         "no-mans-sky"
       ],
       "nearest": {
-        "id": "skyrim",
-        "title": "The Elder Scrolls V: Skyrim",
-        "distance": 0.329
+        "id": "terraria",
+        "title": "Terraria",
+        "distance": 0.426
       }
     },
     {
@@ -9805,75 +9875,75 @@
       "kind": "combination",
       "vector": [
         0.6,
-        0.54,
-        0.4,
-        0.89,
-        0.41,
+        0.64,
+        0.6,
+        0.8,
+        0.28,
         0.2,
-        0.76,
-        0.59,
-        0.13,
+        0.79,
+        0.17,
+        0.12,
         0.1,
-        0.06,
-        0.19,
-        0.1,
-        0.42,
-        0.1,
+        0.03,
+        0.16,
+        0,
+        0.36,
+        0,
         0.2,
         0.1,
-        0.29,
+        0.3,
         0.2,
-        0.9,
+        0.6,
         0.31,
         0.2
       ],
       "origins": [
-        "battleship",
+        "checkers",
         "obra-dinn",
-        "dwarf-fortress"
+        "cities-skylines-2"
       ],
       "nearest": {
         "id": "obra-dinn",
         "title": "Return of the Obra Dinn",
-        "distance": 0.971
+        "distance": 0.87
       }
     },
     {
       "id": "comb-59",
       "kind": "combination",
       "vector": [
-        0.59,
-        0.7,
-        0.9,
-        0.29,
-        0.35,
+        0.61,
         0.8,
-        0.78,
+        0.9,
+        0.36,
+        0.35,
+        0.9,
+        0.89,
         0.1,
-        0.41,
-        0.65,
+        0.64,
+        0.59,
         0.2,
-        0.05,
+        0.09,
+        0.46,
         0.31,
-        0.13,
         0,
         0,
-        0.47,
-        0.54,
-        0.47,
+        0.34,
+        0.4,
+        0.34,
         0.6,
-        0.43,
-        0.33
+        0.47,
+        0.2
       ],
       "origins": [
-        "guitar-hero",
-        "rimworld",
+        "euro-truck-2",
+        "dwarf-fortress",
         "go"
       ],
       "nearest": {
         "id": "frostpunk",
         "title": "Frostpunk",
-        "distance": 1.048
+        "distance": 0.856
       }
     },
     {
@@ -9881,12 +9951,12 @@
       "kind": "unusual",
       "vector": [
         1,
-        0.12,
+        0.5,
         0.13,
         0.48,
         0.2,
         0.3,
-        0.6,
+        0.22,
         0.42,
         0,
         1,
@@ -9916,36 +9986,36 @@
       "id": "unusual-1",
       "kind": "unusual",
       "vector": [
-        0.5,
-        0.5,
+        0.39,
         0.7,
-        0.4,
+        0.6,
+        0,
         0.2,
-        0.6,
-        0.84,
-        0.13,
-        1,
-        0.37,
-        0.76,
-        0.1,
-        0.8,
-        0.5,
-        0.19,
-        1,
+        0.95,
         0.7,
+        1,
+        0.07,
+        0.9,
+        0.53,
+        0.93,
+        0.2,
+        0.2,
+        0.3,
+        0,
+        0.1,
+        0.1,
+        0.3,
         0.6,
-        0.8,
-        0.8,
-        0.96,
-        0.4
+        0,
+        0.2
       ],
       "origins": [
-        "diablo-2"
+        "risk"
       ],
       "nearest": {
-        "id": "diablo-2",
-        "title": "Diablo II",
-        "distance": 0.866
+        "id": "risk",
+        "title": "Risk",
+        "distance": 0.812
       }
     },
     {
@@ -9953,39 +10023,75 @@
       "kind": "unusual",
       "vector": [
         0.7,
-        0.6,
+        0.99,
+        0.9,
         0.7,
+        0.43,
+        0.84,
+        0.5,
+        0.7,
+        0.9,
+        0.18,
+        0.9,
         1,
-        0.88,
-        0.6,
-        0.62,
-        0.92,
-        0,
-        1,
-        0,
-        0.2,
-        0,
-        0,
-        0.37,
-        0.2,
+        0.98,
+        0.9,
+        0.9,
+        0.1,
         0.1,
         0.2,
-        0.86,
-        0.5,
+        0.4,
+        0.9,
         0,
-        0
+        0.3
       ],
       "origins": [
-        "poker"
+        "dnd"
       ],
       "nearest": {
-        "id": "poker",
-        "title": "Покер (техасский холдем)",
-        "distance": 0.776
+        "id": "dnd",
+        "title": "Dungeons & Dragons",
+        "distance": 0.756
       }
     },
     {
       "id": "unusual-3",
+      "kind": "unusual",
+      "vector": [
+        0.7,
+        0.94,
+        0.9,
+        0.38,
+        1,
+        0.4,
+        0.5,
+        0.7,
+        0.9,
+        0.21,
+        0.9,
+        0.9,
+        1,
+        0.9,
+        0.9,
+        0.1,
+        0.1,
+        0.2,
+        0.4,
+        0.9,
+        0.62,
+        0.3
+      ],
+      "origins": [
+        "dnd"
+      ],
+      "nearest": {
+        "id": "dnd",
+        "title": "Dungeons & Dragons",
+        "distance": 0.738
+      }
+    },
+    {
+      "id": "unusual-4",
       "kind": "unusual",
       "vector": [
         0.6,
@@ -10021,111 +10127,75 @@
       }
     },
     {
-      "id": "unusual-4",
-      "kind": "unusual",
-      "vector": [
-        0.83,
-        1,
-        0.7,
-        0.88,
-        0.3,
-        0.6,
-        0.7,
-        0.6,
-        0,
-        0.2,
-        1,
-        0.62,
-        0.67,
-        0.3,
-        0.2,
-        0,
-        0.1,
-        0.1,
-        0.07,
-        0.6,
-        0,
-        0.4
-      ],
-      "origins": [
-        "pandemic"
-      ],
-      "nearest": {
-        "id": "pandemic",
-        "title": "Pandemic",
-        "distance": 0.773
-      }
-    },
-    {
       "id": "unusual-5",
       "kind": "unusual",
       "vector": [
-        0.5,
-        0,
         0.6,
-        0.92,
-        0.2,
+        0.5,
+        0.6,
+        0.55,
+        0.5,
+        0.3,
         0.1,
-        0.2,
         0.2,
         0,
-        0.5,
-        0.8,
-        0.4,
-        0.2,
-        0.02,
-        0.79,
+        0.1,
+        1,
+        1,
+        0.1,
+        0.1,
+        0,
         0,
         0.1,
-        0.1,
+        0,
         0.2,
-        0.5,
-        0.2,
-        0.2
+        0.62,
+        0,
+        0.69
       ],
       "origins": [
-        "dixit"
+        "hanabi"
       ],
       "nearest": {
-        "id": "dixit",
-        "title": "Dixit",
-        "distance": 0.778
+        "id": "hanabi",
+        "title": "Hanabi",
+        "distance": 0.711
       }
     },
     {
       "id": "unusual-6",
       "kind": "unusual",
       "vector": [
-        0.5,
-        1,
-        0.52,
         0.7,
-        0.4,
-        0.9,
-        0.8,
-        0.01,
-        0.8,
-        0.95,
-        0.2,
-        0.5,
+        0.6,
+        0.7,
         1,
-        0.4,
-        0.45,
+        0.88,
+        0.6,
+        0.62,
+        0.92,
+        0,
+        1,
+        0,
+        0.2,
+        0,
+        0,
+        0.37,
+        0.2,
         0.1,
-        0.1,
-        0.1,
-        0.3,
-        0.8,
-        0.4,
-        0.2
+        0.2,
+        0.86,
+        0.5,
+        0,
+        0
       ],
       "origins": [
-        "stellaris"
+        "poker"
       ],
       "nearest": {
-        "id": "stellaris",
-        "title": "Stellaris",
-        "distance": 0.854
+        "id": "poker",
+        "title": "Покер (техасский холдем)",
+        "distance": 0.776
       }
     },
     {
@@ -10168,42 +10238,6 @@
       "id": "unusual-8",
       "kind": "unusual",
       "vector": [
-        0.7,
-        0.94,
-        0.9,
-        0.38,
-        1,
-        0.5,
-        0.5,
-        0.41,
-        0.9,
-        0.5,
-        0.8,
-        0.9,
-        1,
-        0.9,
-        0.9,
-        0.1,
-        0.1,
-        0.2,
-        0.4,
-        0.9,
-        0.62,
-        0.3
-      ],
-      "origins": [
-        "dnd"
-      ],
-      "nearest": {
-        "id": "dnd",
-        "title": "Dungeons & Dragons",
-        "distance": 0.738
-      }
-    },
-    {
-      "id": "unusual-9",
-      "kind": "unusual",
-      "vector": [
         0.3,
         0.2,
         0.07,
@@ -10234,6 +10268,42 @@
         "id": "uno",
         "title": "UNO",
         "distance": 0.775
+      }
+    },
+    {
+      "id": "unusual-9",
+      "kind": "unusual",
+      "vector": [
+        0.12,
+        0.2,
+        0.6,
+        0.7,
+        0.2,
+        0.39,
+        0.51,
+        0.2,
+        0,
+        0.5,
+        0.77,
+        1,
+        0,
+        0,
+        0.4,
+        0,
+        0.1,
+        0.1,
+        0.2,
+        0.5,
+        0.2,
+        0.2
+      ],
+      "origins": [
+        "dixit"
+      ],
+      "nearest": {
+        "id": "dixit",
+        "title": "Dixit",
+        "distance": 0.753
       }
     },
     {
@@ -10312,78 +10382,6 @@
       "id": "unusual-12",
       "kind": "unusual",
       "vector": [
-        0.5,
-        1,
-        1,
-        1,
-        0.5,
-        1,
-        0.8,
-        0.7,
-        0.42,
-        0.8,
-        0.1,
-        0.8,
-        0.88,
-        0.6,
-        0.8,
-        0.1,
-        0.1,
-        0.1,
-        0.2,
-        0.8,
-        0.8,
-        0.2
-      ],
-      "origins": [
-        "eu4"
-      ],
-      "nearest": {
-        "id": "eu4",
-        "title": "Europa Universalis IV",
-        "distance": 0.763
-      }
-    },
-    {
-      "id": "unusual-13",
-      "kind": "unusual",
-      "vector": [
-        0.5,
-        0.72,
-        0.9,
-        0.91,
-        0.5,
-        0.9,
-        0.8,
-        0.78,
-        0.42,
-        0.8,
-        0.1,
-        1,
-        0.6,
-        0.21,
-        0.8,
-        0.1,
-        0.1,
-        0,
-        0.2,
-        0.8,
-        0.4,
-        0.2
-      ],
-      "origins": [
-        "eu4"
-      ],
-      "nearest": {
-        "id": "eu4",
-        "title": "Europa Universalis IV",
-        "distance": 0.784
-      }
-    },
-    {
-      "id": "unusual-14",
-      "kind": "unusual",
-      "vector": [
         0.4,
         0.7,
         0.7,
@@ -10417,50 +10415,14 @@
       }
     },
     {
-      "id": "unusual-15",
+      "id": "unusual-13",
       "kind": "unusual",
       "vector": [
-        0.07,
-        0.5,
-        0.7,
-        0.4,
-        0.3,
-        0.4,
-        0.6,
-        0.4,
-        0.9,
-        0.2,
-        0.2,
-        0.92,
-        0.81,
-        0.5,
-        0.9,
-        0.3,
-        0.4,
-        0.76,
-        0.3,
-        0.7,
-        0.5,
-        0.8
-      ],
-      "origins": [
-        "stardew-valley"
-      ],
-      "nearest": {
-        "id": "stardew-valley",
-        "title": "Stardew Valley",
-        "distance": 0.81
-      }
-    },
-    {
-      "id": "unusual-16",
-      "kind": "unusual",
-      "vector": [
-        0.6,
+        0.86,
         0.31,
         0.7,
         0.4,
-        0.66,
+        0.4,
         0.68,
         0.68,
         0.6,
@@ -10489,43 +10451,79 @@
       }
     },
     {
-      "id": "unusual-17",
+      "id": "unusual-14",
       "kind": "unusual",
       "vector": [
-        0.6,
+        0.3,
+        0.4,
+        0.8,
+        0.8,
+        0.89,
+        0.13,
+        0.4,
         0.5,
         0.6,
-        0.9,
+        0.25,
+        0,
+        0.7,
         0.5,
-        0.5,
+        0.8,
+        0.89,
         0.49,
-        0.2,
-        0,
-        0.1,
-        0.9,
-        0.9,
-        0.1,
-        0.45,
-        0.21,
-        0,
-        0.1,
         0.1,
         0.2,
-        0.74,
-        0,
-        0.3
+        0.3,
+        0.59,
+        0.3,
+        0.2
       ],
       "origins": [
-        "hanabi"
+        "disco-elysium"
       ],
       "nearest": {
-        "id": "hanabi",
-        "title": "Hanabi",
-        "distance": 0.729
+        "id": "disco-elysium",
+        "title": "Disco Elysium",
+        "distance": 0.784
       }
     },
     {
-      "id": "unusual-18",
+      "id": "unusual-15",
+      "kind": "unusual",
+      "vector": [
+        0.6,
+        0.98,
+        0.8,
+        0.4,
+        0.3,
+        0.7,
+        0.8,
+        0.3,
+        0.7,
+        0.7,
+        0,
+        0.1,
+        0.7,
+        1,
+        1,
+        0.99,
+        0.96,
+        1,
+        0.5,
+        0.8,
+        0.6,
+        0.3
+      ],
+      "origins": [
+        "botw"
+      ],
+      "nearest": {
+        "id": "botw",
+        "title": "The Legend of Zelda: Breath of the Wild",
+        "distance": 0.769
+      }
+    },
+    {
+      "id": "unusual-16",
       "kind": "unusual",
       "vector": [
         0.91,
@@ -10561,79 +10559,7 @@
       }
     },
     {
-      "id": "unusual-19",
-      "kind": "unusual",
-      "vector": [
-        0.6,
-        0.98,
-        0.8,
-        0.4,
-        0.3,
-        0.7,
-        0.8,
-        0.3,
-        0.7,
-        0.7,
-        0,
-        0.1,
-        0.7,
-        1,
-        1,
-        0.99,
-        0.96,
-        1,
-        0.5,
-        0.8,
-        0.6,
-        0.3
-      ],
-      "origins": [
-        "botw"
-      ],
-      "nearest": {
-        "id": "botw",
-        "title": "The Legend of Zelda: Breath of the Wild",
-        "distance": 0.769
-      }
-    },
-    {
-      "id": "unusual-20",
-      "kind": "unusual",
-      "vector": [
-        0.7,
-        0.99,
-        0.9,
-        0.7,
-        0.43,
-        0.5,
-        0.5,
-        0.38,
-        0.9,
-        0.5,
-        1,
-        1,
-        0.98,
-        0.9,
-        0.9,
-        0.1,
-        0.1,
-        0.2,
-        0.4,
-        0.9,
-        0,
-        0.3
-      ],
-      "origins": [
-        "dnd"
-      ],
-      "nearest": {
-        "id": "dnd",
-        "title": "Dungeons & Dragons",
-        "distance": 0.683
-      }
-    },
-    {
-      "id": "unusual-21",
+      "id": "unusual-17",
       "kind": "unusual",
       "vector": [
         0.92,
@@ -10669,43 +10595,43 @@
       }
     },
     {
-      "id": "unusual-22",
+      "id": "unusual-18",
       "kind": "unusual",
       "vector": [
-        0.5,
-        0.4,
-        0,
-        0.46,
-        0.2,
-        0.02,
+        0.9,
+        0.6,
         0.7,
-        0,
-        0.5,
-        1,
-        0.2,
-        0.1,
+        0.6,
         0.4,
-        0.3,
-        0.11,
-        0.55,
         0.9,
-        0.9,
-        0.95,
+        0.79,
+        0.99,
+        0.41,
+        1,
+        0,
+        0.2,
+        0.8,
+        0.2,
+        0.65,
         0.5,
-        0.9,
-        0.8
+        0.1,
+        0.3,
+        0.3,
+        0.5,
+        0,
+        0.2
       ],
       "origins": [
-        "gran-turismo-7"
+        "hearthstone"
       ],
       "nearest": {
-        "id": "gran-turismo-7",
-        "title": "Gran Turismo 7",
-        "distance": 0.759
+        "id": "hearthstone",
+        "title": "Hearthstone",
+        "distance": 0.8
       }
     },
     {
-      "id": "unusual-23",
+      "id": "unusual-19",
       "kind": "unusual",
       "vector": [
         0.9,
@@ -10741,7 +10667,7 @@
       }
     },
     {
-      "id": "unusual-24",
+      "id": "unusual-20",
       "kind": "unusual",
       "vector": [
         0.3,
@@ -10777,43 +10703,7 @@
       }
     },
     {
-      "id": "unusual-25",
-      "kind": "unusual",
-      "vector": [
-        0.5,
-        0.7,
-        0.7,
-        0.3,
-        0.2,
-        0.9,
-        0.7,
-        0.96,
-        0.87,
-        1,
-        0.49,
-        0.53,
-        0.33,
-        0.3,
-        0.63,
-        0,
-        0.1,
-        0.1,
-        0.2,
-        0.6,
-        0,
-        0.2
-      ],
-      "origins": [
-        "catan"
-      ],
-      "nearest": {
-        "id": "catan",
-        "title": "Catan (Колонизаторы)",
-        "distance": 0.769
-      }
-    },
-    {
-      "id": "unusual-26",
+      "id": "unusual-21",
       "kind": "unusual",
       "vector": [
         0.6,
@@ -10849,7 +10739,7 @@
       }
     },
     {
-      "id": "unusual-27",
+      "id": "unusual-22",
       "kind": "unusual",
       "vector": [
         0.5,
@@ -10885,331 +10775,367 @@
       }
     },
     {
+      "id": "unusual-23",
+      "kind": "unusual",
+      "vector": [
+        0.5,
+        0.72,
+        0.75,
+        0.91,
+        0.5,
+        0.9,
+        0.8,
+        0.4,
+        0.42,
+        0.8,
+        0.1,
+        1,
+        0.6,
+        0.21,
+        0.8,
+        0.1,
+        0.1,
+        0.48,
+        0.2,
+        0.8,
+        0.4,
+        0.2
+      ],
+      "origins": [
+        "eu4"
+      ],
+      "nearest": {
+        "id": "eu4",
+        "title": "Europa Universalis IV",
+        "distance": 0.791
+      }
+    },
+    {
+      "id": "unusual-24",
+      "kind": "unusual",
+      "vector": [
+        0.8,
+        1,
+        0.42,
+        0.8,
+        0.4,
+        1,
+        0.8,
+        0.1,
+        0.5,
+        1,
+        0.1,
+        0.1,
+        1,
+        0.3,
+        0.77,
+        0.9,
+        1,
+        0.9,
+        1,
+        0.6,
+        0.8,
+        0.9
+      ],
+      "origins": [
+        "starcraft-2"
+      ],
+      "nearest": {
+        "id": "starcraft-2",
+        "title": "StarCraft II",
+        "distance": 0.691
+      }
+    },
+    {
+      "id": "unusual-25",
+      "kind": "unusual",
+      "vector": [
+        0,
+        0.22,
+        0.8,
+        0.4,
+        0.4,
+        0.5,
+        0.6,
+        0.4,
+        0.7,
+        0.2,
+        0.1,
+        1,
+        0.8,
+        0.4,
+        1,
+        0.5,
+        0,
+        0.7,
+        0.3,
+        0.7,
+        0.35,
+        0.2
+      ],
+      "origins": [
+        "the-sims-4"
+      ],
+      "nearest": {
+        "id": "the-sims-4",
+        "title": "The Sims 4",
+        "distance": 0.753
+      }
+    },
+    {
+      "id": "unusual-26",
+      "kind": "unusual",
+      "vector": [
+        0,
+        0.4,
+        0.7,
+        0.5,
+        0.2,
+        0.7,
+        0.8,
+        0.4,
+        0.6,
+        0,
+        0.3,
+        0.1,
+        0.7,
+        1,
+        1,
+        0,
+        0.69,
+        0.03,
+        0.4,
+        0.8,
+        0.6,
+        0.2
+      ],
+      "origins": [
+        "no-mans-sky"
+      ],
+      "nearest": {
+        "id": "no-mans-sky",
+        "title": "No Man's Sky",
+        "distance": 0.756
+      }
+    },
+    {
+      "id": "unusual-27",
+      "kind": "unusual",
+      "vector": [
+        0.5,
+        0.3,
+        0.5,
+        0.3,
+        0.2,
+        0,
+        0.6,
+        0.2,
+        0.1,
+        0.3,
+        1,
+        0.7,
+        0.2,
+        0.2,
+        0.4,
+        0.7,
+        1,
+        0.47,
+        0.8,
+        0.6,
+        0.8,
+        1
+      ],
+      "origins": [
+        "overcooked-2"
+      ],
+      "nearest": {
+        "id": "overcooked-2",
+        "title": "Overcooked! 2",
+        "distance": 0.707
+      }
+    },
+    {
       "id": "unusual-28",
       "kind": "unusual",
       "vector": [
-        0.6,
         0.5,
-        0.6,
-        1,
-        0.5,
-        0.03,
         0,
-        0.2,
-        0.14,
+        0.16,
+        0.3,
         0.1,
-        0.64,
-        0.94,
-        0.49,
-        0.1,
-        0.1,
-        0,
-        0.1,
-        0.1,
-        0.2,
         0.4,
+        0.7,
+        0.1,
+        0.2,
+        0.7,
+        0.1,
         0,
-        0.3
+        0,
+        0.22,
+        0.2,
+        0.8,
+        0.7,
+        0.46,
+        0.8,
+        0.5,
+        1,
+        0.58
       ],
       "origins": [
-        "hanabi"
+        "half-life-2"
       ],
       "nearest": {
-        "id": "hanabi",
-        "title": "Hanabi",
-        "distance": 0.667
+        "id": "half-life-2",
+        "title": "Half-Life 2",
+        "distance": 0.78
       }
     },
     {
       "id": "unusual-29",
       "kind": "unusual",
       "vector": [
-        0.9,
-        1,
-        1,
-        0.96,
-        0.4,
-        0.47,
-        0.8,
+        0.6,
+        0.6,
+        0.6,
+        0.97,
         0.2,
-        0.8,
-        1,
-        1,
-        0.3,
-        0.8,
-        0.09,
-        0.89,
+        0.6,
+        0.7,
+        0.2,
+        0.43,
+        0.9,
+        0,
+        0.1,
+        0.1,
+        0,
+        0.2,
+        0.9,
+        0.45,
         0.9,
         0.9,
-        0.9,
-        0.9,
-        0.8,
-        0.9,
-        0.7
+        0.6,
+        0.91,
+        0.91
       ],
       "origins": [
-        "dota-2"
+        "pubg"
       ],
       "nearest": {
-        "id": "dota-2",
-        "title": "Dota 2",
-        "distance": 0.659
+        "id": "pubg",
+        "title": "PUBG: Battlegrounds",
+        "distance": 0.759
       }
     },
     {
       "id": "unusual-30",
       "kind": "unusual",
       "vector": [
-        0.3,
-        0.4,
-        0.8,
-        0.98,
-        0.7,
-        0.4,
-        0.4,
-        0.5,
-        0.23,
-        0.76,
-        0,
-        0.9,
-        0.18,
-        0.8,
-        0.6,
-        0,
         0.1,
+        0.46,
+        0,
+        0.41,
+        0.41,
+        0.1,
+        0.4,
+        0.1,
+        0.1,
+        0,
+        0.4,
+        0,
+        0,
+        0.27,
         0.2,
-        0.3,
+        0.7,
         0.9,
-        0.63,
-        0.2
+        0.7,
+        0.95,
+        0.3,
+        0.8,
+        0.4
       ],
       "origins": [
-        "disco-elysium"
+        "just-dance"
       ],
       "nearest": {
-        "id": "disco-elysium",
-        "title": "Disco Elysium",
-        "distance": 0.753
+        "id": "just-dance",
+        "title": "Just Dance",
+        "distance": 0.703
       }
     },
     {
       "id": "unusual-31",
       "kind": "unusual",
       "vector": [
+        0.23,
+        0.7,
+        0.7,
+        0.4,
+        0.4,
+        0.4,
+        0.8,
         0.3,
-        0.4,
-        0.8,
-        0.8,
-        0.5,
-        0.13,
-        0.4,
-        0.5,
         0.6,
         0.25,
         0,
-        0.7,
-        0.89,
-        0.8,
-        0.89,
-        0.49,
-        0.1,
         0.2,
+        0.8,
+        0.58,
         0.3,
-        0.59,
-        0.3,
+        0,
+        0.1,
+        0.35,
+        0,
+        0.6,
+        0,
         0.2
       ],
       "origins": [
-        "disco-elysium"
+        "dominion"
       ],
       "nearest": {
-        "id": "disco-elysium",
-        "title": "Disco Elysium",
-        "distance": 0.784
+        "id": "dominion",
+        "title": "Доминион",
+        "distance": 0.818
       }
     },
     {
       "id": "unusual-32",
       "kind": "unusual",
       "vector": [
+        0.5,
         0.7,
-        0.6,
+        0.7,
+        0.3,
+        0.2,
         0.9,
         0.7,
-        0.86,
-        0.5,
-        0.23,
+        0.96,
+        0.87,
         1,
-        0.9,
-        0.5,
-        0.73,
-        0.9,
-        0.8,
-        0.9,
-        0.9,
+        0.2,
+        0.53,
+        0.33,
+        0.3,
+        0.63,
+        0,
+        0.1,
+        0.1,
         0.49,
-        0.1,
-        0.2,
-        0.4,
-        0.9,
-        0.61,
-        0.3
-      ],
-      "origins": [
-        "dnd"
-      ],
-      "nearest": {
-        "id": "dnd",
-        "title": "Dungeons & Dragons",
-        "distance": 0.682
-      }
-    },
-    {
-      "id": "unusual-33",
-      "kind": "unusual",
-      "vector": [
-        0.66,
-        0.5,
-        0.7,
-        0.4,
-        0.3,
-        1,
         0.6,
-        0.4,
-        1,
-        0.2,
-        0.2,
-        0.99,
-        0.44,
-        0.91,
-        0.9,
-        0.3,
-        0.4,
-        0.4,
-        0.3,
-        0.7,
-        0.5,
-        0.75
-      ],
-      "origins": [
-        "stardew-valley"
-      ],
-      "nearest": {
-        "id": "stardew-valley",
-        "title": "Stardew Valley",
-        "distance": 0.754
-      }
-    },
-    {
-      "id": "unusual-34",
-      "kind": "unusual",
-      "vector": [
-        0.86,
-        0.5,
-        0.5,
-        0,
-        0.2,
-        0,
-        0.6,
-        1,
-        0,
-        1,
-        0,
-        0.46,
-        0,
-        0,
-        0.28,
-        0,
-        0.1,
-        0.2,
-        0.84,
-        0.5,
         0,
         0.2
       ],
       "origins": [
-        "backgammon"
+        "catan"
       ],
       "nearest": {
-        "id": "backgammon",
-        "title": "Нарды",
-        "distance": 0.686
+        "id": "catan",
+        "title": "Catan (Колонизаторы)",
+        "distance": 0.769
       }
     },
     {
-      "id": "unusual-35",
-      "kind": "unusual",
-      "vector": [
-        0.7,
-        1,
-        0.7,
-        0.7,
-        0.3,
-        0.8,
-        0.8,
-        0.1,
-        0.6,
-        0.9,
-        0.2,
-        0.66,
-        0.14,
-        0.3,
-        0.4,
-        0.33,
-        0.7,
-        1,
-        0.8,
-        0.5,
-        0.91,
-        0.5
-      ],
-      "origins": [
-        "age-of-empires-2"
-      ],
-      "nearest": {
-        "id": "age-of-empires-2",
-        "title": "Age of Empires II",
-        "distance": 0.783
-      }
-    },
-    {
-      "id": "unusual-36",
-      "kind": "unusual",
-      "vector": [
-        0,
-        0.2,
-        0.4,
-        0.01,
-        0.1,
-        0.02,
-        0.6,
-        0.1,
-        0.1,
-        0.8,
-        0.14,
-        0,
-        0,
-        0.2,
-        0.1,
-        0.9,
-        0.9,
-        1,
-        0.9,
-        0.22,
-        0.42,
-        0.5
-      ],
-      "origins": [
-        "cuphead"
-      ],
-      "nearest": {
-        "id": "cuphead",
-        "title": "Cuphead",
-        "distance": 0.694
-      }
-    },
-    {
-      "id": "unusual-37",
+      "id": "unusual-33",
       "kind": "unusual",
       "vector": [
         0.9,
@@ -11245,7 +11171,295 @@
       }
     },
     {
+      "id": "unusual-34",
+      "kind": "unusual",
+      "vector": [
+        0.86,
+        0.5,
+        0.5,
+        0,
+        0.2,
+        0,
+        0.6,
+        1,
+        0,
+        1,
+        0,
+        0.2,
+        0,
+        0,
+        0.28,
+        0,
+        0.1,
+        0.2,
+        0.84,
+        0.76,
+        0,
+        0.2
+      ],
+      "origins": [
+        "backgammon"
+      ],
+      "nearest": {
+        "id": "backgammon",
+        "title": "Нарды",
+        "distance": 0.686
+      }
+    },
+    {
+      "id": "unusual-35",
+      "kind": "unusual",
+      "vector": [
+        0.6,
+        0.5,
+        0.6,
+        0.9,
+        0.5,
+        0.3,
+        0.1,
+        0.2,
+        0,
+        0.37,
+        1,
+        0.83,
+        0.43,
+        0.1,
+        0,
+        0,
+        0.1,
+        0.1,
+        0.2,
+        0.01,
+        0,
+        0.3
+      ],
+      "origins": [
+        "hanabi"
+      ],
+      "nearest": {
+        "id": "hanabi",
+        "title": "Hanabi",
+        "distance": 0.638
+      }
+    },
+    {
+      "id": "unusual-36",
+      "kind": "unusual",
+      "vector": [
+        0.6,
+        0.3,
+        0.83,
+        0.4,
+        0.2,
+        0.4,
+        0.7,
+        0.1,
+        0.58,
+        0.8,
+        0,
+        0,
+        0,
+        0.25,
+        0.3,
+        1,
+        0.59,
+        0.8,
+        0.9,
+        0.69,
+        0.7,
+        1
+      ],
+      "origins": [
+        "doom"
+      ],
+      "nearest": {
+        "id": "doom",
+        "title": "DOOM",
+        "distance": 0.777
+      }
+    },
+    {
+      "id": "unusual-37",
+      "kind": "unusual",
+      "vector": [
+        0.7,
+        1,
+        0.7,
+        0.7,
+        0.3,
+        0.8,
+        0.8,
+        0.1,
+        0.6,
+        0.9,
+        0.2,
+        0.66,
+        0.84,
+        0.3,
+        0.4,
+        0.33,
+        0.7,
+        0.34,
+        0.8,
+        0.5,
+        0.91,
+        0.5
+      ],
+      "origins": [
+        "age-of-empires-2"
+      ],
+      "nearest": {
+        "id": "age-of-empires-2",
+        "title": "Age of Empires II",
+        "distance": 0.798
+      }
+    },
+    {
       "id": "unusual-38",
+      "kind": "unusual",
+      "vector": [
+        0.6,
+        0.5,
+        0.6,
+        0.56,
+        0.86,
+        0.3,
+        0.45,
+        0.2,
+        0,
+        0.1,
+        0.9,
+        0.76,
+        0,
+        0,
+        0,
+        0,
+        0.1,
+        0.1,
+        0.2,
+        0.4,
+        0,
+        0.3
+      ],
+      "origins": [
+        "hanabi"
+      ],
+      "nearest": {
+        "id": "hanabi",
+        "title": "Hanabi",
+        "distance": 0.65
+      }
+    },
+    {
+      "id": "unusual-39",
+      "kind": "unusual",
+      "vector": [
+        0.28,
+        0.37,
+        0.2,
+        0.1,
+        0.1,
+        0.1,
+        0.06,
+        0.1,
+        0.1,
+        0.33,
+        0.79,
+        0,
+        0,
+        0.1,
+        0.2,
+        0.7,
+        0.9,
+        0.93,
+        0.81,
+        0.3,
+        0.8,
+        0.4
+      ],
+      "origins": [
+        "just-dance"
+      ],
+      "nearest": {
+        "id": "just-dance",
+        "title": "Just Dance",
+        "distance": 0.672
+      }
+    },
+    {
+      "id": "unusual-40",
+      "kind": "unusual",
+      "vector": [
+        0.6,
+        0.45,
+        0.7,
+        0.4,
+        0.3,
+        0.5,
+        0.8,
+        0.55,
+        0.6,
+        0.4,
+        0.1,
+        0.2,
+        1,
+        0.5,
+        0.4,
+        0.2,
+        0.54,
+        0,
+        0.01,
+        0.6,
+        0.5,
+        0.6
+      ],
+      "origins": [
+        "frostpunk"
+      ],
+      "nearest": {
+        "id": "frostpunk",
+        "title": "Frostpunk",
+        "distance": 0.827
+      }
+    },
+    {
+      "id": "unusual-41",
+      "kind": "unusual",
+      "vector": [
+        0.9,
+        0.9,
+        0.8,
+        0.6,
+        0.4,
+        1,
+        0.9,
+        0.3,
+        0.8,
+        1,
+        0.2,
+        0.89,
+        0.5,
+        0.37,
+        0.7,
+        0.4,
+        0.4,
+        0.18,
+        0.93,
+        0.7,
+        0.5,
+        0.76
+      ],
+      "origins": [
+        "total-war-wh3"
+      ],
+      "nearest": {
+        "id": "total-war-wh3",
+        "title": "Total War: Warhammer III",
+        "distance": 0.745
+      }
+    },
+    {
+      "id": "unusual-42",
       "kind": "unusual",
       "vector": [
         1,
@@ -11281,79 +11495,7 @@
       }
     },
     {
-      "id": "unusual-39",
-      "kind": "unusual",
-      "vector": [
-        0.5,
-        0.2,
-        0.3,
-        0.38,
-        0.2,
-        0.1,
-        0.8,
-        0.89,
-        0.1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0.21,
-        0.7,
-        0.6,
-        0.99,
-        0.7,
-        0.6,
-        0.6,
-        0.98
-      ],
-      "origins": [
-        "tetris"
-      ],
-      "nearest": {
-        "id": "tetris",
-        "title": "Тетрис",
-        "distance": 0.675
-      }
-    },
-    {
-      "id": "unusual-40",
-      "kind": "unusual",
-      "vector": [
-        0.7,
-        0.6,
-        0.9,
-        0.7,
-        0.5,
-        0.5,
-        0.84,
-        0.7,
-        0.9,
-        0.29,
-        0.9,
-        0.9,
-        0.8,
-        0.9,
-        0.9,
-        0.42,
-        0.1,
-        0.2,
-        0.4,
-        0.69,
-        0.69,
-        0.3
-      ],
-      "origins": [
-        "dnd"
-      ],
-      "nearest": {
-        "id": "dnd",
-        "title": "Dungeons & Dragons",
-        "distance": 0.708
-      }
-    },
-    {
-      "id": "unusual-41",
+      "id": "unusual-43",
       "kind": "unusual",
       "vector": [
         0.52,
@@ -11389,147 +11531,75 @@
       }
     },
     {
-      "id": "unusual-42",
-      "kind": "unusual",
-      "vector": [
-        0.7,
-        0.6,
-        0.9,
-        0.7,
-        1,
-        0.5,
-        0.84,
-        0.7,
-        0.9,
-        0.5,
-        0.54,
-        1,
-        0.8,
-        0.9,
-        0.9,
-        0,
-        0.1,
-        0.2,
-        0.4,
-        0.7,
-        0.56,
-        0.3
-      ],
-      "origins": [
-        "dnd"
-      ],
-      "nearest": {
-        "id": "dnd",
-        "title": "Dungeons & Dragons",
-        "distance": 0.68
-      }
-    },
-    {
-      "id": "unusual-43",
-      "kind": "unusual",
-      "vector": [
-        0.5,
-        0.5,
-        0.7,
-        0.4,
-        0.2,
-        0.6,
-        0.5,
-        0.13,
-        1,
-        0.7,
-        0.4,
-        0.1,
-        0.4,
-        0.16,
-        0.5,
-        0.36,
-        0.7,
-        0.6,
-        1,
-        0.8,
-        0.99,
-        0.4
-      ],
-      "origins": [
-        "diablo-2"
-      ],
-      "nearest": {
-        "id": "diablo-2",
-        "title": "Diablo II",
-        "distance": 0.808
-      }
-    },
-    {
       "id": "unusual-44",
       "kind": "unusual",
       "vector": [
-        0.72,
-        0.9,
-        0.8,
-        0.97,
-        0.4,
-        0.8,
-        0.63,
-        0.02,
-        0.8,
-        1,
+        0.5,
         0.2,
-        0.5,
-        0.5,
-        0.85,
+        0.3,
+        0.38,
+        0.2,
+        0.1,
+        0.8,
+        0.89,
+        0.1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.21,
         0.7,
-        0.58,
-        0.4,
-        0.5,
         0.6,
+        0.99,
         0.7,
-        0.5,
-        0.01
+        0.6,
+        0.6,
+        0.98
       ],
       "origins": [
-        "total-war-wh3"
+        "tetris"
       ],
       "nearest": {
-        "id": "total-war-wh3",
-        "title": "Total War: Warhammer III",
-        "distance": 0.79
+        "id": "tetris",
+        "title": "Тетрис",
+        "distance": 0.675
       }
     },
     {
       "id": "unusual-45",
       "kind": "unusual",
       "vector": [
-        0.9,
-        0.9,
-        0.8,
+        0.5,
+        0,
         0.6,
+        0.98,
         0.4,
-        1,
-        0.9,
-        0.66,
-        0.8,
-        1,
-        0.2,
-        0.89,
         0.18,
-        0.37,
-        0.7,
         0.4,
         0.4,
+        0.66,
+        0.4,
+        0.1,
+        0.73,
         0.5,
-        0.93,
+        0.4,
+        0.4,
+        0.4,
+        0.4,
         0.7,
+        0.4,
         0.5,
-        0.4
+        0.19,
+        0.8
       ],
       "origins": [
-        "total-war-wh3"
+        "papers-please"
       ],
       "nearest": {
-        "id": "total-war-wh3",
-        "title": "Total War: Warhammer III",
-        "distance": 0.745
+        "id": "papers-please",
+        "title": "Papers, Please",
+        "distance": 0.777
       }
     },
     {
@@ -11608,36 +11678,36 @@
       "id": "unusual-48",
       "kind": "unusual",
       "vector": [
+        0.6,
         0.5,
-        0.5,
-        0.8,
-        0.9,
-        0.2,
-        0.68,
-        0.8,
-        0.2,
-        0,
-        0.37,
-        0,
-        0,
-        0.8,
-        0.9,
         0.7,
-        0.2,
-        0.31,
+        0.9,
         0.3,
         0.2,
-        0.5,
-        0,
+        0.6,
+        0.3,
+        0.46,
+        0.27,
+        0.1,
+        0.3,
+        0.1,
+        0.41,
+        0.11,
+        0.2,
+        0.2,
+        0.68,
+        0.2,
+        0.3,
+        0.06,
         0.2
       ],
       "origins": [
-        "baba-is-you"
+        "obra-dinn"
       ],
       "nearest": {
-        "id": "baba-is-you",
-        "title": "Baba Is You",
-        "distance": 0.776
+        "id": "obra-dinn",
+        "title": "Return of the Obra Dinn",
+        "distance": 0.803
       }
     },
     {
@@ -11680,40 +11750,184 @@
       "id": "unusual-50",
       "kind": "unusual",
       "vector": [
-        0.6,
         0.5,
+        0.5,
+        0.8,
+        0.9,
+        0.2,
+        0.68,
+        0.8,
+        0.2,
+        0,
+        0.37,
+        0,
+        0,
+        0.8,
+        0.9,
         0.7,
-        1,
         0.2,
-        0.14,
-        0.7,
-        0.1,
-        0.48,
-        0.9,
-        1,
-        0.1,
-        0.51,
+        0.31,
+        0.3,
         0.2,
-        0.2,
-        0.9,
-        0.9,
-        0.9,
-        0.9,
-        0.6,
-        0.9,
-        0.86
+        0.5,
+        0,
+        0.2
       ],
       "origins": [
-        "overwatch-2"
+        "baba-is-you"
       ],
       "nearest": {
-        "id": "overwatch-2",
-        "title": "Overwatch 2",
-        "distance": 0.682
+        "id": "baba-is-you",
+        "title": "Baba Is You",
+        "distance": 0.776
       }
     },
     {
       "id": "unusual-51",
+      "kind": "unusual",
+      "vector": [
+        0.7,
+        0.6,
+        0.9,
+        0.7,
+        0.86,
+        0.33,
+        0.5,
+        0.7,
+        0.9,
+        0.83,
+        0.63,
+        0.9,
+        0.8,
+        0.9,
+        0.9,
+        0.49,
+        0.1,
+        0.2,
+        0.4,
+        0.9,
+        0.61,
+        0.3
+      ],
+      "origins": [
+        "dnd"
+      ],
+      "nearest": {
+        "id": "dnd",
+        "title": "Dungeons & Dragons",
+        "distance": 0.695
+      }
+    },
+    {
+      "id": "unusual-52",
+      "kind": "unusual",
+      "vector": [
+        0.6,
+        1,
+        0.55,
+        0.32,
+        0.4,
+        0.9,
+        0.8,
+        0.65,
+        0.58,
+        0.8,
+        0.2,
+        0.34,
+        1,
+        0.7,
+        0.98,
+        0,
+        0,
+        0,
+        0.1,
+        0.7,
+        0.1,
+        0.1
+      ],
+      "origins": [
+        "civ6"
+      ],
+      "nearest": {
+        "id": "civ6",
+        "title": "Civilization VI",
+        "distance": 0.716
+      }
+    },
+    {
+      "id": "unusual-53",
+      "kind": "unusual",
+      "vector": [
+        0.11,
+        0.7,
+        0.6,
+        0.4,
+        0.2,
+        0.86,
+        0.8,
+        0.15,
+        0,
+        0.97,
+        0.1,
+        0.2,
+        0.4,
+        0,
+        0.2,
+        0.17,
+        0.1,
+        0.1,
+        0.2,
+        0.61,
+        0,
+        0.2
+      ],
+      "origins": [
+        "ticket-to-ride"
+      ],
+      "nearest": {
+        "id": "ticket-to-ride",
+        "title": "Ticket to Ride",
+        "distance": 0.75
+      }
+    },
+    {
+      "id": "unusual-54",
+      "kind": "unusual",
+      "vector": [
+        1,
+        0.7,
+        0.8,
+        0.7,
+        0.4,
+        0.7,
+        0.7,
+        0.2,
+        0.7,
+        0.9,
+        0.8,
+        0.3,
+        0.96,
+        0.47,
+        0.89,
+        0.9,
+        0.69,
+        0.9,
+        0.9,
+        0.7,
+        0.57,
+        0.92
+      ],
+      "origins": [
+        "league-of-legends"
+      ],
+      "nearest": {
+        "id": "league-of-legends",
+        "title": "League of Legends",
+        "distance": 0.703
+      }
+    },
+    {
+      "id": "unusual-55",
       "kind": "unusual",
       "vector": [
         0.4,
@@ -11749,291 +11963,147 @@
       }
     },
     {
-      "id": "unusual-52",
+      "id": "unusual-56",
       "kind": "unusual",
       "vector": [
-        1,
-        0.7,
-        0.8,
-        0.3,
-        0.4,
         0.6,
+        0.5,
         0.7,
-        0.5,
         0.9,
-        0.8,
-        0,
-        0.1,
-        0.5,
-        0.03,
-        0.19,
-        0.2,
-        0.1,
-        0.77,
         0.3,
-        0.7,
-        0,
-        0.37
-      ],
-      "origins": [
-        "xcom-2"
-      ],
-      "nearest": {
-        "id": "xcom-2",
-        "title": "XCOM 2",
-        "distance": 0.775
-      }
-    },
-    {
-      "id": "unusual-53",
-      "kind": "unusual",
-      "vector": [
-        0.9,
-        0.05,
-        0.7,
-        0.4,
         0.2,
-        0.4,
-        0.74,
-        0.72,
+        0.6,
+        0.69,
         0.39,
-        0.7,
         0.1,
-        0.2,
-        0.81,
-        0.2,
-        0.2,
-        0,
         0.1,
-        0.2,
-        0,
+        0.69,
         0.6,
+        0.8,
+        0.5,
+        0,
+        0.2,
+        0.3,
+        0.2,
+        0.3,
         0,
         0.2
       ],
       "origins": [
-        "scrabble"
+        "obra-dinn"
       ],
       "nearest": {
-        "id": "scrabble",
-        "title": "Scrabble (Эрудит)",
-        "distance": 0.752
-      }
-    },
-    {
-      "id": "unusual-54",
-      "kind": "unusual",
-      "vector": [
-        0.99,
-        0.6,
-        0.8,
-        0.6,
-        0.4,
-        0.7,
-        0.7,
-        0.4,
-        1,
-        0.7,
-        0.9,
-        0.8,
-        0.7,
-        0.8,
-        0.99,
-        0.93,
-        0.38,
-        0.96,
-        0.99,
-        0.7,
-        0.8,
-        0.5
-      ],
-      "origins": [
-        "wow"
-      ],
-      "nearest": {
-        "id": "wow",
-        "title": "World of Warcraft",
-        "distance": 0.658
-      }
-    },
-    {
-      "id": "unusual-55",
-      "kind": "unusual",
-      "vector": [
-        1,
-        0.45,
-        0.9,
-        1,
-        0.4,
-        0.8,
-        0.8,
-        0.2,
-        0.8,
-        1,
-        0.62,
-        0.3,
-        1,
-        0.01,
-        0.5,
-        0.9,
-        0.9,
-        0.9,
-        0.9,
-        0.8,
-        0.9,
-        0.7
-      ],
-      "origins": [
-        "dota-2"
-      ],
-      "nearest": {
-        "id": "dota-2",
-        "title": "Dota 2",
-        "distance": 0.655
-      }
-    },
-    {
-      "id": "unusual-56",
-      "kind": "unusual",
-      "vector": [
-        0.2,
-        0.4,
-        0.9,
-        0.26,
-        0.44,
-        0.43,
-        0.9,
-        0.1,
-        0.1,
-        0,
-        0.2,
-        0.1,
-        1,
-        0.5,
-        1,
-        0,
-        0.3,
-        0.3,
-        0,
-        0.8,
-        0.87,
-        0.21
-      ],
-      "origins": [
-        "minecraft-creative"
-      ],
-      "nearest": {
-        "id": "minecraft-creative",
-        "title": "Minecraft (Creative)",
-        "distance": 0.695
+        "id": "obra-dinn",
+        "title": "Return of the Obra Dinn",
+        "distance": 0.748
       }
     },
     {
       "id": "unusual-57",
       "kind": "unusual",
       "vector": [
-        0.7,
-        0.6,
-        0.7,
-        0.9,
-        0.5,
-        0.6,
-        0.2,
-        0.7,
         0,
+        0.5,
+        0.7,
+        0.78,
+        0.2,
         1,
-        0,
+        0.8,
         0.2,
-        0.39,
-        0.28,
-        0.4,
-        0.2,
-        0.1,
-        0.39,
-        0.18,
         0.5,
+        0.3,
         0,
+        0,
+        0.81,
+        1,
+        0.32,
+        0.7,
+        0.4,
+        0.4,
+        0.78,
+        0.7,
+        0.6,
         0.3
       ],
       "origins": [
-        "poker"
+        "subnautica"
       ],
       "nearest": {
-        "id": "poker",
-        "title": "Покер (техасский холдем)",
-        "distance": 0.754
+        "id": "subnautica",
+        "title": "Subnautica",
+        "distance": 0.758
       }
     },
     {
       "id": "unusual-58",
       "kind": "unusual",
       "vector": [
-        0.73,
         0.7,
-        0.8,
-        0.96,
-        0.13,
-        0.6,
+        0.7,
         0.7,
         0.5,
-        1,
+        0.3,
         0.6,
+        0.7,
         1,
+        0,
+        0.04,
+        0.6,
+        0.64,
+        0.11,
+        0.3,
         0.2,
-        1,
-        0.7,
-        0.5,
         0,
         0.1,
-        0.2,
+        0.1,
         0.4,
-        0.8,
+        0.6,
         0,
-        0.3
+        0.4
       ],
       "origins": [
-        "gloomhaven"
+        "pandemic"
       ],
       "nearest": {
-        "id": "gloomhaven",
-        "title": "Gloomhaven",
-        "distance": 0.694
+        "id": "pandemic",
+        "title": "Pandemic",
+        "distance": 0.7
       }
     },
     {
       "id": "unusual-59",
       "kind": "unusual",
       "vector": [
-        0.54,
-        1,
-        0.8,
-        0.99,
-        0.4,
-        0.7,
-        0.7,
-        0.2,
-        0.32,
-        0.9,
-        0.8,
-        0.3,
+        0.74,
         0.43,
+        0.7,
+        0.69,
+        0.2,
+        0.7,
+        0.13,
+        0.14,
+        0.94,
+        0.82,
+        0.1,
+        0.2,
+        0.9,
+        0.4,
         0.3,
-        0.61,
-        0.9,
-        0.7,
-        0.9,
-        0.9,
-        0.7,
-        0.9,
-        0.7
+        0,
+        0.1,
+        0.1,
+        0.2,
+        0.6,
+        0,
+        0.2
       ],
       "origins": [
-        "league-of-legends"
+        "wingspan"
       ],
       "nearest": {
-        "id": "league-of-legends",
-        "title": "League of Legends",
-        "distance": 0.716
+        "id": "wingspan",
+        "title": "Wingspan",
+        "distance": 0.746
       }
     }
   ]
