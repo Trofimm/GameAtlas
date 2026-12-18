@@ -381,6 +381,14 @@ function bindEvents() {
       state.selection = { type: "cluster", cluster };
       renderInspector();
       requestRender();
+      return;
+    }
+
+    // Клик в пустое место — сброс выделения.
+    if (state.selection) {
+      state.selection = null;
+      renderInspector();
+      requestRender();
     }
   });
 
