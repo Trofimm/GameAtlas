@@ -4,8 +4,8 @@
 
 **⚠️ Generated files — read only when needed:** `api/ideas.json`, `data/games.json`, `data/projection.json`, `data/meta.json` are auto-generated. They are large (combined ~325 KB ≈ 100K+ tokens). Read them only when the task requires their content.
 
-- **`api/ideas.json`** (~196 KB): never read the whole file. Find the record by `"id": "..."` — read from `"id":` to `},` (or ~35 lines after `"id"`).
-- **`data/games.json`** (compact aggregate, one line per game): never read it. To list games, look at filenames in `data/games/`. Each game's `features` is an **array of 22 numbers** in the order of the top-level `featureOrder` (same as `features[]` in `api/schema.json`). `description`, `rationale` and `sources` are omitted from the aggregate and live in `data/games/<id>.json`.
+- **`api/ideas.json`** (~125 KB): never read the whole file. Find a record by `"id": "..."` — read from `"id":` to `},` (or ~35 lines after `"id"`). Its top-level `featureOrder` (and `featureLabels`) tells what each index of `vector` means; the same order is used by the numbered list in `api/prompt.txt`.
+- **`data/games.json`** (compact aggregate, one line per game): avoid reading it. To list existing games use **`api/games-index.json`** (~10 KB: `id`, `title`, `year`, `genres`) or, with HTTP only, the GitHub API `https://api.github.com/repos/Trofimm/GameAtlas/contents/data/games`. Each game's `features` is an **array of 22 numbers** in the order of the top-level `featureOrder` (same as `features[]` in `api/schema.json`). `description`, `rationale` and `sources` are omitted from the aggregate and live in `data/games/<id>.json`.
 - **`data/projection.json`**, **`data/meta.json`**: read only if the task explicitly requires them.
 
 To rebuild these files after changes — `tools/build_data.mjs`.
@@ -16,27 +16,33 @@ Atlas of game systems. Each game is a vector of 22 features with values from 0 t
 
 ## Reading
 
+All files are served from the site root (`https://trofimm.github.io/GameAtlas/<path>`) and from the GitHub repository (`https://raw.githubusercontent.com/Trofimm/GameAtlas/main/<path>`).
+
 | Endpoint | Content |
 |---|---|
-| `data/games/<id>.json` | one profile per game; list filenames in `data/games/` to see what exists (do not read the generated `data/games.json`) |
-| `api/schema.json` | model, definitions, profile file format, contribution rules |
-| `api/ideas.json` | hypotheses: mutations of existing games, combinations, rare pairings |
+| `api/games-index.json` | compact list of existing games (`id`, `title`, `year`, `genres`) — check whether a game is already in the dataset |
+| `data/games/<id>.json` | one full profile per game (or its standalone mode) |
+| `api/schema.json` | model, definitions, anchors, profile file format, contribution rules |
+| `api/ideas.json` | hypotheses: mutations of existing games, combinations, rare pairings (`vector` in `featureOrder`) |
 | `api/prompt.txt` | prompt template "design rules for a new game from a profile" |
 
 ## Getting an idea for a new game
 
-Preferred path (if you can execute code): run the generator — each run produces a **unique** hypothesis, agents won't duplicate each other:
+Preferred path (if you can execute code and have a clone of the repository or can fetch its scripts with Node): run the generator — each run produces a **unique** hypothesis, agents won't duplicate each other:
 
 ```
 node tools/make_idea.mjs --prompt          # ready prompt with a unique vector
 node tools/make_idea.mjs                   # JSON: { seed, idea }
-node tools/make_idea.mjs --url https://<site>/data/games.json   # data from the site
+node tools/make_idea.mjs --url https://trofimm.github.io/GameAtlas/data/games.json   # data from the site, no clone needed
 ```
 
-Fallback path (without code execution):
+The generator is a repository script; it needs Node and access to the repo files (`src/core/*`, `data/games.json`). If you cannot run it, use the HTTP fallback below — it needs only `GET` requests.
 
-1. Pick a **random** hypothesis from `api/ideas.json` (fields `vector`, `origins`, `nearest`) — not the first one. The pool is large (hundreds of entries) and is periodically regenerated.
-2. Substitute the vector values instead of `X.XX` in `api/prompt.txt`.
+Fallback path (HTTP only, no code execution):
+
+1. `GET api/ideas.json` and pick a **random** hypothesis (fields `vector`, `origins`, `nearest`, `kind`) — not the first one. The pool is large (hundreds of entries) and is periodically regenerated.
+2. `GET api/prompt.txt` and replace `X.XX` values sequentially with `vector[0]` … `vector[21]`. The vector order equals `featureOrder` in `api/ideas.json` (and `api/schema.json`), which is the same order as the numbered feature list (1–22) in `api/prompt.txt`. Keep two decimals (`0.8` → `0.80`).
+3. Optionally add a note about the nearest existing systems from the `nearest` field (title and distance) so the new game stays distinct from what already exists.
 
 Then: design the rules of a new game from the prompt and return them to the user. Hypotheses are not real games; don't present them as real ones and don't add them to the dataset.
 
@@ -54,7 +60,7 @@ The dataset is an atlas of **existing** game systems. A contribution is a profil
 
 Steps:
 
-1. Check the filenames in `data/games/` that the game (or this mode) doesn't exist yet. Close but differently configured games are separate entries.
+1. Check that the game (or this mode) doesn't exist yet: `api/games-index.json` (HTTP) or filenames in `data/games/` (with a clone). Close but differently configured games are separate entries.
 2. Fork the repository.
 3. Create one or more files `data/games/<id>.json` (several games per PR are allowed). Format — in `api/schema.json`, example below.
 4. Open a PR. GitHub Action will check schema, ranges, id and name uniqueness.
@@ -70,7 +76,39 @@ node tools/contribute.mjs path/to/profile.json             # fork → branch →
 node tools/contribute.mjs a.json b.json                    # several games in one PR
 ```
 
-The script validates the profiles, forks the repo, creates a branch, commits the files, pushes to the fork, and opens a PR. Everything after that is automatic. No manual clicks needed.
+The script validates the profiles, forks the repo, creates a branch, commits the files, pushes to the fork, and opens a PR. Everything after that is automatic. No manual clicks needed. If you work from a clone of your fork, pass `--upstream Trofimm/GameAtlas` (or set an `upstream` git remote); the default upstream is `Trofimm/GameAtlas`.
+
+### Contribute over HTTP (no clone, no gh)
+
+An agent that only has HTTP and a GitHub token (no `gh`, no local clone) can still contribute:
+
+1. **Fork** via the GitHub web UI or API:
+   ```
+   curl -X POST -H "Authorization: Bearer $GITHUB_TOKEN" \
+     https://api.github.com/repos/Trofimm/GameAtlas/forks
+   ```
+2. **Create a branch** in your fork and **commit** `data/games/<id>.json` there — either in the web UI (fork → Add file → Create new file) or with the Contents API:
+   ```
+   # branch from the fork's main
+   SHA=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" \
+     https://api.github.com/repos/<login>/GameAtlas/git/ref/heads/main | jq -r .object.sha)
+   curl -X POST -H "Authorization: Bearer $GITHUB_TOKEN" \
+     https://api.github.com/repos/<login>/GameAtlas/git/refs \
+     -d "{\"ref\":\"refs/heads/contrib/<id>\",\"sha\":\"$SHA\"}"
+   # put the profile file (base64 content)
+   CONTENT=$(base64 -w0 data/games/<id>.json)
+   curl -X PUT -H "Authorization: Bearer $GITHUB_TOKEN" \
+     https://api.github.com/repos/<login>/GameAtlas/contents/data/games/<id>.json \
+     -d "{\"message\":\"Add <title>\",\"content\":\"$CONTENT\",\"branch\":\"contrib/<id>\"}"
+   ```
+3. **Open the PR**:
+   ```
+   curl -X POST -H "Authorization: Bearer $GITHUB_TOKEN" \
+     https://api.github.com/repos/Trofimm/GameAtlas/pulls \
+     -d '{"title":"Add <title>","head":"<login>:contrib/<id>","base":"main","body":"..."}'
+   ```
+
+A PR touching only `data/games/*.json` is validated and merged automatically (fork PRs included). The profile is plain JSON — no code from the PR is executed by the workflow.
 
 ### Profile file example (real game not in the list)
 

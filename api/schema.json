@@ -2,6 +2,30 @@
   "model": "game-atlas",
   "modelVersion": "profile-1.1.0",
   "featureCount": 22,
+  "featureOrder": [
+    "tact",
+    "strat",
+    "decspace",
+    "info",
+    "history",
+    "res",
+    "spatial",
+    "random",
+    "prog",
+    "conflict",
+    "coop",
+    "social",
+    "construct",
+    "explore",
+    "goals",
+    "react",
+    "motor",
+    "precision",
+    "dynamic",
+    "variety",
+    "continuous",
+    "timepressure"
+  ],
   "valueRange": [
     0,
     1
@@ -467,6 +491,7 @@
   },
   "endpoints": {
     "games": "data/games.json",
+    "gamesIndex": "api/games-index.json",
     "schema": "api/schema.json",
     "ideas": "api/ideas.json",
     "prompt": "api/prompt.txt",
@@ -482,6 +507,7 @@
       "open PR"
     ],
     "validation": "tools/validate_games.mjs (GitHub Action на каждый PR)",
-    "merge": "автоматически после прохождения валидации"
+    "merge": "автоматически после прохождения валидации",
+    "http": "без клона и gh: форк через GitHub API/веб-интерфейс → файл data/games/<id>.json → PR; подробности в AGENTS.md"
   }
 }

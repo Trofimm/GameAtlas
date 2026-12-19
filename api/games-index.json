@@ -1,0 +1,948 @@
+{
+  "modelVersion": "profile-1.1.0",
+  "count": 106,
+  "note": "Индекс существующих профилей. Используйте, чтобы проверить, нет ли игры в датасете; полные профили — data/games/<id>.json.",
+  "games": [
+    {
+      "id": "chess",
+      "title": "Шахматы",
+      "year": 1880,
+      "genres": [
+        "board"
+      ]
+    },
+    {
+      "id": "go",
+      "title": "Го",
+      "year": -500,
+      "genres": [
+        "board"
+      ]
+    },
+    {
+      "id": "backgammon",
+      "title": "Нарды",
+      "year": 1600,
+      "genres": [
+        "board"
+      ]
+    },
+    {
+      "id": "poker",
+      "title": "Покер (техасский холдем)",
+      "year": 1900,
+      "genres": [
+        "card",
+        "board"
+      ]
+    },
+    {
+      "id": "mafia",
+      "title": "Мафия",
+      "year": 1986,
+      "genres": [
+        "social"
+      ]
+    },
+    {
+      "id": "among-us",
+      "title": "Among Us",
+      "year": 2018,
+      "genres": [
+        "social"
+      ]
+    },
+    {
+      "id": "monopoly",
+      "title": "Монополия",
+      "year": 1935,
+      "genres": [
+        "board"
+      ]
+    },
+    {
+      "id": "carcassonne",
+      "title": "Каркассон",
+      "year": 2000,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "dominion",
+      "title": "Доминион",
+      "year": 2008,
+      "genres": [
+        "board",
+        "deckbuilder"
+      ]
+    },
+    {
+      "id": "dnd",
+      "title": "Dungeons & Dragons",
+      "year": 1974,
+      "genres": [
+        "rpg"
+      ]
+    },
+    {
+      "id": "codenames",
+      "title": "Codenames",
+      "year": 2015,
+      "genres": [
+        "board",
+        "social"
+      ]
+    },
+    {
+      "id": "tetris",
+      "title": "Тетрис",
+      "year": 1984,
+      "genres": [
+        "puzzle"
+      ]
+    },
+    {
+      "id": "mario",
+      "title": "Super Mario Bros.",
+      "year": 1985,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "celeste",
+      "title": "Celeste",
+      "year": 2018,
+      "genres": [
+        "other"
+      ]
+    },
+    {
+      "id": "doom",
+      "title": "DOOM",
+      "year": 1993,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "dark-souls",
+      "title": "Dark Souls",
+      "year": 2011,
+      "genres": [
+        "action",
+        "rpg"
+      ]
+    },
+    {
+      "id": "sekiro",
+      "title": "Sekiro: Shadows Die Twice",
+      "year": 2019,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "civ6",
+      "title": "Civilization VI",
+      "year": 2016,
+      "genres": [
+        "strategy"
+      ]
+    },
+    {
+      "id": "eu4",
+      "title": "Europa Universalis IV",
+      "year": 2013,
+      "genres": [
+        "strategy"
+      ]
+    },
+    {
+      "id": "starcraft-2",
+      "title": "StarCraft II",
+      "year": 2010,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
+      "id": "age-of-empires-2",
+      "title": "Age of Empires II",
+      "year": 1999,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
+      "id": "total-war-wh3",
+      "title": "Total War: Warhammer III",
+      "year": 2022,
+      "genres": [
+        "strategy",
+        "rts"
+      ]
+    },
+    {
+      "id": "xcom-2",
+      "title": "XCOM 2",
+      "year": 2016,
+      "genres": [
+        "strategy"
+      ]
+    },
+    {
+      "id": "into-the-breach",
+      "title": "Into the Breach",
+      "year": 2018,
+      "genres": [
+        "strategy",
+        "puzzle"
+      ]
+    },
+    {
+      "id": "ftl",
+      "title": "FTL: Faster Than Light",
+      "year": 2012,
+      "genres": [
+        "roguelike",
+        "strategy",
+        "simulation"
+      ]
+    },
+    {
+      "id": "slay-the-spire",
+      "title": "Slay the Spire",
+      "year": 2019,
+      "genres": [
+        "roguelike",
+        "deckbuilder",
+        "card"
+      ]
+    },
+    {
+      "id": "hades",
+      "title": "Hades",
+      "year": 2020,
+      "genres": [
+        "roguelike",
+        "action"
+      ]
+    },
+    {
+      "id": "vampire-survivors",
+      "title": "Vampire Survivors",
+      "year": 2022,
+      "genres": [
+        "roguelike",
+        "action"
+      ]
+    },
+    {
+      "id": "hearthstone",
+      "title": "Hearthstone",
+      "year": 2014,
+      "genres": [
+        "card",
+        "deckbuilder",
+        "strategy"
+      ]
+    },
+    {
+      "id": "mtg",
+      "title": "Magic: The Gathering",
+      "year": 1993,
+      "genres": [
+        "card",
+        "strategy",
+        "deckbuilder"
+      ]
+    },
+    {
+      "id": "teamfight-tactics",
+      "title": "Teamfight Tactics",
+      "year": 2019,
+      "genres": [
+        "strategy",
+        "card"
+      ]
+    },
+    {
+      "id": "dota-2",
+      "title": "Dota 2",
+      "year": 2013,
+      "genres": [
+        "strategy",
+        "action"
+      ]
+    },
+    {
+      "id": "league-of-legends",
+      "title": "League of Legends",
+      "year": 2009,
+      "genres": [
+        "strategy",
+        "action"
+      ]
+    },
+    {
+      "id": "counter-strike-2",
+      "title": "Counter-Strike 2",
+      "year": 2023,
+      "genres": [
+        "shooter"
+      ]
+    },
+    {
+      "id": "left-4-dead-2",
+      "title": "Left 4 Dead 2",
+      "year": 2009,
+      "genres": [
+        "shooter"
+      ]
+    },
+    {
+      "id": "rocket-league",
+      "title": "Rocket League",
+      "year": 2015,
+      "genres": [
+        "sports",
+        "action"
+      ]
+    },
+    {
+      "id": "fifa-23",
+      "title": "EA Sports FC (FIFA 23)",
+      "year": 2022,
+      "genres": [
+        "sports",
+        "simulation"
+      ]
+    },
+    {
+      "id": "gran-turismo-7",
+      "title": "Gran Turismo 7",
+      "year": 2022,
+      "genres": [
+        "simulation",
+        "sports"
+      ]
+    },
+    {
+      "id": "street-fighter-6",
+      "title": "Street Fighter 6",
+      "year": 2023,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "beat-saber",
+      "title": "Beat Saber",
+      "year": 2019,
+      "genres": [
+        "other"
+      ]
+    },
+    {
+      "id": "minecraft",
+      "title": "Minecraft (Survival)",
+      "year": 2011,
+      "genres": [
+        "sandbox"
+      ]
+    },
+    {
+      "id": "minecraft-creative",
+      "title": "Minecraft (Creative)",
+      "year": 2011,
+      "genres": [
+        "sandbox"
+      ]
+    },
+    {
+      "id": "botw",
+      "title": "The Legend of Zelda: Breath of the Wild",
+      "year": 2017,
+      "genres": [
+        "action",
+        "adventure",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "factorio",
+      "title": "Factorio",
+      "year": 2020,
+      "genres": [
+        "simulation",
+        "management",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "rimworld",
+      "title": "RimWorld",
+      "year": 2018,
+      "genres": [
+        "simulation",
+        "management"
+      ]
+    },
+    {
+      "id": "dwarf-fortress",
+      "title": "Dwarf Fortress",
+      "year": 2006,
+      "genres": [
+        "simulation",
+        "management",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "cities-skylines-2",
+      "title": "Cities: Skylines II",
+      "year": 2023,
+      "genres": [
+        "simulation",
+        "management"
+      ]
+    },
+    {
+      "id": "the-sims-4",
+      "title": "The Sims 4",
+      "year": 2014,
+      "genres": [
+        "simulation",
+        "life",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "animal-crossing",
+      "title": "Animal Crossing: New Horizons",
+      "year": 2020,
+      "genres": [
+        "simulation",
+        "life",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "stardew-valley",
+      "title": "Stardew Valley",
+      "year": 2016,
+      "genres": [
+        "simulation",
+        "life",
+        "rpg"
+      ]
+    },
+    {
+      "id": "overcooked-2",
+      "title": "Overcooked! 2",
+      "year": 2018,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "journey",
+      "title": "Journey",
+      "year": 2012,
+      "genres": [
+        "adventure"
+      ]
+    },
+    {
+      "id": "portal-2",
+      "title": "Portal 2 (одиночная кампания)",
+      "year": 2011,
+      "genres": [
+        "puzzle",
+        "adventure"
+      ]
+    },
+    {
+      "id": "portal-2-coop",
+      "title": "Portal 2 (кооперативная кампания)",
+      "year": 2011,
+      "genres": [
+        "puzzle",
+        "adventure"
+      ]
+    },
+    {
+      "id": "the-witness",
+      "title": "The Witness",
+      "year": 2016,
+      "genres": [
+        "puzzle",
+        "adventure"
+      ]
+    },
+    {
+      "id": "baba-is-you",
+      "title": "Baba Is You",
+      "year": 2019,
+      "genres": [
+        "puzzle"
+      ]
+    },
+    {
+      "id": "outer-wilds",
+      "title": "Outer Wilds",
+      "year": 2019,
+      "genres": [
+        "adventure"
+      ]
+    },
+    {
+      "id": "disco-elysium",
+      "title": "Disco Elysium",
+      "year": 2019,
+      "genres": [
+        "rpg",
+        "adventure",
+        "narrative"
+      ]
+    },
+    {
+      "id": "papers-please",
+      "title": "Papers, Please",
+      "year": 2013,
+      "genres": [
+        "simulation",
+        "puzzle",
+        "narrative"
+      ]
+    },
+    {
+      "id": "obra-dinn",
+      "title": "Return of the Obra Dinn",
+      "year": 2018,
+      "genres": [
+        "puzzle",
+        "narrative"
+      ]
+    },
+    {
+      "id": "pokemon-red",
+      "title": "Pokémon Red / Blue",
+      "year": 1996,
+      "genres": [
+        "rpg",
+        "strategy"
+      ]
+    },
+    {
+      "id": "wow",
+      "title": "World of Warcraft",
+      "year": 2004,
+      "genres": [
+        "rpg"
+      ]
+    },
+    {
+      "id": "eve-online",
+      "title": "EVE Online",
+      "year": 2003,
+      "genres": [
+        "sandbox",
+        "strategy"
+      ]
+    },
+    {
+      "id": "gta-v",
+      "title": "Grand Theft Auto V",
+      "year": 2013,
+      "genres": [
+        "action",
+        "adventure",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "fortnite",
+      "title": "Fortnite (Battle Royale)",
+      "year": 2017,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "pubg",
+      "title": "PUBG: Battlegrounds",
+      "year": 2017,
+      "genres": [
+        "shooter"
+      ]
+    },
+    {
+      "id": "overwatch-2",
+      "title": "Overwatch 2",
+      "year": 2022,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "skyrim",
+      "title": "The Elder Scrolls V: Skyrim",
+      "year": 2011,
+      "genres": [
+        "rpg",
+        "adventure",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "witcher-3",
+      "title": "The Witcher 3: Wild Hunt",
+      "year": 2015,
+      "genres": [
+        "rpg",
+        "adventure"
+      ]
+    },
+    {
+      "id": "elden-ring",
+      "title": "Elden Ring",
+      "year": 2022,
+      "genres": [
+        "action",
+        "rpg"
+      ]
+    },
+    {
+      "id": "baldurs-gate-3",
+      "title": "Baldur's Gate 3",
+      "year": 2023,
+      "genres": [
+        "rpg",
+        "strategy"
+      ]
+    },
+    {
+      "id": "half-life-2",
+      "title": "Half-Life 2",
+      "year": 2004,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "terraria",
+      "title": "Terraria",
+      "year": 2011,
+      "genres": [
+        "sandbox",
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "valheim",
+      "title": "Valheim",
+      "year": 2021,
+      "genres": [
+        "sandbox",
+        "simulation"
+      ]
+    },
+    {
+      "id": "subnautica",
+      "title": "Subnautica",
+      "year": 2018,
+      "genres": [
+        "adventure",
+        "simulation",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "hollow-knight",
+      "title": "Hollow Knight",
+      "year": 2017,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "cuphead",
+      "title": "Cuphead",
+      "year": 2017,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "balatro",
+      "title": "Balatro",
+      "year": 2024,
+      "genres": [
+        "card",
+        "roguelike",
+        "strategy"
+      ]
+    },
+    {
+      "id": "mario-kart-8",
+      "title": "Mario Kart 8 Deluxe",
+      "year": 2017,
+      "genres": [
+        "sports",
+        "action"
+      ]
+    },
+    {
+      "id": "smash-ultimate",
+      "title": "Super Smash Bros. Ultimate",
+      "year": 2018,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "wii-sports",
+      "title": "Wii Sports",
+      "year": 2006,
+      "genres": [
+        "sports",
+        "simulation"
+      ]
+    },
+    {
+      "id": "just-dance",
+      "title": "Just Dance",
+      "year": 2009,
+      "genres": [
+        "other"
+      ]
+    },
+    {
+      "id": "guitar-hero",
+      "title": "Guitar Hero",
+      "year": 2005,
+      "genres": [
+        "other"
+      ]
+    },
+    {
+      "id": "euro-truck-2",
+      "title": "Euro Truck Simulator 2",
+      "year": 2012,
+      "genres": [
+        "simulation",
+        "management"
+      ]
+    },
+    {
+      "id": "stellaris",
+      "title": "Stellaris",
+      "year": 2016,
+      "genres": [
+        "strategy",
+        "simulation"
+      ]
+    },
+    {
+      "id": "frostpunk",
+      "title": "Frostpunk",
+      "year": 2018,
+      "genres": [
+        "simulation",
+        "strategy",
+        "management"
+      ]
+    },
+    {
+      "id": "hitman-woa",
+      "title": "Hitman: World of Assassination",
+      "year": 2021,
+      "genres": [
+        "action",
+        "puzzle",
+        "simulation"
+      ]
+    },
+    {
+      "id": "diablo-2",
+      "title": "Diablo II",
+      "year": 2000,
+      "genres": [
+        "rpg",
+        "action"
+      ]
+    },
+    {
+      "id": "no-mans-sky",
+      "title": "No Man's Sky",
+      "year": 2016,
+      "genres": [
+        "sandbox",
+        "adventure",
+        "simulation"
+      ]
+    },
+    {
+      "id": "catan",
+      "title": "Catan (Колонизаторы)",
+      "year": 1995,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "ticket-to-ride",
+      "title": "Ticket to Ride",
+      "year": 2004,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "pandemic",
+      "title": "Pandemic",
+      "year": 2008,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "scrabble",
+      "title": "Scrabble (Эрудит)",
+      "year": 1938,
+      "genres": [
+        "board",
+        "social"
+      ]
+    },
+    {
+      "id": "risk",
+      "title": "Risk",
+      "year": 1957,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "uno",
+      "title": "UNO",
+      "year": 1971,
+      "genres": [
+        "card"
+      ]
+    },
+    {
+      "id": "battleship",
+      "title": "Морской бой (Battleship)",
+      "year": 1931,
+      "genres": [
+        "board"
+      ]
+    },
+    {
+      "id": "checkers",
+      "title": "Шашки (русские)",
+      "year": 1800,
+      "genres": [
+        "board"
+      ]
+    },
+    {
+      "id": "reversi",
+      "title": "Реверси (Отелло)",
+      "year": 1971,
+      "genres": [
+        "board"
+      ]
+    },
+    {
+      "id": "dixit",
+      "title": "Dixit",
+      "year": 2008,
+      "genres": [
+        "board",
+        "social"
+      ]
+    },
+    {
+      "id": "hanabi",
+      "title": "Hanabi",
+      "year": 2010,
+      "genres": [
+        "card",
+        "board"
+      ]
+    },
+    {
+      "id": "wingspan",
+      "title": "Wingspan",
+      "year": 2019,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "terraforming-mars",
+      "title": "Terraforming Mars",
+      "year": 2016,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "gloomhaven",
+      "title": "Gloomhaven",
+      "year": 2017,
+      "genres": [
+        "board",
+        "rpg",
+        "strategy"
+      ]
+    },
+    {
+      "id": "azul",
+      "title": "Azul",
+      "year": 2017,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "deep-rock-galactic",
+      "title": "Deep Rock Galactic",
+      "year": 2020,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "splendor",
+      "title": "Splendor",
+      "year": 2014,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    }
+  ]
+}

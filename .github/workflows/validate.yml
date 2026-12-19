@@ -1,7 +1,8 @@
 name: Validate and merge game profiles
 
 on:
-  pull_request:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
 
 permissions:
   contents: write
@@ -16,6 +17,36 @@ jobs:
         with:
           node-version: 20
 
+      # pull_request_target даёт токен с правами записи даже для PR из форков.
+      # Код из PR не запускаем: проверяем только JSON-профили из data/games/.
+      - name: Classify PR and fetch game profiles
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | [.status, .filename] | @tsv')
+          echo "$files"
+          game_only=true
+          if [ -z "$files" ]; then game_only=false; fi
+          while IFS=$'	' read -r status name; do
+            if [ -z "$name" ]; then continue; fi
+            if [ "$status" = "removed" ] || ! echo "$name" | grep -qE '^data/games/[a-z0-9][a-z0-9-]*\.json$'; then
+              game_only=false
+            fi
+          done <<< "$files"
+          echo "game_only=$game_only" >> "$GITHUB_OUTPUT"
+          if [ "$game_only" = "true" ]; then
+            while IFS=$'	' read -r status name; do
+              if [ -z "$name" ]; then continue; fi
+              mkdir -p "$(dirname "$name")"
+              gh api "repos/$REPO/contents/$name?ref=$HEAD_SHA" --jq .content | base64 -d > "$name"
+            done <<< "$files"
+          fi
+
       - name: Validate profiles
         run: node tools/validate_games.mjs
 
@@ -28,21 +59,23 @@ jobs:
       # Автомердж только для PR, затрагивающих исключительно data/games/**.
       # PR с изменениями кода остаются на ручной просмотр.
       - name: Auto-merge game-only PRs and rebuild data
-        if: success()
+        if: success() && steps.pr.outputs.game_only == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR: ${{ github.event.pull_request.number }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
         run: |
-          files=$(gh pr diff "$PR" --name-only)
-          echo "$files"
-          if echo "$files" | grep -qv '^data/games/'; then
-            echo "PR затрагивает не только data/games — автоматический мерж пропущен."
-            exit 0
+          set -euo pipefail
+          if [ "$HEAD_REPO" = "$BASE_REPO" ]; then
+            gh pr merge "$PR" --squash --delete-branch
+          else
+            gh pr merge "$PR" --squash
           fi
-          gh pr merge "$PR" --squash --delete-branch
           # Пересборка агрегата и API в ТОМ ЖЕ запуске: мерж, сделанный
           # токеном GITHUB_TOKEN, не порождает новые workflow (защита от
           # рекурсии), поэтому отдельный rebuild.yml на него не среагирует.
+          git clean -fd data/games
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
@@ -51,3 +84,7 @@ jobs:
           git add data/games.json api/
           git diff --cached --quiet || git commit -m "chore: rebuild data and api [skip ci]"
           git push origin main
+
+      - name: Skip auto-merge (not game-only PR)
+        if: success() && steps.pr.outputs.game_only != 'true'
+        run: echo "PR затрагивает не только data/games — автоматический мерж пропущен."

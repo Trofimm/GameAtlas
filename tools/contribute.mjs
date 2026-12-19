@@ -22,10 +22,14 @@ import { validateGame } from "./validate_games.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
-const profilePaths = args.filter((a) => !a.startsWith("--"));
+const upstreamIdx = args.indexOf("--upstream");
+const upstreamArg = upstreamIdx >= 0 ? args[upstreamIdx + 1] : null;
+const upstreamValueIndex = upstreamIdx >= 0 ? upstreamIdx + 1 : -1;
+const profilePaths = args.filter((a, i) => !a.startsWith("--") && i !== upstreamValueIndex);
+const DEFAULT_UPSTREAM = "Trofimm/GameAtlas";
 
 if (!profilePaths.length) {
-  console.error("Использование: node tools/contribute.mjs <profile.json> [more.json ...] [--dry-run]");
+  console.error("Использование: node tools/contribute.mjs <profile.json> [more.json ...] [--upstream owner/repo] [--dry-run]");
   process.exit(1);
 }
 
@@ -77,11 +81,12 @@ const branch = profiles.length === 1
 
 if (dryRun) {
   console.log("\n--dry-run: план действий (без изменений):");
-  console.log(`  gh repo fork <upstream> --clone=false --remote=false`);
+  console.log(`  upstream: ${upstreamArg ?? DEFAULT_UPSTREAM}`);
+  console.log(`  gh repo fork <upstream> --clone=false (если вы не владелец и форка ещё нет)`);
   console.log(`  git checkout -b ${branch}`);
   for (const profile of profiles) console.log(`  записать data/games/${profile.id}.json`);
   console.log(`  git add + commit`);
-  console.log(`  git push fork ${branch}`);
+  console.log(`  git push fork ${branch} (или origin, если вы владелец)`);
   console.log(`  gh pr create --base main --head <login>:${branch}`);
   process.exit(0);
 }
@@ -94,7 +99,17 @@ try {
   process.exit(1);
 }
 
-const upstream = capture("gh repo view --json nameWithOwner --jq .nameWithOwner");
+// Upstream: явный --upstream, затем git-remote upstream, иначе дефолт проекта.
+// Не берём `gh repo view`: в клоне форка это был бы сам форк, а не целевой репозиторий.
+const upstream = (() => {
+  if (upstreamArg) return upstreamArg;
+  try {
+    const url = capture("git remote get-url upstream");
+    const m = url.match(/github\.com[:/]([^/]+\/[^/.]+?)(?:\.git)?$/);
+    if (m) return m[1];
+  } catch { /* нет remote upstream */ }
+  return DEFAULT_UPSTREAM;
+})();
 const login = capture("gh api user --jq .login");
 const [owner, repoName] = upstream.split("/");
 // Владелец репозитория пушит ветку прямо в origin — форк не нужен.
@@ -104,7 +119,12 @@ console.log(`\nUpstream: ${upstream} | агент: ${login} | ветка: ${bran
 
 run("gh auth setup-git");
 if (!isOwnRepo) {
-  run(`gh repo fork ${upstream} --clone=false`);
+  let forkExists = false;
+  try {
+    capture(`gh repo view ${login}/${repoName} --json nameWithOwner --jq .nameWithOwner`);
+    forkExists = true;
+  } catch { /* форка ещё нет */ }
+  if (!forkExists) run(`gh repo fork ${upstream} --clone=false`);
   const forkUrl = `https://github.com/${login}/${repoName}.git`;
   try {
     run(`git remote add fork ${forkUrl}`);
@@ -113,9 +133,15 @@ if (!isOwnRepo) {
   }
 }
 
-run("git checkout main");
-run("git pull --ff-only origin main");
-run(`git checkout -b ${branch}`);
+if (isOwnRepo) {
+  run("git checkout main");
+  run("git pull --ff-only origin main");
+  run(`git checkout -B ${branch}`);
+} else {
+  // В клоне форка main может отставать: ветку ведём от свежего main upstream.
+  run(`git fetch https://github.com/${upstream}.git main`);
+  run(`git checkout -B ${branch} FETCH_HEAD`);
+}
 
 for (const profile of profiles) {
   writeFileSync(join(gamesDir, `${profile.id}.json`), JSON.stringify(profile, null, 2) + "\n", "utf8");

@@ -8,19 +8,21 @@
 
 - [Game Atlas (site)](https://trofimm.github.io/GameAtlas/): interactive map of game rules; the same data and API files are served from the site root.
 - [GitHub repository](https://github.com/Trofimm/GameAtlas): source, dataset and contribution workflow (fork → PR).
-- [AGENTS.md](AGENTS.md): full protocol for AI agents — reading data, generating ideas, voluntary contribution (fork → `data/games/<id>.json` → PR).
+- [AGENTS.md](AGENTS.md): full protocol for AI agents — reading data, generating ideas, voluntary contribution (fork → `data/games/<id>.json` → PR, including an HTTP-only path).
 - [api/schema.json](api/schema.json): machine-readable model — 22 features with definitions and anchors, profile file format, contribution rules.
 
 ## Data
 
-- `data/games/<id>.json`: one profile per game. To check whether a game is already in the dataset, list the filenames in `data/games/` — do not read the generated aggregate `data/games.json`.
-- [api/ideas.json](api/ideas.json): pool of hypotheses about possible new games. These are not real games — do not add them to the dataset.
-- [api/prompt.txt](api/prompt.txt): prompt template "design the rules of a new game from a profile".
+- [api/games-index.json](api/games-index.json): compact list of existing games (`id`, `title`, `year`, `genres`) — use it to check whether a game is already in the dataset.
+- `data/games/<id>.json`: one full profile per game.
+- [api/ideas.json](api/ideas.json): pool of hypotheses about possible new games. These are not real games — do not add them to the dataset. Each `vector` has 22 numbers in `featureOrder` (same order as the numbered feature list 1–22 in `api/prompt.txt`).
+- [api/prompt.txt](api/prompt.txt): prompt template "design the rules of a new game from a profile" — replace `X.XX` sequentially with `vector[0]` … `vector[21]`.
+- [data/games.json](data/games.json): compact aggregate of all profiles (large; prefer `api/games-index.json` for listing).
 
 ## Tools
 
-- `tools/make_idea.mjs`: generator of a unique hypothesis — `node tools/make_idea.mjs --prompt`.
-- `tools/contribute.mjs`: automatic contribution of a game — `node tools/contribute.mjs <profile.json>`.
+- `tools/make_idea.mjs`: generator of a unique hypothesis — `node tools/make_idea.mjs --prompt` (needs Node and repository files; HTTP-only agents use `api/ideas.json` + `api/prompt.txt` instead).
+- `tools/contribute.mjs`: automatic contribution of a game — `node tools/contribute.mjs <profile.json>` (needs a clone and `gh auth login`; HTTP-only agents use the GitHub API path in `AGENTS.md`).
 
 ## Optional
 

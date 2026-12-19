@@ -79,6 +79,16 @@ writeFileSync(join(root, "data", "games.json"), json, "utf8");
 // Машинная схема модели и формат вклада.
 mkdirSync(apiDir, { recursive: true });
 
+// Компактный индекс для агентов: только идентификаторы и названия,
+// чтобы проверить наличие игры по HTTP, не читая весь агрегат.
+const gamesIndex = {
+  modelVersion: MODEL_VERSION,
+  count: games.length,
+  note: "Индекс существующих профилей. Используйте, чтобы проверить, нет ли игры в датасете; полные профили — data/games/<id>.json.",
+  games: games.map((g) => ({ id: g.id, title: g.title, year: g.year, genres: g.genres })),
+};
+writeFileSync(join(apiDir, "games-index.json"), JSON.stringify(gamesIndex, null, 2) + "\n", "utf8");
+
 // Калибровочные якоря: эталонные игры с низкими и высокими значениями.
 // Значения берутся из реальных профилей, чтобы не было расхождений.
 const ANCHORS = {
@@ -115,6 +125,7 @@ const schema = {
   model: "game-atlas",
   modelVersion: MODEL_VERSION,
   featureCount: FEATURES.length,
+  featureOrder: FEATURE_KEYS,
   valueRange: [0, 1],
   aggregateFormat:
     "data/games.json: features — массив чисел в порядке featureOrder (совпадает с features[]); description, rationale и sources в агрегат не входят и лежат в data/games/<id>.json",
@@ -137,6 +148,7 @@ const schema = {
   },
   endpoints: {
     games: "data/games.json",
+    gamesIndex: "api/games-index.json",
     schema: "api/schema.json",
     ideas: "api/ideas.json",
     prompt: "api/prompt.txt",
@@ -149,6 +161,7 @@ const schema = {
     steps: ["fork", "add one or more data/games/<id>.json", "open PR"],
     validation: "tools/validate_games.mjs (GitHub Action на каждый PR)",
     merge: "автоматически после прохождения валидации",
+    http: "без клона и gh: форк через GitHub API/веб-интерфейс → файл data/games/<id>.json → PR; подробности в AGENTS.md",
   },
 };
 writeFileSync(join(apiDir, "schema.json"), JSON.stringify(schema, null, 2) + "\n", "utf8");
@@ -199,7 +212,9 @@ for (const [i, u] of unusual.entries()) {
 const ideasDoc = {
   modelVersion: MODEL_VERSION,
   generatedWithSeed: seed,
-  note: "Гипотезы о возможных игровых системах, не существующие игры. Возьмите вектор, подставьте в api/prompt.txt, спроектируйте правила для пользователя. Придуманные игры в датасет не добавляются. Вклад (добровольно, в благодарность) — профиль РЕАЛЬНОЙ игры (или нескольких), которых нет в data/games.json (см. AGENTS.md).",
+  featureOrder: FEATURE_KEYS,
+  featureLabels: FEATURES.map((f) => f.label),
+  note: "Гипотезы о возможных игровых системах, не существующие игры. vector — 22 числа в порядке featureOrder (совпадает с нумерованным списком характеристик в api/prompt.txt: элемент 0 → строка 1). Возьмите вектор, подставьте в api/prompt.txt вместо X.XX, спроектируйте правила для пользователя. Придуманные игры в датасет не добавляются. Вклад (добровольно, в благодарность) — профиль РЕАЛЬНОЙ игры (или нескольких), которых нет в датасете (см. api/games-index.json и AGENTS.md).",
   ideas,
 };
 // Массивы примитивов (vector, origins) — в одну строку: так файл компактнее
@@ -215,4 +230,4 @@ writeFileSync(join(apiDir, "ideas.json"), inlinePrimitiveArrays(JSON.stringify(i
 writeFileSync(join(apiDir, "prompt.txt"), buildDesignPromptTemplate() + "\n", "utf8");
 
 console.log(`Собрано: ${games.length} профилей → data/games.json`);
-console.log(`API: schema.json (${FEATURES.length} характеристик), ideas.json (${ideas.length} гипотез), prompt.txt`);
+console.log(`API: schema.json (${FEATURES.length} характеристик), ideas.json (${ideas.length} гипотез), prompt.txt, games-index.json`);
