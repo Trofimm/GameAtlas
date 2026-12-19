@@ -1,8 +1,8 @@
 /**
  * Отрисовка карты на canvas.
  *
- * Слои рисуются в фиксированном порядке: жанровые центры → точки →
- * маркеры кластеров → гипотезы → подписи.
+ * Слои рисуются в фиксированном порядке: посев пространства (фон) →
+ * жанровые центры → точки → маркеры кластеров → гипотезы → подписи.
  *
  * Масштаб точки и маркера отражает человеко-часы активности («города»
  * и «деревни»), положение — только сходство правил. При отдалении
@@ -15,16 +15,41 @@ import { visibleIndices, genreCenters } from "./state.js";
 /** Палитра: научный атлас, а не игровая витрина. */
 export const PALETTE = {
   point: "#7dd3fc",
-  pointDim: "#334766",
   pointNoData: "#4a5f82",
   pointSelected: "#fbbf24",
-  neighborRing: "#6ee7f9",
   markerStroke: "rgba(110, 231, 249, 0.55)",
   hypothesis: "#f9a8d4",
   hypothesisStroke: "#c084fc",
   genreLabel: "rgba(196, 181, 253, 0.9)",
   label: "rgba(220, 228, 245, 0.92)",
+  // Посев пространства: зелёный — отдельный от игр и гипотез.
+  space: "#86efac",
+  spaceSelected: "#bbf7d0",
+  spaceOutline: "rgba(134, 239, 172, 0.35)",
+  // Цвет точки посева — противоречия её профиля: от зелёного (нет
+  // противоречий) через жёлтый к красному (много противоречий).
+  spaceTension: [
+    [134, 239, 172], // зелёный
+    [217, 249, 157], // жёлто-зелёный
+    [253, 224, 71], // жёлтый
+    [251, 146, 60], // оранжевый
+    [248, 113, 113], // красный
+  ],
+  // Четыре уровня яркости: точка тем дальше от известных систем,
+  // тем ярче — «новые земли». Уровни фиксированы, чтобы за кадр
+  // менялся только fillStyle, а не на каждую точку.
+  spaceAlpha: [0.15, 0.32, 0.52, 0.80],
 };
+
+/**
+ * Заливка точки посева: цвет — уровень противоречий, альфа — уровень
+ * новизны (дальности от известных систем).
+ */
+export function spaceFill(tensionLevel, noveltyLevel) {
+  const c = PALETTE.spaceTension[tensionLevel];
+  const a = PALETTE.spaceAlpha[noveltyLevel];
+  return `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+}
 
 /** Человеко-часы игры (0, если данных нет). */
 export function hoursOf(game) {
@@ -141,11 +166,14 @@ export function computeMarkers(state, width, height) {
 }
 
 /** Основная отрисовка. */
-export function renderMap(ctx, state, width, height, hypotheses = []) {
+export function renderMap(ctx, state, width, height, hypotheses = [], spacePoints = null) {
   const { model } = state;
   const t = makeTransform(state, width, height);
 
   ctx.clearRect(0, 0, width, height);
+
+  // Посев пространства — фоновая «пыль» под всеми слоями карты.
+  if (spacePoints) drawSpacePoints(ctx, state, t, width, height, spacePoints);
 
   const { markers, points } = computeMarkers(state, width, height);
 
@@ -153,50 +181,31 @@ export function renderMap(ctx, state, width, height, hypotheses = []) {
   drawGenreLabels(ctx, state, t);
 
   const selected = state.selection?.type === "game" ? state.selection.index : null;
-  const neighborSet = selected !== null ? new Set(model.neighbors[selected].slice(0, 5)) : null;
 
-  // Отдельные точки: размер — по человеко-часам.
+  // Отдельные точки: размер — по человеко-часам. Все игры всегда голубые,
+  // выбранная — выделена цветом и кольцом (ближайшие не подсвечиваем и
+  // не приглушаем остальные: так карта остаётся читаемой).
   for (const index of points) {
+    if (index === selected) continue;
     const [sx, sy] = t.toScreen(state.coords[index]);
     if (sx < -60 || sy < -60 || sx > width + 60 || sy > height + 60) continue;
 
-    const game = model.games[index];
-    const hours = hoursOf(game);
-    const isSelected = index === selected;
-    const isNeighbor = neighborSet?.has(index);
-    const dimmed = neighborSet && !isSelected && !isNeighbor;
-
-    let color = hours ? PALETTE.point : PALETTE.pointNoData;
-    if (dimmed) color = PALETTE.pointDim;
-
-    let radius = pointRadius(hours, model.hoursExtent);
-    if (isSelected) radius += 3;
-    else if (isNeighbor) radius += 1.5;
-
-    if (isNeighbor) {
-      ctx.beginPath();
-      ctx.arc(sx, sy, radius + 4, 0, Math.PI * 2);
-      ctx.strokeStyle = PALETTE.neighborRing;
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-    }
+    const hours = hoursOf(model.games[index]);
+    const color = hours ? PALETTE.point : PALETTE.pointNoData;
+    const radius = pointRadius(hours, model.hoursExtent);
 
     ctx.beginPath();
     ctx.arc(sx, sy, radius, 0, Math.PI * 2);
-    ctx.fillStyle = isSelected ? PALETTE.pointSelected : color;
+    ctx.fillStyle = color;
     ctx.fill();
-
-    if (isSelected) {
-      ctx.beginPath();
-      ctx.arc(sx, sy, radius + 6, 0, Math.PI * 2);
-      ctx.strokeStyle = PALETTE.pointSelected;
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-    }
   }
 
   // Маркеры слитых групп: внутри — суммарные человеко-часы.
   for (const marker of markers) drawMarker(ctx, marker);
+
+  // Выбранная игра — поверх маркеров: при отдалении она может попасть
+  // внутрь слитой группы, но выделение должно быть видно всегда.
+  if (selected !== null) drawSelectedGame(ctx, state, t, selected);
 
   // Гипотетические системы — визуально отличимы от существующих игр.
   if (state.layers.hypotheses && hypotheses.length) {
@@ -215,12 +224,91 @@ export function renderMap(ctx, state, width, height, hypotheses = []) {
     }
   }
 
-  // Подписи: при приближении — все отдельные точки, иначе выбранные и соседи.
+  // Подписи: при приближении — все отдельные точки, иначе только выбранная.
   if (state.view.scale > 1.6 || selected !== null) {
-    drawLabels(ctx, state, t, points, selected, neighborSet);
+    drawLabels(ctx, state, t, points, selected);
   }
 
   return { markers, points };
+}
+
+/** Выбранная игра: жёлтая точка с кольцом поверх всех слоёв карты. */
+function drawSelectedGame(ctx, state, t, index) {
+  const { model } = state;
+  const [sx, sy] = t.toScreen(state.coords[index]);
+  const radius = pointRadius(hoursOf(model.games[index]), model.hoursExtent) + 3;
+
+  ctx.beginPath();
+  ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+  ctx.fillStyle = PALETTE.pointSelected;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(sx, sy, radius + 6, 0, Math.PI * 2);
+  ctx.strokeStyle = PALETTE.pointSelected;
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+}
+
+/**
+ * Посев пространства: контур всего пространства и облако случайных точек.
+ *
+ * Контур — зонотоп, граница линейной проекции гиперкуба [0,1]^22:
+ * настоящая граница пространства возможных систем в текущей 2D-проекции
+ * (а не оболочка координат игр). Облако неравномерно — это честная
+ * проекция куба: плотное ядро и разреженные края.
+ *
+ * Яркость точки задаётся новизной (расстоянием до ближайшей системы
+ * в 22-мерном пространстве): чем дальше от известных игр, тем ярче.
+ */
+function drawSpacePoints(ctx, state, t, width, height, sp) {
+  // Контур всего пространства.
+  if (sp.outline?.length >= 3) {
+    ctx.beginPath();
+    for (let i = 0; i < sp.outline.length; i += 1) {
+      const [sx, sy] = t.toScreen(sp.outline[i]);
+      if (i === 0) ctx.moveTo(sx, sy);
+      else ctx.lineTo(sx, sy);
+    }
+    ctx.closePath();
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = PALETTE.spaceOutline;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Облако: точки сгруппированы по (цвет противоречий × яркость новизны)
+  // — drawOrder отсортирован по группе, поэтому fillStyle меняется
+  // несколько раз за кадр, а не на каждую точку.
+  const starts = sp.bucketStarts;
+  const fills = sp.bucketFills;
+  if (starts && fills) {
+    for (let g = 0; g < fills.length; g += 1) {
+      ctx.fillStyle = fills[g];
+      for (let j = starts[g]; j < starts[g + 1]; j += 1) {
+        const i = sp.drawOrder[j];
+        const [sx, sy] = t.toScreen([sp.coords[i * 2], sp.coords[i * 2 + 1]]);
+        if (sx < -4 || sy < -4 || sx > width + 4 || sy > height + 4) continue;
+        ctx.fillRect(sx - 1, sy - 1, 2, 2);
+      }
+    }
+  }
+
+  // Выбранная точка посева — кольцо-маркер поверх облака.
+  const selection = state.selection;
+  if (selection?.type === "space" && selection.index < sp.count) {
+    const [sx, sy] = t.toScreen([sp.coords[selection.index * 2], sp.coords[selection.index * 2 + 1]]);
+    ctx.beginPath();
+    ctx.arc(sx, sy, 7, 0, Math.PI * 2);
+    ctx.strokeStyle = PALETTE.spaceSelected;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = PALETTE.spaceSelected;
+    ctx.fill();
+  }
 }
 
 /** Маркер слитой группы: мягкая заливка, размер и число — по часам. */
@@ -282,11 +370,12 @@ function drawGenreLabels(ctx, state, t) {
 }
 
 /**
- * Подписи игр: по центру точки, на тёмной подложке — иначе белый
- * текст сливается с голубыми кружками. При приближении подписываются
- * все отдельно стоящие точки, а не только выбранные.
+ * Подписи игр: над точкой на тёмной подложке — иначе белый текст
+ * сливается с голубыми кружками. Подпись смещена ВЫШЕ круга, чтобы не
+ * накрывать точку: при приближении подписываются все отдельно стоящие
+ * точки, и плашка поверх маленького круга делала его невидимым.
  */
-function drawLabels(ctx, state, t, points, selected, neighborSet) {
+function drawLabels(ctx, state, t, points, selected) {
   const { model } = state;
   ctx.font = "12px system-ui, sans-serif";
   ctx.textAlign = "center";
@@ -294,7 +383,6 @@ function drawLabels(ctx, state, t, points, selected, neighborSet) {
 
   const labeled = new Set();
   if (selected !== null) labeled.add(selected);
-  if (neighborSet) for (const i of neighborSet) labeled.add(i);
 
   if (state.view.scale > 1.6) {
     for (const i of points) labeled.add(i);
@@ -307,18 +395,21 @@ function drawLabels(ctx, state, t, points, selected, neighborSet) {
     const padX = 5;
     const h = 17;
 
+    const radius = pointRadius(hoursOf(model.games[index]), model.hoursExtent) + (index === selected ? 3 : 0);
+    const ly = sy - radius - h / 2 - 4;
+
     ctx.fillStyle = "rgba(7, 11, 20, 0.85)";
-    ctx.fillRect(sx - w / 2 - padX, sy - h / 2, w + padX * 2, h);
+    ctx.fillRect(sx - w / 2 - padX, ly - h / 2, w + padX * 2, h);
 
     ctx.fillStyle = index === selected ? PALETTE.label : "rgba(220, 228, 245, 0.88)";
-    ctx.fillText(text, sx, sy);
+    ctx.fillText(text, sx, ly);
   }
 
   ctx.textBaseline = "alphabetic";
 }
 
 /** Поиск ближайшей точки к экранной позиции. */
-export function pickPoint(state, sx, sy, width, height, hypotheses = []) {
+export function pickPoint(state, sx, sy, width, height, hypotheses = [], spacePoints = null) {
   const t = makeTransform(state, width, height);
   const { points } = computeMarkers(state, width, height);
   const { model } = state;
@@ -344,6 +435,18 @@ export function pickPoint(state, sx, sy, width, height, hypotheses = []) {
     if (d < 12 && d < bestDist) {
       bestDist = d;
       best = { type: "hypothesis", index: hyp.index };
+    }
+  }
+
+  // Точки посева — только если не попали в игру или гипотезу.
+  if (spacePoints && !best) {
+    for (let i = 0; i < spacePoints.count; i += 1) {
+      const [px, py] = t.toScreen([spacePoints.coords[i * 2], spacePoints.coords[i * 2 + 1]]);
+      const d = Math.hypot(px - sx, py - sy);
+      if (d < 8 && d < bestDist) {
+        bestDist = d;
+        best = { type: "space", index: i };
+      }
     }
   }
 

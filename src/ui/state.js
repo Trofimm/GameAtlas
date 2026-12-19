@@ -128,7 +128,7 @@ export function createState(model) {
     coords: model.coords,
 
     // Что выбрано.
-    selection: null, // { type: 'game' | 'cluster' | 'hypothesis', index }
+    selection: null, // { type: 'game' | 'cluster' | 'hypothesis' | 'space', index }
     hover: null,
 
     // Фильтры.
@@ -157,6 +157,8 @@ export function createState(model) {
       mutation: 0.35,
       parents: [],
       results: [],
+      // Число точек случайного посева пространства (режим «Всё пространство»).
+      spaceCount: 10_000,
     },
   };
 }

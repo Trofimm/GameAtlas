@@ -208,11 +208,13 @@ function distTo(index, vector, vectors) {
 }
 
 /**
- * Сведение противоречий правил: пары характеристик, которые редко
- * встречаются вместе и потому образуют напряжённые комбинации.
+ * Статистика совместной встречаемости характеристик по датасету:
+ * сколько систем имеют каждую характеристику «существенной» (>= 0.5)
+ * и как часто пары характеристик существенны одновременно.
+ * Считается один раз; по ней оцениваются противоречия любого профиля.
  */
-export function detectTensions(vector, vectors) {
-  const dim = vector.length;
+export function buildTensionModel(vectors) {
+  const dim = vectors[0].length;
   const coOccurrence = Array.from({ length: dim }, () => new Array(dim).fill(0));
   const totals = new Array(dim).fill(0);
 
@@ -225,13 +227,57 @@ export function detectTensions(vector, vectors) {
     }
   }
 
+  return { coOccurrence, totals, n: vectors.length, dim };
+}
+
+/**
+ * Противоречия профиля: пары характеристик (обе >= 0.6), которые редко
+ * встречаются вместе в датасете. Возвращает сводку: сумму напряжений,
+ * число таких пар и максимальное напряжение.
+ *
+ * @param {number[]|Float32Array} vector профиль
+ * @param {object} tensionModel результат buildTensionModel
+ * @param {number} threshold порог напряжения пары
+ */
+export function tensionScore(vector, tensionModel, threshold = 0.55) {
+  const { coOccurrence, totals, n, dim } = tensionModel;
+  let sum = 0;
+  let count = 0;
+  let max = 0;
+
+  for (let i = 0; i < dim; i += 1) {
+    if (vector[i] < 0.6) continue;
+    for (let j = i + 1; j < dim; j += 1) {
+      if (vector[j] < 0.6) continue;
+      const expected = (totals[i] * totals[j]) / Math.max(1, n);
+      const actual = coOccurrence[i][j];
+      // Чем реже пара встречается вместе при высоких значениях, тем сильнее напряжение.
+      const tension = expected > 0 ? Math.min(1, 1 - actual / expected) : 1;
+      if (tension > threshold) {
+        sum += tension;
+        count += 1;
+        if (tension > max) max = tension;
+      }
+    }
+  }
+
+  return { sum, count, max };
+}
+
+/**
+ * Сведение противоречий правил: пары характеристик, которые редко
+ * встречаются вместе и потому образуют напряжённые комбинации.
+ */
+export function detectTensions(vector, vectors) {
+  const model = buildTensionModel(vectors);
+  const { coOccurrence, totals, n, dim } = model;
+
   const tensions = [];
   for (let i = 0; i < dim; i += 1) {
     for (let j = i + 1; j < dim; j += 1) {
       if (vector[i] < 0.6 || vector[j] < 0.6) continue;
-      const expected = (totals[i] * totals[j]) / Math.max(1, vectors.length);
+      const expected = (totals[i] * totals[j]) / Math.max(1, n);
       const actual = coOccurrence[i][j];
-      // Чем реже пара встречается вместе при высоких значениях, тем сильнее напряжение.
       const tension = expected > 0 ? 1 - actual / expected : 1;
       if (tension > 0.55) {
         tensions.push({

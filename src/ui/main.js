@@ -4,12 +4,13 @@
  */
 
 import { buildModel, createState, visibleIndices } from "./state.js";
-import { renderMap, pickPoint, pickCluster, makeTransform, computeMarkers } from "./map.js";
+import { renderMap, pickPoint, pickCluster, makeTransform, computeMarkers, spaceFill } from "./map.js";
 import { renderGameCard, renderClusterCard, renderHypothesisCard } from "./inspector.js";
 import { renderLab, refreshLabResults } from "./lab.js";
 import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions } from "../core/hypotheses.js";
 import { makeRandom } from "../core/metrics.js";
-import { placeOutOfSample } from "../core/projection.js";
+import { placeOutOfSample, seedSpace } from "../core/projection.js";
+import { novelty } from "../core/density.js";
 
 const app = document.getElementById("app");
 
@@ -17,6 +18,9 @@ let state = null;
 let canvas = null;
 let ctx = null;
 let hypotheses = [];
+// Случайный посев пространства (режим «Всё пространство»): типизированные
+// массивы seedSpace + контур и уровни яркости. null, если посева нет.
+let spacePoints = null;
 let needsRender = true;
 
 async function boot() {
@@ -302,6 +306,8 @@ function renderLegend() {
     <div class="legend-row"><span class="legend-swatch" style="background:#7dd3fc;border-radius:50%"></span> игровая система</div>
     <div class="legend-row"><span class="legend-swatch" style="background:#4a5f82;border-radius:50%"></span> нет данных об активности</div>
     <div class="legend-row"><span class="legend-swatch" style="background:#f9a8d4;border-radius:50%"></span> гипотеза</div>
+    <div class="legend-row"><span class="legend-swatch" style="background:#86efac;border-radius:50%"></span> точка посева пространства</div>
+    <div class="legend-row"><span class="legend-swatch" style="background:linear-gradient(90deg,#86efac,#fde047,#f87171);border-radius:50%"></span> цвет посева — противоречия правил</div>
     <div class="legend-row"><span class="legend-swatch" style="background:rgba(110,231,249,.25);border:1px solid rgba(110,231,249,.55);border-radius:50%"></span> слитая группа</div>
     <div class="legend-row" style="color:var(--muted-2)">размер и число внутри — человеко-часы за год</div>
     <div class="legend-row" style="color:var(--muted-2)">(оценки; площадь круга ∝ часам)</div>
@@ -378,7 +384,7 @@ function bindEvents() {
     const mx = event.clientX - rect.left;
     const my = event.clientY - rect.top;
 
-    const hit = pickPoint(state, mx, my, canvas.clientWidth, canvas.clientHeight, hypotheses);
+    const hit = pickPoint(state, mx, my, canvas.clientWidth, canvas.clientHeight, hypotheses, spacePoints);
     if (hit) {
       state.selection = hit;
       renderInspector();
@@ -457,7 +463,14 @@ function renderInspector() {
   } else if (selection.type === "hypothesis") {
     const hypothesis = hypotheses.find((h) => h.index === selection.index);
     if (hypothesis) renderHypothesisCard(inspector, state, hypothesis, renderInspector);
+  } else if (selection.type === "space") {
+    const point = spacePointCard(selection.index);
+    if (point) renderHypothesisCard(inspector, state, point, renderInspector);
   }
+
+  // Выбор мог измениться из самой карточки (клик по соседу, происхождению,
+  // элементу кластера) — перерисовываем карту, чтобы выделение обновилось.
+  requestRender();
 }
 
 function updateStatus() {
@@ -465,7 +478,8 @@ function updateStatus() {
   const { markers, points } = computeMarkers(state, canvas.clientWidth, canvas.clientHeight);
   document.getElementById("stat-count").textContent = `${visible.length} / ${state.model.games.length} систем`;
   document.getElementById("status").textContent =
-    `масштаб ${state.view.scale.toFixed(2)}× · групп ${markers.length} · точек ${points.length}`;
+    `масштаб ${state.view.scale.toFixed(2)}× · групп ${markers.length} · точек ${points.length}` +
+    (spacePoints ? ` · посев ${spacePoints.count}` : "");
 }
 
 function requestRender() {
@@ -475,7 +489,7 @@ function requestRender() {
 function loop() {
   if (needsRender) {
     needsRender = false;
-    renderMap(ctx, state, canvas.clientWidth, canvas.clientHeight, hypotheses);
+    renderMap(ctx, state, canvas.clientWidth, canvas.clientHeight, hypotheses, spacePoints);
     updateStatus();
   }
   requestAnimationFrame(loop);
@@ -489,6 +503,12 @@ const labCallbacks = {
   onModeChange: () => {
     state.lab.results = [];
     hypotheses = [];
+    spacePoints = null;
+    // Выбранная точка посева исчезает вместе с облаком — сбрасываем выделение.
+    if (state.selection?.type === "space") {
+      state.selection = null;
+      renderInspector();
+    }
     requestRender();
   },
   onGenerate: () => {
@@ -496,7 +516,8 @@ const labCallbacks = {
     if (labHost) refreshLabResults(labHost, state, labCallbacks);
   },
   onSelect: (index) => {
-    state.selection = { type: "hypothesis", index };
+    state.selection =
+      state.lab.mode === "space" ? { type: "space", index } : { type: "hypothesis", index };
     renderInspector();
     requestRender();
   },
@@ -505,6 +526,18 @@ const labCallbacks = {
     hypotheses = [];
     // Обновляем только список результатов: пересоздание ползунка во время
     // input обрывало бы перетаскивание мышью.
+    if (labHost) refreshLabResults(labHost, state, labCallbacks);
+    requestRender();
+  },
+  onCountChange: () => {
+    // Смена числа точек обесценивает старый посев.
+    state.lab.results = [];
+    hypotheses = [];
+    spacePoints = null;
+    if (state.selection?.type === "space") {
+      state.selection = null;
+      renderInspector();
+    }
     if (labHost) refreshLabResults(labHost, state, labCallbacks);
     requestRender();
   },
@@ -526,6 +559,11 @@ function closeLab() {
 
 /** Генерация гипотез в исходном 22-мерном пространстве и размещение на карте. */
 function generateHypotheses() {
+  if (state.lab.mode === "space") {
+    generateSpacePoints();
+    return;
+  }
+
   const { model } = state;
   const random = makeRandom(Date.now() % 100000);
 
@@ -590,6 +628,140 @@ function generateHypotheses() {
 
   state.lab.results = hypotheses;
   requestRender();
+}
+
+/**
+ * Посев всего пространства: count случайных векторов, равномерных в
+ * гиперкубе [0,1]^22, спроецированных на карту линейной картой — наилучшим
+ * аффинным приближением замороженной проекции. В 2D облако неравномерно
+ * (плотное ядро, разреженные края) — это честная проекция куба; контур —
+ * зонотоп, граница проекции куба. В список попадают самые далёкие от
+ * известных систем точки — «новые земли»; остальные доступны кликом.
+ */
+function generateSpacePoints() {
+  const { model } = state;
+  const count = state.lab.spaceCount || 10_000;
+  const random = makeRandom(Date.now() % 100000);
+
+  // Новый посев — прежняя выбранная точка больше не существует.
+  if (state.selection?.type === "space") {
+    state.selection = null;
+    renderInspector();
+  }
+
+  const seeded = seedSpace(model.vectors, state.coords, count, random);
+
+  // Вид не меняем: пользователь сам отмасштабирует карту.
+
+  // Цвет точки — противоречия профиля (зелёный → красный), яркость —
+  // новизна: чем дальше от известных систем, тем ярче. Точки группируются
+  // по (уровень противоречий × уровень новизны), drawOrder сортирует по
+  // группе, чтобы за кадр fillStyle менялся 20 раз, а не на каждую точку.
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let i = 0; i < count; i += 1) {
+    const d = seeded.nearestDist[i];
+    if (d < lo) lo = d;
+    if (d > hi) hi = d;
+  }
+
+  const noveltyLevels = 4;
+  const tensionLevels = 5;
+  // Шкала противоречий: сумма напряжений ~ p50 1.0, p90 3.6, max 8.5;
+  // насыщение на 5.0 — правый край (красный) для редких «противоречивых» точек.
+  const tensionScale = 5;
+
+  const groups = noveltyLevels * tensionLevels;
+  const buckets = new Uint8Array(count);
+  const counts = new Array(groups).fill(0);
+  for (let i = 0; i < count; i += 1) {
+    const nNorm = hi > lo ? (seeded.nearestDist[i] - lo) / (hi - lo) : 0.5;
+    const nLevel = Math.min(noveltyLevels - 1, Math.floor(nNorm * noveltyLevels));
+    const tNorm = Math.min(1, seeded.tensionSum[i] / tensionScale);
+    const tLevel = Math.min(tensionLevels - 1, Math.floor(tNorm * tensionLevels));
+    const g = tLevel * noveltyLevels + nLevel;
+    buckets[i] = g;
+    counts[g] += 1;
+  }
+  seeded.buckets = buckets;
+
+  const starts = [0];
+  for (let g = 0; g < groups; g += 1) starts.push(starts[g] + counts[g]);
+  seeded.bucketStarts = starts;
+
+  // Заливка каждой группы: цвет — противоречия, альфа — новизна.
+  const fills = new Array(groups);
+  for (let t = 0; t < tensionLevels; t += 1) {
+    for (let n = 0; n < noveltyLevels; n += 1) {
+      fills[t * noveltyLevels + n] = spaceFill(t, n);
+    }
+  }
+  seeded.bucketFills = fills;
+
+  const drawOrder = new Uint32Array(count);
+  for (let i = 0; i < count; i += 1) drawOrder[i] = i;
+  drawOrder.sort((a, b) => buckets[a] - buckets[b]);
+  seeded.drawOrder = drawOrder;
+
+  // Кэш карточек: тяжёлые поля считаются при первом открытии точки.
+  seeded.cards = new Map();
+  spacePoints = seeded;
+
+  // Список — самые далёкие от известных систем точки.
+  const byDistance = Array.from({ length: count }, (_, i) => i).sort(
+    (a, b) => seeded.nearestDist[b] - seeded.nearestDist[a],
+  );
+  state.lab.results = byDistance.slice(0, 8).map((i) => ({
+    index: i,
+    title: `Точка №${i + 1}`,
+    origins: [seeded.nearest[i]],
+  }));
+
+  requestRender();
+}
+
+/**
+ * Карточка точки посева: тяжёлые поля (средняя дистанция, напряжения,
+ * сильные стороны) считаются при первом открытии и кэшируются — посев
+ * тысяч точек не тратит на это время.
+ */
+function spacePointCard(index) {
+  const sp = spacePoints;
+  if (!sp || index < 0 || index >= sp.count) return null;
+
+  const cached = sp.cards.get(index);
+  if (cached) return cached;
+
+  const { model } = state;
+  const vector = Array.from(sp.vectors.subarray(index * sp.dim, (index + 1) * sp.dim));
+  const nearestIndex = sp.nearest[index];
+  const near = novelty(vector, model.vectors);
+
+  const card = {
+    id: `space-${index}`,
+    index,
+    title: `Точка пространства №${index + 1}`,
+    vector,
+    changed: [],
+    // Дельты — относительно ближайшей существующей системы.
+    deltas: vector.map((v, i) => v - model.vectors[nearestIndex][i]),
+    origins: [nearestIndex],
+    coords: [sp.coords[index * 2], sp.coords[index * 2 + 1]],
+    fromSpace: true,
+    novelty: {
+      nearestDistance: sp.nearestDist[index],
+      meanDistance: near.meanDistance,
+      nearestGame: model.games[near.nearest]?.title ?? null,
+      activeAxes: vector.filter((v) => v >= 0.5).length,
+    },
+    tensions: detectTensions(vector, model.vectors),
+    tensionSum: sp.tensionSum[index],
+    tensionCount: sp.tensionCount[index],
+    strengths: suggestStrengths(vector),
+  };
+
+  sp.cards.set(index, card);
+  return card;
 }
 
 const STRENGTH_NAMES = [
@@ -657,8 +829,12 @@ function showInfo() {
         <li><b>Правая панель.</b> Карточка выбранной игры: профиль из 22 характеристик,
         ближайшие системы по правилам, обоснование и источники.</li>
         <li><b>Кнопка «Генерация систем».</b> Лаборатория гипотез: мутация существующих игр,
-        их комбинация или поиск редких сочетаний. Каждый запуск даёт профиль — набор
-        характеристик, «отойдя» в сторону от всех известных игр.</li>
+        их комбинация, поиск редких сочетаний или случайный посев всего пространства
+        возможных систем (тысячи точек, равномерных в 22D и спроецированных на карту;
+        клик по точке — её профиль, цвет — противоречия правил от зелёного к красному,
+        яркость — дальность от известных игр, пунктир — граница проекции пространства).
+        Каждый запуск даёт профиль — набор характеристик, «отойдя» в сторону от всех
+        известных игр.</li>
         <li><b>Кнопка «Скопировать промпт»</b> (в карточке гипотезы). Готовый промпт
         вставляется в любой ИИ-чат — он попытается придумать правила новой игры
         по этому профилю. Сам сайт правила не придумывает: он даёт только
@@ -679,7 +855,7 @@ function showInfo() {
         <tr><th>Задача</th><th>Метод</th></tr>
         <tr><td>Проекция</td><td>t-SNE (инициализация PCA), зафиксирована; новые игры размещаются без пересчёта карты</td></tr>
         <tr><td>Кластеры</td><td>иерархический Уорд в 22-мерном пространстве, слияние при отдалении</td></tr>
-        <tr><td>Гипотезы</td><td>мутация от всех игр, комбинация, поиск редких сочетаний</td></tr>
+        <tr><td>Гипотезы</td><td>мутация от всех игр, комбинация, поиск редких сочетаний, случайный посев пространства</td></tr>
       </table>
 
       <h3>О данных</h3>

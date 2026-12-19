@@ -588,6 +588,8 @@ input[type="checkbox"] {
 }
 
 .bar-fill {
+  /* span внутри grid-элемента: без display:block ширина/высота не применяются. */
+  display: block;
   height: 100%;
   border-radius: 0.1875rem;
   background: linear-gradient(90deg, #2b6cb0, var(--accent));
@@ -724,6 +726,8 @@ input[type="checkbox"] {
   display: flex;
   align-items: center;
   gap: 0.625rem;
+  /* Четыре режима + кнопки: на узких экранах шапка переносится. */
+  flex-wrap: wrap;
   margin-bottom: 0.625rem;
 }
 

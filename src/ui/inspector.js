@@ -247,6 +247,22 @@ export function renderClusterCard(root, state, cluster, onSelect) {
   root.appendChild(section);
 }
 
+/**
+ * Частота характеристик среди существующих систем: сколько игр имеют
+ * характеристику «существенной» (>= 0.5). По ней определяются редкие
+ * характеристики профиля.
+ */
+function featureFrequencies(model) {
+  const dim = model.vectors[0].length;
+  const totals = new Array(dim).fill(0);
+  for (const row of model.vectors) {
+    for (let i = 0; i < dim; i += 1) {
+      if (row[i] >= 0.5) totals[i] += 1;
+    }
+  }
+  return totals;
+}
+
 /** Карточка гипотетической системы. */
 export function renderHypothesisCard(root, state, hypothesis, onSelect) {
   const { model } = state;
@@ -258,7 +274,7 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect) {
   head.innerHTML = `
     <div>
       <div class="card-title">${escapeHtml(hypothesis.title)}</div>
-      <div class="card-sub">Гипотеза · не существует как игра</div>
+      <div class="card-sub">${hypothesis.fromSpace ? "Точка пространства · случайный профиль" : "Гипотеза · не существует как игра"}</div>
     </div>
     <button class="btn ghost small card-close" data-close title="Закрыть">✕</button>
   `;
@@ -270,14 +286,15 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect) {
 
   const warning = document.createElement("div");
   warning.className = "callout purple";
-  warning.textContent =
-    "Это гипотеза о возможной игровой системе, а не описание существующей игры.";
+  warning.textContent = hypothesis.fromSpace
+    ? "Случайная точка 22-мерного пространства возможных систем: каждая характеристика — независимая случайная величина 0..1. Это не игра и не готовая идея; её ценность — в профиле и сочетаниях характеристик."
+    : "Это гипотеза о возможной игровой системе, а не описание существующей игры.";
   root.appendChild(warning);
 
-  // Происхождение.
+  // Происхождение (для точки посева — ближайшая существующая система).
   const origin = document.createElement("div");
   origin.className = "section";
-  origin.innerHTML = `<div class="section-title">Происхождение</div>`;
+  origin.innerHTML = `<div class="section-title">${hypothesis.fromSpace ? "Ближайшая система" : "Происхождение"}</div>`;
 
   const originList = document.createElement("div");
   originList.className = "src-list";
@@ -300,40 +317,63 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect) {
   origin.appendChild(originList);
   root.appendChild(origin);
 
-  // Что изменено.
-  const changedSection = document.createElement("div");
-  changedSection.className = "section";
-  changedSection.innerHTML = `<div class="section-title">Изменённые характеристики</div>`;
-  const changedList = document.createElement("div");
-  changedList.className = "desc";
-  changedList.textContent = hypothesis.changed
-    .map((i) => `${FEATURES[i].label} → ${hypothesis.vector[i].toFixed(2)}`)
-    .join("; ");
-  changedList.style.color = "var(--muted)";
-  changedSection.appendChild(changedList);
-  root.appendChild(changedSection);
+  // Что изменено (у точки посева нет исходной системы — дельты показаны в профиле).
+  if (!hypothesis.fromSpace) {
+    const changedSection = document.createElement("div");
+    changedSection.className = "section";
+    changedSection.innerHTML = `<div class="section-title">Изменённые характеристики</div>`;
+    const changedList = document.createElement("div");
+    changedList.className = "desc";
+    changedList.textContent = hypothesis.changed
+      .map((i) => `${FEATURES[i].label} → ${hypothesis.vector[i].toFixed(2)}`)
+      .join("; ");
+    changedList.style.color = "var(--muted)";
+    changedSection.appendChild(changedList);
+    root.appendChild(changedSection);
+  }
 
-  // Профиль с дельтами относительно исходной системы.
+  // Профиль с дельтами относительно исходной системы (у точки посева — ближайшей).
   const profileSection = document.createElement("div");
   profileSection.className = "section";
-  profileSection.innerHTML = `<div class="section-title">Профиль характеристик</div>`;
+  profileSection.innerHTML = `<div class="section-title">${hypothesis.fromSpace ? "Профиль · дельты к ближайшей системе" : "Профиль характеристик"}</div>`;
   const profile = document.createElement("div");
   profileSection.appendChild(profile);
   root.appendChild(profileSection);
   renderProfile(profile, hypothesis.vector, { deltas: hypothesis.deltas, hypothesis: true });
 
-  // Почему комбинация необычна.
+  // Почему комбинация необычна: задействованные оси, редкие характеристики
+  // (которых мало у существующих систем) и противоречия (редкие пары).
   const whySection = document.createElement("div");
   whySection.className = "section";
   whySection.innerHTML = `<div class="section-title">Почему это необычно</div>`;
 
+  const totals = featureFrequencies(model);
+  const totalGames = model.games.length;
+
+  // Редкие среди игр характеристики, ярко выраженные у этой точки.
+  const rare = [];
+  for (let i = 0; i < FEATURES.length; i += 1) {
+    if (hypothesis.vector[i] < 0.6) continue;
+    if (totals[i] / totalGames < 0.33) rare.push(i);
+  }
+  rare.sort((a, b) => totals[a] - totals[b]);
+
+  const tensionCount = hypothesis.tensionCount ?? hypothesis.tensions?.length ?? 0;
+  const tensionSum =
+    hypothesis.tensionSum ?? (hypothesis.tensions ?? []).reduce((acc, t) => acc + t.tension, 0);
+
   const stats = document.createElement("div");
   stats.className = "kv";
   stats.innerHTML = `
-    <dt>До ближайшей</dt><dd>${hypothesis.novelty.nearestDistance.toFixed(3)}</dd>
-    <dt>Средняя дистанция</dt><dd>${hypothesis.novelty.meanDistance.toFixed(3)}</dd>
-    <dt>Ближайшая система</dt><dd>${escapeHtml(hypothesis.novelty.nearestGame ?? "—")}</dd>
     <dt>Задействовано осей</dt><dd>${hypothesis.novelty.activeAxes} из 22</dd>
+    <dt>Редкие характеристики</dt><dd>${
+      rare.length
+        ? rare.slice(0, 3).map((i) => `${escapeHtml(FEATURES[i].short)} (${totals[i]} из ${totalGames})`).join(", ")
+        : "нет"
+    }</dd>
+    <dt>Противоречия</dt><dd>${
+      tensionCount ? `${tensionCount} редк. пар, сумма ${tensionSum.toFixed(2)}` : "не найдено"
+    }</dd>
   `;
   whySection.appendChild(stats);
   root.appendChild(whySection);
@@ -350,6 +390,22 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect) {
       row.textContent = `${tension.a} × ${tension.b} — редкое сочетание (напряжение ${(tension.tension * 100).toFixed(0)}%)`;
       tensionSection.appendChild(row);
     }
+    if (tensionCount > hypothesis.tensions.length) {
+      const more = document.createElement("div");
+      more.className = "desc";
+      more.textContent = `Показаны ${hypothesis.tensions.length} сильнейших из ${tensionCount}.`;
+      tensionSection.appendChild(more);
+    }
+    root.appendChild(tensionSection);
+  } else {
+    const tensionSection = document.createElement("div");
+    tensionSection.className = "section";
+    tensionSection.innerHTML = `<div class="section-title">Противоречия правил</div>`;
+    const note = document.createElement("div");
+    note.className = "note";
+    note.textContent =
+      "Редких сочетаний характеристик не найдено: активные характеристики этой точки встречаются вместе у существующих систем.";
+    tensionSection.appendChild(note);
     root.appendChild(tensionSection);
   }
 

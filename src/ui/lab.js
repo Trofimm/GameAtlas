@@ -1,8 +1,10 @@
 /**
  * Панель генерации гипотетических игровых систем.
  *
- * Три режима из концепции: мутация, комбинация, поиск необычных сочетаний.
- * Ползунок «Мутация» управляет степенью отклонения в 22-мерном пространстве.
+ * Режимы: мутация, комбинация, поиск необычных сочетаний и случайный
+ * посев всего пространства возможных систем. Ползунок «Мутация» управляет
+ * степенью отклонения в 22-мерном пространстве; в режиме посева вместо
+ * него — ползунок числа точек.
  */
 
 /**
@@ -26,6 +28,7 @@ export function renderLab(host, state, callbacks) {
     <span class="chip ${lab.mode === "mutate" ? "on" : ""}" data-mode="mutate">Мутация</span>
     <span class="chip ${lab.mode === "combine" ? "on" : ""}" data-mode="combine">Комбинация</span>
     <span class="chip ${lab.mode === "unusual" ? "on" : ""}" data-mode="unusual">Необычные сочетания</span>
+    <span class="chip ${lab.mode === "space" ? "on" : ""}" data-mode="space">Всё пространство</span>
     <div style="flex:1"></div>
     <button class="btn primary" id="lab-generate">Сгенерировать</button>
     <button class="btn ghost small" id="lab-close" title="Закрыть">✕</button>
@@ -76,51 +79,66 @@ function renderBody(body, state, callbacks) {
   const right = document.createElement("div");
   right.className = "lab-col";
 
-  // Ползунок мутации — общий для всех режимов.
-  const mutationField = document.createElement("div");
-  mutationField.className = "field";
-  mutationField.innerHTML = `
-    <div class="field-label">
-      <span>Мутация</span>
-      <b>${(lab.mutation * 100).toFixed(0)}%</b>
-    </div>
-    <input type="range" id="lab-mutation" min="0" max="100" value="${lab.mutation * 100}" />
-    <div class="desc" style="margin-top:0.25rem">
-      ${lab.mutation < 0.33 ? "Близкие варианты знакомых систем" : lab.mutation < 0.66 ? "Заметные отклонения" : "Радикальные конфигурации"}
-    </div>
-  `;
-  left.appendChild(mutationField);
+  if (lab.mode === "space") {
+    // Равномерный посев не зависит от ползунка мутации: пространство
+    // засевается случайными точками по всему гиперкубу [0,1]^22.
+    left.appendChild(buildSpaceCountField(state, callbacks));
 
-  const slider = mutationField.querySelector("#lab-mutation");
-  slider.addEventListener("input", (event) => {
-    lab.mutation = Number(event.target.value) / 100;
-    const label = mutationField.querySelector("b");
-    label.textContent = `${(lab.mutation * 100).toFixed(0)}%`;
-    const hint = mutationField.querySelector(".desc");
-    hint.textContent =
-      lab.mutation < 0.33
-        ? "Близкие варианты знакомых систем"
-        : lab.mutation < 0.66
-          ? "Заметные отклонения"
-          : "Радикальные конфигурации";
-    callbacks.onMutationChange();
-  });
-
-  if (lab.mode === "mutate") {
     const note = document.createElement("div");
     note.className = "callout";
     note.textContent =
-      `Посев от всех ${model.games.length} систем сразу: каждая игра порождает одну мутировавшую гипотезу — ` +
-      "«новые территории» по всему пространству правил. Сила отклонения задаётся ползунком.";
+      "Равномерный посев в 22-мерном пространстве: каждая точка — случайная комбинация 22 характеристик, спроецированная на карту. " +
+      "В 2D облако неравномерно (плотное ядро, разреженные края) — это честная проекция куба; пунктир — зонотоп, граница проекции пространства. " +
+      "Цвет точки — противоречия её профиля: зелёный — нет, красный — много редких пар характеристик; яркость — дальность от известных игр в 22D («новые земли»). " +
+      "Клик по любой точке открывает её профиль.";
     left.appendChild(note);
-  } else if (lab.mode === "combine") {
-    left.appendChild(buildParentPicker(state, callbacks));
   } else {
-    const note = document.createElement("div");
-    note.className = "callout";
-    note.textContent =
-      "Поиск редких сочетаний характеристик: отдельные механики могут быть распространены, но их комбинация — нет.";
-    left.appendChild(note);
+    // Ползунок мутации — общий для остальных режимов.
+    const mutationField = document.createElement("div");
+    mutationField.className = "field";
+    mutationField.innerHTML = `
+      <div class="field-label">
+        <span>Мутация</span>
+        <b>${(lab.mutation * 100).toFixed(0)}%</b>
+      </div>
+      <input type="range" id="lab-mutation" min="0" max="100" value="${lab.mutation * 100}" />
+      <div class="desc" style="margin-top:0.25rem">
+        ${lab.mutation < 0.33 ? "Близкие варианты знакомых систем" : lab.mutation < 0.66 ? "Заметные отклонения" : "Радикальные конфигурации"}
+      </div>
+    `;
+    left.appendChild(mutationField);
+
+    const slider = mutationField.querySelector("#lab-mutation");
+    slider.addEventListener("input", (event) => {
+      lab.mutation = Number(event.target.value) / 100;
+      const label = mutationField.querySelector("b");
+      label.textContent = `${(lab.mutation * 100).toFixed(0)}%`;
+      const hint = mutationField.querySelector(".desc");
+      hint.textContent =
+        lab.mutation < 0.33
+          ? "Близкие варианты знакомых систем"
+          : lab.mutation < 0.66
+            ? "Заметные отклонения"
+            : "Радикальные конфигурации";
+      callbacks.onMutationChange();
+    });
+
+    if (lab.mode === "mutate") {
+      const note = document.createElement("div");
+      note.className = "callout";
+      note.textContent =
+        `Посев от всех ${model.games.length} систем сразу: каждая игра порождает одну мутировавшую гипотезу — ` +
+        "«новые территории» по всему пространству правил. Сила отклонения задаётся ползунком.";
+      left.appendChild(note);
+    } else if (lab.mode === "combine") {
+      left.appendChild(buildParentPicker(state, callbacks));
+    } else {
+      const note = document.createElement("div");
+      note.className = "callout";
+      note.textContent =
+        "Поиск редких сочетаний характеристик: отдельные механики могут быть распространены, но их комбинация — нет.";
+      left.appendChild(note);
+    }
   }
 
   // Список результатов.
@@ -150,14 +168,43 @@ function renderResults(results, state, callbacks) {
     const item = document.createElement("div");
     item.className = "lab-hist-item";
     const origin = model.games[hypothesis.origins[0]]?.title ?? "?";
+    // В режиме посева origins — ближайшая существующая система, а не родитель.
+    const originText = lab.mode === "space" ? `ближайшая: ${origin}` : `от ${origin}`;
     item.innerHTML = `
       <span>${escapeHtml(hypothesis.title)}</span>
-      <span class="desc">от ${escapeHtml(origin)}</span>
+      <span class="desc">${escapeHtml(originText)}</span>
       <span class="x">←</span>
     `;
     item.addEventListener("click", () => callbacks.onSelect(hypothesis.index));
     results.appendChild(item);
   }
+}
+
+/** Ползунок числа точек случайного посева (режим «Всё пространство»). */
+function buildSpaceCountField(state, callbacks) {
+  const format = (value) => value.toLocaleString("ru-RU");
+
+  const field = document.createElement("div");
+  field.className = "field";
+  field.innerHTML = `
+    <div class="field-label">
+      <span>Точек посева</span>
+      <b>${format(state.lab.spaceCount)}</b>
+    </div>
+    <input type="range" id="lab-space-count" min="1000" max="50000" step="1000" value="${state.lab.spaceCount}" />
+    <div class="desc" style="margin-top:0.25rem">
+      Равномерно по 22 характеристикам
+    </div>
+  `;
+
+  const slider = field.querySelector("#lab-space-count");
+  slider.addEventListener("input", (event) => {
+    state.lab.spaceCount = Number(event.target.value);
+    field.querySelector("b").textContent = format(state.lab.spaceCount);
+    callbacks.onCountChange();
+  });
+
+  return field;
 }
 
 /** Выбор родителей для комбинации (до трёх систем). */
