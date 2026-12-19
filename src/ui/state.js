@@ -36,6 +36,8 @@ export function buildModel(rawGames, savedProjection = null) {
     description: game.description ?? "",
     rationale: game.rationale ?? "",
     sources: game.sources ?? [],
+    // В агрегате текстовые поля опущены — карточка догружает их из data/games/<id>.json.
+    detailsLoaded: Boolean(game.description || game.rationale || game.sources?.length),
     confidence: game.confidence ?? null,
     activity: game.activity ?? null,
     features: game.features,

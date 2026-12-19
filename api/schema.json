@@ -6,6 +6,7 @@
     0,
     1
   ],
+  "aggregateFormat": "data/games.json: features — массив чисел в порядке featureOrder (совпадает с features[]); description, rationale и sources в агрегат не входят и лежат в data/games/<id>.json",
   "calibration": "Сверяйте оценки с features[].anchors: эталонные игры с низкими и высокими значениями. Если ваша игра похожа на якорь, значение должно быть близким. Не завышайте характеристику из-за косвенных эффектов другой.",
   "features": [
     {

@@ -42,20 +42,34 @@ games.sort((a, b) => {
   return ia - ib || a.id.localeCompare(b.id);
 });
 
-// Агрегат для сайта: одна строка на игру, ключи характеристик сохранены.
-const aggregate = {
-  schema: meta.schema,
-  methodology: meta.methodology,
-  modelVersion: MODEL_VERSION,
-  note: meta.note,
-  games,
+// Агрегат для сайта: одна строка на игру. Тяжёлые текстовые поля
+// (description, rationale, sources) остаются в data/games/<id>.json и
+// подгружаются карточкой по требованию. features — массив чисел строго в
+// порядке FEATURE_KEYS; порядок продублирован в шапке файла (featureOrder).
+const compactGame = (g) => {
+  const out = {
+    id: g.id,
+    title: g.title,
+    year: g.year,
+    developer: g.developer,
+    platforms: g.platforms,
+    genres: g.genres,
+  };
+  if (g.modes !== undefined) out.modes = g.modes;
+  if (g.mode !== undefined) out.mode = g.mode;
+  if (g.parent !== undefined) out.parent = g.parent;
+  out.confidence = g.confidence;
+  if (g.activity !== undefined) out.activity = g.activity;
+  out.features = FEATURE_KEYS.map((k) => g.features[k]);
+  return out;
 };
-const lines = games.map((g) => "    " + JSON.stringify(g));
+const lines = games.map((g) => "    " + JSON.stringify(compactGame(g)));
 const json =
   "{\n" +
   `  "schema": ${JSON.stringify(meta.schema)},\n` +
   `  "methodology": ${JSON.stringify(meta.methodology)},\n` +
   `  "modelVersion": ${JSON.stringify(MODEL_VERSION)},\n` +
+  `  "featureOrder": ${JSON.stringify(FEATURE_KEYS)},\n` +
   `  "note": ${JSON.stringify(meta.note)},\n` +
   '  "games": [\n' +
   lines.join(",\n") +
@@ -102,6 +116,8 @@ const schema = {
   modelVersion: MODEL_VERSION,
   featureCount: FEATURES.length,
   valueRange: [0, 1],
+  aggregateFormat:
+    "data/games.json: features — массив чисел в порядке featureOrder (совпадает с features[]); description, rationale и sources в агрегат не входят и лежат в data/games/<id>.json",
   calibration: "Сверяйте оценки с features[].anchors: эталонные игры с низкими и высокими значениями. Если ваша игра похожа на якорь, значение должно быть близким. Не завышайте характеристику из-за косвенных эффектов другой.",
   features: FEATURES.map((f) => ({ key: f.key, label: f.label, short: f.short, group: f.group, definition: f.desc, anchors: anchorsFor(f.key) })),
   profileFile: {
@@ -186,7 +202,15 @@ const ideasDoc = {
   note: "Гипотезы о возможных игровых системах, не существующие игры. Возьмите вектор, подставьте в api/prompt.txt, спроектируйте правила для пользователя. Придуманные игры в датасет не добавляются. Вклад (добровольно, в благодарность) — профиль РЕАЛЬНОЙ игры (или нескольких), которых нет в data/games.json (см. AGENTS.md).",
   ideas,
 };
-writeFileSync(join(apiDir, "ideas.json"), JSON.stringify(ideasDoc, null, 2) + "\n", "utf8");
+// Массивы примитивов (vector, origins) — в одну строку: так файл компактнее
+// и вектор из 22 чисел читается как строка, а не 22 строки.
+const inlinePrimitiveArrays = (text) =>
+  text.replace(/\[\n\s+([^\[\]{}]*?)\n\s+\]/g, (match, inner) => {
+    const parts = inner.split(/,\n\s+/).map((s) => s.trim());
+    if (parts.some((p) => !p || p.includes("\n") || p.startsWith("{") || p.startsWith("["))) return match;
+    return `[${parts.join(", ")}]`;
+  });
+writeFileSync(join(apiDir, "ideas.json"), inlinePrimitiveArrays(JSON.stringify(ideasDoc, null, 2)) + "\n", "utf8");
 
 writeFileSync(join(apiDir, "prompt.txt"), buildDesignPromptTemplate() + "\n", "utf8");
 

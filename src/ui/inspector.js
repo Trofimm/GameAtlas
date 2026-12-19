@@ -77,10 +77,30 @@ export function renderGameCard(root, state, index, onSelect) {
   tags.innerHTML = game.genres.map((g) => `<span class="tag">${escapeHtml(g)}</span>`).join("");
   root.appendChild(tags);
 
-  const desc = document.createElement("p");
-  desc.className = "desc";
-  desc.textContent = game.description;
-  root.appendChild(desc);
+  if (game.description) {
+    const desc = document.createElement("p");
+    desc.className = "desc";
+    desc.textContent = game.description;
+    root.appendChild(desc);
+  }
+
+  // Текстовые поля (описание, обоснование, источники) не входят в агрегат
+  // data/games.json — догружаем их из исходного профиля при открытии карточки.
+  if (!game.detailsLoaded) {
+    fetch(`data/games/${encodeURIComponent(game.id)}.json`, { cache: "no-cache" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((detail) => {
+        if (!detail) return;
+        game.description = detail.description ?? "";
+        game.rationale = detail.rationale ?? "";
+        game.sources = detail.sources ?? [];
+        game.detailsLoaded = true;
+        if (state.selection?.type === "game" && state.selection.index === index) {
+          renderGameCard(root, state, index, onSelect);
+        }
+      })
+      .catch(() => {});
+  }
 
   // Метаданные.
   const parentGame = game.parent ? model.games.find((g) => g.id === game.parent) : null;

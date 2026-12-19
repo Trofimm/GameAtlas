@@ -12,7 +12,8 @@ FEATS = ["tact", "strat", "decspace", "info", "history", "res", "spatial", "rand
 
 data = json.load(open("data/games.json", encoding="utf-8"))
 ids = [g["id"] for g in data["games"]]
-X = np.array([[g["features"][f] for f in FEATS] for g in data["games"]], dtype=float)
+# В агрегате features — массив чисел в порядке FEATS (featureOrder).
+X = np.array([g["features"] for g in data["games"]], dtype=float)
 n = X.shape[0]
 D22 = euclidean_distances(X) ** 2
 idx = {g: i for i, g in enumerate(ids)}

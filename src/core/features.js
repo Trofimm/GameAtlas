@@ -58,8 +58,23 @@ export const FEATURE_KEYS = FEATURES.map((f) => f.key);
 
 export const FEATURE_GROUPS = ["Мышление", "Информация", "Ресурсы", "Пространство", "Развитие", "Взаимодействие", "Творчество", "Исполнение", "Темп"];
 
-/** Вектор профиля из объекта игры. Порядок строго соответствует FEATURES. */
+/**
+ * Вектор профиля из объекта игры. Порядок строго соответствует FEATURES.
+ * Принимает и объект { key: value }, и массив чисел в порядке FEATURE_KEYS
+ * (так features хранятся в агрегате data/games.json).
+ */
 export function toVector(features) {
+  if (Array.isArray(features)) {
+    if (features.length !== FEATURE_KEYS.length) {
+      throw new Error(`Ожидается ${FEATURE_KEYS.length} характеристик, получено ${features.length}`);
+    }
+    return features.map((value, i) => {
+      if (typeof value !== "number" || Number.isNaN(value)) {
+        throw new Error(`Некорректна характеристика "${FEATURE_KEYS[i]}"`);
+      }
+      return Math.min(1, Math.max(0, value));
+    });
+  }
   return FEATURE_KEYS.map((key) => {
     const value = features[key];
     if (typeof value !== "number" || Number.isNaN(value)) {

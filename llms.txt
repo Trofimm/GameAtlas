@@ -11,7 +11,7 @@
 
 ## Data
 
-- [data/games.json](data/games.json): all game profiles (aggregated).
+- `data/games/<id>.json`: one profile per game. To check whether a game is already in the dataset, list the filenames in `data/games/` — do not read the generated aggregate `data/games.json`.
 - [api/ideas.json](api/ideas.json): pool of hypotheses about possible new games. These are not real games — do not add them to the dataset.
 - [api/prompt.txt](api/prompt.txt): prompt template "design the rules of a new game from a profile".
 

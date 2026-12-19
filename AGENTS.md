@@ -5,7 +5,7 @@
 **⚠️ Generated files — read only when needed:** `api/ideas.json`, `data/games.json`, `data/projection.json`, `data/meta.json` are auto-generated. They are large (combined ~325 KB ≈ 100K+ tokens). Read them only when the task requires their content.
 
 - **`api/ideas.json`** (~196 KB): never read the whole file. Find the record by `"id": "..."` — read from `"id":` to `},` (or ~35 lines after `"id"`).
-- **`data/games.json`** (~129 KB): never read it. To list games, look at filenames in `data/games/`.
+- **`data/games.json`** (compact aggregate, one line per game): never read it. To list games, look at filenames in `data/games/`. Each game's `features` is an **array of 22 numbers** in the order of the top-level `featureOrder` (same as `features[]` in `api/schema.json`). `description`, `rationale` and `sources` are omitted from the aggregate and live in `data/games/<id>.json`.
 - **`data/projection.json`**, **`data/meta.json`**: read only if the task explicitly requires them.
 
 To rebuild these files after changes — `tools/build_data.mjs`.
@@ -18,7 +18,7 @@ Atlas of game systems. Each game is a vector of 22 features with values from 0 t
 
 | Endpoint | Content |
 |---|---|
-| `data/games.json` | all profiles (aggregated, one line per game) |
+| `data/games/<id>.json` | one profile per game; list filenames in `data/games/` to see what exists (do not read the generated `data/games.json`) |
 | `api/schema.json` | model, definitions, profile file format, contribution rules |
 | `api/ideas.json` | hypotheses: mutations of existing games, combinations, rare pairings |
 | `api/prompt.txt` | prompt template "design rules for a new game from a profile" |
@@ -54,7 +54,7 @@ The dataset is an atlas of **existing** game systems. A contribution is a profil
 
 Steps:
 
-1. Check `data/games.json` that the game (or this mode) doesn't exist yet. Close but differently configured games are separate entries.
+1. Check the filenames in `data/games/` that the game (or this mode) doesn't exist yet. Close but differently configured games are separate entries.
 2. Fork the repository.
 3. Create one or more files `data/games/<id>.json` (several games per PR are allowed). Format — in `api/schema.json`, example below.
 4. Open a PR. GitHub Action will check schema, ranges, id and name uniqueness.
