@@ -146,7 +146,7 @@ function renderSidebar() {
     <div class="panel">
       <div class="panel-title">Визуальные слои</div>
       <div id="layers"></div>
-      <div class="callout" style="margin-top:10px">
+      <div class="callout" style="margin-top:0.625rem">
         Карта — только визуализация. Расстояния, сходство и новизна считаются
         в исходном 22-мерном пространстве. Размер точек и числа в кластерах —
         человеко-часы активности.
@@ -658,7 +658,7 @@ function showInfo() {
       описаниям правил; активность — приблизительные оценки человеко-часов за год
       (порядок величины, не точная статистика).</p>
 
-      <div style="margin-top:18px;text-align:right">
+      <div style="margin-top:1.125rem;text-align:right">
         <button class="btn primary" data-close>Закрыть</button>
       </div>
     </div>

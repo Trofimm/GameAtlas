@@ -73,7 +73,7 @@ export function renderGameCard(root, state, index, onSelect) {
 
   const tags = document.createElement("div");
   tags.className = "chips";
-  tags.style.marginBottom = "10px";
+  tags.style.marginBottom = "0.625rem";
   tags.innerHTML = game.genres.map((g) => `<span class="tag">${escapeHtml(g)}</span>`).join("");
   root.appendChild(tags);
 
@@ -214,7 +214,7 @@ export function renderClusterCard(root, state, cluster, onSelect) {
   const knownCount = cluster.members.filter((i) => model.games[i].activity?.hours).length;
   const act = document.createElement("dl");
   act.className = "kv";
-  act.style.marginTop = "10px";
+  act.style.marginTop = "0.625rem";
   act.innerHTML = `
     <dt>Активность</dt><dd>${totalHours ? `${formatHours(totalHours)} человеко-часов` : "нет данных"}</dd>
     <dt>С данными</dt><dd>${knownCount} из ${cluster.members.length} систем</dd>
@@ -346,7 +346,7 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect) {
     for (const tension of hypothesis.tensions) {
       const row = document.createElement("div");
       row.className = "note";
-      row.style.marginBottom = "6px";
+      row.style.marginBottom = "0.375rem";
       row.textContent = `${tension.a} × ${tension.b} — редкое сочетание (напряжение ${(tension.tension * 100).toFixed(0)}%)`;
       tensionSection.appendChild(row);
     }
@@ -361,7 +361,7 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect) {
     for (const strength of hypothesis.strengths) {
       const row = document.createElement("div");
       row.className = "note";
-      row.style.marginBottom = "6px";
+      row.style.marginBottom = "0.375rem";
       row.textContent = strength;
       strengthSection.appendChild(row);
     }
@@ -384,7 +384,7 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect) {
   });
   const hint = document.createElement("div");
   hint.className = "desc";
-  hint.style.marginTop = "6px";
+  hint.style.marginTop = "0.375rem";
   hint.textContent =
     "Вставьте промпт в любой ИИ-чат — он попытается придумать правила новой игры по этим характеристикам.";
   promptSection.appendChild(promptBtn);

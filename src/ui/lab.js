@@ -85,7 +85,7 @@ function renderBody(body, state, callbacks) {
       <b>${(lab.mutation * 100).toFixed(0)}%</b>
     </div>
     <input type="range" id="lab-mutation" min="0" max="100" value="${lab.mutation * 100}" />
-    <div class="desc" style="margin-top:4px">
+    <div class="desc" style="margin-top:0.25rem">
       ${lab.mutation < 0.33 ? "Близкие варианты знакомых систем" : lab.mutation < 0.66 ? "Заметные отклонения" : "Радикальные конфигурации"}
     </div>
   `;
@@ -168,7 +168,7 @@ function buildParentPicker(state, callbacks) {
     <div class="field-label"><span>Родительские системы</span><b id="lab-parent-count">${state.lab.parents.length}/3</b></div>
     <input type="text" id="lab-parent-input" placeholder="Добавить систему…" />
     <div class="lab-picker-list" id="lab-parent-list" hidden></div>
-    <div class="chips" id="lab-parent-chips" style="margin-top:6px"></div>
+    <div class="chips" id="lab-parent-chips" style="margin-top:0.375rem"></div>
   `;
 
   const input = field.querySelector("#lab-parent-input");

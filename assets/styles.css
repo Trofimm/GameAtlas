@@ -13,14 +13,23 @@
   --accent-3: #f9a8d4;
   --warn: #fbbf24;
   --ok: #34d399;
-  --radius: 12px;
-  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --radius: 0.75rem;
+  --shadow: 0 1.125rem 3.125rem rgba(0, 0, 0, 0.45);
   --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
   --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  /* Базовый масштаб интерфейса: 1rem = 16px при ширине окна ~1920px.
+     На больших мониторах root-шрифт растёт пропорционально, поэтому все
+     размеры в rem (шрифты, кнопки, отступы, панели) выглядят одинаково
+     на любом экране. Границы clamp: 14px на узких окнах, 22px на очень
+     широких. */
+  font-size: clamp(14px, 0.833vw, 22px);
 }
 
 html,
@@ -30,7 +39,6 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  font-size: 14px;
   line-height: 1.45;
   overflow: hidden;
 }
@@ -44,8 +52,8 @@ select {
 
 .app {
   display: grid;
-  grid-template-columns: 312px 1fr auto;
-  grid-template-rows: 54px 1fr;
+  grid-template-columns: 19.5rem 1fr auto;
+  grid-template-rows: 3.375rem 1fr;
   grid-template-areas:
     "header header header"
     "sidebar map inspector";
@@ -53,7 +61,7 @@ select {
 }
 
 .app.inspector-collapsed {
-  grid-template-columns: 312px 1fr 0;
+  grid-template-columns: 19.5rem 1fr 0;
 }
 
 /* ---------- header ---------- */
@@ -62,8 +70,8 @@ select {
   grid-area: header;
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 0 16px;
+  gap: 1rem;
+  padding: 0 1rem;
   border-bottom: 1px solid var(--border);
   background: linear-gradient(180deg, rgba(15, 22, 40, 0.9), rgba(9, 13, 24, 0.9));
 }
@@ -71,18 +79,18 @@ select {
 .brand {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .brand-title {
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 650;
   letter-spacing: 0.04em;
 }
 
 .brand-sub {
   color: var(--muted-2);
-  font-size: 12px;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
 }
 
@@ -92,7 +100,7 @@ select {
 
 .header-stat {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-family: var(--mono);
 }
 
@@ -101,9 +109,9 @@ select {
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 8px;
+  gap: 0.375rem;
+  padding: 0.375rem 0.6875rem;
+  border-radius: 0.5rem;
   border: 1px solid var(--border);
   background: rgba(24, 33, 56, 0.7);
   color: var(--text);
@@ -135,8 +143,8 @@ select {
 }
 
 .btn.small {
-  padding: 3px 8px;
-  font-size: 12px;
+  padding: 0.1875rem 0.5rem;
+  font-size: 0.75rem;
 }
 
 .btn:disabled {
@@ -147,13 +155,13 @@ select {
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
+  gap: 0.3125rem;
+  padding: 0.1875rem 0.5625rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: rgba(20, 28, 48, 0.7);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   cursor: pointer;
   user-select: none;
 }
@@ -169,17 +177,17 @@ select {
 }
 
 .chip .dot {
-  width: 8px;
-  height: 8px;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
   background: currentColor;
 }
 
 .tag {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 0.125rem 0.5rem;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   border: 1px solid var(--border);
   background: rgba(20, 28, 48, 0.7);
   color: var(--muted);
@@ -194,8 +202,8 @@ input[type="text"],
 input[type="number"],
 select {
   width: 100%;
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: 0.4375rem 0.625rem;
+  border-radius: 0.5rem;
   border: 1px solid var(--border);
   background: rgba(9, 14, 26, 0.8);
   outline: none;
@@ -222,33 +230,33 @@ input[type="checkbox"] {
   border-right: 1px solid var(--border);
   background: var(--panel);
   overflow-y: auto;
-  padding: 12px;
+  padding: 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .panel {
   border: 1px solid var(--border-soft);
   border-radius: var(--radius);
   background: rgba(11, 16, 30, 0.7);
-  padding: 12px;
+  padding: 0.75rem;
 }
 
 .panel-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 11px;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--muted-2);
-  margin-bottom: 10px;
+  margin-bottom: 0.625rem;
 }
 
 .field {
-  margin-bottom: 10px;
+  margin-bottom: 0.625rem;
 }
 
 .field:last-child {
@@ -258,9 +266,9 @@ input[type="checkbox"] {
 .field-label {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
-  margin-bottom: 5px;
+  margin-bottom: 0.3125rem;
 }
 
 .field-label b {
@@ -271,7 +279,7 @@ input[type="checkbox"] {
 
 .row {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   align-items: center;
 }
 
@@ -282,24 +290,24 @@ input[type="checkbox"] {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 0.3125rem;
 }
 
 .search-results {
-  margin-top: 8px;
+  margin-top: 0.5rem;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  max-height: 220px;
+  gap: 0.125rem;
+  max-height: 13.75rem;
   overflow-y: auto;
 }
 
 .search-item {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  padding: 5px 8px;
-  border-radius: 7px;
+  gap: 0.5rem;
+  padding: 0.3125rem 0.5rem;
+  border-radius: 0.4375rem;
   cursor: pointer;
   border: 1px solid transparent;
 }
@@ -312,16 +320,16 @@ input[type="checkbox"] {
 .search-item .year {
   color: var(--muted-2);
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .layer-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 0;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .layer-row input {
@@ -330,13 +338,13 @@ input[type="checkbox"] {
 
 .layer-row .hint {
   color: var(--muted-2);
-  font-size: 11px;
+  font-size: 0.6875rem;
   margin-left: auto;
 }
 
 .radio-row {
   display: flex;
-  gap: 6px;
+  gap: 0.375rem;
 }
 
 .radio-row .chip {
@@ -367,76 +375,76 @@ input[type="checkbox"] {
 .map-overlay {
   position: absolute;
   display: flex;
-  gap: 6px;
+  gap: 0.375rem;
   z-index: 5;
 }
 
 .map-tools {
-  right: 14px;
-  top: 14px;
+  right: 0.875rem;
+  top: 0.875rem;
   flex-direction: column;
 }
 
 .map-tools .btn {
-  width: 34px;
-  height: 34px;
+  width: 2.125rem;
+  height: 2.125rem;
   justify-content: center;
   padding: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   backdrop-filter: blur(6px);
 }
 
 .map-legend {
-  left: 14px;
-  bottom: 14px;
+  left: 0.875rem;
+  bottom: 0.875rem;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px;
-  border-radius: 10px;
+  gap: 0.25rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.625rem;
   border: 1px solid var(--border-soft);
   background: rgba(10, 15, 28, 0.8);
   backdrop-filter: blur(6px);
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
-  max-width: 260px;
+  max-width: 16.25rem;
 }
 
 .legend-row {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 0.4375rem;
 }
 
 .legend-swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 0.1875rem;
   flex: none;
 }
 
 .map-status {
-  right: 14px;
-  bottom: 14px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  right: 0.875rem;
+  bottom: 0.875rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.5rem;
   border: 1px solid var(--border-soft);
   background: rgba(10, 15, 28, 0.8);
   backdrop-filter: blur(6px);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 
 .map-hint {
   left: 50%;
   transform: translateX(-50%);
-  bottom: 14px;
-  padding: 6px 12px;
+  bottom: 0.875rem;
+  padding: 0.375rem 0.75rem;
   border-radius: 999px;
   border: 1px solid var(--border-soft);
   background: rgba(10, 15, 28, 0.8);
   backdrop-filter: blur(6px);
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -444,11 +452,11 @@ input[type="checkbox"] {
 
 .inspector {
   grid-area: inspector;
-  width: 356px;
+  width: 22.25rem;
   border-left: 1px solid var(--border);
   background: var(--panel);
   overflow-y: auto;
-  padding: 12px;
+  padding: 0.75rem;
 }
 
 .app.inspector-collapsed .inspector {
@@ -457,28 +465,28 @@ input[type="checkbox"] {
 
 .inspector-empty {
   color: var(--muted-2);
-  font-size: 13px;
-  padding: 24px 8px;
+  font-size: 0.8125rem;
+  padding: 1.5rem 0.5rem;
   text-align: center;
 }
 
 .card-head {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 4px;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
 .card-title {
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 620;
   line-height: 1.25;
 }
 
 .card-sub {
   color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 10px;
+  font-size: 0.75rem;
+  margin-bottom: 0.625rem;
 }
 
 .card-close {
@@ -486,29 +494,29 @@ input[type="checkbox"] {
 }
 
 .section {
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 0.875rem;
+  padding-top: 0.75rem;
   border-top: 1px solid var(--border-soft);
 }
 
 .section-title {
-  font-size: 11px;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--muted-2);
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
 }
 
 .desc {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .kv {
   display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 4px 10px;
-  font-size: 12px;
+  grid-template-columns: 6.875rem 1fr;
+  gap: 0.25rem 0.625rem;
+  font-size: 0.75rem;
 }
 
 .kv dt {
@@ -523,23 +531,23 @@ input[type="checkbox"] {
 /* profile bars */
 
 .group-title {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted-2);
-  margin: 10px 0 4px;
+  margin: 0.625rem 0 0.25rem;
   letter-spacing: 0.06em;
 }
 
 .bar-row {
   display: grid;
-  grid-template-columns: 1fr 46px;
+  grid-template-columns: 1fr 2.875rem;
   align-items: center;
-  gap: 8px;
-  padding: 2px 0;
+  gap: 0.5rem;
+  padding: 0.125rem 0;
   cursor: default;
 }
 
 .bar-row .name {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -548,22 +556,22 @@ input[type="checkbox"] {
 
 .bar-row .val {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--text);
   text-align: right;
 }
 
 .bar-track {
   grid-column: 1 / -1;
-  height: 5px;
-  border-radius: 3px;
+  height: 0.3125rem;
+  border-radius: 0.1875rem;
   background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 
 .bar-fill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: 0.1875rem;
   background: linear-gradient(90deg, #2b6cb0, var(--accent));
 }
 
@@ -573,7 +581,7 @@ input[type="checkbox"] {
 
 .bar-delta {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 
 .bar-delta.up {
@@ -589,9 +597,9 @@ input[type="checkbox"] {
 .neighbor {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 7px;
-  border-radius: 7px;
+  gap: 0.5rem;
+  padding: 0.3125rem 0.4375rem;
+  border-radius: 0.4375rem;
   cursor: pointer;
   border: 1px solid transparent;
 }
@@ -603,9 +611,9 @@ input[type="checkbox"] {
 
 .neighbor .rank {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted-2);
-  width: 14px;
+  width: 0.875rem;
 }
 
 .neighbor .name {
@@ -617,7 +625,7 @@ input[type="checkbox"] {
 
 .neighbor .dist {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 
@@ -630,8 +638,8 @@ input[type="checkbox"] {
 .src-list {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  font-size: 12px;
+  gap: 0.1875rem;
+  font-size: 0.75rem;
 }
 
 .src-list a {
@@ -647,17 +655,17 @@ input[type="checkbox"] {
 }
 
 .note {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--muted);
   border-left: 2px solid var(--border);
-  padding-left: 9px;
+  padding-left: 0.5625rem;
 }
 
 .callout {
   border: 1px solid var(--border-soft);
-  border-radius: 9px;
-  padding: 9px 11px;
-  font-size: 12px;
+  border-radius: 0.5625rem;
+  padding: 0.5625rem 0.6875rem;
+  font-size: 0.75rem;
   color: var(--muted);
   background: rgba(110, 231, 249, 0.05);
 }
@@ -680,10 +688,10 @@ input[type="checkbox"] {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  bottom: 14px;
-  width: min(680px, calc(100% - 40px));
+  bottom: 0.875rem;
+  width: min(42.5rem, calc(100% - 2.5rem));
   /* Панель не должна выходить за пределы карты на низких экранах. */
-  max-height: calc(100% - 28px);
+  max-height: calc(100% - 1.75rem);
   overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -691,18 +699,18 @@ input[type="checkbox"] {
   backdrop-filter: blur(10px);
   box-shadow: var(--shadow);
   z-index: 8;
-  padding: 12px 14px;
+  padding: 0.75rem 0.875rem;
 }
 
 .lab-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 0.625rem;
+  margin-bottom: 0.625rem;
 }
 
 .lab-head .title {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -710,13 +718,13 @@ input[type="checkbox"] {
 .lab-body {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .lab-col {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .lab-picker {
@@ -729,10 +737,10 @@ input[type="checkbox"] {
   left: 0;
   right: 0;
   top: 100%;
-  max-height: 190px;
+  max-height: 11.875rem;
   overflow-y: auto;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 0.5rem;
   background: var(--panel-solid);
   box-shadow: var(--shadow);
 }
@@ -740,18 +748,18 @@ input[type="checkbox"] {
 .lab-hist {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  max-height: 120px;
+  gap: 0.1875rem;
+  max-height: 7.5rem;
   overflow-y: auto;
 }
 
 .lab-hist-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  padding: 3px 6px;
-  border-radius: 6px;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  padding: 0.1875rem 0.375rem;
+  border-radius: 0.375rem;
   cursor: pointer;
 }
 
@@ -775,28 +783,28 @@ input[type="checkbox"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 1.5rem;
 }
 
 .modal {
-  width: min(760px, 100%);
+  width: min(47.5rem, 100%);
   max-height: 86vh;
   overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--panel-solid);
   box-shadow: var(--shadow);
-  padding: 20px 22px;
+  padding: 1.25rem 1.375rem;
 }
 
 .modal h2 {
-  margin: 0 0 4px;
-  font-size: 18px;
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
 }
 
 .modal h3 {
-  margin: 18px 0 6px;
-  font-size: 13px;
+  margin: 1.125rem 0 0.375rem;
+  font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--muted-2);
@@ -805,27 +813,27 @@ input[type="checkbox"] {
 .modal p,
 .modal li {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .modal code {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   background: rgba(255, 255, 255, 0.06);
-  padding: 1px 5px;
-  border-radius: 4px;
+  padding: 0.0625rem 0.3125rem;
+  border-radius: 0.25rem;
 }
 
 .modal table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .modal th,
 .modal td {
   text-align: left;
-  padding: 5px 8px;
+  padding: 0.3125rem 0.5rem;
   border-bottom: 1px solid var(--border-soft);
   color: var(--muted);
 }
@@ -833,7 +841,7 @@ input[type="checkbox"] {
 .modal th {
   color: var(--muted-2);
   text-transform: uppercase;
-  font-size: 10px;
+  font-size: 0.625rem;
   letter-spacing: 0.08em;
 }
 
@@ -854,20 +862,20 @@ input[type="checkbox"] {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 0.875rem;
   background: var(--bg);
   z-index: 60;
 }
 
 .loading .title {
-  font-size: 15px;
+  font-size: 0.9375rem;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
 
 .spinner {
-  width: 26px;
-  height: 26px;
+  width: 1.625rem;
+  height: 1.625rem;
   border-radius: 50%;
   border: 2px solid var(--border);
   border-top-color: var(--accent);
@@ -881,20 +889,20 @@ input[type="checkbox"] {
 }
 
 .error-box {
-  max-width: 620px;
+  max-width: 38.75rem;
   border: 1px solid rgba(248, 113, 113, 0.4);
   background: rgba(248, 113, 113, 0.08);
   border-radius: var(--radius);
-  padding: 16px 18px;
+  padding: 1rem 1.125rem;
   color: #fca5a5;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 /* ---------- scrollbars ---------- */
 
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 0.5625rem;
+  height: 0.5625rem;
 }
 
 ::-webkit-scrollbar-track {
@@ -903,7 +911,7 @@ input[type="checkbox"] {
 
 ::-webkit-scrollbar-thumb {
   background: #1e2a44;
-  border-radius: 5px;
+  border-radius: 0.3125rem;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -914,13 +922,13 @@ input[type="checkbox"] {
 
 @media (max-width: 1100px) {
   .app {
-    grid-template-columns: 270px 1fr 0;
+    grid-template-columns: 16.875rem 1fr 0;
   }
 
   .inspector {
     position: absolute;
     right: 0;
-    top: 54px;
+    top: 3.375rem;
     bottom: 0;
     z-index: 10;
     box-shadow: var(--shadow);
