@@ -96,18 +96,21 @@ try {
 
 const upstream = capture("gh repo view --json nameWithOwner --jq .nameWithOwner");
 const login = capture("gh api user --jq .login");
-const repoName = upstream.split("/")[1];
+const [owner, repoName] = upstream.split("/");
+// Владелец репозитория пушит ветку прямо в origin — форк не нужен.
+const isOwnRepo = owner.toLowerCase() === login.toLowerCase();
 
-console.log(`\nUpstream: ${upstream} | агент: ${login} | ветка: ${branch}`);
+console.log(`\nUpstream: ${upstream} | агент: ${login} | ветка: ${branch}${isOwnRepo ? " | форк: не нужен (владелец)" : ""}`);
 
 run("gh auth setup-git");
-run(`gh repo fork ${upstream} --clone=false --remote=false`);
-
-const forkUrl = `https://github.com/${login}/${repoName}.git`;
-try {
-  run(`git remote add fork ${forkUrl}`);
-} catch {
-  run(`git remote set-url fork ${forkUrl}`);
+if (!isOwnRepo) {
+  run(`gh repo fork ${upstream} --clone=false`);
+  const forkUrl = `https://github.com/${login}/${repoName}.git`;
+  try {
+    run(`git remote add fork ${forkUrl}`);
+  } catch {
+    run(`git remote set-url fork ${forkUrl}`);
+  }
 }
 
 run("git checkout main");
@@ -126,13 +129,14 @@ const commitMsg = profiles.length === 1
   ? `Добавлена игра ${quote(titlesList)} (вклад агента)`
   : `Добавлены игры: ${quote(titlesList)} (вклад агента)`;
 run(`git commit -m "${commitMsg}"`);
-run(`git push -u fork ${branch}`);
+run(isOwnRepo ? `git push -u origin ${branch}` : `git push -u fork ${branch}`);
 
 const bodyLines = profiles.map((p) => `- профиль реальной игры **${p.title}** (${p.year}), источники: ${p.sources.join(", ")}`);
 const body = `Добровольный вклад:\n${bodyLines.join("\n")}\n\nАвтоматическая валидация и мерж — workflow validate.yml.`;
 const prTitle = profiles.length === 1
   ? `Добавлена игра ${quote(titlesList)}`
   : `Добавлены игры: ${quote(titlesList)}`;
-run(`gh pr create --repo ${upstream} --base main --head ${login}:${branch} --title "${prTitle}" --body "${quote(body)}"`);
+const headRef = isOwnRepo ? branch : `${login}:${branch}`;
+run(`gh pr create --repo ${upstream} --base main --head ${headRef} --title "${prTitle}" --body "${quote(body)}"`);
 
 console.log("\nPR создан. Workflow validate.yml проверит профили, смержит и пересоберёт сайт автоматически.");
