@@ -28,23 +28,21 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | [.status, .filename] | @tsv')
-          echo "$files"
+          names=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | .filename')
+          removed=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | select(.status == "removed") | .filename')
+          echo "$names"
           game_only=true
-          if [ -z "$files" ]; then game_only=false; fi
-          while IFS=$'	' read -r status name; do
-            if [ -z "$name" ]; then continue; fi
-            if [ "$status" = "removed" ] || ! echo "$name" | grep -qE '^data/games/[a-z0-9][a-z0-9-]*\.json$'; then
-              game_only=false
-            fi
-          done <<< "$files"
+          if [ -z "$names" ] || [ -n "$removed" ]; then game_only=false; fi
+          if [ -n "$names" ] && echo "$names" | grep -qvE '^data/games/[a-z0-9][a-z0-9-]*\.json$'; then
+            game_only=false
+          fi
           echo "game_only=$game_only" >> "$GITHUB_OUTPUT"
           if [ "$game_only" = "true" ]; then
-            while IFS=$'	' read -r status name; do
+            while IFS= read -r name; do
               if [ -z "$name" ]; then continue; fi
               mkdir -p "$(dirname "$name")"
               gh api "repos/$REPO/contents/$name?ref=$HEAD_SHA" --jq .content | base64 -d > "$name"
-            done <<< "$files"
+            done <<< "$names"
           fi
 
       - name: Validate profiles
