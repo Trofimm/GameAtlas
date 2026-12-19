@@ -80,6 +80,7 @@ function layout() {
       </div>
       <div class="header-spacer"></div>
       <span class="header-stat" id="stat-count"></span>
+      <a class="btn ghost" href="https://github.com/Trofimm/GameAtlas" target="_blank" rel="noopener noreferrer" title="Исходники и датасет на GitHub">GitHub</a>
       <button class="btn" id="btn-lab">Генерация систем</button>
       <button class="btn ghost info-btn" id="btn-info" title="Справка">?</button>
     </header>
@@ -867,6 +868,10 @@ function showInfo() {
       которые на карте выглядят свободными, но на деле заняты играми, просто не
       занесёнными в базу. По мере роста базы пространство будет уплотняться, и новые
       идеи будут всё чаще вытесняться в действительно неизведанные участки.</p>
+
+      <p>Исходники, датасет и протокол для ИИ-агентов — в репозитории на
+      <a href="https://github.com/Trofimm/GameAtlas" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">GitHub</a>
+      (для агентов: <code>llms.txt</code> → <code>AGENTS.md</code>).</p>
 
       <div style="margin-top:1.125rem;text-align:right">
         <button class="btn primary" data-close>Закрыть</button>

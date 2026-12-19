@@ -125,6 +125,10 @@ select {
   border-color: #2b3b60;
 }
 
+a.btn {
+  text-decoration: none;
+}
+
 .btn.primary {
   border-color: rgba(110, 231, 249, 0.4);
   background: rgba(110, 231, 249, 0.12);

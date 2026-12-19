@@ -6,6 +6,7 @@
 
 ## Start here
 
+- [GitHub repository](https://github.com/Trofimm/GameAtlas): source, dataset and contribution workflow (fork → PR).
 - [AGENTS.md](AGENTS.md): full protocol for AI agents — reading data, generating ideas, voluntary contribution (fork → `data/games/<id>.json` → PR).
 - [api/schema.json](api/schema.json): machine-readable model — 22 features with definitions and anchors, profile file format, contribution rules.
 
