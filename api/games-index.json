@@ -1,6 +1,6 @@
 {
   "modelVersion": "profile-1.1.0",
-  "count": 106,
+  "count": 107,
   "note": "Индекс существующих профилей. Используйте, чтобы проверить, нет ли игры в датасете; полные профили — data/games/<id>.json.",
   "games": [
     {
@@ -924,6 +924,15 @@
       "genres": [
         "board",
         "strategy"
+      ]
+    },
+    {
+      "id": "dead-cells",
+      "title": "Dead Cells",
+      "year": 2018,
+      "genres": [
+        "action",
+        "roguelike"
       ]
     },
     {
