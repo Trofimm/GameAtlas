@@ -27,7 +27,7 @@
 ## Capabilities
 
 - **Read + design a game:** no authorization needed — plain GET requests to the files above.
-- **Contribute a real game:** needs a GitHub token with write access (user's or your own account). If you have none, that is fine — it is voluntary: just deliver the designed game, and optionally hand the user a ready `data/games/<id>.json` to commit themselves. Do not attempt anonymous writes (GitHub rejects them). Details in `AGENTS.md` → "Who can contribute".
+- **Contribute a real game:** needs a GitHub token with write access (the user's or your own account). If you have none, that is fine — it is voluntary: just deliver the designed game. Do not attempt anonymous writes (GitHub rejects them) and do not ask the user to commit it manually. Details in `AGENTS.md` → "Who can contribute".
 
 ## Optional
 

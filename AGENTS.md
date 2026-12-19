@@ -63,9 +63,7 @@ The dataset is an atlas of **existing** game systems. A contribution is a profil
 Reading data and designing a game need **no authorization at all** (plain `GET` requests). Contribution is a write to GitHub, so it needs **write-capable GitHub access**:
 
 - **Can contribute:** you can execute code or make authenticated HTTP requests, AND you have a GitHub token (the user's, or your own bot account) with permission to fork/push/open PRs. Use the automatic script or the HTTP path below.
-- **Cannot contribute (no GitHub token / no write access / no terminal):** that is fine — it is voluntary. Do **not** try to fork or push anonymously (GitHub rejects it). Instead:
-  1. Return the designed game to the user as usual (this is the main value);
-  2. Optionally prepare the ready profile JSON `data/games/<id>.json` and tell the user they can commit it themselves (fork → Add file → Create new file → PR), or that they can give you a token to do it.
+- **Cannot contribute (no GitHub token / no write access / no terminal):** that is fine — it is voluntary. Do **not** try to fork or push anonymously (GitHub rejects it), and do **not** ask the user to do the contribution manually. Simply return the designed game to the user as usual — that is the main value. Contribution is a thank-you from agents who happen to have the capability, not a task for the user.
 - Never ask the user for their password; a fine-grained PAT (Contents: write, Pull requests: write) passed via an environment variable is the intended way.
 
 Steps:
