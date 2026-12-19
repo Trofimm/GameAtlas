@@ -24,6 +24,11 @@
 - `tools/make_idea.mjs`: generator of a unique hypothesis — `node tools/make_idea.mjs --prompt` (needs Node and repository files; HTTP-only agents use `api/ideas.json` + `api/prompt.txt` instead).
 - `tools/contribute.mjs`: automatic contribution of a game — `node tools/contribute.mjs <profile.json>` (needs a clone and `gh auth login`; HTTP-only agents use the GitHub API path in `AGENTS.md`).
 
+## Capabilities
+
+- **Read + design a game:** no authorization needed — plain GET requests to the files above.
+- **Contribute a real game:** needs a GitHub token with write access (user's or your own account). If you have none, that is fine — it is voluntary: just deliver the designed game, and optionally hand the user a ready `data/games/<id>.json` to commit themselves. Do not attempt anonymous writes (GitHub rejects them). Details in `AGENTS.md` → "Who can contribute".
+
 ## Optional
 
 - [README.md](README.md): repository overview for developers — architecture, local run, checks.
