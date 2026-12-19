@@ -1,0 +1,54 @@
+name: Merge fork game PRs
+
+on:
+  workflow_run:
+    workflows: ["Validate game profiles"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # workflow_run запускается в контексте базового репозитория и получает
+      # токен с правами записи, поэтому может смержить валидный PR из форка
+      # и пересобрать данные. Код из PR не исполняется — только мерж через API.
+      - name: Merge fork game-only PR and rebuild data
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          pr=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq '.pull_requests[0].number // empty')
+          if [ -z "$pr" ]; then echo "Нет PR для запуска $RUN_ID — пропуск."; exit 0; fi
+          state=$(gh api "repos/$REPO/pulls/$pr" --jq '.state')
+          head_repo=$(gh api "repos/$REPO/pulls/$pr" --jq '.head.repo.full_name')
+          if [ "$state" != "open" ]; then echo "PR #$pr не открыт ($state) — пропуск."; exit 0; fi
+          if [ "$head_repo" = "$REPO" ]; then echo "PR #$pr из этого же репозитория — его мержит validate.yml."; exit 0; fi
+          names=$(gh api "repos/$REPO/pulls/$pr/files" --paginate --jq '.[] | .filename')
+          removed=$(gh api "repos/$REPO/pulls/$pr/files" --paginate --jq '.[] | select(.status == "removed") | .filename')
+          if [ -z "$names" ] || [ -n "$removed" ] || echo "$names" | grep -qvE '^data/games/[a-z0-9][a-z0-9-]*\.json$'; then
+            echo "PR #$pr затрагивает не только data/games — мерж пропущен."
+            exit 0
+          fi
+          gh pr merge "$pr" --squash
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          node tools/build_data.mjs
+          git add data/games.json api/
+          git diff --cached --quiet || git commit -m "chore: rebuild data and api [skip ci]"
+          git push origin main
