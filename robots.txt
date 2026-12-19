@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Game Atlas — атлас игровых систем (22 характеристики правил, 0..1).
+# ИИ-агентам: начните с llms.txt → AGENTS.md; машиночитаемая модель — api/schema.json.
+Sitemap: https://trofimm.github.io/GameAtlas/sitemap.xml
