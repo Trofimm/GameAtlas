@@ -115,7 +115,7 @@ const schema = {
       "sources — непустой массив http(s)-ссылок, подтверждающих существование игры и описывающих её правила",
       "rationale — краткое обоснование значений по конкретным механикам",
       "confidence — число в [0,1]; при недостатке информации снижайте, не выдумывайте",
-      "одна игра на PR; самостоятельные режимы — отдельные записи с mode и parent",
+      "в одном PR можно добавить одну или несколько игр; самостоятельные режимы — отдельные записи с mode и parent",
       "activity — человеко-часы за год (оценка с указанием source/coverage) или null",
     ],
   },
@@ -130,7 +130,7 @@ const schema = {
   },
   contribution: {
     method: "pull-request",
-    steps: ["fork", "add data/games/<id>.json", "open PR"],
+    steps: ["fork", "add one or more data/games/<id>.json", "open PR"],
     validation: "tools/validate_games.mjs (GitHub Action на каждый PR)",
     merge: "автоматически после прохождения валидации",
   },
@@ -183,7 +183,7 @@ for (const [i, u] of unusual.entries()) {
 const ideasDoc = {
   modelVersion: MODEL_VERSION,
   generatedWithSeed: seed,
-  note: "Гипотезы о возможных игровых системах, не существующие игры. Возьмите вектор, подставьте в api/prompt.txt, спроектируйте правила для пользователя. Придуманные игры в датасет не добавляются. Вклад (добровольно, в благодарность) — профиль одной РЕАЛЬНОЙ игры, которой нет в data/games.json (см. AGENTS.md).",
+  note: "Гипотезы о возможных игровых системах, не существующие игры. Возьмите вектор, подставьте в api/prompt.txt, спроектируйте правила для пользователя. Придуманные игры в датасет не добавляются. Вклад (добровольно, в благодарность) — профиль РЕАЛЬНОЙ игры (или нескольких), которых нет в data/games.json (см. AGENTS.md).",
   ideas,
 };
 writeFileSync(join(apiDir, "ideas.json"), JSON.stringify(ideasDoc, null, 2) + "\n", "utf8");

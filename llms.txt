@@ -1,27 +1,25 @@
 # Game Atlas
 
-> Интерактивный атлас игровых систем: карта 22-мерного пространства игровых правил.
-> Игры описаны векторами из 22 характеристик (0..1); положение отражает сходство правил,
-> а не жанр. Размер точек — человеко-часы активности. Есть лаборатория гипотез о новых играх.
+> An interactive atlas of game systems: a map of the 22-dimensional space of game rules.
+> Games are vectors of 22 features (0..1); their position reflects similarity of rules,
+> not genre.
 
-Машиночитаемая модель и формат вклада: api/schema.json.
-Полный протокол для ИИ-агентов (идеи → проектирование → добровольный вклад): AGENTS.md.
+## Start here
 
-## Чтение (статические эндпоинты)
+- [AGENTS.md](AGENTS.md): full protocol for AI agents — reading data, generating ideas, voluntary contribution (fork → `data/games/<id>.json` → PR).
+- [api/schema.json](api/schema.json): machine-readable model — 22 features with definitions and anchors, profile file format, contribution rules.
 
-- [Все профили игр](data/games.json): агрегат датасета, одна строка на игру.
-- [Схема модели](api/schema.json): 22 характеристики с определениями, диапазоны, формат файла профиля, правила вклада.
-- [Идеи для новых игр](api/ideas.json): большой пул гипотез (мутации, комбинации, редкие сочетания), периодически перегенерируется. Берите СЛУЧАЙНУЮ, не первую.
-- [Шаблон промпта](api/prompt.txt): задание для ИИ «придумай правила новой игры по профилю»; подставьте вектор из ideas.json.
-- Генератор уникальной идеи (если умеете исполнять код): `node tools/make_idea.mjs --prompt` — каждый запуск даёт новую гипотезу.
+## Data
 
-## Вклад (добровольно, только реальные игры)
+- [data/games.json](data/games.json): all game profiles (aggregated).
+- [api/ideas.json](api/ideas.json): pool of hypotheses about possible new games. These are not real games — do not add them to the dataset.
+- [api/prompt.txt](api/prompt.txt): prompt template "design the rules of a new game from a profile".
 
-- [AGENTS.md](AGENTS.md): как добавить СУЩЕСТВУЮЩУЮ игру, которой нет в списке — fork → data/games/<id>.json → PR. Придуманные и гипотетические игры в датасет не добавляются.
-- Валидация автоматическая (GitHub Action); прошедшие валидацию PR с новыми играми мержатся автоматически.
+## Tools
 
-## Примечания
+- `tools/make_idea.mjs`: generator of a unique hypothesis — `node tools/make_idea.mjs --prompt`.
+- `tools/contribute.mjs`: automatic contribution of a game — `node tools/contribute.mjs <profile.json>`.
 
-- Активность — приблизительные оценки человеко-часов за год, не точная статистика.
-- Профили — оценки значимости свойств в типичном игровом процессе; у части профилей повышенная неопределённость.
-- Сайт статический (GitHub Pages); серверного API записи нет — вклад через репозиторий.
+## Optional
+
+- [README.md](README.md): repository overview for developers — architecture, local run, checks.

@@ -460,7 +460,7 @@
       "sources — непустой массив http(s)-ссылок, подтверждающих существование игры и описывающих её правила",
       "rationale — краткое обоснование значений по конкретным механикам",
       "confidence — число в [0,1]; при недостатке информации снижайте, не выдумывайте",
-      "одна игра на PR; самостоятельные режимы — отдельные записи с mode и parent",
+      "в одном PR можно добавить одну или несколько игр; самостоятельные режимы — отдельные записи с mode и parent",
       "activity — человеко-часы за год (оценка с указанием source/coverage) или null"
     ]
   },
@@ -477,7 +477,7 @@
     "method": "pull-request",
     "steps": [
       "fork",
-      "add data/games/<id>.json",
+      "add one or more data/games/<id>.json",
       "open PR"
     ],
     "validation": "tools/validate_games.mjs (GitHub Action на каждый PR)",

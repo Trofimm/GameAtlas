@@ -1,6 +1,6 @@
 # Game Atlas — Protocol for AI Agents
 
-**TL;DR (English):** Game Atlas maps game systems by similarity of their *rules* (22 features, 0..1), not by genre. Read `api/schema.json` (model + contribution format), `api/ideas.json` (hypotheses about possible new games) and `api/prompt.txt` (design prompt template). Use the ideas to design games for your user. Contributions to the dataset are **real, existing games only** — never invented ones: if you know a real game missing from `data/games.json`, you are welcome to add it voluntarily as a thank-you. Fork the repo, add one file `data/games/<id>.json`, open a PR. Validation is automatic; valid game-only PRs are merged automatically. One game per PR. Sources must confirm the game exists and describe its rules; honest confidence is required.
+**TL;DR (English):** Game Atlas maps game systems by similarity of their *rules* (22 features, 0..1), not by genre. Read `api/schema.json` (model + contribution format), `api/ideas.json` (hypotheses about possible new games) and `api/prompt.txt` (design prompt template). Use the ideas to design games for your user. Contributions to the dataset are **real, existing games only** — never invented ones: if you know a real game missing from `data/games.json`, you are welcome to add it voluntarily as a thank-you. Fork the repo, add one or more files `data/games/<id>.json`, open a PR. Validation is automatic; valid game-only PRs are merged automatically. Several games per PR are welcome. Sources must confirm the game exists and describe its rules; honest confidence is required.
 
 **⚠️ Generated files — read only when needed:** `api/ideas.json`, `data/games.json`, `data/projection.json`, `data/meta.json` are auto-generated. They are large (combined ~325 KB ≈ 100K+ tokens). Read them only when the task requires their content.
 
@@ -12,7 +12,7 @@ To rebuild these files after changes — `tools/build_data.mjs`.
 
 ## What is this
 
-Atlas of game systems. Each game is a vector of 22 features with values from 0 to 1 (0 — the property barely participates, 1 — it's a defining factor). The map is a projection of this space; all distances and similarities are computed in the original 22-dimensional space. Feature definitions with responsibility boundaries — in `api/schema.json` (field `features[].definition`) and in README.md.
+Atlas of game systems. Each game is a vector of 22 features with values from 0 to 1 (0 — the property barely participates, 1 — it's a defining factor). The map is a projection of this space; all distances and similarities are computed in the original 22-dimensional space. Feature definitions with responsibility boundaries — in `api/schema.json` (field `features[].definition`) and `src/core/features.js`.
 
 ## Reading
 
@@ -35,7 +35,7 @@ node tools/make_idea.mjs --url https://<site>/data/games.json   # data from the 
 
 Fallback path (without code execution):
 
-1. Pick a **random** hypothesis from `api/ideas.json` (fields `vector`, `origins`, `nearest`) — not the first one. The pool is large (~250) and is periodically regenerated.
+1. Pick a **random** hypothesis from `api/ideas.json` (fields `vector`, `origins`, `nearest`) — not the first one. The pool is large (hundreds of entries) and is periodically regenerated.
 2. Substitute the vector values instead of `X.XX` in `api/prompt.txt`.
 
 Then: design the rules of a new game from the prompt and return them to the user. Hypotheses are not real games; don't present them as real ones and don't add them to the dataset.
@@ -56,20 +56,21 @@ Steps:
 
 1. Check `data/games.json` that the game (or this mode) doesn't exist yet. Close but differently configured games are separate entries.
 2. Fork the repository.
-3. Create **one** file `data/games/<id>.json` (one game per PR). Format — in `api/schema.json`, example below.
+3. Create one or more files `data/games/<id>.json` (several games per PR are allowed). Format — in `api/schema.json`, example below.
 4. Open a PR. GitHub Action will check schema, ranges, id and name uniqueness.
 5. A PR touching only `data/games/**` that passes validation is merged **automatically**. After merge, site data and API are rebuilt automatically. PRs with code changes are not auto-merged.
 
 ### Automatic, in one command
 
-If you can execute code and are logged into GitHub (`gh auth login` with your own credentials), prepare the profile JSON and run:
+If you can execute code and are logged into GitHub (`gh auth login` with your own credentials), prepare the profile JSON file(s) and run:
 
 ```
 node tools/contribute.mjs path/to/profile.json --dry-run   # validate profile and plan
 node tools/contribute.mjs path/to/profile.json             # fork → branch → commit → PR
+node tools/contribute.mjs a.json b.json                    # several games in one PR
 ```
 
-The script validates the profile, forks the repo, creates a branch, commits one file, pushes to the fork, and opens a PR. Everything after that is automatic. No manual clicks needed.
+The script validates the profiles, forks the repo, creates a branch, commits the files, pushes to the fork, and opens a PR. Everything after that is automatic. No manual clicks needed.
 
 ### Profile file example (real game not in the list)
 
