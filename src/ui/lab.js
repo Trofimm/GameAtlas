@@ -73,6 +73,7 @@ export function refreshLabResults(host, state, callbacks) {
 function renderBody(body, state, callbacks) {
   const { lab, model } = state;
   body.innerHTML = "";
+  body.classList.remove("single");
 
   const left = document.createElement("div");
   left.className = "lab-col";
@@ -141,13 +142,20 @@ function renderBody(body, state, callbacks) {
     }
   }
 
+  body.appendChild(left);
+
+  // В режиме посева всего пространства список результатов не нужен:
+  // точки открываются кликом по карте, а правая колонка только мешает.
+  if (lab.mode === "space") {
+    body.classList.add("single");
+    return;
+  }
+
   // Список результатов.
   const results = document.createElement("div");
   results.className = "lab-hist";
   renderResults(results, state, callbacks);
   right.appendChild(results);
-
-  body.appendChild(left);
   body.appendChild(right);
 }
 
