@@ -128,9 +128,47 @@ export function openPromptSettings(state, hypothesis, callbacks) {
         </button>
         <button class="btn ghost" data-close>Закрыть</button>
       </div>
+
+      <nav class="ps-tabbar" aria-label="Панели настройки">
+        <button class="tab" data-ps-tab="profile">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg>
+          <span>Профиль</span>
+        </button>
+        <button class="tab" data-ps-tab="card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/></svg>
+          <span>Трактовка</span>
+        </button>
+        <button class="tab" data-ps-tab="prompt">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+          <span>Промпт</span>
+        </button>
+        <button class="tab" data-ps-tab="controls">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+          <span>Параметры</span>
+        </button>
+      </nav>
     </div>
   `;
   document.body.appendChild(backdrop);
+
+  // Мобильные: одна колонка на экран, панели переключаются нижней панелью.
+  backdrop.dataset.psTab = "profile";
+  const psTabs = backdrop.querySelectorAll(".ps-tabbar [data-ps-tab]");
+  const syncPsTabs = () => {
+    psTabs.forEach((btn) => {
+      const on = btn.dataset.psTab === backdrop.dataset.psTab;
+      btn.classList.toggle("on", on);
+      if (on) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+  };
+  psTabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      backdrop.dataset.psTab = btn.dataset.psTab;
+      syncPsTabs();
+    });
+  });
+  syncPsTabs();
 
   const toast = document.createElement("div");
   toast.className = "ps-toast";

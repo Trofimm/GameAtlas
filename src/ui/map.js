@@ -56,6 +56,16 @@ export function hoursOf(game) {
   return game.activity?.hours ?? 0;
 }
 
+/** Порог масштаба, при котором подписываются все точки: на touch-экранах раньше. */
+function labelZoom(state) {
+  return state.isTouch ? 1.15 : 1.6;
+}
+
+/** Кегль жанровых ориентиров: на узких экранах и при отдалении — мельче. */
+function genreFontSize(t) {
+  return Math.round(Math.max(11, Math.min(16, t.scale / 12)));
+}
+
 /**
  * Доля часов относительно максимума в шкале площадей (0..1).
  *
@@ -203,7 +213,20 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
   }
 
   // Маркеры слитых групп: внутри — суммарные человеко-часы.
-  for (const marker of markers) drawMarker(ctx, marker);
+  // Числа не должны налепать друг на друга в плотных группах: подпись
+  // оставляем крупнейшим маркерам, остальным — только круг.
+  const withText = new Set();
+  const textRects = [];
+  for (const marker of markers.slice().sort((a, b) => b.hours - a.hours)) {
+    const label = marker.hours > 0 ? formatHoursCompact(marker.hours) : String(marker.members.length);
+    ctx.font = `600 ${marker.radius >= 20 ? 11 : 9}px ui-monospace, monospace`;
+    const w = ctx.measureText(label).width;
+    const rect = { x0: marker.x - w / 2 - 2, y0: marker.y - 7, x1: marker.x + w / 2 + 2, y1: marker.y + 7 };
+    if (textRects.some((k) => rect.x0 < k.x1 && rect.x1 > k.x0 && rect.y0 < k.y1 && rect.y1 > k.y0)) continue;
+    textRects.push(rect);
+    withText.add(marker);
+  }
+  for (const marker of markers) drawMarker(ctx, marker, withText.has(marker));
 
   // Выбранная игра — поверх маркеров: при отдалении она может попасть
   // внутрь слитой группы, но выделение должно быть видно всегда.
@@ -227,7 +250,9 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
   }
 
   // Подписи: при приближении — все отдельные точки, иначе только выбранная.
-  if (state.view.scale > 1.6 || selected !== null) {
+  // На сенсорных экранах подписи появляются раньше: точки мельче относительно
+  // пальца, и без названий карту не прочитать.
+  if (state.view.scale > labelZoom(state) || selected !== null) {
     drawLabels(ctx, state, t, points, selected, genreRects);
   }
 
@@ -325,7 +350,7 @@ function spacePointHidden(state, sp, index) {
 }
 
 /** Маркер слитой группы: мягкая заливка, размер и число — по часам. */
-function drawMarker(ctx, marker) {
+function drawMarker(ctx, marker, showText = true) {
   const { x, y, radius, hours, members } = marker;
 
   const gradient = ctx.createRadialGradient(x, y, radius * 0.2, x, y, radius);
@@ -340,19 +365,21 @@ function drawMarker(ctx, marker) {
   ctx.lineWidth = 1.2;
   ctx.stroke();
 
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  if (hours > 0) {
-    ctx.font = `600 ${radius >= 20 ? 11 : 9}px ui-monospace, monospace`;
-    ctx.fillStyle = "rgba(220, 228, 245, 0.95)";
-    ctx.fillText(formatHoursCompact(hours), x, y);
-  } else {
-    // Данных об активности нет — показываем число систем.
-    ctx.font = "10px ui-monospace, monospace";
-    ctx.fillStyle = "rgba(128, 144, 176, 0.9)";
-    ctx.fillText(String(members.length), x, y);
+  if (showText) {
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    if (hours > 0) {
+      ctx.font = `600 ${radius >= 20 ? 11 : 9}px ui-monospace, monospace`;
+      ctx.fillStyle = "rgba(220, 228, 245, 0.95)";
+      ctx.fillText(formatHoursCompact(hours), x, y);
+    } else {
+      // Данных об активности нет — показываем число систем.
+      ctx.font = "10px ui-monospace, monospace";
+      ctx.fillStyle = "rgba(128, 144, 176, 0.9)";
+      ctx.fillText(String(members.length), x, y);
+    }
+    ctx.textBaseline = "alphabetic";
   }
-  ctx.textBaseline = "alphabetic";
 }
 
 /**
@@ -362,7 +389,7 @@ function drawMarker(ctx, marker) {
 function drawGenreLabels(ctx, state, t, rects) {
   if (!rects) return;
 
-  ctx.font = "600 16px system-ui, sans-serif";
+  ctx.font = `600 ${genreFontSize(t)}px system-ui, sans-serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 
@@ -386,16 +413,25 @@ function genreLabelRects(ctx, state, t) {
   if (!state.layers.genreLabels) return [];
   const centers = genreCenters(state);
 
-  ctx.font = "600 16px system-ui, sans-serif";
+  ctx.font = `600 ${genreFontSize(t)}px system-ui, sans-serif`;
 
   const out = [];
   for (const center of centers) {
     const [sx, sy] = t.toScreen([center.x, center.y]);
     const ly = sy - 18;
     const w = ctx.measureText(center.genre).width;
-    out.push({ genre: center.genre, sx, ly, x0: sx - w / 2 - 6, y0: ly - 11, x1: sx + w / 2 + 6, y1: ly + 11 });
+    out.push({ genre: center.genre, count: center.count, sx, ly, x0: sx - w / 2 - 6, y0: ly - 11, x1: sx + w / 2 + 6, y1: ly + 11 });
   }
-  return out;
+
+  // Подписи жанров не должны налепать друг на друга: оставляем крупнейшие
+  // жанры, пересекающиеся с уже оставленными пропускаем.
+  out.sort((a, b) => b.count - a.count);
+  const kept = [];
+  for (const r of out) {
+    if (kept.some((k) => r.x0 < k.x1 && r.x1 > k.x0 && r.y0 < k.y1 && r.y1 > k.y0)) continue;
+    kept.push(r);
+  }
+  return kept;
 }
 
 /**
@@ -417,7 +453,7 @@ function drawLabels(ctx, state, t, points, selected, genreRects = []) {
   const labeled = new Set();
   if (selected !== null) labeled.add(selected);
 
-  if (state.view.scale > 1.6) {
+  if (state.view.scale > labelZoom(state)) {
     for (const i of points) labeled.add(i);
   }
 
@@ -462,7 +498,7 @@ export function pickPoint(state, sx, sy, width, height, hypotheses = [], spacePo
 
   for (const index of points) {
     const [px, py] = t.toScreen(state.coords[index]);
-    const capture = pointRadius(hoursOf(model.games[index]), model.hoursExtent) + 6;
+    const capture = pointRadius(hoursOf(model.games[index]), model.hoursExtent) + (state.isTouch ? 12 : 6);
     const d = Math.hypot(px - sx, py - sy);
     if (d < capture && d < bestDist) {
       bestDist = d;
@@ -475,7 +511,7 @@ export function pickPoint(state, sx, sy, width, height, hypotheses = [], spacePo
     if (!hyp.coords) continue;
     const [px, py] = t.toScreen(hyp.coords);
     const d = Math.hypot(px - sx, py - sy);
-    if (d < 12 && d < bestDist) {
+    if (d < (state.isTouch ? 18 : 12) && d < bestDist) {
       bestDist = d;
       best = { type: "hypothesis", index: hyp.index };
     }
@@ -487,7 +523,7 @@ export function pickPoint(state, sx, sy, width, height, hypotheses = [], spacePo
       if (spacePointHidden(state, spacePoints, i)) continue;
       const [px, py] = t.toScreen([spacePoints.coords[i * 2], spacePoints.coords[i * 2 + 1]]);
       const d = Math.hypot(px - sx, py - sy);
-      if (d < 8 && d < bestDist) {
+      if (d < (state.isTouch ? 14 : 8) && d < bestDist) {
         bestDist = d;
         best = { type: "space", index: i };
       }

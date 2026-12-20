@@ -8,6 +8,7 @@ import { renderMap, pickPoint, pickCluster, makeTransform, computeMarkers, space
 import { renderGameCard, renderClusterCard, renderHypothesisCard } from "./inspector.js";
 import { renderLab, refreshLabResults } from "./lab.js";
 import { openPromptSettings } from "./promptSettings.js";
+import { isMobile, mobileMQ } from "./mobile.js";
 import {
   mutate,
   combine,
@@ -75,6 +76,14 @@ async function boot() {
 
   const model = buildModel(raw.games, savedProjection);
   state = createState(model);
+  // Сенсорный экран: крупнее зона захвата точек и раньше появляются подписи.
+  state.isTouch = window.matchMedia("(pointer: coarse)").matches;
+  // Узкий экран: старт с отдаления, чтобы точки слились в читаемые кластеры;
+  // жанровые ориентиры по умолчанию выключены (20 подписей не помещаются).
+  if (isMobile()) {
+    state.view.scale = 0.35;
+    state.layers.genreLabels = false;
+  }
 
   // Матрица трактовок для окна «Настроить промпт». Без неё промпт
   // собирается в базовом виде (без блока инвариантов).
@@ -100,7 +109,7 @@ function layout() {
       </div>
       <div class="header-spacer"></div>
       <span class="header-stat" id="stat-count"></span>
-      <a class="btn ghost" href="https://github.com/Trofimm/GameAtlas" target="_blank" rel="noopener noreferrer" title="Исходники и датасет на GitHub">GitHub</a>
+      <a class="btn ghost gh-btn" href="https://github.com/Trofimm/GameAtlas" target="_blank" rel="noopener noreferrer" title="Исходники и датасет на GitHub"><svg class="gh-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="gh-label">GitHub</span></a>
       <button class="btn" id="btn-lab">Генерация систем</button>
       <button class="btn ghost info-btn" id="btn-info" title="Справка">?</button>
     </header>
@@ -124,14 +133,63 @@ function layout() {
         Выберите точку на карте,<br />кластер или сгенерируйте гипотезу.
       </div>
     </aside>
+
+    <section class="help-screen" id="help-screen" aria-label="Справка"></section>
+
+    <nav class="tabbar" id="tabbar" aria-label="Панели">
+      <button class="tab" data-tab="filters">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
+        <span>Фильтры</span>
+      </button>
+      <button class="tab" data-tab="map">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        <span>Карта</span>
+      </button>
+      <button class="tab" data-tab="lab">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7l-5.5 10a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V2"/><path d="M8.5 2h7"/><path d="M7 15h10"/></svg>
+        <span>Лаборатория</span>
+      </button>
+      <button class="tab" data-tab="help">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.5 1-1.5 1.9v.2"/><path d="M11.6 17h.01"/></svg>
+        <span>Справка</span>
+      </button>
+    </nav>
   `;
 
   canvas = document.getElementById("canvas");
   ctx = canvas.getContext("2d");
 
+  document.body.dataset.tab = "map";
   renderSidebar();
   renderLegend();
+  renderHelpScreen();
+  syncTabbar();
   resizeCanvas();
+}
+
+/* ---------- мобильные вкладки ---------- */
+
+/** Активная вкладка нижней панели: какая панель занимает экран. */
+function setTab(tab) {
+  document.body.dataset.tab = tab;
+  syncTabbar();
+  // Вход в лабораторию открывает её панель; результаты живут в state,
+  // поэтому переключение вкладок их не сбрасывает.
+  if (tab === "lab" && !labHost) {
+    state.lab.open = true;
+    openLab();
+  }
+  requestRender();
+}
+
+function syncTabbar() {
+  const current = document.body.dataset.tab;
+  document.querySelectorAll("#tabbar .tab").forEach((btn) => {
+    const on = btn.dataset.tab === current;
+    btn.classList.toggle("on", on);
+    if (on) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
+  });
 }
 
 /** Боковая панель: поиск, фильтры, слои, время, проекция. */
@@ -323,8 +381,11 @@ function renderSearchResults() {
 }
 
 function renderLegend() {
-  const legend = document.getElementById("legend");
-  legend.innerHTML = `
+  document.getElementById("legend").innerHTML = legendHtml();
+}
+
+function legendHtml() {
+  return `
     <div class="legend-row"><span class="legend-swatch" style="background:#7dd3fc;border-radius:50%"></span> игровая система</div>
     <div class="legend-row"><span class="legend-swatch" style="background:#4a5f82;border-radius:50%"></span> нет данных об активности</div>
     <div class="legend-row"><span class="legend-swatch" style="background:#f9a8d4;border-radius:50%"></span> гипотеза</div>
@@ -346,62 +407,46 @@ function focusOn(index) {
 }
 
 function bindEvents() {
-  // Масштабирование колесом с центрированием на курсоре.
+  // Масштаб с центрированием на курсоре или на середине щипка.
+  const zoomAt = (clientX, clientY, factor) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = clientX - rect.left;
+    const my = clientY - rect.top;
+
+    const before = makeTransform(state, canvas.clientWidth, canvas.clientHeight).toModel(mx, my);
+    state.view.scale = Math.min(40, Math.max(0.35, state.view.scale * factor));
+    const after = makeTransform(state, canvas.clientWidth, canvas.clientHeight).toModel(mx, my);
+
+    // Компенсация смещения, чтобы точка под курсором не уезжала.
+    const t = makeTransform(state, canvas.clientWidth, canvas.clientHeight);
+    state.view.x += (after[0] - before[0]) * t.scale;
+    state.view.y -= (after[1] - before[1]) * t.scale;
+    requestRender();
+  };
+
   canvas.addEventListener(
     "wheel",
     (event) => {
       event.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      const mx = event.clientX - rect.left;
-      const my = event.clientY - rect.top;
-
-      const before = makeTransform(state, canvas.clientWidth, canvas.clientHeight).toModel(mx, my);
-
-      const factor = event.deltaY < 0 ? 1.12 : 1 / 1.12;
-      state.view.scale = Math.min(40, Math.max(0.35, state.view.scale * factor));
-
-      const after = makeTransform(state, canvas.clientWidth, canvas.clientHeight).toModel(mx, my);
-
-      // Компенсация смещения, чтобы точка под курсором не уезжала.
-      const t = makeTransform(state, canvas.clientWidth, canvas.clientHeight);
-      state.view.x += (after[0] - before[0]) * t.scale;
-      state.view.y -= (after[1] - before[1]) * t.scale;
-
-      requestRender();
+      zoomAt(event.clientX, event.clientY, event.deltaY < 0 ? 1.12 : 1 / 1.12);
     },
     { passive: false },
   );
 
-  // Панорама и выбор.
+  // Панорама, щипок (масштаб двумя пальцами) и выбор тапом/кликом.
+  const pointers = new Map();
   let dragging = false;
   let moved = false;
   let lastX = 0;
   let lastY = 0;
+  let startX = 0;
+  let startY = 0;
+  let pinchDist = 0;
+  let pinchMid = null;
+  // Палец дрожит сильнее курсора: тапом считаем движение в пределах допуска.
+  const tapSlop = state.isTouch ? 8 : 3;
 
-  canvas.addEventListener("pointerdown", (event) => {
-    dragging = true;
-    moved = false;
-    lastX = event.clientX;
-    lastY = event.clientY;
-    canvas.setPointerCapture(event.pointerId);
-  });
-
-  canvas.addEventListener("pointermove", (event) => {
-    if (!dragging) return;
-    const dx = event.clientX - lastX;
-    const dy = event.clientY - lastY;
-    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
-    state.view.x += dx;
-    state.view.y += dy;
-    lastX = event.clientX;
-    lastY = event.clientY;
-    requestRender();
-  });
-
-  canvas.addEventListener("pointerup", (event) => {
-    dragging = false;
-    if (moved) return;
-
+  const tapPick = (event) => {
     const rect = canvas.getBoundingClientRect();
     const mx = event.clientX - rect.left;
     const my = event.clientY - rect.top;
@@ -428,7 +473,80 @@ function bindEvents() {
       renderInspector();
       requestRender();
     }
+  };
+
+  canvas.addEventListener("pointerdown", (event) => {
+    pointers.set(event.pointerId, [event.clientX, event.clientY]);
+    canvas.setPointerCapture(event.pointerId);
+    if (pointers.size === 1) {
+      dragging = true;
+      moved = false;
+      lastX = event.clientX;
+      lastY = event.clientY;
+      startX = event.clientX;
+      startY = event.clientY;
+    } else {
+      // Второй палец: жест становится щипком, тапом это уже не будет.
+      dragging = false;
+      moved = true;
+      const [a, b] = [...pointers.values()];
+      pinchDist = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      pinchMid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    }
   });
+
+  canvas.addEventListener("pointermove", (event) => {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, [event.clientX, event.clientY]);
+
+    if (pointers.size >= 2) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      if (pinchDist > 0 && dist > 0) zoomAt(mid[0], mid[1], dist / pinchDist);
+      if (pinchMid) {
+        state.view.x += mid[0] - pinchMid[0];
+        state.view.y += mid[1] - pinchMid[1];
+      }
+      pinchDist = dist;
+      pinchMid = mid;
+      requestRender();
+      return;
+    }
+
+    if (!dragging) return;
+    const dx = event.clientX - lastX;
+    const dy = event.clientY - lastY;
+    if (!moved && Math.hypot(event.clientX - startX, event.clientY - startY) > tapSlop) moved = true;
+    state.view.x += dx;
+    state.view.y += dy;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    requestRender();
+  });
+
+  const releasePointer = (event, allowTap) => {
+    pointers.delete(event.pointerId);
+    if (pointers.size === 1) {
+      // После щипка остался один палец — продолжаем панораму без скачка.
+      const [p] = [...pointers.values()];
+      lastX = p[0];
+      lastY = p[1];
+      dragging = true;
+      pinchDist = 0;
+      pinchMid = null;
+      return;
+    }
+    if (pointers.size === 0) {
+      dragging = false;
+      pinchDist = 0;
+      pinchMid = null;
+      if (allowTap && !moved) tapPick(event);
+    }
+  };
+
+  canvas.addEventListener("pointerup", (event) => releasePointer(event, true));
+  canvas.addEventListener("pointercancel", (event) => releasePointer(event, false));
 
   document.getElementById("zoom-in").addEventListener("click", () => {
     state.view.scale = Math.min(40, state.view.scale * 1.35);
@@ -444,15 +562,35 @@ function bindEvents() {
   });
 
   document.getElementById("btn-lab").addEventListener("click", () => {
+    if (isMobile()) {
+      setTab("lab");
+      return;
+    }
     state.lab.open = !state.lab.open;
     if (state.lab.open) openLab();
     else closeLab();
     requestRender();
   });
 
-  document.getElementById("btn-info").addEventListener("click", showInfo);
+  document.getElementById("btn-info").addEventListener("click", () => {
+    if (isMobile()) setTab("help");
+    else showInfo();
+  });
+
+  // Нижняя панель вкладок (мобильные): переключение панелей экрана.
+  document.querySelectorAll("#tabbar .tab").forEach((btn) => {
+    btn.addEventListener("click", () => setTab(btn.dataset.tab));
+  });
 
   window.addEventListener("resize", () => {
+    resizeCanvas();
+    requestRender();
+  });
+
+  // Смена breakpoints: мобильная раскладка требует актуальной вкладки
+  // (например, лаборатория могла быть закрыта на десктопе).
+  mobileMQ.addEventListener("change", () => {
+    if (isMobile()) setTab(document.body.dataset.tab || "map");
     resizeCanvas();
     requestRender();
   });
@@ -470,6 +608,13 @@ function resizeCanvas() {
 function renderInspector() {
   const inspector = document.getElementById("inspector");
   const selection = state.selection;
+
+  // Мобильные: карточка — полноэкранный лист поверх карты; выбор из любой
+  // панели (поиск, список лаборатории) переводит на вкладку «Карта».
+  if (isMobile()) {
+    document.body.classList.toggle("has-selection", Boolean(selection));
+    if (selection && document.body.dataset.tab !== "map") setTab("map");
+  }
 
   if (!selection) {
     inspector.innerHTML = `<div class="inspector-empty">Выберите точку на карте,<br />кластер или сгенерируйте гипотезу.</div>`;
@@ -959,12 +1104,9 @@ function suggestStrengths(vector) {
     .map(({ value, i }) => `${STRENGTH_NAMES[i]} — ${value.toFixed(2)}`);
 }
 
-/** Справка для пользователя сайта: что это, зачем и как пользоваться. */
-function showInfo() {
-  const backdrop = document.createElement("div");
-  backdrop.className = "modal-backdrop";
-  backdrop.innerHTML = `
-    <div class="modal">
+/** Содержимое справки: общее для модального окна и мобильной вкладки. */
+function helpContentHtml() {
+  return `
       <h2>Game Atlas — справка</h2>
       <p>Это атлас игровых систем: игры расположены здесь не по жанрам, а по сходству
       их правил. Каждая игра описана 22 характеристиками (тактическая глубина, случайность,
@@ -982,13 +1124,18 @@ function showInfo() {
 
       <h3>Как пользоваться</h3>
       <ul>
+        <li><b>Нижняя панель (телефон).</b> Кнопки «Фильтры», «Карта», «Лаборатория»,
+        «Справка» переключают панели: каждая занимает весь экран.</li>
         <li><b>Карта.</b> Каждая точка — игра: чем ближе точки, тем сходнее правила.
-        Колесо мыши — масштаб, перетаскивание — панорама, клик по точке — карточка игры.
+        Колесо мыши или щипок двумя пальцами — масштаб, перетаскивание — панорама,
+        клик или тап по точке — карточка игры.
         Размер точки — активность игры (человеко-часы за год).</li>
-        <li><b>Левая панель.</b> Поиск по названию и фильтры: год выхода, жанр, платформа.
+        <li><b>Фильтры.</b> Слева на компьютере, вкладка «Фильтры» внизу на телефоне.
+        Поиск по названию и фильтры: год выхода, жанр, платформа.
         Ниже — визуальные слои: кластеры, жанровые ориентиры, гипотезы.</li>
-        <li><b>Правая панель.</b> Карточка выбранной игры: профиль из 22 характеристик,
-        ближайшие системы по правилам, обоснование и источники.</li>
+        <li><b>Карточка игры.</b> Открывается кликом или тапом по точке: профиль из 22
+        характеристик, ближайшие системы по правилам, обоснование и источники.
+        Закрывается крестиком в заголовке карточки.</li>
         <li><b>Кнопка «Генерация систем».</b> Лаборатория гипотез: мутация существующих игр,
         их комбинация, поиск редких сочетаний или случайный посев всего пространства
         возможных систем (тысячи точек, равномерных в 22D и спроецированных на карту;
@@ -1040,6 +1187,28 @@ function showInfo() {
       <a href="https://github.com/Trofimm/GameAtlas" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">GitHub</a>
       (для агентов: <code>llms.txt</code> → <code>AGENTS.md</code>).</p>
 
+  `;
+}
+
+/** Вкладка «Справка» на мобильных: легенда карты + полный текст справки. */
+function renderHelpScreen() {
+  const screen = document.getElementById("help-screen");
+  screen.innerHTML = `
+    <div class="panel">
+      <div class="panel-title">Легенда карты</div>
+      <div class="legend-rows">${legendHtml()}</div>
+    </div>
+    <div class="panel help-panel">${helpContentHtml()}</div>
+  `;
+}
+
+/** Справка для пользователя сайта: что это, зачем и как пользоваться. */
+function showInfo() {
+  const backdrop = document.createElement("div");
+  backdrop.className = "modal-backdrop";
+  backdrop.innerHTML = `
+    <div class="modal">
+      ${helpContentHtml()}
       <div style="margin-top:1.125rem;text-align:right">
         <button class="btn primary" data-close>Закрыть</button>
       </div>

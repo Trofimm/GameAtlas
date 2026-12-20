@@ -2044,3 +2044,398 @@ input[type="checkbox"] {
     transition: none !important;
   }
 }
+
+/* ---------- мобильный режим: нижние вкладки и полноэкранные панели ---------- */
+
+.gh-icon {
+  display: none;
+}
+
+.help-screen {
+  display: none;
+}
+
+.tabbar,
+.ps-tabbar {
+  display: none;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0;
+  background: none;
+  border: none;
+  color: var(--muted-2);
+  font-size: 0.65625rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.tab.on {
+  color: var(--accent);
+}
+
+.tab.on svg {
+  filter: drop-shadow(0 0 0.375rem rgba(53, 224, 255, 0.55));
+}
+
+@media (max-width: 760px) {
+  :root {
+    --m-header-h: 3rem;
+    --tabbar-h: calc(3.625rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  html {
+    font-size: 15px;
+  }
+
+  @supports (height: 100dvh) {
+    html,
+    body {
+      height: 100dvh;
+    }
+  }
+
+  .app {
+    display: block;
+    height: 100%;
+  }
+
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--m-header-h);
+    z-index: 30;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+  }
+
+  .brand-sub,
+  #btn-lab,
+  .gh-label {
+    display: none;
+  }
+
+  .brand-title {
+    font-size: 0.9375rem;
+  }
+
+  .header-stat {
+    font-size: 0.6875rem;
+  }
+
+  .gh-icon {
+    display: block;
+  }
+
+  .gh-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+    color: var(--accent-2);
+  }
+
+  .btn.ghost.info-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .map {
+    position: fixed;
+    inset: var(--m-header-h) 0 var(--tabbar-h) 0;
+  }
+
+  .map canvas {
+    touch-action: none;
+  }
+
+  .map-hint,
+  .map-legend {
+    display: none;
+  }
+
+  .map-status {
+    left: 0.625rem;
+    top: 0.625rem;
+    right: auto;
+    bottom: auto;
+  }
+
+  .map-tools {
+    right: 0.625rem;
+    top: 0.625rem;
+  }
+
+  .map-tools .btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.0625rem;
+  }
+
+  /* Панели-вкладки: занимают экран между шапкой и нижней панелью. */
+  .sidebar,
+  .help-screen {
+    position: fixed;
+    inset: var(--m-header-h) 0 var(--tabbar-h) 0;
+    z-index: 15;
+    overflow-y: auto;
+    visibility: hidden;
+    background: var(--bg-soft);
+    border: none;
+    padding: 0.75rem;
+  }
+
+  .help-screen {
+    display: block;
+  }
+
+  body[data-tab="filters"] .sidebar {
+    visibility: visible;
+  }
+
+  body[data-tab="help"] .help-screen {
+    visibility: visible;
+  }
+
+  .help-screen .panel {
+    margin-bottom: 0.75rem;
+  }
+
+  .legend-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3125rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .help-panel h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.0625rem;
+  }
+
+  .help-panel h3 {
+    margin: 1rem 0 0.375rem;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted-2);
+  }
+
+  .help-panel p,
+  .help-panel li {
+    color: var(--muted);
+    font-size: 0.84375rem;
+  }
+
+  .help-panel code {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.0625rem 0.3125rem;
+    border-radius: 0.25rem;
+  }
+
+  .help-panel table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+  }
+
+  .help-panel th,
+  .help-panel td {
+    text-align: left;
+    padding: 0.3125rem 0.5rem;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--muted);
+  }
+
+  .help-panel th {
+    color: var(--muted-2);
+    text-transform: uppercase;
+    font-size: 0.65625rem;
+    letter-spacing: 0.08em;
+  }
+
+  .lab {
+    position: fixed;
+    inset: var(--m-header-h) 0 var(--tabbar-h) 0;
+    left: 0;
+    width: auto;
+    max-height: none;
+    transform: none;
+    border: none;
+    border-radius: 0;
+    z-index: 16;
+    visibility: hidden;
+    padding: 0.75rem;
+  }
+
+  body[data-tab="lab"] .lab {
+    visibility: visible;
+  }
+
+  /* Закрытие лаборатории на мобильных — переключением вкладки. */
+  #lab-close {
+    display: none;
+  }
+
+  .lab-body {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .lab-col {
+    overflow: visible;
+  }
+
+  .lab-col:last-child {
+    position: static;
+    overflow: visible;
+  }
+
+  .lab-col:last-child .lab-hist {
+    position: static;
+    max-height: 45vh;
+  }
+
+  /* Карточка выбранного объекта — полноэкранный лист поверх карты. */
+  .inspector {
+    position: fixed;
+    inset: var(--m-header-h) 0 var(--tabbar-h) 0;
+    width: auto;
+    z-index: 25;
+    border-left: none;
+    visibility: hidden;
+    background: rgba(11, 16, 30, 0.97);
+  }
+
+  body.has-selection .inspector {
+    visibility: visible;
+    animation: sheet-rise 0.25s both;
+  }
+
+  /* Ушли с вкладки «Карта» — лист скрыт, выделение сохраняется. */
+  body:not([data-tab="map"]) .inspector {
+    visibility: hidden;
+  }
+
+  .tabbar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    height: var(--tabbar-h);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: rgba(9, 14, 28, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Окно «Настроить промпт»: поверх всего, одна колонка, свои вкладки внизу. */
+  .ps-backdrop {
+    padding: 0;
+    z-index: 60;
+  }
+
+  .ps-modal {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+    padding: 0.75rem 0.75rem 0;
+    animation: none;
+  }
+
+  .ps-head {
+    margin-bottom: 0.625rem;
+  }
+
+  .ps-head h2 {
+    font-size: 1rem;
+  }
+
+  .ps-sub {
+    font-size: 0.6875rem;
+  }
+
+  .ps-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .ps-center {
+    display: contents;
+  }
+
+  .ps-profile,
+  .ps-card,
+  .ps-prompt,
+  .ps-controls {
+    display: none;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .ps-backdrop[data-ps-tab="profile"] .ps-profile,
+  .ps-backdrop[data-ps-tab="card"] .ps-card,
+  .ps-backdrop[data-ps-tab="prompt"] .ps-prompt,
+  .ps-backdrop[data-ps-tab="controls"] .ps-controls {
+    display: block;
+  }
+
+  .ps-pre {
+    max-height: none;
+  }
+
+  .ps-footer {
+    margin-top: 0.625rem;
+  }
+
+  .ps-footer [data-close] {
+    display: none;
+  }
+
+  .ps-tabbar {
+    display: flex;
+    height: var(--tabbar-h);
+    margin: 0.625rem -0.75rem 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--border);
+    background: rgba(9, 14, 28, 0.92);
+  }
+
+  .ps-toast {
+    bottom: calc(var(--tabbar-h) + 0.75rem);
+  }
+}
+
+@keyframes sheet-rise {
+  from {
+    transform: translateY(1.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
