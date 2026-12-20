@@ -1,0 +1,53 @@
+{
+  "id": "zelda-alttp",
+  "title": "The Legend of Zelda: A Link to the Past",
+  "year": 1991,
+  "developer": "Nintendo EAD",
+  "platforms": [
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "2D-экшен-адвенчура: Линк исследует Хайрул и подземелья, решает загадки и получает предметы, открывающие новые пути.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.4,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.8,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.2,
+    "explore": 0.8,
+    "goals": 0.5,
+    "react": 0.7,
+    "motor": 0.8,
+    "precision": 0.7,
+    "dynamic": 0.7,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.2
+  },
+  "rationale": "2D-экшен-адвенчура: исследование мира и подземелий, пространственные загадки и постепенное получение предметов, открывающих новые области (прогрессия). Ресурсы — стрелы, бомбы, рупии и здоровье; история низкая (состояние мира видно), скрытая информация — секреты и подземелья. Бой требует реакции, моторики и точности, но не предельной скорости; свобода целей умеренная при линейной сюжетной рамке.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_A_Link_to_the_Past"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

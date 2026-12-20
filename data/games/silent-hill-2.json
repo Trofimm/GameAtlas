@@ -1,0 +1,53 @@
+{
+  "id": "silent-hill-2",
+  "title": "Silent Hill 2",
+  "year": 2001,
+  "developer": "Team Silent",
+  "platforms": [
+    "Console",
+    "PC"
+  ],
+  "genres": [
+    "adventure",
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Survival horror: Джеймс ищет погибшую жену в окутанном туманом Сайлент Хилле, сражаясь с монстрами и решая загадки.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.3,
+    "decspace": 0.4,
+    "info": 0.6,
+    "history": 0.2,
+    "res": 0.7,
+    "spatial": 0.6,
+    "random": 0.1,
+    "prog": 0.2,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.2,
+    "explore": 0.6,
+    "goals": 0.2,
+    "react": 0.6,
+    "motor": 0.6,
+    "precision": 0.7,
+    "dynamic": 0.5,
+    "variety": 0.4,
+    "continuous": 0.8,
+    "timepressure": 0.3
+  },
+  "rationale": "Survival horror: ключевые оси — дефицит ресурсов (патроны, аптечки) и скрытая информация (туман, невидимые враги, загадки). История линейна и состояние видно (0.2), прогрессия почти отсутствует. Бой требует реакции и точности, но медленный и напряжённый; исследование города и зданий заметно. Случайность мала, кооперации и социальных механик нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Silent_Hill_2"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

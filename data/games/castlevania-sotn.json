@@ -1,0 +1,53 @@
+{
+  "id": "castlevania-sotn",
+  "title": "Castlevania: Symphony of the Night",
+  "year": 1997,
+  "developer": "Konami",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure",
+    "rpg"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "2D-метроидвания с RPG-элементами: Алукард исследует замок Дракулы, собирает экипировку, реликвии и способности.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.4,
+    "spatial": 0.7,
+    "random": 0.2,
+    "prog": 0.8,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0,
+    "construct": 0.4,
+    "explore": 0.8,
+    "goals": 0.4,
+    "react": 0.8,
+    "motor": 0.9,
+    "precision": 0.8,
+    "dynamic": 0.8,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.2
+  },
+  "rationale": "Метроидвания с RPG-элементами: исследование замка, пространственное чтение уровней, моторика и точность боя. Прогрессия высокая — уровни, экипировка и реликвии; конструирование умеренное (сборка билда из предметов), ресурсы — здоровье, мана и сердца. Случайность — выпадение предметов (0.2). История низкая (карта и инвентарь видимы), кооперации и социальных механик нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Castlevania:_Symphony_of_the_Night"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

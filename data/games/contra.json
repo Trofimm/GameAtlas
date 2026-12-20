@@ -1,0 +1,55 @@
+{
+  "id": "contra",
+  "title": "Contra",
+  "year": 1987,
+  "developer": "Konami",
+  "platforms": [
+    "_arcade",
+    "Console"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "local"
+  ],
+  "description": "Run-and-gun экшен: бойцы пробиваются через уровни с перестрелками, платформами и боссами, вдвоём или в одиночку.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.2,
+    "decspace": 0.3,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 0.6,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 0.9,
+    "coop": 0.6,
+    "social": 0.1,
+    "construct": 0,
+    "explore": 0.1,
+    "goals": 0,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.3,
+    "continuous": 0.9,
+    "timepressure": 0.5
+  },
+  "rationale": "Run-and-gun: предельные реакция, моторика и точность стрельбы и прыжков; пространство платформ и тактика уклонения от врагов. Кооперация значима (совместное прохождение вдвоём, 0.6), но игра проходится и соло. Прогрессия минимальна (временные улучшения оружия), ресурсов-экономики нет; история низкая, случайность мала. Реальное время и давление времени умеренное.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Contra_(video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}
