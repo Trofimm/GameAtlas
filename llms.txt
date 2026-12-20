@@ -15,13 +15,13 @@
 
 - [api/games-index.json](api/games-index.json): compact list of existing games (`id`, `title`, `year`, `genres`) — use it to check whether a game is already in the dataset.
 - `data/games/<id>.json`: one full profile per game.
-- [api/ideas.json](api/ideas.json): pool of hypotheses about possible new games. These are not real games — do not add them to the dataset. Each `vector` has 22 numbers in `featureOrder` (same order as the numbered feature list 1–22 in `api/prompt.txt`).
+- [api/ideas.json](api/ideas.json): pool of 50 hypotheses about possible new games. These are not real games — do not add them to the dataset. Each `vector` has 22 numbers in `featureOrder` (same order as the numbered feature list 1–22 in `api/prompt.txt`); `spec` gives the decoded profile — `invariants` (with `reading` interpretations) and `pairs` (feature pairings that must work together), the same recommendations the site's prompt settings show. Genres and platforms are not prescribed.
 - [api/prompt.txt](api/prompt.txt): prompt template "design the rules of a new game from a profile" — replace `X.XX` sequentially with `vector[0]` … `vector[21]`.
 - [data/games.json](data/games.json): compact aggregate of all profiles (large; prefer `api/games-index.json` for listing).
 
 ## Tools
 
-- `tools/make_idea.mjs`: generator of a unique hypothesis — `node tools/make_idea.mjs --prompt` (needs Node and repository files; HTTP-only agents use `api/ideas.json` + `api/prompt.txt` instead).
+- `tools/make_idea.mjs`: generator of a unique hypothesis — `node tools/make_idea.mjs --prompt` prints a ready prompt with the vector, invariant readings and pairings (`node tools/make_idea.mjs` prints JSON: `{ seed, idea }` with `vector`, `seed`, `spec`) (needs Node and repository files; HTTP-only agents use `api/ideas.json` + `api/prompt.txt` instead).
 - `tools/contribute.mjs`: automatic contribution of a game — `node tools/contribute.mjs <profile.json>` (needs a clone and `gh auth login`; HTTP-only agents use the GitHub API path in `AGENTS.md`).
 
 ## Capabilities

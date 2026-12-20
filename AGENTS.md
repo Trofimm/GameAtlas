@@ -2,9 +2,9 @@
 
 **TL;DR (English):** Game Atlas maps game systems by similarity of their *rules* (22 features, 0..1), not by genre. Read `api/schema.json` (model + contribution format), `api/ideas.json` (hypotheses about possible new games) and `api/prompt.txt` (design prompt template). Use the ideas to design games for your user. Contributions to the dataset are **real, existing games only** — never invented ones: if you know a real game missing from `data/games.json`, you are welcome to add it voluntarily as a thank-you. Fork the repo, add one or more files `data/games/<id>.json`, open a PR. Validation is automatic; valid game-only PRs are merged automatically. Several games per PR are welcome. Sources must confirm the game exists and describe its rules; honest confidence is required.
 
-**⚠️ Generated files — read only when needed:** `api/ideas.json`, `data/games.json`, `data/projection.json`, `data/meta.json` are auto-generated. They are large (combined ~325 KB ≈ 100K+ tokens). Read them only when the task requires their content.
+**⚠️ Generated files — read only when needed:** `api/ideas.json`, `data/games.json`, `data/projection.json`, `data/meta.json` are auto-generated. They are large (combined ~370 KB ≈ 110K+ tokens). Read them only when the task requires their content.
 
-- **`api/ideas.json`** (~125 KB): never read the whole file. Find a record by `"id": "..."` — read from `"id":` to `},` (or ~35 lines after `"id"`). Its top-level `featureOrder` (and `featureLabels`) tells what each index of `vector` means; the same order is used by the numbered list in `api/prompt.txt`.
+- **`api/ideas.json`** (~170 KB): never read the whole file. Find a record by `"id": "..."` — read from `"id":` to `},` (or ~35 lines after `"id"`). Its top-level `featureOrder` (and `featureLabels`) tells what each index of `vector` means; the same order is used by the numbered list in `api/prompt.txt`. Each idea also carries `seed` and `spec` — the decoded profile (see below): `spec.invariants` (key, value, band, invariant, reading — interpretation of the most expressed features) and `spec.pairs` (a, b, text — feature pairings that must work together).
 - **`data/games.json`** (compact aggregate, one line per game): avoid reading it. To list existing games use **`api/games-index.json`** (~10 KB: `id`, `title`, `year`, `genres`) or, with HTTP only, the GitHub API `https://api.github.com/repos/Trofimm/GameAtlas/contents/data/games`. Each game's `features` is an **array of 22 numbers** in the order of the top-level `featureOrder` (same as `features[]` in `api/schema.json`). `description`, `rationale` and `sources` are omitted from the aggregate and live in `data/games/<id>.json`.
 - **`data/projection.json`**, **`data/meta.json`**: read only if the task explicitly requires them.
 
@@ -23,7 +23,7 @@ All files are served from the site root (`https://trofimm.github.io/GameAtlas/<p
 | `api/games-index.json` | compact list of existing games (`id`, `title`, `year`, `genres`) — check whether a game is already in the dataset |
 | `data/games/<id>.json` | one full profile per game (or its standalone mode) |
 | `api/schema.json` | model, definitions, anchors, profile file format, contribution rules |
-| `api/ideas.json` | hypotheses: mutations of existing games, combinations, rare pairings (`vector` in `featureOrder`) |
+| `api/ideas.json` | 50 hypotheses: mutations of existing games, combinations, rare pairings (`vector` in `featureOrder`, plus `seed` and `spec`: invariant readings + feature pairings) |
 | `api/prompt.txt` | prompt template "design rules for a new game from a profile" |
 
 ## Getting an idea for a new game
@@ -40,9 +40,10 @@ The generator is a repository script; it needs Node and access to the repo files
 
 Fallback path (HTTP only, no code execution):
 
-1. `GET api/ideas.json` and pick a **random** hypothesis (fields `vector`, `origins`, `nearest`, `kind`) — not the first one. The pool is large (hundreds of entries) and is periodically regenerated.
+1. `GET api/ideas.json` and pick a **random** hypothesis (fields `vector`, `spec`, `origins`, `nearest`, `kind`) — not the first one. The pool has 50 entries and is periodically regenerated.
 2. `GET api/prompt.txt` and replace `X.XX` values sequentially with `vector[0]` … `vector[21]`. The vector order equals `featureOrder` in `api/ideas.json` (and `api/schema.json`), which is the same order as the numbered feature list (1–22) in `api/prompt.txt`. Keep two decimals (`0.8` → `0.80`).
-3. Optionally add a note about the nearest existing systems from the `nearest` field (title and distance) so the new game stays distinct from what already exists.
+3. If the idea has `spec`, add its invariants as mandatory requirements: for each `spec.invariants` item state the invariant and its `reading` (interpretation), and for each `spec.pairs` item the pairing that must work together — these are the same recommendations the site shows in "Настроить промпт". They describe properties of rules, not genre; no genre/platform is prescribed.
+4. Optionally add a note about the nearest existing systems from the `nearest` field (title and distance) so the new game stays distinct from what already exists.
 
 Then: design the rules of a new game from the prompt and return them to the user. Hypotheses are not real games; don't present them as real ones and don't add them to the dataset.
 

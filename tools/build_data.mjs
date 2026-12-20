@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { FEATURES, FEATURE_KEYS, MODEL_VERSION, toVector } from "../src/core/features.js";
 import { makeRandom } from "../src/core/metrics.js";
 import { mutate, combine, findUnusualCombinations, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
+import { decodeSpec } from "../src/core/lexicon.js";
 import { novelty } from "../src/core/density.js";
 import { loadAndValidate } from "./validate_games.mjs";
 
@@ -31,6 +32,7 @@ if (problems.length) {
   process.exit(1);
 }
 const meta = JSON.parse(readFileSync(join(root, "data", "meta.json"), "utf8"));
+const lexicon = JSON.parse(readFileSync(join(root, "data", "lexicon.json"), "utf8"));
 
 // Стабильный порядок строк: порядок из meta.order, новые игры — в конец.
 // t-SNE чувствителен к порядку строк (плавающая арифметика), поэтому
@@ -166,9 +168,18 @@ const schema = {
 };
 writeFileSync(join(apiDir, "schema.json"), JSON.stringify(schema, null, 2) + "\n", "utf8");
 
-// Гипотезы: мутации каждой игры (две силы), комбинации, редкие сочетания.
+// Гипотезы: 50 штук — мутации случайных игр, комбинации, редкие сочетания.
 // Seed по умолчанию фиксирован (воспроизводимая сборка); ротация пула
 // передаёт другой seed (см. .github/workflows/rotate-ideas.yml).
+// К каждой гипотезе прикладывается расшифровка профиля (spec): инварианты
+// с трактовками и связки характеристик — то же, что сайт показывает
+// в окне «Настроить промпт». Жанры и платформы не генерируются.
+const IDEAS_COUNT = 50;
+const MUTATIONS_COUNT = 20;
+const COMBINATIONS_COUNT = 15;
+const UNUSUAL_COUNT = IDEAS_COUNT - MUTATIONS_COUNT - COMBINATIONS_COUNT;
+const SPEC_OPTIONS = { maxFeatures: 7, maxPairs: 3, threshold: 0.3 };
+
 const seedIndex = process.argv.indexOf("--seed");
 const seed = seedIndex >= 0 ? Number(process.argv[seedIndex + 1]) : 42;
 const vectors = games.map((g) => toVector(g.features));
@@ -180,33 +191,64 @@ const nearestOf = (vector) => {
   const n = novelty(vector, vectors);
   return { id: games[n.nearest].id, title: games[n.nearest].title, distance: Math.round(n.nearestDistance * 1000) / 1000 };
 };
+// Seed гипотезы: фиксирует трактовки и связки (decodeSpec), чтобы идею
+// можно было воспроизвести и получить тот же промпт.
+const nextIdeaSeed = () => Math.floor(random() * 0x100000000) >>> 0;
+const specOf = (vector, ideaSeed) => {
+  const spec = decodeSpec(vector, lexicon, ideaSeed, SPEC_OPTIONS);
+  // Компактный вид для API: seed уже есть у гипотезы, label/short дублируют
+  // featureLabels; strength связки не нужен.
+  return {
+    invariants: spec.invariants.map((it) => ({
+      key: it.key,
+      value: it.value,
+      band: it.band,
+      invariant: it.invariant,
+      reading: it.reading,
+    })),
+    pairs: spec.pairs.map((p) => ({ a: p.a, b: p.b, text: p.text })),
+  };
+};
+const pushIdea = (idea, rawVector, ideaSeed) => {
+  const vector = round(rawVector);
+  ideas.push({ ...idea, seed: ideaSeed, vector, spec: specOf(vector, ideaSeed), nearest: nearestOf(vector) });
+};
 
-for (let i = 0; i < games.length; i += 1) {
-  // Сила мутации — непрерывная случайная, без фиксированных ступеней.
-  for (let m = 0; m < 2; m += 1) {
-    const strength = 0.15 + random() * 0.75;
-    const res = mutate(vectors[i], strength, random);
-    ideas.push({
-      id: `mut-${games[i].id}-${m}`,
-      kind: "mutation",
-      strength: Math.round(strength * 100) / 100,
-      vector: round(res.vector),
-      origins: [games[i].id],
-      nearest: nearestOf(res.vector),
-    });
-  }
+// Мутации: случайные игры без повторов, сила мутации — непрерывная случайная.
+const mutationOrder = games.map((_, i) => i);
+for (let i = mutationOrder.length - 1; i > 0; i -= 1) {
+  const j = Math.floor(random() * (i + 1));
+  [mutationOrder[i], mutationOrder[j]] = [mutationOrder[j], mutationOrder[i]];
 }
-for (let i = 0; i < 60; i += 1) {
+for (let k = 0; k < Math.min(MUTATIONS_COUNT, games.length); k += 1) {
+  const i = mutationOrder[k];
+  const strength = 0.15 + random() * 0.75;
+  const res = mutate(vectors[i], strength, random);
+  pushIdea(
+    { id: `mut-${games[i].id}`, kind: "mutation", strength: Math.round(strength * 100) / 100, origins: [games[i].id] },
+    res.vector,
+    nextIdeaSeed(),
+  );
+}
+for (let i = 0; i < COMBINATIONS_COUNT; i += 1) {
   const count = 2 + Math.floor(random() * 2);
   const picked = new Set();
   while (picked.size < count) picked.add(Math.floor(random() * games.length));
   const idx = [...picked];
   const c = combine(idx.map((k) => vectors[k]), 0.3 + random() * 0.5, random);
-  ideas.push({ id: `comb-${i}`, kind: "combination", vector: round(c.vector), origins: idx.map((k) => games[k].id), nearest: nearestOf(c.vector) });
+  pushIdea(
+    { id: `comb-${i}`, kind: "combination", origins: idx.map((k) => games[k].id) },
+    c.vector,
+    nextIdeaSeed(),
+  );
 }
-const unusual = findUnusualCombinations(vectors, { count: 60, random: makeRandom(seed + 7) });
+const unusual = findUnusualCombinations(vectors, { count: UNUSUAL_COUNT, random: makeRandom(seed + 7) });
 for (const [i, u] of unusual.entries()) {
-  ideas.push({ id: `unusual-${i}`, kind: "unusual", vector: round(u.vector), origins: [games[u.origin].id], nearest: nearestOf(u.vector) });
+  pushIdea(
+    { id: `unusual-${i}`, kind: "unusual", origins: [games[u.origin].id] },
+    u.vector,
+    nextIdeaSeed(),
+  );
 }
 
 const ideasDoc = {
@@ -214,7 +256,7 @@ const ideasDoc = {
   generatedWithSeed: seed,
   featureOrder: FEATURE_KEYS,
   featureLabels: FEATURES.map((f) => f.label),
-  note: "Гипотезы о возможных игровых системах, не существующие игры. vector — 22 числа в порядке featureOrder (совпадает с нумерованным списком характеристик в api/prompt.txt: элемент 0 → строка 1). Возьмите вектор, подставьте в api/prompt.txt вместо X.XX, спроектируйте правила для пользователя. Придуманные игры в датасет не добавляются. Вклад (добровольно, в благодарность) — профиль РЕАЛЬНОЙ игры (или нескольких), которых нет в датасете (см. api/games-index.json и AGENTS.md).",
+  note: "Гипотезы о возможных игровых системах, не существующие игры. vector — 22 числа в порядке featureOrder (совпадает с нумерованным списком характеристик в api/prompt.txt: элемент 0 → строка 1). spec — расшифровка профиля (как в окне «Настроить промпт»): invariants — инварианты выраженных характеристик с трактовками (reading), pairs — связки характеристик, которые должны работать вместе; используйте их как обязательные требования к правилам. Возьмите вектор, подставьте в api/prompt.txt вместо X.XX (при желании добавьте блок spec), спроектируйте правила для пользователя. Придуманные игры в датасет не добавляются. Вклад (добровольно, в благодарность) — профиль РЕАЛЬНОЙ игры (или нескольких), которых нет в датасете (см. api/games-index.json и AGENTS.md).",
   ideas,
 };
 // Массивы примитивов (vector, origins) — в одну строку: так файл компактнее
