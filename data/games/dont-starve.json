@@ -1,0 +1,55 @@
+{
+  "id": "dont-starve",
+  "title": "Don't Starve",
+  "year": 2013,
+  "developer": "Klei Entertainment",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "sandbox",
+    "simulation",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Хардкорная выживалка в стилизованном мире: сбор ресурсов, крафт, постройки, голод, смена дня и ночи и зима.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.7,
+    "decspace": 0.7,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.9,
+    "spatial": 0.7,
+    "random": 0.7,
+    "prog": 0.7,
+    "conflict": 0.6,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.8,
+    "goals": 0.8,
+    "react": 0.5,
+    "motor": 0.5,
+    "precision": 0.4,
+    "dynamic": 0.5,
+    "variety": 0.8,
+    "continuous": 0.8,
+    "timepressure": 0.4
+  },
+  "rationale": "Выживалка: ресурсы (голод, здоровье, рассудок, предметы) и долгосрочная стратегия выживания — ведущие оси; крафт и постройки дают конструирование. Процедурный мир и случайные события — высокая случайность (0.7); исследование и свободные цели высокие. История низкая (состояние и инвентарь видимы), бой и исполнение умеренные. Смена дня/ночи и сезоны создают давление времени; кооперация — только в отдельной Don't Starve Together, базовая игра одиночная.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Don%27t_Starve"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 60000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

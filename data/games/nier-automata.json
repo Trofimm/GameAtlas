@@ -1,0 +1,53 @@
+{
+  "id": "nier-automata",
+  "title": "NieR: Automata",
+  "year": 2017,
+  "developer": "PlatinumGames",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "rpg"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Экшен-RPG об андроидах в войне машин: быстрые бои, модульные чипы, сюжетные маршруты и несколько концовок.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.5,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.5,
+    "res": 0.4,
+    "spatial": 0.6,
+    "random": 0.2,
+    "prog": 0.7,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.4,
+    "explore": 0.6,
+    "goals": 0.4,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.7,
+    "continuous": 0.8,
+    "timepressure": 0.3
+  },
+  "rationale": "Экшен-RPG: бой на предельных реакции, моторике и точности (уклонения, комбо), тактика — выбор оружия и чипов. Конструирование умеренное (сборка чипов и билда), прогрессия — уровни и улучшения. История высокая (0.5): несколько маршрутов и концовок требуют памяти о событиях. Исследование открытых зон, случайность мала; кооперации и социальных механик нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Nier:_Automata"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 200000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

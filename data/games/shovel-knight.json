@@ -1,0 +1,55 @@
+{
+  "id": "shovel-knight",
+  "title": "Shovel Knight",
+  "year": 2014,
+  "developer": "Yacht Club Games",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "local"
+  ],
+  "description": "2D-экшен-платформер в духе NES: рыцарь с лопатой проходит уровни, сражается с боссами и улучшает снаряжение.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.3,
+    "decspace": 0.4,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.2,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.5,
+    "conflict": 0.7,
+    "coop": 0.3,
+    "social": 0.1,
+    "construct": 0,
+    "explore": 0.4,
+    "goals": 0.2,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.4,
+    "continuous": 0.8,
+    "timepressure": 0.3
+  },
+  "rationale": "2D-экшен-платформер: реакция, моторика и точность прыжков и ударов — ведущие оси; пространство уровней и выбор реликвий дают умеренную тактику. Прогрессия — реликвии, улучшения и здоровье (0.5), ресурсы — золото и мана. Случайность мала, история низкая (уровень виден). Кооперация опциональна (режим для двоих), основная игра одиночная; социальных механик нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Shovel_Knight"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

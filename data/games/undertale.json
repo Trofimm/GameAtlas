@@ -1,0 +1,53 @@
+{
+  "id": "undertale",
+  "title": "Undertale",
+  "year": 2015,
+  "developer": "Toby Fox",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Ролевая игра о падении в подземелье монстров: диалоги, пошаговые бои с уклонением и выбор между насилием и пощадой.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.4,
+    "history": 0.6,
+    "res": 0.2,
+    "spatial": 0.4,
+    "random": 0.1,
+    "prog": 0.3,
+    "conflict": 0.5,
+    "coop": 0,
+    "social": 0.4,
+    "construct": 0.1,
+    "explore": 0.6,
+    "goals": 0.6,
+    "react": 0.7,
+    "motor": 0.6,
+    "precision": 0.7,
+    "dynamic": 0.6,
+    "variety": 0.7,
+    "continuous": 0.3,
+    "timepressure": 0.2
+  },
+  "rationale": "Основа — выборы и диалоги: возможность пощадить или убить каждого врага, разные маршруты (пацифист/геноцид) и социальное взаимодействие с персонажами. История очень высокая (0.6): игра помнит выборы между запусками и меняет мир. Бои сочетают пошаговый выбор с bullet-hell уклонением (реакция и точность). Случайность мала, ресурсы — здоровье и предметы; прогрессия низкая.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Undertale"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

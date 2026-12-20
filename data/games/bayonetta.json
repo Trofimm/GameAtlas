@@ -1,0 +1,52 @@
+{
+  "id": "bayonetta",
+  "title": "Bayonetta",
+  "year": 2009,
+  "developer": "PlatinumGames",
+  "platforms": [
+    "Console",
+    "PC"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Стильный экшен: ведьма Байонетта сражается с ангелами, комбинируя оружие, комбо и уклонения с «ведьминским временем».",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.2,
+    "history": 0.2,
+    "res": 0.3,
+    "spatial": 0.6,
+    "random": 0.1,
+    "prog": 0.6,
+    "conflict": 0.9,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.2,
+    "explore": 0.4,
+    "goals": 0.2,
+    "react": 1,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.5
+  },
+  "rationale": "Стильный экшен: предельная реакция (dodge offset и ведьминское время), моторика и точность комбо — ведущие оси; тактика — выбор комбинаций оружия и приёмов против типов врагов. Пространство 3D-арен, прогрессия — новые оружие, приёмы и покупки за сферы. Случайность мала, история низкая (состояние видно), ресурсы — здоровье и сферы. Кооперации и социальных механик нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Bayonetta"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

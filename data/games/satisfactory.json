@@ -1,0 +1,55 @@
+{
+  "id": "satisfactory",
+  "title": "Satisfactory",
+  "year": 2024,
+  "developer": "Coffee Stain Studios",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "simulation",
+    "management",
+    "sandbox"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
+  "description": "Фабричная песочница от первого лица: добыча ресурсов, конвейеры, производственные цепочки и исследование чужой планеты.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.8,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.3,
+    "res": 0.9,
+    "spatial": 0.9,
+    "random": 0.1,
+    "prog": 0.9,
+    "conflict": 0.3,
+    "coop": 0.4,
+    "social": 0.1,
+    "construct": 1,
+    "explore": 0.8,
+    "goals": 0.8,
+    "react": 0.4,
+    "motor": 0.5,
+    "precision": 0.4,
+    "dynamic": 0.4,
+    "variety": 0.6,
+    "continuous": 0.6,
+    "timepressure": 0.1
+  },
+  "rationale": "Фабричная песочница: системное конструирование производственных цепочек и пространственная планировка — ведущие оси, как у Factorio. Ресурсы и прогрессия через исследования и технологии высокие; исследование открытого мира (0.8) выше, чем в Factorio, благодаря 3D-миру от первого лица. Случайность мала, конфликт умеренный (враждебная фауна). Кооперация опциональна (мультиплеер), но игра проходится соло; социальных механик нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Satisfactory"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 150000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

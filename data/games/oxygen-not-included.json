@@ -1,0 +1,53 @@
+{
+  "id": "oxygen-not-included",
+  "title": "Oxygen Not Included",
+  "year": 2019,
+  "developer": "Klei Entertainment",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "simulation",
+    "management",
+    "strategy"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Колония-симулятор в астероиде: управление дубликантами, кислород, температура, вода, еда и сложные производственные системы.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.8,
+    "decspace": 0.8,
+    "info": 0.4,
+    "history": 0.3,
+    "res": 0.9,
+    "spatial": 0.8,
+    "random": 0.5,
+    "prog": 0.7,
+    "conflict": 0.3,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.9,
+    "explore": 0.6,
+    "goals": 0.7,
+    "react": 0.3,
+    "motor": 0.3,
+    "precision": 0.3,
+    "dynamic": 0.4,
+    "variety": 0.7,
+    "continuous": 0.6,
+    "timepressure": 0.2
+  },
+  "rationale": "Колония-симулятор: ресурсы (кислород, вода, еда, температура, энергия) и долгосрочная стратегия выживания — ведущие оси; конструирование систем (трубы, вентиляция, энергосети) и пространственная планировка. Прогрессия — исследования и новые технологии; случайность — генерация астероида и события. История низкая (состояние колонии видно), конфликт слабый, исполнение не требует реакции; таймеров мало.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Oxygen_Not_Included"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}
