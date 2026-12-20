@@ -1,6 +1,6 @@
 {
   "modelVersion": "profile-1.1.0",
-  "count": 330,
+  "count": 360,
   "note": "Индекс существующих профилей. Используйте, чтобы проверить, нет ли игры в датасете; полные профили — data/games/<id>.json.",
   "games": [
     {
@@ -918,6 +918,14 @@
       ]
     },
     {
+      "id": "2048",
+      "title": "2048",
+      "year": 2014,
+      "genres": [
+        "puzzle"
+      ]
+    },
+    {
       "id": "age-of-empires-4",
       "title": "Age of Empires IV",
       "year": 2021,
@@ -963,6 +971,15 @@
       ]
     },
     {
+      "id": "amnesia-the-dark-descent",
+      "title": "Amnesia: The Dark Descent",
+      "year": 2010,
+      "genres": [
+        "adventure",
+        "action"
+      ]
+    },
+    {
       "id": "angry-birds",
       "title": "Angry Birds",
       "year": 2009,
@@ -990,6 +1007,15 @@
       ]
     },
     {
+      "id": "ark-nova",
+      "title": "Ark Nova",
+      "year": 2021,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
       "id": "arkham-horror-lcg",
       "title": "Arkham Horror: The Card Game",
       "year": 2016,
@@ -1012,6 +1038,16 @@
       "id": "assassins-creed-2",
       "title": "Assassin's Creed II",
       "year": 2009,
+      "genres": [
+        "action",
+        "adventure",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "assassins-creed-4-black-flag",
+      "title": "Assassin's Creed IV: Black Flag",
+      "year": 2013,
       "genres": [
         "action",
         "adventure",
@@ -1070,6 +1106,15 @@
       "genres": [
         "action",
         "adventure"
+      ]
+    },
+    {
+      "id": "battlefield-1",
+      "title": "Battlefield 1",
+      "year": 2016,
+      "genres": [
+        "shooter",
+        "action"
       ]
     },
     {
@@ -1132,6 +1177,16 @@
       "genres": [
         "action",
         "rpg"
+      ]
+    },
+    {
+      "id": "borderlands-2",
+      "title": "Borderlands 2",
+      "year": 2012,
+      "genres": [
+        "shooter",
+        "rpg",
+        "action"
       ]
     },
     {
@@ -1210,6 +1265,14 @@
       "year": 1995,
       "genres": [
         "rpg"
+      ]
+    },
+    {
+      "id": "civilization-v",
+      "title": "Sid Meier's Civilization V",
+      "year": 2010,
+      "genres": [
+        "strategy"
       ]
     },
     {
@@ -1422,6 +1485,16 @@
       ]
     },
     {
+      "id": "deus-ex-human-revolution",
+      "title": "Deus Ex: Human Revolution",
+      "year": 2011,
+      "genres": [
+        "rpg",
+        "action",
+        "adventure"
+      ]
+    },
+    {
       "id": "devil-may-cry",
       "title": "Devil May Cry",
       "year": 2001,
@@ -1482,9 +1555,26 @@
       ]
     },
     {
+      "id": "doom-eternal",
+      "title": "DOOM Eternal",
+      "year": 2020,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
       "id": "dragon-age-origins",
       "title": "Dragon Age: Origins",
       "year": 2009,
+      "genres": [
+        "rpg"
+      ]
+    },
+    {
+      "id": "dragon-quest-11",
+      "title": "Dragon Quest XI",
+      "year": 2017,
       "genres": [
         "rpg"
       ]
@@ -1505,6 +1595,25 @@
       "genres": [
         "rts",
         "strategy"
+      ]
+    },
+    {
+      "id": "dune-imperium",
+      "title": "Dune: Imperium",
+      "year": 2020,
+      "genres": [
+        "board",
+        "strategy",
+        "deckbuilder"
+      ]
+    },
+    {
+      "id": "dying-light",
+      "title": "Dying Light",
+      "year": 2015,
+      "genres": [
+        "action",
+        "rpg"
       ]
     },
     {
@@ -1562,6 +1671,16 @@
       "genres": [
         "action",
         "sports"
+      ]
+    },
+    {
+      "id": "fallout-3",
+      "title": "Fallout 3",
+      "year": 2008,
+      "genres": [
+        "rpg",
+        "action",
+        "adventure"
       ]
     },
     {
@@ -1684,6 +1803,15 @@
       ]
     },
     {
+      "id": "gothic-2",
+      "title": "Gothic II",
+      "year": 2002,
+      "genres": [
+        "rpg",
+        "adventure"
+      ]
+    },
+    {
       "id": "gta-san-andreas",
       "title": "Grand Theft Auto: San Andreas",
       "year": 2004,
@@ -1714,6 +1842,15 @@
       "id": "half-life",
       "title": "Half-Life",
       "year": 1998,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "halo-3",
+      "title": "Halo 3",
+      "year": 2007,
       "genres": [
         "shooter",
         "action"
@@ -1772,6 +1909,15 @@
       ]
     },
     {
+      "id": "hive",
+      "title": "Hive",
+      "year": 2001,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
       "id": "homeworld",
       "title": "Homeworld",
       "year": 1999,
@@ -1805,6 +1951,16 @@
         "action",
         "adventure",
         "rpg"
+      ]
+    },
+    {
+      "id": "inscryption",
+      "title": "Inscryption",
+      "year": 2021,
+      "genres": [
+        "card",
+        "deckbuilder",
+        "narrative"
       ]
     },
     {
@@ -1897,6 +2053,16 @@
       ]
     },
     {
+      "id": "little-nightmares",
+      "title": "Little Nightmares",
+      "year": 2017,
+      "genres": [
+        "adventure",
+        "puzzle",
+        "action"
+      ]
+    },
+    {
       "id": "littlebigplanet",
       "title": "LittleBigPlanet",
       "year": 2008,
@@ -1963,6 +2129,15 @@
       "id": "metal-gear-solid",
       "title": "Metal Gear Solid",
       "year": 1998,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "metal-gear-solid-v",
+      "title": "Metal Gear Solid V: The Phantom Pain",
+      "year": 2015,
       "genres": [
         "action",
         "adventure"
@@ -2074,6 +2249,15 @@
       ]
     },
     {
+      "id": "outlast",
+      "title": "Outlast",
+      "year": 2013,
+      "genres": [
+        "adventure",
+        "action"
+      ]
+    },
+    {
       "id": "oxygen-not-included",
       "title": "Oxygen Not Included",
       "year": 2019,
@@ -2155,6 +2339,14 @@
       ]
     },
     {
+      "id": "pillars-of-eternity",
+      "title": "Pillars of Eternity",
+      "year": 2015,
+      "genres": [
+        "rpg"
+      ]
+    },
+    {
       "id": "plague-tale-innocence",
       "title": "A Plague Tale: Innocence",
       "year": 2019,
@@ -2225,6 +2417,15 @@
         "simulation",
         "management",
         "strategy"
+      ]
+    },
+    {
+      "id": "project-zomboid",
+      "title": "Project Zomboid",
+      "year": 2013,
+      "genres": [
+        "sandbox",
+        "rpg"
       ]
     },
     {
@@ -2574,6 +2775,15 @@
       ]
     },
     {
+      "id": "star-wars-kotor",
+      "title": "Star Wars: Knights of the Old Republic",
+      "year": 2003,
+      "genres": [
+        "rpg",
+        "adventure"
+      ]
+    },
+    {
       "id": "starcraft",
       "title": "StarCraft",
       "year": 1998,
@@ -2651,6 +2861,15 @@
       ]
     },
     {
+      "id": "superhot",
+      "title": "SUPERHOT",
+      "year": 2016,
+      "genres": [
+        "action",
+        "shooter"
+      ]
+    },
+    {
       "id": "system-shock-2",
       "title": "System Shock 2",
       "year": 1999,
@@ -2684,6 +2903,15 @@
       "year": 1997,
       "genres": [
         "action"
+      ]
+    },
+    {
+      "id": "the-elder-scrolls-morrowind",
+      "title": "The Elder Scrolls III: Morrowind",
+      "year": 2002,
+      "genres": [
+        "rpg",
+        "adventure"
       ]
     },
     {
@@ -2724,6 +2952,16 @@
       ]
     },
     {
+      "id": "the-witcher-2",
+      "title": "The Witcher 2: Assassins of Kings",
+      "year": 2011,
+      "genres": [
+        "rpg",
+        "action",
+        "adventure"
+      ]
+    },
+    {
       "id": "thief-the-dark-project",
       "title": "Thief: The Dark Project",
       "year": 1998,
@@ -2761,6 +2999,15 @@
       ]
     },
     {
+      "id": "titanfall-2",
+      "title": "Titanfall 2",
+      "year": 2016,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
       "id": "tomb-raider-2013",
       "title": "Tomb Raider",
       "year": 2013,
@@ -2776,6 +3023,15 @@
       "genres": [
         "rts",
         "strategy"
+      ]
+    },
+    {
+      "id": "total-war-shogun-2",
+      "title": "Total War: Shogun 2",
+      "year": 2011,
+      "genres": [
+        "strategy",
+        "rts"
       ]
     },
     {
@@ -2915,6 +3171,23 @@
       "genres": [
         "shooter",
         "action"
+      ]
+    },
+    {
+      "id": "xcom-enemy-unknown",
+      "title": "XCOM: Enemy Unknown",
+      "year": 2012,
+      "genres": [
+        "strategy"
+      ]
+    },
+    {
+      "id": "yakuza-0",
+      "title": "Yakuza 0",
+      "year": 2015,
+      "genres": [
+        "action",
+        "adventure"
       ]
     },
     {
