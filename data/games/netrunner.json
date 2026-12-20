@@ -1,0 +1,53 @@
+{
+  "id": "netrunner",
+  "title": "Android: Netrunner",
+  "year": 2012,
+  "developer": "Richard Garfield / Lukas Litzsinger / Fantasy Flight Games",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "card",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Асимметричная карточная игра в киберпанке: хакер (бегун) взламывает серверы, а корпорация защищает данные и вводит в заблуждение.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.7,
+    "decspace": 0.8,
+    "info": 0.8,
+    "history": 0.4,
+    "res": 0.7,
+    "spatial": 0.3,
+    "random": 0.5,
+    "prog": 0.2,
+    "conflict": 0.9,
+    "coop": 0,
+    "social": 0.2,
+    "construct": 0.5,
+    "explore": 0.1,
+    "goals": 0.2,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.3,
+    "variety": 0.8,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Асимметричная карточная игра: скрытая информация (закрытые серверы, карты в руке, блеф) — ведущая ось; тактика взломов и контрходов, широкое пространство решений, прямое противостояние. Случайность — добор карт (0.5), история умеренная (память о сыгранных картах). Конструирование — сборка колоды; социальность ограничена чтением соперника, а не переговорами.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Android:_Netrunner"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 10000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

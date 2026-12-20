@@ -1,0 +1,53 @@
+{
+  "id": "kingdomino",
+  "title": "Kingdomino",
+  "year": 2016,
+  "developer": "Bruno Cathala / Blue Orange Games",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Настольная игра-тайл-плейсмент: игроки собирают королевство из домино-плиток, расширяя территории и набирая очки.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.5,
+    "decspace": 0.5,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.3,
+    "spatial": 0.8,
+    "random": 0.5,
+    "prog": 0.2,
+    "conflict": 0.4,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.5,
+    "explore": 0.1,
+    "goals": 0.2,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.5,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Тайл-плейсмент: пространственное размещение плиток и формирование территорий — ведущая ось; тактика выбора плиток при драфте и умеренная стратегия. Случайность — порядок плиток (0.5), ресурсы минимальны (короны), история низкая (королевства видимы). Конфликт косвенный, социальных механик нет; исполнение не требуется.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Kingdomino"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 20000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

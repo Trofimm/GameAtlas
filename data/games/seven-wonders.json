@@ -1,0 +1,53 @@
+{
+  "id": "seven-wonders",
+  "title": "7 Wonders",
+  "year": 2010,
+  "developer": "Antoine Bauza / Repos Production",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Карточная настольная стратегия с драфтом: игроки выбирают карты из общей руки, строят чудеса света и развивают цивилизацию.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.7,
+    "decspace": 0.7,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.7,
+    "spatial": 0.2,
+    "random": 0.5,
+    "prog": 0.4,
+    "conflict": 0.5,
+    "coop": 0.1,
+    "social": 0.2,
+    "construct": 0.5,
+    "explore": 0.1,
+    "goals": 0.2,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.7,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Карточная стратегия с драфтом: ресурсы (деньги, ресурсы, очки) и выбор карт из руки — ведущие оси; конструирование — постройка чудес и цепочек. Случайность — добор карт и порядок драфта (0.5), скрытая информация — карты в руках (0.4). Конфликт косвенный (военные победы), социальных механик нет; исполнение не требуется.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/7_Wonders_(board_game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

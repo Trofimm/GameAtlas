@@ -1,0 +1,54 @@
+{
+  "id": "spirit-island",
+  "title": "Spirit Island",
+  "year": 2017,
+  "developer": "R. Eric Reuss / Greater Than Games",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "coop",
+    "local",
+    "single"
+  ],
+  "description": "Кооперативная настольная стратегия: духи острова противостоят колонизаторам, используя уникальные способности и синергию.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.8,
+    "decspace": 0.8,
+    "info": 0.4,
+    "history": 0.4,
+    "res": 0.6,
+    "spatial": 0.8,
+    "random": 0.4,
+    "prog": 0.6,
+    "conflict": 0.9,
+    "coop": 0.9,
+    "social": 0.3,
+    "construct": 0.4,
+    "explore": 0.3,
+    "goals": 0.2,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.4,
+    "variety": 0.8,
+    "continuous": 0,
+    "timepressure": 0.2
+  },
+  "rationale": "Кооперативная стратегия: тактика и долгосрочное планирование против колонизаторов, пространство острова и синергия духов — ведущие оси; кооперация обязательна. Случайность — карты и события (0.4), история умеренная (состояние острова и колоды). Прогрессия — новые карты и способности; конфликт прямой, социальность — координация между игроками.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Spirit_Island"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 15000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

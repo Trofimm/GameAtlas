@@ -1,0 +1,53 @@
+{
+  "id": "memoir-44",
+  "title": "Memoir '44",
+  "year": 2004,
+  "developer": "Richard Borg / Days of Wonder",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Настольная тактическая варгейм-игра о Второй мировой: гексагональная карта, карты приказов, кубики и сценарии сражений.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.6,
+    "decspace": 0.6,
+    "info": 0.5,
+    "history": 0.3,
+    "res": 0.3,
+    "spatial": 0.8,
+    "random": 0.6,
+    "prog": 0.1,
+    "conflict": 1,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0,
+    "explore": 0.1,
+    "goals": 0.2,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.3,
+    "variety": 0.5,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Тактический варгейм: позиционирование на гексах, выбор карт приказов и маневрирование юнитами — ведущие оси; долгосрочный план в рамках сценария. Скрытая информация — карты на руке (0.5), случайность — кубики и добор карт (0.6). Прогрессии нет, противостояние прямое, исполнение и давление времени отсутствуют.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Memoir_%2744"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 15000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

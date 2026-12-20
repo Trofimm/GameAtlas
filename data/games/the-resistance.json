@@ -1,0 +1,53 @@
+{
+  "id": "the-resistance",
+  "title": "The Resistance",
+  "year": 2009,
+  "developer": "Don Eskridge / Indie Boards & Cards",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "social",
+    "board"
+  ],
+  "modes": [
+    "party",
+    "local"
+  ],
+  "description": "Социальная игра на скрытые роли: повстанцы и шпионы ведут дебаты, формируют команды миссий и пытаются вычислить друг друга.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.9,
+    "history": 0.5,
+    "res": 0.1,
+    "spatial": 0.1,
+    "random": 0.2,
+    "prog": 0,
+    "conflict": 0.9,
+    "coop": 0.6,
+    "social": 1,
+    "construct": 0.1,
+    "explore": 0.1,
+    "goals": 0.2,
+    "react": 0.2,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.4,
+    "variety": 0.5,
+    "continuous": 0.3,
+    "timepressure": 0.2
+  },
+  "rationale": "Социальная игра на скрытые роли: скрытая информация (роли, голоса, саботаж) и убеждение/дебаты — ведущие оси. История важна (память о голосованиях и поведении игроков), кооперация внутри команд и противостояние между ними. Случайность — раздача ролей; прогрессии, ресурсов и исполнения нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Resistance_(game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}
