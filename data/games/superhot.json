@@ -1,0 +1,54 @@
+{
+  "id": "superhot",
+  "title": "SUPERHOT",
+  "year": 2016,
+  "developer": "SUPERHOT Team",
+  "platforms": [
+    "PC",
+    "Console",
+    "VR"
+  ],
+  "genres": [
+    "action",
+    "shooter"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Кинематографичный шутер с механикой «время движется, только когда движетесь вы»: всё происходит в медленном замедлении, пока игрок не двигается, и требует планирования бросков оружия и уклонений.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.2,
+    "decspace": 0.4,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0,
+    "construct": 0.1,
+    "explore": 0.2,
+    "goals": 0.3,
+    "react": 0.8,
+    "motor": 0.5,
+    "precision": 0.7,
+    "dynamic": 0.8,
+    "variety": 0.4,
+    "continuous": 1,
+    "timepressure": 0.2
+  },
+  "rationale": "Процесс непрерывный (real-time, якорь continuous 0.9–1.0), реакция и точность важны: пули летят медленно, но промахнуться или не успеть увернуться — типичная смерть. Пространство значимо: броски оружия, рикошеты, перемещение по аренам. Случайности и ресурсов почти нет; противники реагируют на игрока, но скрытой информации мало. Стратегического планирования на всю миссию нет — уровни короткие и линейные.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/SUPERHOT"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

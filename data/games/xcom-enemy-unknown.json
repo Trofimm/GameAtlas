@@ -1,0 +1,53 @@
+{
+  "id": "xcom-enemy-unknown",
+  "title": "XCOM: Enemy Unknown",
+  "year": 2012,
+  "developer": "Firaxis Games",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp"
+  ],
+  "description": "Пошаговая тактика отряда из нескольких солдат против вторжения пришельцев: миссии на картах с туманом войны и постоянное развитие базы и технологий.",
+  "features": {
+    "tact": 0.9,
+    "strat": 0.6,
+    "decspace": 0.7,
+    "info": 0.6,
+    "history": 0.3,
+    "res": 0.5,
+    "spatial": 0.6,
+    "random": 0.5,
+    "prog": 0.8,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.4,
+    "explore": 0.4,
+    "goals": 0.4,
+    "react": 0.2,
+    "motor": 0.1,
+    "precision": 0.3,
+    "dynamic": 0.2,
+    "variety": 0.6,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Тактика почти предельная (высота, укрытия, лимит действий, контрходы) при почти нулевой моторике — как у якоря xcom-2, но система чуть беднее, поэтому 0.9. Туман войны и шанс попадания 55–95% дают неопределённость и случайность; паника и потери солдат создают цену ошибок. Прогрессия накопительная: ранги солдат, технологии, проекты базы. Кооператива нет, но есть отдельный 1×1 PvP-режим.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/XCOM:_Enemy_Unknown"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

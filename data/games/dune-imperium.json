@@ -1,0 +1,55 @@
+{
+  "id": "dune-imperium",
+  "title": "Dune: Imperium",
+  "year": 2020,
+  "developer": "Dire Wolf Digital",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy",
+    "deckbuilder"
+  ],
+  "modes": [
+    "pvp",
+    "local",
+    "single"
+  ],
+  "description": "Настольная стратегия, соединяющая колодостроение и worker placement: отправляете агентов на Арракис, набираете карты в колоду и боретесь за контроль над фракциями и Пряностью.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.7,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.6,
+    "spatial": 0.4,
+    "random": 0.4,
+    "prog": 0.7,
+    "conflict": 0.7,
+    "coop": 0.1,
+    "social": 0.3,
+    "construct": 0.7,
+    "explore": 0.2,
+    "goals": 0.4,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.7,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Два механизма: worker placement (слоты на доске, ограничение по одному агенту) и колодостроение (карты покупаются в колоду, колода видна лишь частично — отсюда info 0.3). Скрытые карты интриг добавляют случайности и блефа, но не социального взаимодействия. Прогрессия — накопление карт в колоде; конфликт прямой (войска на фракциях, вторжение). Есть сольный режим с ИИ-соперником.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dune:_Imperium"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

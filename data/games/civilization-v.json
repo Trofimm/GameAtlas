@@ -1,0 +1,53 @@
+{
+  "id": "civilization-v",
+  "title": "Sid Meier's Civilization V",
+  "year": 2010,
+  "developer": "Firaxis Games",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
+  "description": "Пошаговая 4X-стратегия: развитие цивилизации от древности до атомной эпохи на гексагональной карте с технологическим деревом и дипломатией.",
+  "features": {
+    "tact": 0.5,
+    "strat": 1,
+    "decspace": 0.9,
+    "info": 0.5,
+    "history": 0.3,
+    "res": 0.9,
+    "spatial": 0.7,
+    "random": 0.4,
+    "prog": 0.9,
+    "conflict": 0.8,
+    "coop": 0.1,
+    "social": 0.4,
+    "construct": 0.7,
+    "explore": 0.7,
+    "goals": 0.7,
+    "react": 0,
+    "motor": 0,
+    "precision": 0,
+    "dynamic": 0.1,
+    "variety": 0.7,
+    "continuous": 0.1,
+    "timepressure": 0.1
+  },
+  "rationale": "Эталон долгосрочного планирования на уровне якоря civ6: выбор веток технологий, стратегии освоения карты и условия войн разворачивается на всю партию. Тактика ниже, чем в civ6: юниты стекируются, нет размещения городов по кварталам, бои проще. Ресурсы и прогрессия (технологии, здания, политика) высокие; туман войны и дипломатическая память умеренны; случайность — генерация карты и бои.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Civilization_V"
+  ],
+  "confidence": 0.95,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

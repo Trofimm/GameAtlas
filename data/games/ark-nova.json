@@ -1,0 +1,54 @@
+{
+  "id": "ark-nova",
+  "title": "Ark Nova",
+  "year": 2021,
+  "developer": "Feuerland Spiele",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local",
+    "single"
+  ],
+  "description": "Экономическая настольная стратегия: строите современный зоопарк, размещая вольеры на планшете, играете карты животных и ассоциаций и привлекаете спонсоров для проектов сохранения видов.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.8,
+    "decspace": 0.8,
+    "info": 0.2,
+    "history": 0.2,
+    "res": 0.8,
+    "spatial": 0.6,
+    "random": 0.3,
+    "prog": 0.8,
+    "conflict": 0.2,
+    "coop": 0.1,
+    "social": 0.2,
+    "construct": 0.9,
+    "explore": 0.3,
+    "goals": 0.4,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.8,
+    "continuous": 0,
+    "timepressure": 0.2
+  },
+  "rationale": "Ядро — конструирование движка из ~200 карт и вольеров на сетке планшета, отсюда высокое construct и spatial (размеры и форма вольеров, требования к соседству). Ресурсы — карты как валюта и деньги, расчёт экономики ходов высок. Информация почти открытая (рынок и планшеты видимы); соперничество косвенное, через очки. Случайность умеренная: добор карт. Есть полноценный сольный режим, что повышает вариативность.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Ark_Nova"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

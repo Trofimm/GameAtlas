@@ -1,0 +1,53 @@
+{
+  "id": "total-war-shogun-2",
+  "title": "Total War: Shogun 2",
+  "year": 2011,
+  "developer": "The Creative Assembly",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "strategy",
+    "rts"
+  ],
+  "modes": [
+    "single",
+    "pvp"
+  ],
+  "description": "Гранд-стратегия о феодальной Японии: пошаговая кампания за карту провинций и сражения в реальном времени с армиями из тысяч солдат.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.8,
+    "decspace": 0.8,
+    "info": 0.5,
+    "history": 0.3,
+    "res": 0.7,
+    "spatial": 0.6,
+    "random": 0.3,
+    "prog": 0.7,
+    "conflict": 0.9,
+    "coop": 0.1,
+    "social": 0.3,
+    "construct": 0.5,
+    "explore": 0.3,
+    "goals": 0.5,
+    "react": 0.4,
+    "motor": 0.2,
+    "precision": 0.3,
+    "dynamic": 0.6,
+    "variety": 0.7,
+    "continuous": 0.5,
+    "timepressure": 0.2
+  },
+  "rationale": "Кампания даёт долгосрочное планирование и управление ресурсами (золото, еда, порядок), бои в реальном времени — тактику с позиционированием, флангами и моралем; отсюда и реакция/динамичность выше среднего, хотя пауза и замедление смягчают темп. Туман войны скрывает часть карты; дипломатия умеренна (шантаж, браки, ультиматумы).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Total_War:_Shogun_2"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

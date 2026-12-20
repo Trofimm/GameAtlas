@@ -1,0 +1,55 @@
+{
+  "id": "project-zomboid",
+  "title": "Project Zomboid",
+  "year": 2013,
+  "developer": "The Indie Stone",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "sandbox",
+    "rpg"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online",
+    "pvp"
+  ],
+  "description": "Изометрический симулятор выживания в зомби-апокалипсисе в вымышленном округе Нокс, Кентукки: поиск припасов, укрепление убежища, прокачка навыков и смерть, которая наступает всегда.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.4,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.3,
+    "res": 0.8,
+    "spatial": 0.5,
+    "random": 0.6,
+    "prog": 0.7,
+    "conflict": 0.5,
+    "coop": 0.6,
+    "social": 0.2,
+    "construct": 0.6,
+    "explore": 0.9,
+    "goals": 0.9,
+    "react": 0.6,
+    "motor": 0.3,
+    "precision": 0.3,
+    "dynamic": 0.7,
+    "variety": 0.8,
+    "continuous": 1,
+    "timepressure": 0.3
+  },
+  "rationale": "Процесс полностью в реальном времени (continuous 1.0): голод, усталость, шум и зомби давят постоянно, хотя внешних таймеров нет (timepressure 0.3). Ресурсы — ядро: еда, вода, медикаменты, износ вещей. Прогрессия накопительная — уровни навыков (плотницкое дело, стрельба, выживание). Кооператив на серверах — важная часть типовой игры, PvP опционален. Свобода целей почти предельная: песочница, цель — просто выжить как можно дольше; исследование огромной карты округа Нокс — главный источник контента.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Project_Zomboid"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}
