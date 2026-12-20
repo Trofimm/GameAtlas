@@ -115,6 +115,51 @@ export function decodeSpec(vector, lexicon, seed, opts) {
   return { seed: seed >>> 0, invariants, pairs };
 }
 
+/**
+ * Спецификация гипотезы для API: та же расшифровка, что decodeSpec, но
+ * каждая цифра подписана — у инварианта есть index (позиция в vector),
+ * key и label; у связки — индексы, названия и значения обеих характеристик
+ * в данном профиле. Так агент не путает, какое число к какой оси относится.
+ *
+ * @param {number[]} vector профиль (порядок FEATURES)
+ * @param {object} lexicon матрица из data/lexicon.json
+ * @param {number} seed seed трактовки
+ * @param {object} opts { maxFeatures, maxPairs, threshold }
+ * @returns {{invariants:object[], pairs:object[]}}
+ */
+export function buildIdeaSpec(vector, lexicon, seed, opts) {
+  const spec = decodeSpec(vector, lexicon, seed, opts);
+  const indexOf = {};
+  const labelOf = {};
+  FEATURES.forEach((f, i) => {
+    indexOf[f.key] = i;
+    labelOf[f.key] = f.label;
+  });
+
+  return {
+    invariants: spec.invariants.map((it) => ({
+      index: indexOf[it.key],
+      key: it.key,
+      label: it.label,
+      value: it.value,
+      band: it.band,
+      invariant: it.invariant,
+      reading: it.reading,
+    })),
+    pairs: spec.pairs.map((p) => ({
+      a: p.a,
+      aIndex: indexOf[p.a],
+      aLabel: labelOf[p.a],
+      aValue: vector[indexOf[p.a]],
+      b: p.b,
+      bIndex: indexOf[p.b],
+      bLabel: labelOf[p.b],
+      bValue: vector[indexOf[p.b]],
+      text: p.text,
+    })),
+  };
+}
+
 /** Текстовый блок спецификации для промпта проектирования игры. */
 export function formatSpecBlock(spec) {
   const L = [];

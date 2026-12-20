@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import { FEATURES, FEATURE_KEYS, MODEL_VERSION, toVector } from "../src/core/features.js";
 import { makeRandom } from "../src/core/metrics.js";
 import { mutate, combine, findUnusualCombinations, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
-import { decodeSpec } from "../src/core/lexicon.js";
+import { buildIdeaSpec } from "../src/core/lexicon.js";
 import { novelty } from "../src/core/density.js";
 import { loadAndValidate } from "./validate_games.mjs";
 
@@ -191,24 +191,13 @@ const nearestOf = (vector) => {
   const n = novelty(vector, vectors);
   return { id: games[n.nearest].id, title: games[n.nearest].title, distance: Math.round(n.nearestDistance * 1000) / 1000 };
 };
-// Seed гипотезы: фиксирует трактовки и связки (decodeSpec), чтобы идею
+// Seed гипотезы: фиксирует трактовки и связки (buildIdeaSpec), чтобы идею
 // можно было воспроизвести и получить тот же промпт.
 const nextIdeaSeed = () => Math.floor(random() * 0x100000000) >>> 0;
-const specOf = (vector, ideaSeed) => {
-  const spec = decodeSpec(vector, lexicon, ideaSeed, SPEC_OPTIONS);
-  // Компактный вид для API: seed уже есть у гипотезы, label/short дублируют
-  // featureLabels; strength связки не нужен.
-  return {
-    invariants: spec.invariants.map((it) => ({
-      key: it.key,
-      value: it.value,
-      band: it.band,
-      invariant: it.invariant,
-      reading: it.reading,
-    })),
-    pairs: spec.pairs.map((p) => ({ a: p.a, b: p.b, text: p.text })),
-  };
-};
+// Каждая цифра в spec подписана: index — позиция в vector (0..21),
+// key/label — характеристика, value === vector[index]; у связки — обе оси
+// с индексами, названиями и значениями профиля.
+const specOf = (vector, ideaSeed) => buildIdeaSpec(vector, lexicon, ideaSeed, SPEC_OPTIONS);
 const pushIdea = (idea, rawVector, ideaSeed) => {
   const vector = round(rawVector);
   ideas.push({ ...idea, seed: ideaSeed, vector, spec: specOf(vector, ideaSeed), nearest: nearestOf(vector) });
@@ -256,7 +245,7 @@ const ideasDoc = {
   generatedWithSeed: seed,
   featureOrder: FEATURE_KEYS,
   featureLabels: FEATURES.map((f) => f.label),
-  note: "Гипотезы о возможных игровых системах, не существующие игры. vector — 22 числа в порядке featureOrder (совпадает с нумерованным списком характеристик в api/prompt.txt: элемент 0 → строка 1). spec — расшифровка профиля (как в окне «Настроить промпт»): invariants — инварианты выраженных характеристик с трактовками (reading), pairs — связки характеристик, которые должны работать вместе; используйте их как обязательные требования к правилам. Возьмите вектор, подставьте в api/prompt.txt вместо X.XX (при желании добавьте блок spec), спроектируйте правила для пользователя. Придуманные игры в датасет не добавляются. Вклад (добровольно, в благодарность) — профиль РЕАЛЬНОЙ игры (или нескольких), которых нет в датасете (см. api/games-index.json и AGENTS.md).",
+  note: "Гипотезы о возможных игровых системах, не существующие игры. vector — 22 числа в порядке featureOrder: vector[i] соответствует featureOrder[i] и featureLabels[i] (тот же порядок, что в нумерованном списке характеристик api/prompt.txt: элемент 0 → строка 1). spec — расшифровка профиля (как в окне «Настроить промпт»): invariants — инварианты выраженных характеристик с трактовками (reading); у каждого указаны index (позиция в vector), key, label, value (равно vector[index]), band (high/low). pairs — связки характеристик, которые должны работать вместе; у каждой указаны a/b (ключи), aIndex/bIndex (позиции в vector), aLabel/bLabel и aValue/bValue (значения этих характеристик в профиле). Используйте инварианты и связки как обязательные требования к правилам. Возьмите вектор, подставьте в api/prompt.txt вместо X.XX (при желании добавьте блок spec), спроектируйте правила для пользователя. Придуманные игры в датасет не добавляются. Вклад (добровольно, в благодарность) — профиль РЕАЛЬНОЙ игры (или нескольких), которых нет в датасете (см. api/games-index.json и AGENTS.md).",
   ideas,
 };
 // Массивы примитивов (vector, origins) — в одну строку: так файл компактнее

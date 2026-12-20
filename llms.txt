@@ -15,7 +15,7 @@
 
 - [api/games-index.json](api/games-index.json): compact list of existing games (`id`, `title`, `year`, `genres`) — use it to check whether a game is already in the dataset.
 - `data/games/<id>.json`: one full profile per game.
-- [api/ideas.json](api/ideas.json): pool of 50 hypotheses about possible new games. These are not real games — do not add them to the dataset. Each `vector` has 22 numbers in `featureOrder` (same order as the numbered feature list 1–22 in `api/prompt.txt`); `spec` gives the decoded profile — `invariants` (with `reading` interpretations) and `pairs` (feature pairings that must work together), the same recommendations the site's prompt settings show. Genres and platforms are not prescribed.
+- [api/ideas.json](api/ideas.json): pool of 50 hypotheses about possible new games. These are not real games — do not add them to the dataset. Each `vector` has 22 numbers in `featureOrder` (same order as the numbered feature list 1–22 in `api/prompt.txt`); `spec` gives the decoded profile — `invariants` (index in `vector`, key, label, value, band, invariant, `reading` interpretation; `value === vector[index]`) and `pairs` (feature pairings that must work together: both keys, their indices, labels and profile values, plus `text`), the same recommendations the site's prompt settings show. Genres and platforms are not prescribed.
 - [api/prompt.txt](api/prompt.txt): prompt template "design the rules of a new game from a profile" — replace `X.XX` sequentially with `vector[0]` … `vector[21]`.
 - [data/games.json](data/games.json): compact aggregate of all profiles (large; prefer `api/games-index.json` for listing).
 
