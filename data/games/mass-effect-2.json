@@ -1,0 +1,54 @@
+{
+  "id": "mass-effect-2",
+  "title": "Mass Effect 2",
+  "year": 2010,
+  "developer": "BioWare",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Экшен-RPG о Шепарде и отряде «Нормандии»: бои в укрытиях, способности союзников, диалоги и выборы с последствиями.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.5,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.5,
+    "res": 0.5,
+    "spatial": 0.6,
+    "random": 0.1,
+    "prog": 0.7,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0.5,
+    "construct": 0.4,
+    "explore": 0.5,
+    "goals": 0.4,
+    "react": 0.7,
+    "motor": 0.6,
+    "precision": 0.7,
+    "dynamic": 0.7,
+    "variety": 0.6,
+    "continuous": 0.7,
+    "timepressure": 0.3
+  },
+  "rationale": "Экшен-RPG с укрытиями и отрядом: тактика боя и способности союзников, социальные диалоги и убеждение (социальность), выборы и лояльность, переносимые между играми (история). Прогрессия — уровни и улучшения; случайность мала.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Mass_Effect_2"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 60000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

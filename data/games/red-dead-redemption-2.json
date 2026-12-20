@@ -1,0 +1,55 @@
+{
+  "id": "red-dead-redemption-2",
+  "title": "Red Dead Redemption 2",
+  "year": 2018,
+  "developer": "Rockstar Games",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure",
+    "sandbox"
+  ],
+  "modes": [
+    "single",
+    "online"
+  ],
+  "description": "Открытый мир Дикого Запада: история банды Ван дер Линде, охота, перестрелки, лагерь и свободные занятия.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.4,
+    "decspace": 0.7,
+    "info": 0.2,
+    "history": 0.4,
+    "res": 0.5,
+    "spatial": 0.8,
+    "random": 0.2,
+    "prog": 0.6,
+    "conflict": 0.6,
+    "coop": 0.1,
+    "social": 0.3,
+    "construct": 0.2,
+    "explore": 0.9,
+    "goals": 0.9,
+    "react": 0.7,
+    "motor": 0.7,
+    "precision": 0.7,
+    "dynamic": 0.7,
+    "variety": 0.8,
+    "continuous": 0.8,
+    "timepressure": 0.2
+  },
+  "rationale": "Открытый мир: свобода целей и исследование — доминирующие оси; история умеренная (честь, репутация и сюжетные выборы), прогрессия — снаряжение и лагерь. Перестрелки и езда требуют реакции и точности, но типичный темп ниже шутеров.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 1000000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "red-alert",
+  "title": "Command & Conquer: Red Alert",
+  "year": 1996,
+  "developer": "Westwood Studios",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rts",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local",
+    "online"
+  ],
+  "description": "Стратегия в реальном времени: постройка базы, добыча руды, производство войск и бои на суше, в море и в воздухе.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.8,
+    "decspace": 0.7,
+    "info": 0.7,
+    "history": 0.4,
+    "res": 0.9,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.5,
+    "conflict": 1,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.4,
+    "goals": 0.4,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.9
+  },
+  "rationale": "RTS с экономикой и туманом войны: ресурсы (руда, электроэнергия), постройка базы и микроконтроль войск — ведущие оси. Скрытая информация — туман войны; прогрессия — сюжетные улучшения и технологии, но без героев; случайность мала. Реальное время и тайминги требуют реакции и давления времени; кооперация системно не значима.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Command_%26_Conquer:_Red_Alert"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

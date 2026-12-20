@@ -1,0 +1,57 @@
+{
+  "id": "space-invaders",
+  "title": "Space Invaders",
+  "year": 1978,
+  "developer": "Taito",
+  "platforms": [
+    "_arcade",
+    "Console",
+    "PC",
+    "Mobile"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local"
+  ],
+  "description": "Аркадный шутер: игрок отстреливает спускающуюся формацию пришельцев, укрываясь за разрушаемыми баррикадами.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.1,
+    "decspace": 0.3,
+    "info": 0.1,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 0.6,
+    "random": 0.2,
+    "prog": 0,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.1,
+    "goals": 0,
+    "react": 0.8,
+    "motor": 0.7,
+    "precision": 0.8,
+    "dynamic": 0.7,
+    "variety": 0.3,
+    "continuous": 0.9,
+    "timepressure": 0.5
+  },
+  "rationale": "Аркадный шутер: приоритет целей и уклонение от выстрелов (тактика), точное прицеливание и реакция. Враги спускаются, создавая давление времени; случайность — паттерны выстрелов; прогрессии возможностей нет, кроме роста сложности.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Space_Invaders"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

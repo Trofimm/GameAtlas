@@ -1,0 +1,51 @@
+{
+  "id": "crash-bandicoot",
+  "title": "Crash Bandicoot",
+  "year": 1996,
+  "developer": "Naughty Dog",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "3D-платформер-коридор: Крэш пробирается по острову, прыгая по платформам, разбивая ящики и убегая от валунов.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.2,
+    "decspace": 0.4,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.2,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.2,
+    "conflict": 0.5,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.4,
+    "goals": 0.2,
+    "react": 0.8,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.4,
+    "continuous": 0.8,
+    "timepressure": 0.4
+  },
+  "rationale": "3D-платформер с видом сзади: пространственное чтение уровня, моторика и точность прыжков — ведущие оси. Тактика умеренная (выбор момента прыжка и маршрута), ресурсы — жизни и ящики-бонусы, прогрессия — сбор кристаллов и боссы. Случайность мала; давление времени низкое, кроме секций погонь.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Crash_Bandicoot_(video_game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

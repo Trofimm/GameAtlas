@@ -1,0 +1,56 @@
+{
+  "id": "galaga",
+  "title": "Galaga",
+  "year": 1981,
+  "developer": "Namco",
+  "platforms": [
+    "_arcade",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local"
+  ],
+  "description": "Аркадный космический шутер: игрок отстреливает формации насекомоподобных врагов, которые пикируют и могут захватывать корабль.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.1,
+    "decspace": 0.3,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 0.6,
+    "random": 0.3,
+    "prog": 0.1,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.1,
+    "goals": 0,
+    "react": 0.8,
+    "motor": 0.7,
+    "precision": 0.8,
+    "dynamic": 0.8,
+    "variety": 0.4,
+    "continuous": 0.9,
+    "timepressure": 0.4
+  },
+  "rationale": "Аркадный шутер с волнами врагов: тактика — приоритет целей и уклонение от пикирующих врагов, исполнение — реакция и точность. Случайность — паттерны атак и захват корабля; прогрессии возможностей нет, кроме роста сложности. Реальное время и давление умеренное (нет явного таймера).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Galaga"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

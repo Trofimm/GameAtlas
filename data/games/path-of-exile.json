@@ -1,0 +1,56 @@
+{
+  "id": "path-of-exile",
+  "title": "Path of Exile",
+  "year": 2013,
+  "developer": "Grinding Gear Games",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "action"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online",
+    "coop"
+  ],
+  "description": "Тёмная экшен-RPG: огромное дерево пассивных навыков, камни умений, сезонные лиги и предметы с произвольными характеристиками.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.8,
+    "decspace": 0.8,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.6,
+    "spatial": 0.6,
+    "random": 0.5,
+    "prog": 1,
+    "conflict": 0.9,
+    "coop": 0.3,
+    "social": 0.3,
+    "construct": 0.9,
+    "explore": 0.4,
+    "goals": 0.5,
+    "react": 0.7,
+    "motor": 0.7,
+    "precision": 0.7,
+    "dynamic": 0.8,
+    "variety": 0.9,
+    "continuous": 0.8,
+    "timepressure": 0.3
+  },
+  "rationale": "Экшен-RPG с огромным деревом пассивных навыков и сборкой билда (конструирование, прогрессия, вариативность). Случайность — выпадение предметов и карты; тактика и исполнение в бою значимы, но уступают билдостроению; история низкая — состояние персонажа видно.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Path_of_Exile"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 500000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

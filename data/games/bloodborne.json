@@ -1,0 +1,54 @@
+{
+  "id": "bloodborne",
+  "title": "Bloodborne",
+  "year": 2015,
+  "developer": "FromSoftware",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "rpg"
+  ],
+  "modes": [
+    "single",
+    "online",
+    "coop"
+  ],
+  "description": "Экшен-RPG в готическом Ярнаме: агрессивный бой, парирование выстрелом, тяжёлые боссы и исследование связанного мира.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.5,
+    "decspace": 0.5,
+    "info": 0.3,
+    "history": 0.3,
+    "res": 0.5,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.8,
+    "conflict": 0.9,
+    "coop": 0.2,
+    "social": 0.1,
+    "construct": 0.3,
+    "explore": 0.7,
+    "goals": 0.4,
+    "react": 0.9,
+    "motor": 0.8,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.5,
+    "continuous": 0.9,
+    "timepressure": 0.4
+  },
+  "rationale": "Экшен-RPG в духе Dark Souls, но с агрессивным темпом: предельные реакция и точность (парирование, уклонения), тактика боя и пространственное позиционирование. Прогрессия — уровни и оружие; кооперация опциональна; история низкая — состояние мира видно.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Bloodborne"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "warcraft-1",
+  "title": "Warcraft: Orcs & Humans",
+  "year": 1994,
+  "developer": "Blizzard Entertainment",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rts",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local"
+  ],
+  "description": "Первая часть фэнтезийной RTS: две кампании (люди и орки), добыча золота и дерева, постройка базы, туман войны и бои в реальном времени.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.8,
+    "decspace": 0.7,
+    "info": 0.7,
+    "history": 0.4,
+    "res": 0.9,
+    "spatial": 0.8,
+    "random": 0.2,
+    "prog": 0.6,
+    "conflict": 1,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.4,
+    "goals": 0.4,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.9
+  },
+  "rationale": "RTS с экономикой и туманом войны: ресурсы (золото, дерево), постройка базы и микроконтроль войск — ведущие оси. Скрытая информация — туман войны; прогрессия — улучшения и кампанейские апгрейды; случайность мала (разброс урона). Реальное время и тайминги требуют реакции и давления времени; кооперации нет, только противостояние.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Warcraft:_Orcs_%26_Humans"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 20000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

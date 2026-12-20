@@ -1,0 +1,53 @@
+{
+  "id": "bridge",
+  "title": "Contract Bridge",
+  "year": 1925,
+  "developer": "Vanderbilt / Culbertson",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "card",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Карточная игра для четырёх: торговля за контракт, затем розыгрыш взяток партнёрами против пары соперников.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.7,
+    "decspace": 0.7,
+    "info": 0.8,
+    "history": 0.4,
+    "res": 0.2,
+    "spatial": 0.1,
+    "random": 0.6,
+    "prog": 0,
+    "conflict": 0.9,
+    "coop": 0.6,
+    "social": 0.4,
+    "construct": 0.2,
+    "explore": 0.1,
+    "goals": 0.1,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.2,
+    "variety": 0.6,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Карточная игра с торговлей и розыгрышем: скрытая информация (руки соперников), тактика взяток и долгосрочный план, кооперация партнёров по паре, социальное взаимодействие через торговлю и сигналы. Случайность — раздача карт; история — память о вышедших картах.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Contract_bridge"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 200000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

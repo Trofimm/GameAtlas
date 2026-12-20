@@ -1,0 +1,52 @@
+{
+  "id": "rollercoaster-tycoon",
+  "title": "RollerCoaster Tycoon",
+  "year": 1999,
+  "developer": "Chris Sawyer",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "simulation",
+    "management"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Симулятор парка развлечений: строительство аттракционов и дорожек, наём персонала, цены и управление сценариями.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.8,
+    "decspace": 0.7,
+    "info": 0.2,
+    "history": 0.2,
+    "res": 0.8,
+    "spatial": 0.8,
+    "random": 0.3,
+    "prog": 0.6,
+    "conflict": 0,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.9,
+    "explore": 0.3,
+    "goals": 0.7,
+    "react": 0.2,
+    "motor": 0.4,
+    "precision": 0.4,
+    "dynamic": 0.4,
+    "variety": 0.6,
+    "continuous": 0.5,
+    "timepressure": 0.1
+  },
+  "rationale": "Парковый менеджмент: строительство аттракционов и инфраструктуры (конструирование), бюджет и ресурсы, пространственная планировка. Случайность — погода и посетители; прогрессия — доходы и новые объекты; прямого противостояния нет, цели заданы сценариями с некоторой свободой.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/RollerCoaster_Tycoon_(video_game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

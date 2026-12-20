@@ -1,0 +1,56 @@
+{
+  "id": "crusader-kings-3",
+  "title": "Crusader Kings III",
+  "year": 2020,
+  "developer": "Paradox Development Studio",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "strategy",
+    "simulation",
+    "rpg"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
+  "description": "Гранд-стратегия о средневековых династиях: титулы, вассалы, браки, интриги и личные качества правителей.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.9,
+    "decspace": 0.8,
+    "info": 0.5,
+    "history": 0.4,
+    "res": 0.7,
+    "spatial": 0.5,
+    "random": 0.5,
+    "prog": 0.8,
+    "conflict": 0.8,
+    "coop": 0.1,
+    "social": 0.8,
+    "construct": 0.4,
+    "explore": 0.4,
+    "goals": 0.8,
+    "react": 0.1,
+    "motor": 0,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.8,
+    "continuous": 0.3,
+    "timepressure": 0.1
+  },
+  "rationale": "Гранд-стратегия: долгосрочное планирование династии, интриги, вассалы и дипломатия (социальность), ресурсы и наследство (прогрессия). Случайность — события и наследники; скрытая информация — заговоры и тайные действия; свобода целей высокая, а исполнение не требует реакции.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Crusader_Kings_III"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 150000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

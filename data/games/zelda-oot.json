@@ -1,0 +1,52 @@
+{
+  "id": "zelda-oot",
+  "title": "The Legend of Zelda: Ocarina of Time",
+  "year": 1998,
+  "developer": "Nintendo EAD",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Экшен-адвенчура: Линк путешествует по Хайрулу, решает пространственные загадки в подземельях и получает предметы, открывающие новые возможности.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.5,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.4,
+    "res": 0.4,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.8,
+    "conflict": 0.5,
+    "coop": 0,
+    "social": 0.2,
+    "construct": 0.2,
+    "explore": 0.8,
+    "goals": 0.6,
+    "react": 0.6,
+    "motor": 0.8,
+    "precision": 0.7,
+    "dynamic": 0.7,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.2
+  },
+  "rationale": "Экшен-адвенчура: исследование мира, пространственные загадки и постепенное получение предметов, открывающих новые возможности (прогрессия). История умеренная — изменения мира и состояние подземелий частично не видны; бои требуют реакции и точности, но не предельной скорости.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 60000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "kerbal-space-program",
+  "title": "Kerbal Space Program",
+  "year": 2015,
+  "developer": "Squad",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "simulation",
+    "sandbox"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Космический симулятор: сборка ракет из деталей, орбитальная механика, исследование планет и карьера с наукой.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.7,
+    "decspace": 0.8,
+    "info": 0.2,
+    "history": 0.2,
+    "res": 0.6,
+    "spatial": 0.9,
+    "random": 0.1,
+    "prog": 0.7,
+    "conflict": 0.1,
+    "coop": 0,
+    "social": 0,
+    "construct": 0.9,
+    "explore": 0.8,
+    "goals": 0.8,
+    "react": 0.4,
+    "motor": 0.5,
+    "precision": 0.7,
+    "dynamic": 0.5,
+    "variety": 0.7,
+    "continuous": 0.6,
+    "timepressure": 0.1
+  },
+  "rationale": "Космический симулятор: конструирование ракет (системное конструирование), орбитальная механика и пространственное мышление, исследование планет и открытие технологий. Прогрессия — наука и детали; случайность мала; свободные цели — от высадки до собственных миссий.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Kerbal_Space_Program"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 80000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

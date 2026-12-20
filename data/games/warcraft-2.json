@@ -1,0 +1,56 @@
+{
+  "id": "warcraft-2",
+  "title": "Warcraft II: Tides of Darkness",
+  "year": 1995,
+  "developer": "Blizzard Entertainment",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rts",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local",
+    "online"
+  ],
+  "description": "Вторая часть RTS-серии: две кампании, морские и воздушные юниты, улучшенное управление, многопользовательские матчи и редактор карт.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.8,
+    "decspace": 0.7,
+    "info": 0.7,
+    "history": 0.4,
+    "res": 0.9,
+    "spatial": 0.8,
+    "random": 0.2,
+    "prog": 0.6,
+    "conflict": 1,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.4,
+    "goals": 0.4,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.9
+  },
+  "rationale": "RTS с экономикой, базой и туманом войны, как и первая часть; добавлены морские и воздушные юниты и мультиплеер. Скрытая информация — туман войны; прогрессия — апгрейды, но без героев и RPG-развития; случайность мала. Реальное время, микроконтроль и тайминги требуют реакции и давления времени; кооперация системно не значима.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Warcraft_II:_Tides_of_Darkness"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "final-fantasy-7",
+  "title": "Final Fantasy VII",
+  "year": 1997,
+  "developer": "Square",
+  "platforms": [
+    "Console",
+    "PC",
+    "Mobile"
+  ],
+  "genres": [
+    "rpg"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Японская ролевая игра: пошаговые бои с ATB, отряд из трёх персонажей, система материи и разветвлённый сюжет.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.7,
+    "decspace": 0.6,
+    "info": 0.2,
+    "history": 0.3,
+    "res": 0.6,
+    "spatial": 0.2,
+    "random": 0.3,
+    "prog": 0.9,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.6,
+    "goals": 0.4,
+    "react": 0.2,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.3,
+    "variety": 0.5,
+    "continuous": 0.2,
+    "timepressure": 0.2
+  },
+  "rationale": "Пошаговая JRPG: тактика боёв, долгосрочная сборка партии и материи (конструирование), высокая прогрессия через уровни и экипировку. Случайность — встречи и разброс урона; исследование мира и сюжет; история умеренная (состояние квестов восстанавливается из интерфейса).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Final_Fantasy_VII"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 80000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

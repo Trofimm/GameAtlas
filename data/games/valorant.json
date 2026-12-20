@@ -1,0 +1,54 @@
+{
+  "id": "valorant",
+  "title": "Valorant",
+  "year": 2020,
+  "developer": "Riot Games",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "online"
+  ],
+  "description": "Тактический командный шутер 5 на 5: раунды, экономика закупок, способности агентов и закладка/защита бомбы.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.5,
+    "decspace": 0.6,
+    "info": 0.7,
+    "history": 0.2,
+    "res": 0.4,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 1,
+    "coop": 0.8,
+    "social": 0.1,
+    "construct": 0.2,
+    "explore": 0.2,
+    "goals": 0.2,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.6,
+    "continuous": 0.9,
+    "timepressure": 0.9
+  },
+  "rationale": "Тактический командный шутер 5×5: раунды, экономика закупок и способности агентов. Скрытая информация высокая (туман войны, позиции), тактика и кооперация значимы, исполнение предельное; прогрессии возможностей в матче нет; таймер раунда и закладка бомбы создают давление времени.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Valorant"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 2000000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

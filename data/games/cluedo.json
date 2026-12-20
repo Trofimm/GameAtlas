@@ -1,0 +1,52 @@
+{
+  "id": "cluedo",
+  "title": "Cluedo (Clue)",
+  "year": 1949,
+  "developer": "Anthony E. Pratt / Hasbro",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Дедуктивная настольная игра: участники перемещаются по особняку, задают вопросы и вычисляют, кто совершил убийство, где и чем.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.4,
+    "decspace": 0.4,
+    "info": 0.8,
+    "history": 0.4,
+    "res": 0.1,
+    "spatial": 0.4,
+    "random": 0.5,
+    "prog": 0,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0.3,
+    "construct": 0,
+    "explore": 0.3,
+    "goals": 0.1,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.4,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Дедуктивная настольная игра: ключевая ось — скрытая информация (конверт с убийцей, карты соперников) и её раскрытие через вопросы и заметки; случайность — раздача карт и броски кубиков; история важна для отслеживания уже заданных вопросов и показанных карт.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Cluedo"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

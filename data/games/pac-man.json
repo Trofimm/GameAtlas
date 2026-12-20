@@ -1,0 +1,56 @@
+{
+  "id": "pac-man",
+  "title": "Pac-Man",
+  "year": 1980,
+  "developer": "Namco",
+  "platforms": [
+    "_arcade",
+    "Console",
+    "PC",
+    "Mobile"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local"
+  ],
+  "description": "Аркадный лабиринт: игрок собирает точки и энергизаторы, уклоняясь от призраков с характерными паттернами поведения.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.2,
+    "decspace": 0.4,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.1,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.2,
+    "goals": 0.1,
+    "react": 0.8,
+    "motor": 0.7,
+    "precision": 0.6,
+    "dynamic": 0.9,
+    "variety": 0.4,
+    "continuous": 0.9,
+    "timepressure": 0.5
+  },
+  "rationale": "Тактика маршрута и уклонения от призраков, пространство лабиринта и скорость реакции — ведущие оси. Информация частично скрыта (поведение призраков), но состояние видно; случайность мала (в основном паттерны с вариациями); прогрессии возможностей нет — растёт только сложность уровней.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pac-Man"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 300000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

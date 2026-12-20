@@ -1,0 +1,53 @@
+{
+  "id": "portal",
+  "title": "Portal",
+  "year": 2007,
+  "developer": "Valve",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "puzzle",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Головоломка от первого лица с портальной пушкой: испытательные камеры Aperture Science и ироничный ИИ GLaDOS.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.2,
+    "decspace": 0.5,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 1,
+    "random": 0,
+    "prog": 0.2,
+    "conflict": 0.2,
+    "coop": 0,
+    "social": 0,
+    "construct": 0.3,
+    "explore": 0.4,
+    "goals": 0.3,
+    "react": 0.4,
+    "motor": 0.4,
+    "precision": 0.5,
+    "dynamic": 0.3,
+    "variety": 0.3,
+    "continuous": 0.4,
+    "timepressure": 0.2
+  },
+  "rationale": "Предельное пространственное мышление: решение камер строится на геометрии и перспективе порталов. Тактика и стратегия умеренные, так как головоломки в основном локальные и последовательные. Ресурсов, прогрессии возможностей и противостояния почти нет; случайность отсутствует (детерминированные головоломки). Отдельные секции с опасностями требуют реакции и точности, но в целом темп спокойный, без давления времени.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Portal_(video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

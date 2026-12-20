@@ -1,0 +1,54 @@
+{
+  "id": "warcraft-3",
+  "title": "Warcraft III: Reign of Chaos",
+  "year": 2002,
+  "developer": "Blizzard Entertainment",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rts",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
+  "description": "Стратегия в реальном времени с героями, рабочими, добычей ресурсов и туманом войны; позже породила жанр MOBA.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.8,
+    "decspace": 0.7,
+    "info": 0.7,
+    "history": 0.4,
+    "res": 0.9,
+    "spatial": 0.8,
+    "random": 0.2,
+    "prog": 0.7,
+    "conflict": 1,
+    "coop": 0.2,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.4,
+    "goals": 0.4,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.6,
+    "continuous": 0.8,
+    "timepressure": 0.9
+  },
+  "rationale": "RTS с героями и крипами: экономика, производство и микроконтроль войск, высокая стратегия и тактика. Скрытая информация — туман войны; прогрессия — уровни героев и улучшения; случайность — разброс урона и крипы. Реальное время и тайминги требуют реакции и давления времени.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Warcraft_III:_Reign_of_Chaos"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

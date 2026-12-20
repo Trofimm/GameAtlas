@@ -1,0 +1,53 @@
+{
+  "id": "connect-four",
+  "title": "Connect Four",
+  "year": 1974,
+  "developer": "Milton Bradley / Hasbro",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Абстрактная настольная игра: игроки по очереди бросают фишки в вертикальную решётку и стремятся собрать линию из четырёх.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.6,
+    "decspace": 0.5,
+    "info": 0,
+    "history": 0.2,
+    "res": 0.1,
+    "spatial": 0.8,
+    "random": 0,
+    "prog": 0,
+    "conflict": 1,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0,
+    "goals": 0,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.1,
+    "variety": 0.3,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Абстрактная игра с полной информацией: короткие тактические комбинации (вилки, контроль центра), пространственное мышление, противостояние один на один. Случайности и прогрессии нет, история минимальна — позиция полностью видна.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Connect_Four"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "donkey-kong",
+  "title": "Donkey Kong",
+  "year": 1981,
+  "developer": "Nintendo",
+  "platforms": [
+    "_arcade",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local"
+  ],
+  "description": "Аркадный платформер: Марио взбирается по балкам, уклоняется от бочек и спасает Полину.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.1,
+    "decspace": 0.3,
+    "info": 0.1,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 0.7,
+    "random": 0.2,
+    "prog": 0.1,
+    "conflict": 0.4,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.1,
+    "goals": 0.1,
+    "react": 0.8,
+    "motor": 0.8,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.3,
+    "continuous": 0.9,
+    "timepressure": 0.4
+  },
+  "rationale": "Классический аркадный платформер: точность прыжков, моторика и реакция на бочки и врагов — ведущие оси; пространство платформ важно. Случайность — паттерны бочек и врагов, но небольшое. Ресурсов, прогрессии, кооперации и социальных механик нет; конфликт с врагами умеренный (уклонение, а не бой).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Donkey_Kong_(video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

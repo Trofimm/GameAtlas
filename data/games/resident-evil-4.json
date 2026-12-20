@@ -1,0 +1,54 @@
+{
+  "id": "resident-evil-4",
+  "title": "Resident Evil 4",
+  "year": 2005,
+  "developer": "Capcom",
+  "platforms": [
+    "Console",
+    "PC",
+    "Mobile"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Survival horror с видом от третьего лица: Леон спасает дочь президента, отбиваясь от заражённых и управляя скудными ресурсами.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.5,
+    "decspace": 0.5,
+    "info": 0.4,
+    "history": 0.3,
+    "res": 0.8,
+    "spatial": 0.7,
+    "random": 0.3,
+    "prog": 0.6,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0,
+    "construct": 0.3,
+    "explore": 0.5,
+    "goals": 0.2,
+    "react": 0.8,
+    "motor": 0.7,
+    "precision": 0.8,
+    "dynamic": 0.7,
+    "variety": 0.4,
+    "continuous": 0.8,
+    "timepressure": 0.5
+  },
+  "rationale": "Survival horror с видом от третьего лица: дефицит патронов, аптечек и денег — ведущая ось ресурсов; позиционирование и прицеливание, реакция на врагов и QTE. Прогрессия — улучшение оружия и здоровья; случайность — выпадение предметов и поведение врагов.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Resident_Evil_4"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

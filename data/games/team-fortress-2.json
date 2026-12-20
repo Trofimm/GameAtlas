@@ -1,0 +1,55 @@
+{
+  "id": "team-fortress-2",
+  "title": "Team Fortress 2",
+  "year": 2007,
+  "developer": "Valve",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "online",
+    "coop"
+  ],
+  "description": "Командный геройский шутер: девять классов с ролями, контроль целей и режимы вроде захвата точек и сопровождения тележки.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.5,
+    "decspace": 0.6,
+    "info": 0.6,
+    "history": 0.2,
+    "res": 0.3,
+    "spatial": 0.7,
+    "random": 0.2,
+    "prog": 0.1,
+    "conflict": 0.9,
+    "coop": 0.8,
+    "social": 0.1,
+    "construct": 0.1,
+    "explore": 0.2,
+    "goals": 0.3,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.6,
+    "continuous": 0.9,
+    "timepressure": 0.6
+  },
+  "rationale": "Командный геройский шутер: классы и роли делают кооперацию системно значимой; исполнение (реакция, моторика, прицеливание) — ведущее. Скрытая информация — туман войны и позиции врагов; случайность — криты и разброс; прогрессии возможностей внутри матча нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Team_Fortress_2"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 300000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

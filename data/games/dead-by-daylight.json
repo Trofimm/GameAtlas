@@ -1,0 +1,56 @@
+{
+  "id": "dead-by-daylight",
+  "title": "Dead by Daylight",
+  "year": 2016,
+  "developer": "Behaviour Interactive",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action",
+    "other"
+  ],
+  "modes": [
+    "pvp",
+    "online",
+    "coop"
+  ],
+  "description": "Асимметричный мультиплеер 4 против 1: выжившие чинят генераторы и убегают, убийца их преследует.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.4,
+    "decspace": 0.5,
+    "info": 0.8,
+    "history": 0.4,
+    "res": 0.2,
+    "spatial": 0.7,
+    "random": 0.4,
+    "prog": 0.2,
+    "conflict": 0.9,
+    "coop": 0.6,
+    "social": 0.1,
+    "construct": 0.2,
+    "explore": 0.2,
+    "goals": 0.3,
+    "react": 0.8,
+    "motor": 0.7,
+    "precision": 0.7,
+    "dynamic": 0.8,
+    "variety": 0.6,
+    "continuous": 0.9,
+    "timepressure": 0.7
+  },
+  "rationale": "Асимметричный мультиплеер 4 против 1: выжившие кооперируются против убийцы, скрытая информация высокая (позиции, способности), погони и уклонения требуют реакции. Случайность — генерация карты и способности; прогрессии возможностей в матче нет; таймер генераторов и жертв создаёт давление времени.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dead_by_Daylight"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 500000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

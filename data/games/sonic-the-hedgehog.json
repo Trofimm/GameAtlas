@@ -1,0 +1,53 @@
+{
+  "id": "sonic-the-hedgehog",
+  "title": "Sonic the Hedgehog",
+  "year": 1991,
+  "developer": "Sonic Team",
+  "platforms": [
+    "Console",
+    "_arcade",
+    "Mobile"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Быстрый 2D-платформер: Соник проходит уровни с петлями и пружинами, собирает кольца и сражается с роботами Доктора Эггмана.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.2,
+    "decspace": 0.4,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.2,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.2,
+    "conflict": 0.5,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.4,
+    "goals": 0.2,
+    "react": 0.8,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.4,
+    "continuous": 0.8,
+    "timepressure": 0.6
+  },
+  "rationale": "Скоростной платформер: моторика, точность и реакция доминируют (разгон, прыжки, петли). Пространство 2D-уровней важно, исследование — поиск секретов и бонусов. Кольца работают как ресурс-здоровье (при уроне теряются), но не как экономика. Случайность мала; прогрессия — только сюжетные бонусы. Таймер уровня создаёт давление времени.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(1991_video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 60000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

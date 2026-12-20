@@ -1,0 +1,54 @@
+{
+  "id": "heroes-3",
+  "title": "Heroes of Might and Magic III",
+  "year": 1999,
+  "developer": "New World Computing",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local",
+    "online"
+  ],
+  "description": "Пошаговая стратегия с героями: разведка карты, сбор ресурсов, постройка замка, найм армий и тактические бои на сетке.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.9,
+    "decspace": 0.8,
+    "info": 0.6,
+    "history": 0.4,
+    "res": 0.9,
+    "spatial": 0.8,
+    "random": 0.4,
+    "prog": 0.8,
+    "conflict": 0.9,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.8,
+    "goals": 0.5,
+    "react": 0.1,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.8,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Пошаговая стратегия с двумя слоями: глобальная экономика и разведка (стратегия, ресурсы, исследование карты) и тактические бои на сетке. Скрытая информация — туман войны и неизвестные карты; прогрессия — развитие героев, замков и армий. Случайность — генерация карт, заклинания и мораль; исполнение и давление времени почти отсутствуют.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Heroes_of_Might_and_Magic_III"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 60000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

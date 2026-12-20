@@ -1,0 +1,56 @@
+{
+  "id": "thps-2",
+  "title": "Tony Hawk's Pro Skater 2",
+  "year": 2000,
+  "developer": "Neversoft",
+  "platforms": [
+    "Console",
+    "PC",
+    "Mobile"
+  ],
+  "genres": [
+    "sports",
+    "action"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local"
+  ],
+  "description": "Скейтборд-симулятор: выполнение трюков и связок комбо за ограниченное время, сбор предметов и открытие новых уровней.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.3,
+    "decspace": 0.5,
+    "info": 0.1,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.3,
+    "conflict": 0.4,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.5,
+    "goals": 0.4,
+    "react": 0.8,
+    "motor": 1,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.5,
+    "continuous": 0.9,
+    "timepressure": 0.7
+  },
+  "rationale": "Скейтборд-симулятор: моторика и точность исполнения трюков, пространственное чтение уровней и реакция — ведущие оси. Тактика — построение связок комбо и выбор маршрута; прогрессия — улучшение характеристик скейтера и открытие уровней. Случайность мала; таймер заездов создаёт давление времени; прямой конфликт — соревнование в матчах.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Tony_Hawk%27s_Pro_Skater_2"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

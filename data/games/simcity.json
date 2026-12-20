@@ -1,0 +1,54 @@
+{
+  "id": "simcity",
+  "title": "SimCity",
+  "year": 1989,
+  "developer": "Maxis",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "simulation",
+    "management"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Градостроительный симулятор: зонирование, дороги, коммунальные службы, бюджет и реакция жителей на решения игрока.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.8,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.3,
+    "res": 0.8,
+    "spatial": 0.8,
+    "random": 0.4,
+    "prog": 0.6,
+    "conflict": 0.1,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.9,
+    "explore": 0.3,
+    "goals": 0.8,
+    "react": 0.1,
+    "motor": 0.3,
+    "precision": 0.3,
+    "dynamic": 0.4,
+    "variety": 0.6,
+    "continuous": 0.5,
+    "timepressure": 0.1
+  },
+  "rationale": "Градостроительный симулятор: конструирование города и пространственная планировка, бюджет и ресурсы, долгосрочная стратегия; случайность — катастрофы и события. Свобода целей высокая, прогрессия — рост города и технологий; боевой конфликт отсутствует.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}
