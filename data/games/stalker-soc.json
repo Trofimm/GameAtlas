@@ -1,0 +1,53 @@
+{
+  "id": "stalker-soc",
+  "title": "S.T.A.L.K.E.R.: Shadow of Chernobyl",
+  "year": 2007,
+  "developer": "GSC Game World",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "shooter",
+    "action",
+    "rpg"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Открытый шутер в Зоне отчуждения: сталкер ищет ответы, торгует, выполняет задания фракций и выживает в аномалиях.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.5,
+    "history": 0.3,
+    "res": 0.6,
+    "spatial": 0.7,
+    "random": 0.5,
+    "prog": 0.5,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0.2,
+    "construct": 0.2,
+    "explore": 0.8,
+    "goals": 0.7,
+    "react": 0.8,
+    "motor": 0.8,
+    "precision": 0.8,
+    "dynamic": 0.7,
+    "variety": 0.6,
+    "continuous": 0.8,
+    "timepressure": 0.3
+  },
+  "rationale": "Открытый шутер в Зоне: исследование мира, свобода целей и выбор пути между фракциями — ведущие оси; тактика с учётом аномалий и засад, скрытая информация (радиация, враги, тайники). Прогрессия умеренная (оружие, броня, артефакты), ресурсы — патроны, еда, аптечки. Случайность — выбросы, события и лут; бой требует реакции и точности.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/S.T.A.L.K.E.R.:_Shadow_of_Chernobyl"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

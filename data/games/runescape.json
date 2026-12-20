@@ -1,0 +1,57 @@
+{
+  "id": "runescape",
+  "title": "RuneScape",
+  "year": 2001,
+  "developer": "Jagex",
+  "platforms": [
+    "PC",
+    "Mobile"
+  ],
+  "genres": [
+    "rpg",
+    "mmo",
+    "sandbox"
+  ],
+  "modes": [
+    "mmo",
+    "online",
+    "coop",
+    "pvp"
+  ],
+  "description": "Браузерная MMORPG с открытым миром: десятки навыков, квесты, торговля, PvP в пустыне и свободная прокачка.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.5,
+    "decspace": 0.6,
+    "info": 0.4,
+    "history": 0.4,
+    "res": 0.6,
+    "spatial": 0.5,
+    "random": 0.4,
+    "prog": 1,
+    "conflict": 0.6,
+    "coop": 0.6,
+    "social": 0.7,
+    "construct": 0.4,
+    "explore": 0.8,
+    "goals": 0.9,
+    "react": 0.3,
+    "motor": 0.3,
+    "precision": 0.3,
+    "dynamic": 0.3,
+    "variety": 0.8,
+    "continuous": 0.5,
+    "timepressure": 0.1
+  },
+  "rationale": "MMORPG-песочница: прогрессия (десятки навыков) и свободная постановка целей — ведущие оси; социальность через торговлю, кланы и общение, кооперация в группах. Исследование мира и квесты; скрытая информация — неизвестные зоны и PvP. Случайность — лут и события; бой кликабельный, без требований к реакции и давлению времени.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/RuneScape"
+  ],
+  "confidence": 0.8,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

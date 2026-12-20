@@ -1,0 +1,54 @@
+{
+  "id": "fallout-new-vegas",
+  "title": "Fallout: New Vegas",
+  "year": 2010,
+  "developer": "Obsidian Entertainment",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "action",
+    "sandbox"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Постапокалиптическая RPG в Мохаве: Курьер выбирает сторону в конфликте фракций, путешествуя по открытому миру и прокачиваясь.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.7,
+    "decspace": 0.9,
+    "info": 0.4,
+    "history": 0.5,
+    "res": 0.5,
+    "spatial": 0.5,
+    "random": 0.3,
+    "prog": 0.9,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0.6,
+    "construct": 0.5,
+    "explore": 0.8,
+    "goals": 0.9,
+    "react": 0.3,
+    "motor": 0.4,
+    "precision": 0.6,
+    "dynamic": 0.4,
+    "variety": 0.9,
+    "continuous": 0.5,
+    "timepressure": 0.2
+  },
+  "rationale": "Постапокалиптическая RPG: широкое пространство решений, свобода целей и выбор фракций (социальность — репутация, диалоги, убеждение) — ведущие оси. История высокая (0.5): выборы и репутация меняют отношения и доступ к контенту. Тактика боя (VATS и укрытия), прогрессия через уровни и навыки, исследование открытого мира. Случайность — лут и события; исполнение не требует предельной реакции.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Fallout:_New_Vegas"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "puerto-rico",
+  "title": "Puerto Rico",
+  "year": 2002,
+  "developer": "Andreas Seyfarth / Rio Grande Games",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Экономическая настольная стратегия: игроки выбирают роли, выращивают товары, строят здания и отгружают грузы в Европу.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.9,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.9,
+    "spatial": 0.4,
+    "random": 0.2,
+    "prog": 0.6,
+    "conflict": 0.4,
+    "coop": 0.1,
+    "social": 0.2,
+    "construct": 0.7,
+    "explore": 0.1,
+    "goals": 0.2,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.6,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Экономическая стратегия: ресурсы (товары, деньги, рабочие) и долгосрочное планирование — ведущие оси; конструирование — строительство зданий и производственных цепочек. Случайность мала (добор плиток), история низкая (состояние планшетов видно). Конфликт косвенный (конкуренция за роли и места), социальных механик нет; исполнение не требуется.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Puerto_Rico_(board_game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 15000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

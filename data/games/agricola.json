@@ -1,0 +1,53 @@
+{
+  "id": "agricola",
+  "title": "Agricola",
+  "year": 2007,
+  "developer": "Uwe Rosenberg / Lookout Games",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Настольная стратегия о фермерах: игроки разыгрывают карты действий, развивают хозяйство, кормят семью и строят ферму.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.8,
+    "decspace": 0.8,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.9,
+    "spatial": 0.6,
+    "random": 0.4,
+    "prog": 0.6,
+    "conflict": 0.4,
+    "coop": 0.1,
+    "social": 0.2,
+    "construct": 0.8,
+    "explore": 0.1,
+    "goals": 0.3,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.7,
+    "continuous": 0,
+    "timepressure": 0.1
+  },
+  "rationale": "Настольная стратегия о ферме: ресурсы (еда, дерево, камень, животные) и планирование хозяйства — ведущие оси; конструирование — постройка фермы и улучшения, пространство — размещение построек. Случайность — добор карт (0.4), история низкая (состояние планшетов видно). Конфликт косвенный (конкуренция за действия), социальных механик нет; исполнение не требуется.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Agricola_(board_game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 15000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

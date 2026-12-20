@@ -1,0 +1,55 @@
+{
+  "id": "everquest",
+  "title": "EverQuest",
+  "year": 1999,
+  "developer": "Verant Interactive / Sony Online Entertainment",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rpg",
+    "mmo"
+  ],
+  "modes": [
+    "mmo",
+    "online",
+    "coop",
+    "pvp"
+  ],
+  "description": "Классическая MMORPG: игроки исследуют Норрат, объединяются в группы и рейды, прокачивают классы и сражаются с монстрами.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.5,
+    "decspace": 0.5,
+    "info": 0.5,
+    "history": 0.4,
+    "res": 0.5,
+    "spatial": 0.6,
+    "random": 0.4,
+    "prog": 1,
+    "conflict": 0.7,
+    "coop": 0.9,
+    "social": 0.8,
+    "construct": 0.2,
+    "explore": 0.8,
+    "goals": 0.7,
+    "react": 0.4,
+    "motor": 0.4,
+    "precision": 0.4,
+    "dynamic": 0.4,
+    "variety": 0.7,
+    "continuous": 0.6,
+    "timepressure": 0.2
+  },
+  "rationale": "Классическая MMORPG: кооперация (группы и рейды) и социальное взаимодействие (торговля, гильдии, общение) — ведущие оси; прогрессия очень высокая (уровни, экипировка, способности). Исследование мира и тактика групповых боёв значимы; скрытая информация — неизвестные зоны и враги. Случайность — лут и события; исполнение не требует реакции, давление времени низкое.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/EverQuest"
+  ],
+  "confidence": 0.8,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

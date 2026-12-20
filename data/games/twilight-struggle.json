@@ -1,0 +1,53 @@
+{
+  "id": "twilight-struggle",
+  "title": "Twilight Struggle",
+  "year": 2005,
+  "developer": "Ananda Gupta / Jason Matthews",
+  "platforms": [
+    "настольная"
+  ],
+  "genres": [
+    "board",
+    "strategy"
+  ],
+  "modes": [
+    "pvp",
+    "local"
+  ],
+  "description": "Двухсторонняя настольная стратегия о Холодной войне: карты событий, влияние в странах, гонка вооружений и DEFCON.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.9,
+    "decspace": 0.8,
+    "info": 0.3,
+    "history": 0.5,
+    "res": 0.7,
+    "spatial": 0.7,
+    "random": 0.5,
+    "prog": 0.1,
+    "conflict": 0.9,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.3,
+    "explore": 0.1,
+    "goals": 0.2,
+    "react": 0,
+    "motor": 0.1,
+    "precision": 0.1,
+    "dynamic": 0.2,
+    "variety": 0.7,
+    "continuous": 0,
+    "timepressure": 0.2
+  },
+  "rationale": "Двухсторонняя стратегия о Холодной войне: долгосрочное планирование, влияние на карте и карточная тактика — ведущие оси; пространство решений широкое. Скрытая информация — карты на руке (0.3), случайность — добор карт (0.5). История умеренная (последствия прошлых операций и карт), прогрессии нет, противостояние прямое; исполнение не требуется.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Twilight_Struggle"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 15000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}
