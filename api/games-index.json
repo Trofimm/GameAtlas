@@ -1,6 +1,6 @@
 {
   "modelVersion": "profile-1.1.0",
-  "count": 360,
+  "count": 400,
   "note": "Индекс существующих профилей. Используйте, чтобы проверить, нет ли игры в датасете; полные профили — data/games/<id>.json.",
   "games": [
     {
@@ -926,6 +926,26 @@
       ]
     },
     {
+      "id": "7-days-to-die",
+      "title": "7 Days to Die",
+      "year": 2013,
+      "genres": [
+        "sandbox",
+        "action",
+        "simulation"
+      ]
+    },
+    {
+      "id": "a-way-out",
+      "title": "A Way Out",
+      "year": 2018,
+      "genres": [
+        "action",
+        "adventure",
+        "narrative"
+      ]
+    },
+    {
       "id": "age-of-empires-4",
       "title": "Age of Empires IV",
       "year": 2021,
@@ -1013,6 +1033,16 @@
       "genres": [
         "board",
         "strategy"
+      ]
+    },
+    {
+      "id": "ark-survival-evolved",
+      "title": "ARK: Survival Evolved",
+      "year": 2017,
+      "genres": [
+        "sandbox",
+        "action",
+        "rpg"
       ]
     },
     {
@@ -1320,6 +1350,15 @@
       ]
     },
     {
+      "id": "company-of-heroes-2",
+      "title": "Company of Heroes 2",
+      "year": 2013,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
       "id": "connect-four",
       "title": "Connect Four",
       "year": 1974,
@@ -1364,6 +1403,16 @@
       ]
     },
     {
+      "id": "crusader-kings-2",
+      "title": "Crusader Kings II",
+      "year": 2012,
+      "genres": [
+        "strategy",
+        "simulation",
+        "rpg"
+      ]
+    },
+    {
       "id": "crusader-kings-3",
       "title": "Crusader Kings III",
       "year": 2020,
@@ -1371,6 +1420,16 @@
         "strategy",
         "simulation",
         "rpg"
+      ]
+    },
+    {
+      "id": "cult-of-the-lamb",
+      "title": "Cult of the Lamb",
+      "year": 2022,
+      "genres": [
+        "roguelike",
+        "management",
+        "action"
       ]
     },
     {
@@ -1399,6 +1458,16 @@
       "genres": [
         "roguelike",
         "rpg"
+      ]
+    },
+    {
+      "id": "dave-the-diver",
+      "title": "Dave the Diver",
+      "year": 2023,
+      "genres": [
+        "adventure",
+        "simulation",
+        "management"
       ]
     },
     {
@@ -1564,11 +1633,29 @@
       ]
     },
     {
+      "id": "dragon-age-inquisition",
+      "title": "Dragon Age: Inquisition",
+      "year": 2014,
+      "genres": [
+        "rpg",
+        "action",
+        "adventure"
+      ]
+    },
+    {
       "id": "dragon-age-origins",
       "title": "Dragon Age: Origins",
       "year": 2009,
       "genres": [
         "rpg"
+      ]
+    },
+    {
+      "id": "dragon-ball-fighterz",
+      "title": "Dragon Ball FighterZ",
+      "year": 2018,
+      "genres": [
+        "action"
       ]
     },
     {
@@ -1671,6 +1758,14 @@
       "genres": [
         "action",
         "sports"
+      ]
+    },
+    {
+      "id": "fall-guys",
+      "title": "Fall Guys",
+      "year": 2020,
+      "genres": [
+        "action"
       ]
     },
     {
@@ -1812,6 +1907,16 @@
       ]
     },
     {
+      "id": "grounded",
+      "title": "Grounded",
+      "year": 2022,
+      "genres": [
+        "sandbox",
+        "action",
+        "adventure"
+      ]
+    },
+    {
       "id": "gta-san-andreas",
       "title": "Grand Theft Auto: San Andreas",
       "year": 2004,
@@ -1836,6 +1941,15 @@
       "genres": [
         "card",
         "strategy"
+      ]
+    },
+    {
+      "id": "hades-2",
+      "title": "Hades II",
+      "year": 2024,
+      "genres": [
+        "roguelike",
+        "action"
       ]
     },
     {
@@ -1918,6 +2032,16 @@
       ]
     },
     {
+      "id": "hogwarts-legacy",
+      "title": "Hogwarts Legacy",
+      "year": 2023,
+      "genres": [
+        "rpg",
+        "action",
+        "adventure"
+      ]
+    },
+    {
       "id": "homeworld",
       "title": "Homeworld",
       "year": 1999,
@@ -1970,6 +2094,14 @@
       "genres": [
         "puzzle",
         "adventure"
+      ]
+    },
+    {
+      "id": "insurgency-sandstorm",
+      "title": "Insurgency: Sandstorm",
+      "year": 2018,
+      "genres": [
+        "shooter"
       ]
     },
     {
@@ -2072,11 +2204,39 @@
       ]
     },
     {
+      "id": "loop-hero",
+      "title": "Loop Hero",
+      "year": 2021,
+      "genres": [
+        "roguelike",
+        "strategy"
+      ]
+    },
+    {
       "id": "love-letter",
       "title": "Love Letter",
       "year": 2012,
       "genres": [
         "card"
+      ]
+    },
+    {
+      "id": "marvel-rivals",
+      "title": "Marvel Rivals",
+      "year": 2024,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "mass-effect",
+      "title": "Mass Effect",
+      "year": 2007,
+      "genres": [
+        "rpg",
+        "action",
+        "adventure"
       ]
     },
     {
@@ -2153,6 +2313,15 @@
       ]
     },
     {
+      "id": "metroid-dread",
+      "title": "Metroid Dread",
+      "year": 2021,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
       "id": "metroid-nes",
       "title": "Metroid",
       "year": 1986,
@@ -2213,6 +2382,14 @@
       ]
     },
     {
+      "id": "mortal-kombat-11",
+      "title": "Mortal Kombat 11",
+      "year": 2019,
+      "genres": [
+        "action"
+      ]
+    },
+    {
       "id": "netrunner",
       "title": "Android: Netrunner",
       "year": 2012,
@@ -2240,9 +2417,35 @@
       ]
     },
     {
+      "id": "nioh-2",
+      "title": "Nioh 2",
+      "year": 2020,
+      "genres": [
+        "rpg",
+        "action"
+      ]
+    },
+    {
+      "id": "octopath-traveler",
+      "title": "Octopath Traveler",
+      "year": 2018,
+      "genres": [
+        "rpg"
+      ]
+    },
+    {
       "id": "ori-and-the-blind-forest",
       "title": "Ori and the Blind Forest",
       "year": 2015,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "ori-and-the-will-of-the-wisps",
+      "title": "Ori and the Will of the Wisps",
+      "year": 2020,
       "genres": [
         "action",
         "adventure"
@@ -2304,6 +2507,24 @@
       ]
     },
     {
+      "id": "payday-2",
+      "title": "Payday 2",
+      "year": 2013,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "persona-3-reload",
+      "title": "Persona 3 Reload",
+      "year": 2024,
+      "genres": [
+        "rpg",
+        "adventure"
+      ]
+    },
+    {
       "id": "persona-4-golden",
       "title": "Persona 4 Golden",
       "year": 2012,
@@ -2353,6 +2574,15 @@
       "genres": [
         "action",
         "adventure"
+      ]
+    },
+    {
+      "id": "planet-coaster",
+      "title": "Planet Coaster",
+      "year": 2016,
+      "genres": [
+        "simulation",
+        "sandbox"
       ]
     },
     {
@@ -2521,6 +2751,15 @@
       ]
     },
     {
+      "id": "remnant-2",
+      "title": "Remnant II",
+      "year": 2023,
+      "genres": [
+        "rpg",
+        "action"
+      ]
+    },
+    {
       "id": "resident-evil-2-remake",
       "title": "Resident Evil 2",
       "year": 2019,
@@ -2649,6 +2888,14 @@
       ]
     },
     {
+      "id": "sifu",
+      "title": "Sifu",
+      "year": 2022,
+      "genres": [
+        "action"
+      ]
+    },
+    {
       "id": "silent-hill-2",
       "title": "Silent Hill 2",
       "year": 2001,
@@ -2681,6 +2928,16 @@
       "year": 1991,
       "genres": [
         "action"
+      ]
+    },
+    {
+      "id": "sons-of-the-forest",
+      "title": "Sons of the Forest",
+      "year": 2023,
+      "genres": [
+        "sandbox",
+        "action",
+        "adventure"
       ]
     },
     {
@@ -2793,6 +3050,16 @@
       ]
     },
     {
+      "id": "starfield",
+      "title": "Starfield",
+      "year": 2023,
+      "genres": [
+        "rpg",
+        "action",
+        "adventure"
+      ]
+    },
+    {
       "id": "stratego",
       "title": "Stratego",
       "year": 1946,
@@ -2870,6 +3137,15 @@
       ]
     },
     {
+      "id": "surviving-mars",
+      "title": "Surviving Mars",
+      "year": 2018,
+      "genres": [
+        "simulation",
+        "management"
+      ]
+    },
+    {
       "id": "system-shock-2",
       "title": "System Shock 2",
       "year": 1999,
@@ -2906,6 +3182,14 @@
       ]
     },
     {
+      "id": "tekken-7",
+      "title": "Tekken 7",
+      "year": 2017,
+      "genres": [
+        "action"
+      ]
+    },
+    {
       "id": "the-elder-scrolls-morrowind",
       "title": "The Elder Scrolls III: Morrowind",
       "year": 2002,
@@ -2925,10 +3209,49 @@
       ]
     },
     {
+      "id": "the-finals",
+      "title": "The Finals",
+      "year": 2023,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "the-forest",
+      "title": "The Forest",
+      "year": 2018,
+      "genres": [
+        "sandbox",
+        "action",
+        "adventure"
+      ]
+    },
+    {
       "id": "the-last-of-us",
       "title": "The Last of Us",
       "year": 2013,
       "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "the-long-dark",
+      "title": "The Long Dark",
+      "year": 2017,
+      "genres": [
+        "simulation",
+        "adventure",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "the-outer-worlds",
+      "title": "The Outer Worlds",
+      "year": 2019,
+      "genres": [
+        "rpg",
         "action",
         "adventure"
       ]
@@ -2959,6 +3282,15 @@
         "rpg",
         "action",
         "adventure"
+      ]
+    },
+    {
+      "id": "they-are-billions",
+      "title": "They Are Billions",
+      "year": 2019,
+      "genres": [
+        "strategy",
+        "rts"
       ]
     },
     {
@@ -3029,6 +3361,15 @@
       "id": "total-war-shogun-2",
       "title": "Total War: Shogun 2",
       "year": 2011,
+      "genres": [
+        "strategy",
+        "rts"
+      ]
+    },
+    {
+      "id": "total-war-three-kingdoms",
+      "title": "Total War: Three Kingdoms",
+      "year": 2019,
       "genres": [
         "strategy",
         "rts"
@@ -3118,6 +3459,23 @@
       ]
     },
     {
+      "id": "vermintide-2",
+      "title": "Warhammer: Vermintide 2",
+      "year": 2018,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "victoria-3",
+      "title": "Victoria 3",
+      "year": 2022,
+      "genres": [
+        "strategy",
+        "simulation"
+      ]
+    },
+    {
       "id": "warcraft-1",
       "title": "Warcraft: Orcs & Humans",
       "year": 1994,
@@ -3187,6 +3545,15 @@
       "year": 2015,
       "genres": [
         "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "yakuza-like-a-dragon",
+      "title": "Yakuza: Like a Dragon",
+      "year": 2020,
+      "genres": [
+        "rpg",
         "adventure"
       ]
     },
