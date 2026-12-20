@@ -392,8 +392,8 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect) {
         ? rare.slice(0, 3).map((i) => `${escapeHtml(FEATURES[i].short)} (${totals[i]} из ${totalGames})`).join(", ")
         : "нет"
     }</dd>
-    <dt>Противоречия</dt><dd>${
-      tensionCount ? `${tensionCount} редк. пар, сумма ${tensionSum.toFixed(2)}` : "не найдено"
+    <dt>Сила противоречий</dt><dd>${
+      tensionCount ? `${tensionSum.toFixed(2)} (${tensionCount} редк. ${tensionCount === 1 ? "пара" : "пар"})` : "не найдено"
     }</dd>
   `;
   whySection.appendChild(stats);
@@ -404,6 +404,12 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect) {
     const tensionSection = document.createElement("div");
     tensionSection.className = "section";
     tensionSection.innerHTML = `<div class="section-title">Возможные противоречия правил</div>`;
+    const tensionHint = document.createElement("div");
+    tensionHint.className = "desc";
+    tensionHint.style.marginBottom = "0.375rem";
+    tensionHint.textContent =
+      "Сила противоречий — сумма напряжений редких пар (0–1 у каждой пары): чем выше, тем больше сочетаний, которые почти не встречаются вместе в существующих играх.";
+    tensionSection.appendChild(tensionHint);
     for (const tension of hypothesis.tensions) {
       const row = document.createElement("div");
       row.className = "note";

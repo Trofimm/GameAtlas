@@ -290,6 +290,7 @@ function drawSpacePoints(ctx, state, t, width, height, sp) {
       ctx.fillStyle = fills[g];
       for (let j = starts[g]; j < starts[g + 1]; j += 1) {
         const i = sp.drawOrder[j];
+        if (spacePointHidden(state, sp, i)) continue;
         const [sx, sy] = t.toScreen([sp.coords[i * 2], sp.coords[i * 2 + 1]]);
         if (sx < -4 || sy < -4 || sx > width + 4 || sy > height + 4) continue;
         ctx.fillRect(sx - 1, sy - 1, 2, 2);
@@ -299,7 +300,11 @@ function drawSpacePoints(ctx, state, t, width, height, sp) {
 
   // Выбранная точка посева — кольцо-маркер поверх облака.
   const selection = state.selection;
-  if (selection?.type === "space" && selection.index < sp.count) {
+  if (
+    selection?.type === "space" &&
+    selection.index < sp.count &&
+    !spacePointHidden(state, sp, selection.index)
+  ) {
     const [sx, sy] = t.toScreen([sp.coords[selection.index * 2], sp.coords[selection.index * 2 + 1]]);
     ctx.beginPath();
     ctx.arc(sx, sy, 7, 0, Math.PI * 2);
@@ -311,6 +316,12 @@ function drawSpacePoints(ctx, state, t, width, height, sp) {
     ctx.fillStyle = PALETTE.spaceSelected;
     ctx.fill();
   }
+}
+
+/** Скрыта ли точка посева фильтром противоречий лаборатории. */
+function spacePointHidden(state, sp, index) {
+  const lab = state.lab;
+  return Boolean(lab?.excludeConflicted) && sp.tensionSum[index] > lab.conflictThreshold;
 }
 
 /** Маркер слитой группы: мягкая заливка, размер и число — по часам. */
@@ -473,6 +484,7 @@ export function pickPoint(state, sx, sy, width, height, hypotheses = [], spacePo
   // Точки посева — только если не попали в игру или гипотезу.
   if (spacePoints && !best) {
     for (let i = 0; i < spacePoints.count; i += 1) {
+      if (spacePointHidden(state, spacePoints, i)) continue;
       const [px, py] = t.toScreen([spacePoints.coords[i * 2], spacePoints.coords[i * 2 + 1]]);
       const d = Math.hypot(px - sx, py - sy);
       if (d < 8 && d < bestDist) {

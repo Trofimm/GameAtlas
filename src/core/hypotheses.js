@@ -268,8 +268,8 @@ export function tensionScore(vector, tensionModel, threshold = 0.55) {
  * Сведение противоречий правил: пары характеристик, которые редко
  * встречаются вместе и потому образуют напряжённые комбинации.
  */
-export function detectTensions(vector, vectors) {
-  const model = buildTensionModel(vectors);
+export function detectTensions(vector, vectors, prebuiltModel = null) {
+  const model = prebuiltModel ?? buildTensionModel(vectors);
   const { coOccurrence, totals, n, dim } = model;
 
   const tensions = [];

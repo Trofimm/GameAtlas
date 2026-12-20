@@ -159,6 +159,11 @@ export function createState(model) {
       mutation: 0.35,
       parents: [],
       results: [],
+      // Все сгенерированные гипотезы до фильтра противоречий.
+      allResults: [],
+      // Фильтр противоречий: скрывать идеи с суммой напряжений выше порога.
+      excludeConflicted: false,
+      conflictThreshold: 2,
       // Число точек случайного посева пространства (режим «Всё пространство»).
       spaceCount: 10_000,
     },

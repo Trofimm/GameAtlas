@@ -7,7 +7,15 @@ import { buildModel, createState, visibleIndices } from "./state.js";
 import { renderMap, pickPoint, pickCluster, makeTransform, computeMarkers, spaceFill } from "./map.js";
 import { renderGameCard, renderClusterCard, renderHypothesisCard } from "./inspector.js";
 import { renderLab, refreshLabResults } from "./lab.js";
-import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions } from "../core/hypotheses.js";
+import {
+  mutate,
+  combine,
+  findUnusualCombinations,
+  describeHypothesis,
+  detectTensions,
+  buildTensionModel,
+  tensionScore,
+} from "../core/hypotheses.js";
 import { makeRandom } from "../core/metrics.js";
 import { placeOutOfSample, seedSpace } from "../core/projection.js";
 import { novelty } from "../core/density.js";
@@ -503,6 +511,7 @@ let labHost = null;
 const labCallbacks = {
   onModeChange: () => {
     state.lab.results = [];
+    state.lab.allResults = [];
     hypotheses = [];
     spacePoints = null;
     // Выбранная точка посева исчезает вместе с облаком — сбрасываем выделение.
@@ -524,9 +533,19 @@ const labCallbacks = {
   },
   onMutationChange: () => {
     state.lab.results = [];
+    state.lab.allResults = [];
     hypotheses = [];
     // Обновляем только список результатов: пересоздание ползунка во время
     // input обрывало бы перетаскивание мышью.
+    if (labHost) refreshLabResults(labHost, state, labCallbacks);
+    requestRender();
+  },
+  onFilterChange: () => {
+    if (state.lab.mode === "space") {
+      refreshSpaceResults();
+    } else {
+      applyHypothesisFilter();
+    }
     if (labHost) refreshLabResults(labHost, state, labCallbacks);
     requestRender();
   },
@@ -606,9 +625,11 @@ function generateHypotheses() {
   }
 
   const batch = Date.now();
+  const tensionModel = buildTensionModel(model.vectors);
 
-  hypotheses = results.map((result, i) => {
+  const all = results.map((result, i) => {
     const noveltyInfo = describeHypothesis(result.vector, model.games, model.vectors, result.origins);
+    const tension = tensionScore(result.vector, tensionModel);
     return {
       // Устойчивый идентификатор гипотезы в пределах сессии.
       id: `h-${batch}-${state.lab.mode}-${i}`,
@@ -622,13 +643,36 @@ function generateHypotheses() {
       // карта не пересчитывается и не «уезжает» при генерации.
       coords: placeOutOfSample(result.vector, model.vectors, model.coords, 4),
       novelty: noveltyInfo,
-      tensions: detectTensions(result.vector, model.vectors),
+      tensions: detectTensions(result.vector, model.vectors, tensionModel),
+      tensionSum: tension.sum,
+      tensionCount: tension.count,
       strengths: suggestStrengths(result.vector),
     };
   });
 
-  state.lab.results = hypotheses;
+  state.lab.allResults = all;
+  applyHypothesisFilter();
   requestRender();
+}
+
+/** Применяет фильтр противоречий к сгенерированным гипотезам. */
+function applyHypothesisFilter() {
+  const { lab } = state;
+  const all = lab.allResults ?? [];
+  const filtered = lab.excludeConflicted
+    ? all.filter((hypothesis) => (hypothesis.tensionSum ?? 0) <= lab.conflictThreshold)
+    : all;
+
+  hypotheses = filtered;
+  lab.results = filtered;
+
+  if (
+    state.selection?.type === "hypothesis" &&
+    !filtered.some((hypothesis) => hypothesis.index === state.selection.index)
+  ) {
+    state.selection = null;
+    renderInspector();
+  }
 }
 
 /**
@@ -708,17 +752,38 @@ function generateSpacePoints() {
   seeded.cards = new Map();
   spacePoints = seeded;
 
-  // Список — самые далёкие от известных систем точки.
+  // Список — самые далёкие от известных систем точки (с учётом фильтра).
   const byDistance = Array.from({ length: count }, (_, i) => i).sort(
     (a, b) => seeded.nearestDist[b] - seeded.nearestDist[a],
   );
-  state.lab.results = byDistance.slice(0, 8).map((i) => ({
-    index: i,
-    title: `Точка №${i + 1}`,
-    origins: [seeded.nearest[i]],
-  }));
+  seeded.byDistance = byDistance;
+  refreshSpaceResults();
 
   requestRender();
+}
+
+/** Список и выделение для посева с учётом фильтра противоречий. */
+function refreshSpaceResults() {
+  const sp = spacePoints;
+  if (!sp) return;
+  const { lab } = state;
+
+  const allowed = sp.byDistance.filter(
+    (i) => !lab.excludeConflicted || sp.tensionSum[i] <= lab.conflictThreshold,
+  );
+  lab.results = allowed.slice(0, 8).map((i) => ({
+    index: i,
+    title: `Точка №${i + 1}`,
+    origins: [sp.nearest[i]],
+  }));
+
+  if (state.selection?.type === "space" && lab.excludeConflicted) {
+    const index = state.selection.index;
+    if (index >= sp.count || sp.tensionSum[index] > lab.conflictThreshold) {
+      state.selection = null;
+      renderInspector();
+    }
+  }
 }
 
 /**
@@ -835,7 +900,9 @@ function showInfo() {
         клик по точке — её профиль, цвет — противоречия правил от зелёного к красному,
         яркость — дальность от известных игр, пунктир — граница проекции пространства).
         Каждый запуск даёт профиль — набор характеристик, «отойдя» в сторону от всех
-        известных игр.</li>
+        известных игр. Чекбокс «Убрать противоречивые» скрывает идеи с силой противоречий
+        выше порога: сила — сумма напряжений пар характеристик, редко встречающихся вместе
+        в существующих играх.</li>
         <li><b>Кнопка «Скопировать промпт»</b> (в карточке гипотезы). Готовый промпт
         вставляется в любой ИИ-чат — он попытается придумать правила новой игры
         по этому профилю. Сам сайт правила не придумывает: он даёт только

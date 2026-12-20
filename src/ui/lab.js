@@ -84,6 +84,7 @@ function renderBody(body, state, callbacks) {
     // Равномерный посев не зависит от ползунка мутации: пространство
     // засевается случайными точками по всему гиперкубу [0,1]^22.
     left.appendChild(buildSpaceCountField(state, callbacks));
+    left.appendChild(buildConflictFilter(state, callbacks));
 
     const note = document.createElement("div");
     note.className = "callout";
@@ -108,6 +109,7 @@ function renderBody(body, state, callbacks) {
       </div>
     `;
     left.appendChild(mutationField);
+    left.appendChild(buildConflictFilter(state, callbacks));
 
     const slider = mutationField.querySelector("#lab-mutation");
     slider.addEventListener("input", (event) => {
@@ -167,7 +169,10 @@ function renderResults(results, state, callbacks) {
   if (lab.results.length === 0) {
     const empty = document.createElement("div");
     empty.className = "desc";
-    empty.textContent = "Нажмите «Сгенерировать».";
+    empty.textContent =
+      lab.excludeConflicted && lab.allResults?.length
+        ? "Все гипотезы отсеяны фильтром противоречий. Поднимите порог или снимите галочку."
+        : "Нажмите «Сгенерировать».";
     results.appendChild(empty);
     return;
   }
@@ -210,6 +215,50 @@ function buildSpaceCountField(state, callbacks) {
     state.lab.spaceCount = Number(event.target.value);
     field.querySelector("b").textContent = format(state.lab.spaceCount);
     callbacks.onCountChange();
+  });
+
+  return field;
+}
+
+/** Фильтр противоречивых идей: чекбокс и порог силы противоречий. */
+function buildConflictFilter(state, callbacks) {
+  const { lab } = state;
+
+  const field = document.createElement("div");
+  field.className = "field";
+  field.innerHTML = `
+    <label style="display:flex;align-items:center;gap:0.375rem;cursor:pointer">
+      <input type="checkbox" id="lab-exclude-conflicted" ${lab.excludeConflicted ? "checked" : ""} />
+      <span>Убрать противоречивые</span>
+    </label>
+    <div class="lab-threshold" style="margin-top:0.375rem" ${lab.excludeConflicted ? "" : "hidden"}>
+      <div class="field-label">
+        <span>Порог силы противоречий</span>
+        <b>${lab.conflictThreshold.toFixed(2)}</b>
+      </div>
+      <input type="range" id="lab-conflict-threshold" min="0" max="5" step="0.25" value="${lab.conflictThreshold}" />
+      <div class="desc" style="margin-top:0.25rem">
+        Сила противоречий — сумма по парам характеристик, которые редко встречаются вместе
+        в существующих играх: 0 — противоречий нет, 5 и выше — сильные.
+        Идеи с силой выше порога скрываются; чем ниже порог, тем строже фильтр.
+      </div>
+    </div>
+  `;
+
+  const checkbox = field.querySelector("#lab-exclude-conflicted");
+  const threshold = field.querySelector(".lab-threshold");
+  const slider = field.querySelector("#lab-conflict-threshold");
+
+  checkbox.addEventListener("change", () => {
+    lab.excludeConflicted = checkbox.checked;
+    threshold.hidden = !lab.excludeConflicted;
+    callbacks.onFilterChange();
+  });
+
+  slider.addEventListener("input", (event) => {
+    lab.conflictThreshold = Number(event.target.value);
+    field.querySelector(".lab-threshold b").textContent = lab.conflictThreshold.toFixed(2);
+    callbacks.onFilterChange();
   });
 
   return field;
