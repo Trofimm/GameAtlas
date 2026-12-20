@@ -7,6 +7,7 @@ import { buildModel, createState, visibleIndices } from "./state.js";
 import { renderMap, pickPoint, pickCluster, makeTransform, computeMarkers, spaceFill } from "./map.js";
 import { renderGameCard, renderClusterCard, renderHypothesisCard } from "./inspector.js";
 import { renderLab, refreshLabResults } from "./lab.js";
+import { openPromptSettings } from "./promptSettings.js";
 import {
   mutate,
   combine,
@@ -15,7 +16,9 @@ import {
   detectTensions,
   buildTensionModel,
   tensionScore,
+  buildDesignPrompt,
 } from "../core/hypotheses.js";
+import { decodeSpec, randomSeed } from "../core/lexicon.js";
 import { makeRandom } from "../core/metrics.js";
 import { placeOutOfSample, seedSpace } from "../core/projection.js";
 import { novelty } from "../core/density.js";
@@ -72,6 +75,15 @@ async function boot() {
 
   const model = buildModel(raw.games, savedProjection);
   state = createState(model);
+
+  // Матрица трактовок для окна «Настроить промпт». Без неё промпт
+  // собирается в базовом виде (без блока инвариантов).
+  try {
+    const lexResponse = await fetch("data/lexicon.json", { cache: "no-cache" });
+    if (lexResponse.ok) state.lexicon = await lexResponse.json();
+  } catch {
+    state.lexicon = null;
+  }
 
   layout();
   bindEvents();
@@ -266,9 +278,10 @@ function renderLayers() {
   layers.innerHTML = "";
   for (const def of defs) {
     const row = document.createElement("label");
-    row.className = "layer-row";
+    row.className = "layer-row switch";
     row.innerHTML = `
       <input type="checkbox" ${state.layers[def.key] ? "checked" : ""} />
+      <span class="track"></span>
       <span>${escapeHtml(def.label)}</span>
       ${def.hint ? `<span class="hint">${escapeHtml(def.hint)}</span>` : ""}
     `;
@@ -471,10 +484,10 @@ function renderInspector() {
     renderClusterCard(inspector, state, selection.cluster, renderInspector);
   } else if (selection.type === "hypothesis") {
     const hypothesis = hypotheses.find((h) => h.index === selection.index);
-    if (hypothesis) renderHypothesisCard(inspector, state, hypothesis, renderInspector);
+    if (hypothesis) renderHypothesisCard(inspector, state, hypothesis, renderInspector, hypothesisActions(hypothesis));
   } else if (selection.type === "space") {
     const point = spacePointCard(selection.index);
-    if (point) renderHypothesisCard(inspector, state, point, renderInspector);
+    if (point) renderHypothesisCard(inspector, state, point, renderInspector, hypothesisActions(point));
   }
 
   // Выбор мог измениться из самой карточки (клик по соседу, происхождению,
@@ -577,6 +590,83 @@ function closeLab() {
   labHost = null;
 }
 
+/* ---------- Промпт гипотезы и правка профиля ---------- */
+
+// Модель противоречий зависит только от датасета — строим один раз за сессию.
+let tensionModelCache = null;
+
+function getTensionModel() {
+  if (!tensionModelCache) tensionModelCache = buildTensionModel(state.model.vectors);
+  return tensionModelCache;
+}
+
+/** Промпт гипотезы с текущими настройками и трактовкой (seed на гипотезе). */
+function buildHypothesisPrompt(hypothesis) {
+  const { model, promptSettings, lexicon } = state;
+  const spec = lexicon
+    ? decodeSpec(hypothesis.vector, lexicon, hypothesis.seed, promptSettings)
+    : null;
+  return buildDesignPrompt(hypothesis.vector, model.games, model.vectors, 3, {
+    spec,
+    // Сырой вектор всегда в промпте (includeRaw по умолчанию true).
+    includeNeighbors: promptSettings.includeNeighbors,
+    genres: promptSettings.genres,
+    platforms: promptSettings.platforms,
+    genreFreedom: !promptSettings.genres.length && !promptSettings.platforms.length,
+  });
+}
+
+/** Колбэки карточки гипотезы: окно настроек и копирование настроенного промпта. */
+function hypothesisActions(hypothesis) {
+  return {
+    buildPrompt: () => buildHypothesisPrompt(hypothesis),
+    onConfigure: () =>
+      openPromptSettings(state, hypothesis, {
+        buildPrompt: () => buildHypothesisPrompt(hypothesis),
+        onVectorChange: (vector) => applyVectorEdit(hypothesis, vector),
+        refresh: () => {
+          renderInspector();
+          requestRender();
+        },
+      }),
+  };
+}
+
+/**
+ * Правка профиля гипотезы (ползунки окна настроек): точка едет по карте,
+ * карточка пересчитывает дельты, новизну, противоречия и сильные стороны.
+ * У точки посева также двигается её позиция в облаке; цвет остаётся
+ * как при посеве (он кодирует противоречия исходного случайного профиля).
+ */
+function applyVectorEdit(hypothesis, vector) {
+  const { model } = state;
+  hypothesis.vector = vector.slice();
+
+  const originVector = model.vectors[hypothesis.origins[0]];
+  hypothesis.deltas = vector.map((v, i) => v - originVector[i]);
+  hypothesis.changed = hypothesis.deltas
+    .map((d, i) => (Math.abs(d) > 1e-6 ? i : -1))
+    .filter((i) => i >= 0);
+
+  hypothesis.coords = placeOutOfSample(vector, model.vectors, model.coords, 4);
+  hypothesis.novelty = describeHypothesis(vector, model.games, model.vectors, hypothesis.origins);
+
+  const tensionModel = getTensionModel();
+  hypothesis.tensions = detectTensions(vector, model.vectors, tensionModel);
+  const tension = tensionScore(vector, tensionModel);
+  hypothesis.tensionSum = tension.sum;
+  hypothesis.tensionCount = tension.count;
+  hypothesis.strengths = suggestStrengths(vector);
+
+  if (hypothesis.fromSpace && spacePoints) {
+    spacePoints.coords[hypothesis.index * 2] = hypothesis.coords[0];
+    spacePoints.coords[hypothesis.index * 2 + 1] = hypothesis.coords[1];
+  }
+
+  renderInspector();
+  requestRender();
+}
+
 /** Генерация гипотез в исходном 22-мерном пространстве и размещение на карте. */
 function generateHypotheses() {
   if (state.lab.mode === "space") {
@@ -625,7 +715,7 @@ function generateHypotheses() {
   }
 
   const batch = Date.now();
-  const tensionModel = buildTensionModel(model.vectors);
+  const tensionModel = getTensionModel();
 
   const all = results.map((result, i) => {
     const noveltyInfo = describeHypothesis(result.vector, model.games, model.vectors, result.origins);
@@ -636,6 +726,9 @@ function generateHypotheses() {
       index: i,
       title: `Гипотеза ${i + 1}`,
       vector: result.vector,
+      // Исходный профиль для сброса в окне настроек и seed трактовки.
+      originalVector: result.vector.slice(),
+      seed: randomSeed(),
       changed: result.changed,
       deltas: result.deltas,
       origins: result.origins,
@@ -808,6 +901,8 @@ function spacePointCard(index) {
     index,
     title: `Точка пространства №${index + 1}`,
     vector,
+    originalVector: vector.slice(),
+    seed: randomSeed(),
     changed: [],
     // Дельты — относительно ближайшей существующей системы.
     deltas: vector.map((v, i) => v - model.vectors[nearestIndex][i]),
@@ -907,6 +1002,11 @@ function showInfo() {
         вставляется в любой ИИ-чат — он попытается придумать правила новой игры
         по этому профилю. Сам сайт правила не придумывает: он даёт только
         «свободные» характеристики.</li>
+        <li><b>Кнопка «Настроить промпт»</b> (над «Скопировать промпт»). Открывает окно
+        настроек: 22 ползунка профиля по цветам групп (правка сразу меняет гипотезу
+        на карте), трактовки характеристик — случайные жанрово-нейтральные способы
+        обеспечить профиль («Другая трактовка» меняет только их, не профиль),
+        параметры промпта и живое превью. Копирование отдаёт настроенный промпт.</li>
       </ul>
 
       <h3>Что характеристики значат — и не значат</h3>

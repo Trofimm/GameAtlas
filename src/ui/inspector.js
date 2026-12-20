@@ -7,11 +7,12 @@
  * Для гипотезы — явно помеченный статус гипотезы и происхождение.
  */
 
-import { FEATURES } from "../core/features.js";
+import { FEATURES, GROUP_HUES } from "../core/features.js";
 import { buildDesignPrompt } from "../core/hypotheses.js";
+import { decodeSpec } from "../core/lexicon.js";
 import { neighborsOf } from "./state.js";
 
-/** Профиль характеристик сгруппированными блоками. */
+/** Профиль характеристик сгруппированными блоками, цвет группы — по GROUP_HUES. */
 export function renderProfile(container, vector, options = {}) {
   const { deltas = null, hypothesis = false } = options;
   container.innerHTML = "";
@@ -23,14 +24,17 @@ export function renderProfile(container, vector, options = {}) {
   });
 
   for (const [group, items] of groups) {
+    const hue = GROUP_HUES[group] ?? "var(--accent)";
     const title = document.createElement("div");
     title.className = "group-title";
+    title.style.setProperty("--h", hue);
     title.textContent = group;
     container.appendChild(title);
 
     for (const { feature, i } of items) {
       const row = document.createElement("div");
       row.className = "bar-row";
+      row.style.setProperty("--h", hue);
 
       const delta = deltas ? deltas[i] : 0;
       const deltaText =
@@ -284,8 +288,12 @@ function featureFrequencies(model) {
   return totals;
 }
 
-/** Карточка гипотетической системы. */
-export function renderHypothesisCard(root, state, hypothesis, onSelect) {
+/**
+ * Карточка гипотетической системы.
+ * actions (необязательно): { onConfigure(hypothesis), buildPrompt(hypothesis) }
+ * — окно «Настроить промпт» и копирование настроенного промпта.
+ */
+export function renderHypothesisCard(root, state, hypothesis, onSelect, actions = {}) {
   const { model } = state;
 
   root.innerHTML = "";
@@ -451,32 +459,67 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect) {
     root.appendChild(strengthSection);
   }
 
-  // Копирование промпта для внешнего ИИ: придумать правила по этому профилю.
+  // Промпт для внешнего ИИ: настройка над копированием.
   const promptSection = document.createElement("div");
   promptSection.className = "section";
+
+  // Краткая сводка текущей трактовки (seed воспроизводим на гипотезе).
+  if (state.lexicon) {
+    const spec = decodeSpec(hypothesis.vector, state.lexicon, hypothesis.seed, state.promptSettings);
+    const summary = document.createElement("div");
+    summary.className = "chips";
+    summary.style.marginBottom = "0.5rem";
+    summary.innerHTML = `
+      <span class="tag accent">трактовка 0x${(hypothesis.seed >>> 0).toString(16)}</span>
+      <span class="tag">${spec.invariants.length} инвариантов</span>
+      <span class="tag">${spec.pairs.length} связок</span>
+    `;
+    promptSection.appendChild(summary);
+  }
+
+  const promptActions = document.createElement("div");
+  promptActions.className = "prompt-actions";
+
+  if (actions.onConfigure) {
+    const configureBtn = document.createElement("button");
+    configureBtn.className = "btn warm";
+    configureBtn.innerHTML = `
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg>
+      Настроить промпт
+    `;
+    configureBtn.title = "Профиль, трактовки и параметры промпта — в отдельном окне";
+    configureBtn.addEventListener("click", () => actions.onConfigure(hypothesis));
+    promptActions.appendChild(configureBtn);
+  }
+
   const promptBtn = document.createElement("button");
   promptBtn.className = "btn primary";
   promptBtn.textContent = "Скопировать промпт";
   promptBtn.title = "Промпт для любого ИИ: придумать правила новой игры по этому профилю";
   promptBtn.addEventListener("click", async () => {
-    const ok = await copyText(buildDesignPrompt(hypothesis.vector, model.games, model.vectors));
+    const text = actions.buildPrompt
+      ? actions.buildPrompt(hypothesis)
+      : buildDesignPrompt(hypothesis.vector, model.games, model.vectors);
+    const ok = await copyText(text);
     promptBtn.textContent = ok ? "Скопировано ✓" : "Не удалось скопировать";
     setTimeout(() => {
       promptBtn.textContent = "Скопировать промпт";
     }, 2000);
   });
+  promptActions.appendChild(promptBtn);
+  promptSection.appendChild(promptActions);
+
   const hint = document.createElement("div");
   hint.className = "desc";
   hint.style.marginTop = "0.375rem";
   hint.textContent =
     "Вставьте промпт в любой ИИ-чат — он попытается придумать правила новой игры по этим характеристикам.";
-  promptSection.appendChild(promptBtn);
   promptSection.appendChild(hint);
   root.appendChild(promptSection);
 }
 
 /** Копирование в буфер обмена с запасным вариантом для старых браузеров. */
-async function copyText(text) {
+export async function copyText(text) {
   if (navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(text);

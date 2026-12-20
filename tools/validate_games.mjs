@@ -13,6 +13,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 
+// Закрытый список носителей (как в AGENTS.md): автомердж не должен
+// возвращать в базу устаревшие значения вроде _arcade.
+const PLATFORMS = ["аркадный автомат", "Console", "Mobile", "PC", "VR", "настольная", "онлайн"];
+
 /** Проверка одной записи. Возвращает массив строк-ошибок (пустой = OK). */
 export function validateGame(game, ctx = {}) {
   const errors = [];
@@ -25,6 +29,7 @@ export function validateGame(game, ctx = {}) {
   if (!Number.isFinite(game.year)) err("year: конечное число обязательно");
   if (typeof game.developer !== "string" || !game.developer.trim()) err("developer: непустая строка обязательна");
   if (!Array.isArray(game.platforms) || !game.platforms.length || game.platforms.some((p) => typeof p !== "string")) err("platforms: непустой массив строк");
+  else for (const p of game.platforms) if (!PLATFORMS.includes(p)) err(`platforms: неизвестное значение «${p}»; допустимы: ${PLATFORMS.join(", ")}`);
   if (!Array.isArray(game.genres) || !game.genres.length || game.genres.some((g) => typeof g !== "string")) err("genres: непустой массив строк");
   if (typeof game.description !== "string" || !game.description.trim()) err("description: непустая строка обязательна");
   if (typeof game.rationale !== "string" || !game.rationale.trim()) err("rationale: обоснование профиля обязательно");

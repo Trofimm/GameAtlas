@@ -149,7 +149,7 @@ A PR touching only `data/games/*.json` is validated and merged automatically (fo
 
 **genres:** `action`, `adventure`, `board`, `card`, `deckbuilder`, `life`, `management`, `narrative`, `other`, `puzzle`, `roguelike`, `rpg`, `rts`, `sandbox`, `shooter`, `simulation`, `social`, `sports`, `strategy`
 
-**platforms:** `_arcade`, `Console`, `Mobile`, `PC`, `VR`, `настольная`, `онлайн`
+**platforms:** `аркадный автомат`, `Console`, `Mobile`, `PC`, `VR`, `настольная`, `онлайн`
 
 **modes:** `coop`, `local`, `mmo`, `online`, `party`, `pvp`, `single`
 

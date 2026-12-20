@@ -14,6 +14,7 @@
 import { FEATURES } from "./features.js";
 import { makeRandom, pairwiseDistances, knnIndices, sqDistance } from "./metrics.js";
 import { novelty } from "./density.js";
+import { formatSpecBlock } from "./lexicon.js";
 
 /** Ограничение значения характеристики диапазоном [0, 1]. */
 function clamp01(value) {
@@ -298,9 +299,19 @@ export function detectTensions(vector, vectors, prebuiltModel = null) {
  * Содержит постановку задачи, определения всех 22 характеристик, целевые
  * значения и ближайших существующих соседей как ориентир. Человек копирует
  * его и вставляет в любой ИИ-чат.
+ *
+ * options (необязательно): { spec, includeRaw, includeNeighbors, genreFreedom, genres, platforms }
+ *   spec — спецификация трактовок из decodeSpec (src/core/lexicon.js);
+ *   includeRaw — показывать ли сырой вектор в блоке профиля;
+ *   includeNeighbors — включать ли блок ближайших существующих игр;
+ *   genres — заданные пользователем жанры (массив, допустимо несколько);
+ *   platforms — заданные пользователем носители (массив);
+ *   genreFreedom — свобода жанра/сеттинга/носителя + 2–3 ядра механики
+ *     (только если genres и platforms пусты).
+ * Без options вывод совпадает с базовым промптом (обратная совместимость).
  */
-export function buildDesignPrompt(vector, games = null, vectors = null, k = 3) {
-  return designPromptText(vector, (i) => vector[i].toFixed(2), games, vectors, k);
+export function buildDesignPrompt(vector, games = null, vectors = null, k = 3, options = {}) {
+  return designPromptText(vector, (i) => vector[i].toFixed(2), games, vectors, k, options);
 }
 
 /**
@@ -311,13 +322,14 @@ export function buildDesignPromptTemplate() {
   return designPromptText(null, () => "X.XX");
 }
 
-function designPromptText(vector, fmt, games = null, vectors = null, k = 3) {
+function designPromptText(vector, fmt, games = null, vectors = null, k = 3, options = {}) {
+  const { spec = null, includeRaw = true, includeNeighbors = true, genreFreedom = false, genres = [], platforms = [] } = options;
   const lines = FEATURES.map(
     (f, i) => `${i + 1}. ${f.label} — ${fmt(i)}. ${f.desc}`,
   );
 
   let neighborsBlock = "";
-  if (vector && games && vectors && vectors.length) {
+  if (includeNeighbors && vector && games && vectors && vectors.length) {
     const nearest = vectors
       .map((row, i) => ({ i, d: Math.sqrt(sqDistance(vector, row)) }))
       .sort((a, b) => a.d - b.d || a.i - b.i)
@@ -335,6 +347,28 @@ function designPromptText(vector, fmt, games = null, vectors = null, k = 3) {
 ${neighborLines.join("\n")}`;
   }
 
+  const profileBlock = includeRaw
+    ? lines.join("\n")
+    : "(полный вектор скрыт настройкой; ориентир — инварианты ниже)";
+
+  // Блок трактовок и дополнительные пункты задачи (нумерация после базовых 6).
+  let specBlock = "";
+  const extras = [];
+  if (spec) {
+    specBlock = `\n\n${formatSpecBlock(spec)}`;
+    extras.push("Спецификация инвариантов обязательна: каждая выбранная трактовка должна быть узнаваема в правилах.");
+  }
+  if (genres.length) {
+    extras.push(`Жанры игры заданы пользователем: ${genres.map((g) => `«${g}»`).join(", ")}. Реализуй профиль именно в этих жанрах; сочетание жанров допустимо, сеттинг свободен.`);
+  }
+  if (platforms.length) {
+    extras.push(`Носители игры заданы пользователем: ${platforms.map((p) => `«${p}»`).join(", ")}. Правила новой игры должны быть реализуемы на этих носителях.`);
+  }
+  if (!genres.length && !platforms.length && genreFreedom) {
+    extras.push("Жанр, сеттинг и носитель (настольная/цифровая/гибрид) свободны: сначала предложи 2–3 принципиально разных ядра механики, затем разверни лучшее по формату ниже.");
+  }
+  const taskExtra = extras.map((text, i) => `\n${7 + i}. ${text}`).join("");
+
   return `Ты — опытный геймдизайнер. Придумай правила НОВОЙ игры, которой не существует: не клон и не рескин известной игры, а оригинальная система, реализующая заданный профиль характеристик.
 
 МОДЕЛЬ ОПИСАНИЯ ИГР
@@ -345,7 +379,7 @@ ${neighborLines.join("\n")}`;
 Оценивается типичный игровой процесс в стандартной конфигурации правил. Характеристики описывают свойства самих правил, а не графику, тематику, сюжет или навыки игрока. Косвенные последствия одной механики не должны повышать другие характеристики.
 
 ЦЕЛЕВОЙ ПРОФИЛЬ НОВОЙ ИГРЫ
-${lines.join("\n")}${neighborsBlock}
+${profileBlock}${neighborsBlock}${specBlock}
 
 ЗАДАЧА
 1. Опиши ядро игры: цель игрока, игровой цикл, основные действия и способ победы/завершения.
@@ -353,7 +387,7 @@ ${lines.join("\n")}${neighborsBlock}
 3. Для каждой характеристики со значением 0.5 и выше объясни, какая именно механика её реализует и почему значение соответствует степени значимости.
 4. Соблюдай границы определений характеристик (они даны выше): не подменяй одну характеристику косвенным эффектом другой.
 5. Если какие-то сочетания характеристик противоречивы или трудно реализуемы, честно укажи это и предложи компромисс, а не замалчивай.
-6. Это гипотеза: не выдавай её за существующую игру и не приписывай ей реальных игроков или отзывы.
+6. Это гипотеза: не выдавай её за существующую игру и не приписывай ей реальных игроков или отзывы.${taskExtra}
 
 ФОРМАТ ОТВЕТА
 - Название и краткий питч (2–3 предложения).

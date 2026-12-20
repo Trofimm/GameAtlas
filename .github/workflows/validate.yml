@@ -43,6 +43,7 @@ jobs:
           node tools/imports_check.mjs
           node tools/core_check.mjs
           node tools/ui_check.mjs
+          node tools/validate_lexicon.mjs
 
       # Автомерж для PR из этого же репозитория. Для PR из форков токен
       # GITHUB_TOKEN доступен только на чтение — их обрабатывает

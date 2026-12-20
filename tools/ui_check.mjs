@@ -7,7 +7,8 @@ import { buildModel, createState, visibleIndices, neighborsOf, genreCenters } fr
 import { computeMarkers, pointRadius, hoursOf } from "../src/ui/map.js";
 import { placeOutOfSample } from "../src/core/projection.js";
 import { makeRandom } from "../src/core/metrics.js";
-import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions } from "../src/core/hypotheses.js";
+import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildDesignPrompt, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
+import { decodeSpec } from "../src/core/lexicon.js";
 
 const raw = JSON.parse(readFileSync(new URL("../data/games.json", import.meta.url), "utf8"));
 
@@ -145,5 +146,33 @@ if (extModel.projection.extended !== raw.games.length - 100 || !extModel.project
 const removedModel = buildModel(raw.games.slice(0, 100), saved);
 console.log("  удаление игр вызывает пересчёт:", !removedModel.projection.frozen);
 if (removedModel.projection.frozen) throw new Error("Удаление игр должно вызывать пересчёт");
+
+// Лексикон трактовок: детерминизм seed и обратная совместимость промпта.
+console.log("\nЛексикон трактовок:");
+const lexicon = JSON.parse(readFileSync(new URL("../data/lexicon.json", import.meta.url), "utf8"));
+const specOpts = { maxFeatures: 7, maxPairs: 3, threshold: 0.3 };
+const specA = decodeSpec(mutated.vector, lexicon, 12345, specOpts);
+const specB = decodeSpec(mutated.vector, lexicon, 12345, specOpts);
+console.log(`  инвариантов: ${specA.invariants.length}, связок: ${specA.pairs.length}`);
+if (!specA.invariants.length) throw new Error("Спецификация без инвариантов");
+if (JSON.stringify(specA) !== JSON.stringify(specB)) throw new Error("Один seed должен давать одну спецификацию");
+
+const promptWithSpec = buildDesignPrompt(mutated.vector, model.games, model.vectors, 3, { spec: specA, genreFreedom: true });
+if (!promptWithSpec.includes("РАСШИФРОВКА ПРОФИЛЯ")) throw new Error("Промпт со spec не содержит блок инвариантов");
+if (!promptWithSpec.includes("8. Жанр, сеттинг и носитель")) throw new Error("Свобода жанра не добавила пункт 8");
+const promptGenre = buildDesignPrompt(mutated.vector, model.games, model.vectors, 3, { spec: specA, genres: ["strategy", "board"] });
+if (!promptGenre.includes("Жанры игры заданы пользователем: «strategy», «board»")) throw new Error("Заданные жанры не попали в промпт");
+if (promptGenre.includes("Жанр, сеттинг и носитель")) throw new Error("Заданные жанры должны вытеснять свободу жанра");
+const promptPlatform = buildDesignPrompt(mutated.vector, model.games, model.vectors, 3, { spec: specA, platforms: ["PC", "настольная"] });
+if (!promptPlatform.includes("Носители игры заданы пользователем: «PC», «настольная»")) throw new Error("Заданные платформы не попали в промпт");
+if (promptPlatform.includes("Жанр, сеттинг и носитель")) throw new Error("Заданные платформы должны вытеснять свободу жанра");
+const promptBase = buildDesignPrompt(mutated.vector, model.games, model.vectors);
+if (promptBase.includes("РАСШИФРОВКА ПРОФИЛЯ")) throw new Error("Базовый промпт не должен содержать блок трактовок");
+console.log("  детерминизм seed и блок инвариантов: OK");
+
+const template = buildDesignPromptTemplate() + "\n";
+const savedTemplate = readFileSync(new URL("../api/prompt.txt", import.meta.url), "utf8");
+if (template !== savedTemplate) throw new Error("Шаблон api/prompt.txt изменился — обратная совместимость нарушена");
+console.log("  шаблон api/prompt.txt неизменен: OK");
 
 console.log("\nВсе проверки пройдены.");

@@ -1,0 +1,140 @@
+/**
+ * Лексикон трактовок: декодер 22-мерного вектора в спецификацию инвариантов.
+ *
+ * Чистые функции, без UI и сети. Данные матрицы — data/lexicon.json
+ * (загружает UI). Выбор трактовки детерминирован парой (seed, key):
+ * сдвиг одного ползунка не перетасовывает трактовки остальных характеристик.
+ */
+
+import { FEATURES } from "./features.js";
+
+export const LEXICON_VERSION = "lexicon-1.0.0";
+
+/** FNV-1a: строковый ключ → 32-битное число для примешивания к seed. */
+export function hash32(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i += 1) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+/** Быстрый детерминированный ГПСЧ (mulberry32). */
+export function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function randomSeed() {
+  return (Math.random() * 0x100000000) >>> 0;
+}
+
+/**
+ * Полоса значения: low у нуля, high у единицы, null в середине.
+ * Порог — ширина краевых полос (по умолчанию 0.30).
+ */
+export function bandFor(value, threshold) {
+  const t = threshold == null ? 0.3 : threshold;
+  return value <= t ? "low" : value >= 1 - t ? "high" : null;
+}
+
+/**
+ * Декодер вектора в спецификацию: инварианты самых выраженных
+ * характеристик со случайной трактовкой каждого + подходящие связки пар.
+ *
+ * @param {number[]} vector профиль (порядок FEATURES)
+ * @param {object} lexicon матрица из data/lexicon.json
+ * @param {number} seed seed трактовки
+ * @param {object} opts { maxFeatures = 7, maxPairs = 3, threshold = 0.30 }
+ * @returns {{seed:number, invariants:object[], pairs:object[]}}
+ */
+export function decodeSpec(vector, lexicon, seed, opts) {
+  const o = opts || {};
+  const maxFeatures = o.maxFeatures == null ? 7 : o.maxFeatures;
+  const maxPairs = o.maxPairs == null ? 3 : o.maxPairs;
+  const threshold = o.threshold == null ? 0.3 : o.threshold;
+
+  const keyIndex = {};
+  FEATURES.forEach((f, i) => {
+    keyIndex[f.key] = i;
+  });
+
+  // Самые выраженные характеристики первыми: |v − 0.5| по убыванию.
+  const order = vector
+    .map((v, i) => ({ i, s: Math.abs(v - 0.5) }))
+    .sort((a, b) => b.s - a.s || a.i - b.i);
+
+  const invariants = [];
+  for (const { i } of order) {
+    if (invariants.length >= maxFeatures) break;
+    const f = FEATURES[i];
+    const cell = lexicon.features[f.key];
+    const band = bandFor(vector[i], threshold);
+    if (!cell || !band || !cell[band]) continue;
+    const rng = mulberry32((seed ^ hash32(f.key)) >>> 0);
+    const readings = cell[band].readings;
+    invariants.push({
+      key: f.key,
+      label: f.label,
+      short: f.short,
+      value: vector[i],
+      band,
+      invariant: cell[band].invariant,
+      reading: readings[Math.floor(rng() * readings.length)],
+    });
+  }
+
+  const pairs = (lexicon.pairs || [])
+    .filter((p) => {
+      const va = vector[keyIndex[p.a]];
+      const vb = vector[keyIndex[p.b]];
+      if (va == null || vb == null) return false;
+      if (p.aMin != null && va < p.aMin) return false;
+      if (p.aMax != null && va > p.aMax) return false;
+      if (p.bMin != null && vb < p.bMin) return false;
+      if (p.bMax != null && vb > p.bMax) return false;
+      return true;
+    })
+    .map((p) => ({
+      a: p.a,
+      b: p.b,
+      text: p.text,
+      strength:
+        Math.abs(vector[keyIndex[p.a]] - 0.5) + Math.abs(vector[keyIndex[p.b]] - 0.5),
+    }))
+    .sort((x, y) => y.strength - x.strength)
+    .slice(0, maxPairs);
+
+  return { seed: seed >>> 0, invariants, pairs };
+}
+
+/** Текстовый блок спецификации для промпта проектирования игры. */
+export function formatSpecBlock(spec) {
+  const L = [];
+  L.push("РАСШИФРОВКА ПРОФИЛЯ — ОБЯЗАТЕЛЬНЫЕ ИНВАРИАНТЫ");
+  L.push(
+    "Случайная трактовка вектора (seed 0x" +
+      (spec.seed >>> 0).toString(16) +
+      "). Инварианты описывают свойства правил, а не жанр; выбранная трактовка — один из способов обеспечить инвариант. Выполни все инварианты и сделай трактовки узнаваемыми в правилах.",
+  );
+  spec.invariants.forEach((it, i) => {
+    L.push(
+      `${i + 1}. ${it.label} — ${it.value.toFixed(2)} (${it.band === "high" ? "высоко" : "низко"}).`,
+    );
+    L.push(`   Инвариант: ${it.invariant}`);
+    L.push(`   Трактовка: ${it.reading}`);
+  });
+  if (spec.pairs.length) {
+    L.push("");
+    L.push("СВЯЗКИ ХАРАКТЕРИСТИК (должны работать вместе)");
+    spec.pairs.forEach((p) => L.push(`- ${p.text}`));
+  }
+  return L.join("\n");
+}
