@@ -1,0 +1,54 @@
+{
+  "id": "divinity-original-sin-2",
+  "title": "Divinity: Original Sin 2",
+  "year": 2017,
+  "developer": "Larian Studios",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg"
+  ],
+  "modes": [
+    "single",
+    "local",
+    "online"
+  ],
+  "description": "Пошаговая изометрическая RPG: отряд из четырёх персонажей с межклассовыми взаимодействиями стихий (огонь, яд, кровь, высота), сюжет о божестве-Смерти и кооператив до четырёх игроков.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.6,
+    "decspace": 0.8,
+    "info": 0.3,
+    "history": 0.3,
+    "res": 0.6,
+    "spatial": 0.8,
+    "random": 0.3,
+    "prog": 0.8,
+    "conflict": 0.7,
+    "coop": 0.4,
+    "social": 0.2,
+    "construct": 0.4,
+    "explore": 0.8,
+    "goals": 0.6,
+    "react": 0.2,
+    "motor": 0.3,
+    "precision": 0.4,
+    "dynamic": 0.4,
+    "variety": 0.9,
+    "continuous": 0.1,
+    "timepressure": 0.1
+  },
+  "rationale": "Пошаговые бои с позиционированием (высота, толкание, линии эффектов) и комбо стихий по поверхностям: тактика и пространственное мышление высоки, как у тактических RPG. Конструирование — сборка билдов и комбинаций заклинаний; вариативность 0.9 (множество решений в каждой стычке, диалоги через убеждение/телесацию); кооперация 0.4 — полноценный онлайн/локальный кооператив, но не обязателен; непрерывность и давление времени минимальны.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Divinity:_Original_Sin_2"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

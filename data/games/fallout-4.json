@@ -1,0 +1,54 @@
+{
+  "id": "fallout-4",
+  "title": "Fallout 4",
+  "year": 2015,
+  "developer": "Bethesda Game Studios",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "RPG с открытым миром в постъядерной Бостонской пустоши: исследование, прокачка по S.P.E.C.I.A.L. и перкам, строительство поселений, сюжет с выбором фракций.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.6,
+    "spatial": 0.6,
+    "random": 0.4,
+    "prog": 0.9,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0.2,
+    "construct": 0.6,
+    "explore": 0.9,
+    "goals": 0.9,
+    "react": 0.5,
+    "motor": 0.5,
+    "precision": 0.6,
+    "dynamic": 0.6,
+    "variety": 0.8,
+    "continuous": 0.8,
+    "timepressure": 0.3
+  },
+  "rationale": "Прогрессия доминирует (уровни, перки, сотни предметов — близко к якорю Pokémon, но не 1.0 из-за линейности кампаний); строительство поселений даёт заметное конструирование; случайность выше, чем в RPG BioWare (случайный лут, таблицы случайных встреч, проверки характеристик в диалогах); исследование и свобода целей максимальны для серии.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Fallout_4"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

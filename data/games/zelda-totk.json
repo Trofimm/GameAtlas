@@ -1,0 +1,53 @@
+{
+  "id": "zelda-totk",
+  "title": "The Legend of Zelda: Tears of the Kingdom",
+  "year": 2023,
+  "developer": "Nintendo EPD",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure",
+    "sandbox"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Приключение с открытым миром над и под Хайрулом: Ultrahand позволяет собирать транспорт и механизмы из предметов, порядок решения задач выбирает игрок.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.6,
+    "decspace": 0.9,
+    "info": 0.4,
+    "history": 0.3,
+    "res": 0.6,
+    "spatial": 0.9,
+    "random": 0.3,
+    "prog": 0.7,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.9,
+    "explore": 1,
+    "goals": 1,
+    "react": 0.6,
+    "motor": 0.6,
+    "precision": 0.6,
+    "dynamic": 0.5,
+    "variety": 0.9,
+    "continuous": 0.6,
+    "timepressure": 0.3
+  },
+  "rationale": "Близко к якорю BotW, но конструирование выше (Ultrahand: транспорт, механизмы, комбинирование предметов — системная механика сборки), пространственное мышление и вариативность выше из-за неба, недр и физики; исследование и свобода целей максимальны; случайность — лут и генерация лагерей банд.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Tears_of_the_Kingdom"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

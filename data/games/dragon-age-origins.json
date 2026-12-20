@@ -1,0 +1,52 @@
+{
+  "id": "dragon-age-origins",
+  "title": "Dragon Age: Origins",
+  "year": 2009,
+  "developer": "BioWare",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Ролевая игра с изометрической тактической боевой системой в реальном времени с паузой: отряд из четырёх персонажей, таланты и магия, выбор предыстории меняет начало и прохождение.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.5,
+    "decspace": 0.7,
+    "info": 0.4,
+    "history": 0.3,
+    "res": 0.5,
+    "spatial": 0.6,
+    "random": 0.3,
+    "prog": 0.8,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0.4,
+    "construct": 0.3,
+    "explore": 0.6,
+    "goals": 0.5,
+    "react": 0.4,
+    "motor": 0.4,
+    "precision": 0.5,
+    "dynamic": 0.5,
+    "variety": 0.9,
+    "continuous": 0.4,
+    "timepressure": 0.2
+  },
+  "rationale": "Боевая система — позиционные тактические бои (фланги, высоты, AoE, контроль толпы) с паузой: тактика высокая, непрерывность средняя; вариативность 0.9 — шесть предысторий, ветвящиеся квесты, классы и билды отряда; случайность умеренная (криты, броски, случайные лут-таблицы); социальность — диалоги и одобрение спутников, но не переговоры-механика.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dragon_Age:_Origins"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

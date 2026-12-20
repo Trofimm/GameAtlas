@@ -1,0 +1,54 @@
+{
+  "id": "the-elder-scrolls-oblivion",
+  "title": "The Elder Scrolls IV: Oblivion",
+  "year": 2006,
+  "developer": "Bethesda Game Studios",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "RPG с открытым миром: свободное исследование провинции Сиродил, развитие персонажа по любому из 21 навыка, главный квест об Обливионе и бесконечные побочные задания.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.4,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.5,
+    "spatial": 0.6,
+    "random": 0.4,
+    "prog": 0.9,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0.2,
+    "construct": 0.3,
+    "explore": 0.9,
+    "goals": 0.8,
+    "react": 0.4,
+    "motor": 0.5,
+    "precision": 0.5,
+    "dynamic": 0.6,
+    "variety": 0.8,
+    "continuous": 0.8,
+    "timepressure": 0.2
+  },
+  "rationale": "Свободный открытый мир с врагами, растущими по уровню игрока: прогрессия — уровни и 21 прокачиваемый навык (высокая, но не 1.0, так как развитие ограничено рамками одной кампании); исследование и свобода целей — основа игры; пространство заметно благодаря открытому миру и подземельям; случайность выше средней (лут, масштабирование врагов, эффекты зачарований); конструирование умеренное (зачарование, алхимия и создание собственных заклинаний).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Elder_Scrolls_IV:_Oblivion"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

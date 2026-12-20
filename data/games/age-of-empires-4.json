@@ -1,0 +1,55 @@
+{
+  "id": "age-of-empires-4",
+  "title": "Age of Empires IV",
+  "year": 2021,
+  "developer": "Relic Entertainment",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rts",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online",
+    "coop"
+  ],
+  "description": "Историческая стратегия в реальном времени: экономика, развитие по векам, армии восьми цивилизаций и миссии кампании.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.8,
+    "decspace": 0.7,
+    "info": 0.7,
+    "history": 0.3,
+    "res": 0.8,
+    "spatial": 0.8,
+    "random": 0.2,
+    "prog": 0.6,
+    "conflict": 0.9,
+    "coop": 0.2,
+    "social": 0.2,
+    "construct": 0.5,
+    "explore": 0.3,
+    "goals": 0.4,
+    "react": 0.7,
+    "motor": 0.7,
+    "precision": 0.7,
+    "dynamic": 0.8,
+    "variety": 0.6,
+    "continuous": 0.7,
+    "timepressure": 0.7
+  },
+  "rationale": "Классическая RTS, близка по калибровке к age-of-empires-2 и starcraft-2: туман войны и разведка дают высокую информационную неопределённость, экономика (еда, дерево, камень, золото) — основу решений, веки — накопительную прогрессию. Асимметричные цивилизации с уникальными механиками повышают вариативность. Реалтайм требует реакции и моторики, но ниже шутерного уровня. Случайность умеренная (генерация карт, реликвии).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Age_of_Empires_IV"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

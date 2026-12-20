@@ -1,0 +1,57 @@
+{
+  "id": "roblox",
+  "title": "Roblox",
+  "year": 2006,
+  "developer": "Roblox Corporation",
+  "platforms": [
+    "PC",
+    "Mobile",
+    "Console"
+  ],
+  "genres": [
+    "sandbox",
+    "social"
+  ],
+  "modes": [
+    "single",
+    "online",
+    "pvp",
+    "coop"
+  ],
+  "description": "Платформа пользовательского контента: тысячи игр, созданных игроками (UGC), внутри единого мира-песочницы с аватарами, общением и экономикой Robux.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.3,
+    "decspace": 0.4,
+    "info": 0.2,
+    "history": 0.2,
+    "res": 0.3,
+    "spatial": 0.5,
+    "random": 0.4,
+    "prog": 0.4,
+    "conflict": 0.4,
+    "coop": 0.3,
+    "social": 0.8,
+    "construct": 0.6,
+    "explore": 0.5,
+    "goals": 0.7,
+    "react": 0.4,
+    "motor": 0.4,
+    "precision": 0.3,
+    "dynamic": 0.5,
+    "variety": 0.9,
+    "continuous": 0.6,
+    "timepressure": 0.3
+  },
+  "rationale": "Roblox — не одна игра, а платформа: оценки усреднены по типичному опыту (популярные UGC-игры — симуляторы, обби, паркур, ролевые режимы). Ядро — социальность (аватары, чат, совместные миры, экономика Robux) и конструирование (Roblox Studio, настройка аватара и дома). Высочайшая вариативность — тысячи разных режимов. Случайность умеренная (лут, донат-механики). Точные значения размыты из-за разнородности контента, поэтому confidence снижен.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Roblox"
+  ],
+  "confidence": 0.55,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

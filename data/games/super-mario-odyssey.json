@@ -1,0 +1,53 @@
+{
+  "id": "super-mario-odyssey",
+  "title": "Super Mario Odyssey",
+  "year": 2017,
+  "developer": "Nintendo EPD",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single",
+    "local"
+  ],
+  "description": "3D-платформер-приключение: Марио и Кэппи прыгают по королевствам, захватывая врагов броском шапочки, собирая луны для прогресса по открытым уровням.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.2,
+    "decspace": 0.5,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.3,
+    "spatial": 0.7,
+    "random": 0.2,
+    "prog": 0.4,
+    "conflict": 0.4,
+    "coop": 0.1,
+    "social": 0,
+    "construct": 0.2,
+    "explore": 0.7,
+    "goals": 0.6,
+    "react": 0.6,
+    "motor": 0.7,
+    "precision": 0.7,
+    "dynamic": 0.6,
+    "variety": 0.7,
+    "continuous": 0.6,
+    "timepressure": 0.3
+  },
+  "rationale": "Линейно-открытые королевства с секретными лунами: исследование и точность прыжков/тайминги важны, но тактика и стратегия минимальны; ресурсы — монеты и луны (умеренно); прогрессия накопительная, но мягкая (луны открывают новые королевства); локальный кооператив на двоих (второй игрок управляет Кэппи); часть миссий с таймерами.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Super_Mario_Odyssey"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

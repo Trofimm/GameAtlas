@@ -1,0 +1,54 @@
+{
+  "id": "gta-san-andreas",
+  "title": "Grand Theft Auto: San Andreas",
+  "year": 2004,
+  "developer": "Rockstar North",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure",
+    "sandbox"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Открытый мир криминального sandbox в штате Сан-Андреас: сюжетные миссии, угон машин, уличные банды и свободные занятия между ними.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.4,
+    "decspace": 0.8,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.4,
+    "spatial": 0.7,
+    "random": 0.2,
+    "prog": 0.5,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.2,
+    "explore": 0.6,
+    "goals": 0.9,
+    "react": 0.6,
+    "motor": 0.7,
+    "precision": 0.6,
+    "dynamic": 0.8,
+    "variety": 0.7,
+    "continuous": 0.8,
+    "timepressure": 0.4
+  },
+  "rationale": "Как GTA V, но без онлайн-режима: доминируют свобода целей и три открытых города с разными зонами (Лос-Сантос, Сан-Фиерро, Лас-Вентурас); исполнение — вождение и перестрелки в реальном времени; случайность умеренная (трафик, полиция реагируют по скриптам); прогрессия — миссии, территория банд, характеристики CJ (еда, спортзал).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_San_Andreas"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

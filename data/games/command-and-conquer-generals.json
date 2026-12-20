@@ -1,0 +1,54 @@
+{
+  "id": "command-and-conquer-generals",
+  "title": "Command & Conquer: Generals",
+  "year": 2003,
+  "developer": "EA Pacific",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rts",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
+  "description": "Современная RTS: три стороны (США, Китай, Глобальная освободительная армия) с уникальными генералами, супероружием и героями; кампания и схватки.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.7,
+    "decspace": 0.7,
+    "info": 0.7,
+    "history": 0.3,
+    "res": 0.7,
+    "spatial": 0.7,
+    "random": 0.2,
+    "prog": 0.3,
+    "conflict": 0.9,
+    "coop": 0.2,
+    "social": 0.1,
+    "construct": 0.4,
+    "explore": 0.3,
+    "goals": 0.4,
+    "react": 0.6,
+    "motor": 0.6,
+    "precision": 0.6,
+    "dynamic": 0.7,
+    "variety": 0.5,
+    "continuous": 0.7,
+    "timepressure": 0.6
+  },
+  "rationale": "RTS с упором на бои отряда и супероружие, но с более низкой требовательностью к микроконтролю, чем StarCraft: меньше юнитов, автоатака и упрощённая экономика (один ресурс-добытчик). Выбор генерала и фракции даёт вариативность. Туман войны и разведка — обычная для жанра информационная неопределённость. Реалтайм без пауз, но темп ниже киберспортивного.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Command_%26_Conquer:_Generals"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

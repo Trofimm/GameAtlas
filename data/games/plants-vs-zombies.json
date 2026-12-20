@@ -1,0 +1,52 @@
+{
+  "id": "plants-vs-zombies",
+  "title": "Plants vs. Zombies",
+  "year": 2009,
+  "developer": "PopCap Games",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "strategy",
+    "puzzle"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Защита растениями-башнями на садовых грядках: игрок сажает растения за накопленное солнце, отражая волны зомби по линиям газона.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.3,
+    "decspace": 0.5,
+    "info": 0.4,
+    "history": 0.1,
+    "res": 0.6,
+    "spatial": 0.6,
+    "random": 0.2,
+    "prog": 0.3,
+    "conflict": 0.5,
+    "coop": 0,
+    "social": 0,
+    "construct": 0.3,
+    "explore": 0.2,
+    "goals": 0.3,
+    "react": 0.4,
+    "motor": 0.3,
+    "precision": 0.3,
+    "dynamic": 0.5,
+    "variety": 0.5,
+    "continuous": 0.6,
+    "timepressure": 0.4
+  },
+  "rationale": "Tower defense: ядро — экономическая тактика (копить солнце или расширять оборону) и позиционирование растений по сетке грядок (пространство и тактика средние). Скрытой информации мало: типы зомби видны, но состав волн известен не полностью — info 0.4. Прогрессия умеренная: выбор набора семян между уровнями, внутри уровня — только накопление. Случайность — выпадающие бонусы и особенности волн. Одиночная игра без противостояния с игроками и кооперации.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Plants_vs._Zombies"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

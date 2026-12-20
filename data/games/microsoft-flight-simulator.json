@@ -1,0 +1,53 @@
+{
+  "id": "microsoft-flight-simulator",
+  "title": "Microsoft Flight Simulator",
+  "year": 2020,
+  "developer": "Asobo Studio",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "simulation"
+  ],
+  "modes": [
+    "single",
+    "online"
+  ],
+  "description": "Авиасимулятор с воссозданием всей Земли: планирование полётов, пилотирование десятков воздушных судов от лёгких самолётов до лайнеров, обучающие полёты, испытания и задания.",
+  "features": {
+    "tact": 0.2,
+    "strat": 0.3,
+    "decspace": 0.3,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 0.9,
+    "random": 0.3,
+    "prog": 0.3,
+    "conflict": 0,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.1,
+    "explore": 0.5,
+    "goals": 0.6,
+    "react": 0.4,
+    "motor": 0.7,
+    "precision": 0.8,
+    "dynamic": 0.5,
+    "variety": 0.6,
+    "continuous": 0.9,
+    "timepressure": 0.2
+  },
+  "rationale": "Симулятор: ядро — пространственное мышление (трёхмерное пространство, приборы, посадка) и точность исполнения (высота, скорость, курс). Противостояния нет вовсе. Цели игрок ставит сам (маршруты, аэродромы, испытания) — свобода целей высокая. Случайность — погода и атмосферные условия. Множество самолётов и миров даёт вариативность. Полёт идёт непрерывно в реальном времени; жёстких таймеров нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Microsoft_Flight_Simulator_(2020)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "it-takes-two",
+  "title": "It Takes Two",
+  "year": 2021,
+  "developer": "Hazelight Studios",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "coop",
+    "local",
+    "online"
+  ],
+  "description": "Кооперативное приключение строго на двоих: каждый уровень вводит новые механики (превращения, гравитация, работа вдвоём), пройти в одиночку нельзя.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.2,
+    "decspace": 0.3,
+    "info": 0.1,
+    "history": 0.1,
+    "res": 0.1,
+    "spatial": 0.5,
+    "random": 0.1,
+    "prog": 0.3,
+    "conflict": 0.3,
+    "coop": 1,
+    "social": 0.3,
+    "construct": 0.1,
+    "explore": 0.4,
+    "goals": 0.3,
+    "react": 0.5,
+    "motor": 0.5,
+    "precision": 0.5,
+    "dynamic": 0.6,
+    "variety": 0.4,
+    "continuous": 0.7,
+    "timepressure": 0.2
+  },
+  "rationale": "Максимальная кооперация: игра спроектирована так, что каждый механизм требует согласованных действий двух игроков (как в кооперативном ядре Pandemic по шкале coop). Скрытой информации и ресурсов нет. Механики меняются от уровня к уровню — умеренная вариативность при фиксированной структуре кампании. Действия платформенные и боевые эпизодические: реакция и точность средние. Давления времени почти нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/It_Takes_Two"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "genshin-impact",
+  "title": "Genshin Impact",
+  "year": 2020,
+  "developer": "miHoYo",
+  "platforms": [
+    "PC",
+    "Mobile",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "rpg",
+    "adventure"
+  ],
+  "modes": [
+    "single",
+    "online",
+    "coop"
+  ],
+  "description": "Приключенческая экшен-RPG с открытым миром: исследование регионов, сбор персонажей (гача), бои с элементарными реакциями в отряде из четырёх героев.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.3,
+    "decspace": 0.4,
+    "info": 0.1,
+    "history": 0.1,
+    "res": 0.4,
+    "spatial": 0.5,
+    "random": 0.2,
+    "prog": 0.6,
+    "conflict": 0.4,
+    "coop": 0.3,
+    "social": 0.1,
+    "construct": 0.1,
+    "explore": 0.8,
+    "goals": 0.5,
+    "react": 0.4,
+    "motor": 0.5,
+    "precision": 0.5,
+    "dynamic": 0.6,
+    "variety": 0.6,
+    "continuous": 0.7,
+    "timepressure": 0.3
+  },
+  "rationale": "Ядро — исследование открытого мира (высокий explore) и накопительное развитие персонажей и снаряжения (прогрессия 0.6, гача-коллекция усиливает накопительность, но она вне боя). Боевая система — переключение персонажей и элементальные реакции: тактика умеренная, не пошаговая. Скрытой информации почти нет (PvE). Ресурсы ограничены resin-таймером и материалами. Кооператив — опциональный (боссы с другими игроками), социальной механики (переговоры, обмен) нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Genshin_Impact"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

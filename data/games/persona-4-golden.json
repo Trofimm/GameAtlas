@@ -1,0 +1,53 @@
+{
+  "id": "persona-4-golden",
+  "title": "Persona 4 Golden",
+  "year": 2012,
+  "developer": "Atlus",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Пошаговая JRPG: школьник расследует серию убийств в городке Инаба, совмещая дневную жизнь (учёба, социальные связи) с ночными походами в загадочный мир телевидения.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.6,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.4,
+    "res": 0.5,
+    "spatial": 0.3,
+    "random": 0.2,
+    "prog": 0.9,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0.6,
+    "construct": 0.3,
+    "explore": 0.6,
+    "goals": 0.5,
+    "react": 0.2,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.2,
+    "variety": 0.7,
+    "continuous": 0.1,
+    "timepressure": 0.1
+  },
+  "rationale": "Как Persona 5 (тот же цикл «школа+подземелье»), но социальность выше (0.6): ядро игры — социальные связи (Social Links), отношения и диалоги с жителями Инабы. Тактика высокая: система One More (дополнительный ход за попадание в слабость), слияние персон. История 0.4 — календарь, дедлайны и выборы влияют на контент; прогрессия 0.9 — уровни, персоны, ранги; исполнение и давление времени минимальны.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Persona_4"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

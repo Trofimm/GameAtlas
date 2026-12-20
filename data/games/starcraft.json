@@ -1,0 +1,54 @@
+{
+  "id": "starcraft",
+  "title": "StarCraft",
+  "year": 1998,
+  "developer": "Blizzard Entertainment",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rts",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
+  "description": "Киберспортивная стратегия в реальном времени: три асимметричные расы, добыча ресурсов, разведка и микроконтроль войск.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.8,
+    "decspace": 0.7,
+    "info": 0.8,
+    "history": 0.4,
+    "res": 0.8,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.4,
+    "conflict": 1,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.5,
+    "explore": 0.2,
+    "goals": 0.4,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.9
+  },
+  "rationale": "Прародитель киберспортивной RTS: калибровка близка к starcraft-2 — полное противостояние, туман войны, высокая требовательность к реакции, моторике и точности в реальном времени. Прогрессия умеренная: внутри матча только добываемые технологии и юниты, кампания фиксирована. Случайность минимальна (случайные карты не решают). Данные разведки о враге частично невосстановимы — история 0.4.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/StarCraft"
+  ],
+  "confidence": 0.95,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}
