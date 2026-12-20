@@ -1,6 +1,6 @@
 {
   "modelVersion": "profile-1.1.0",
-  "count": 107,
+  "count": 149,
   "note": "Индекс существующих профилей. Используйте, чтобы проверить, нет ли игры в датасете; полные профили — data/games/<id>.json.",
   "games": [
     {
@@ -927,6 +927,87 @@
       ]
     },
     {
+      "id": "bioshock",
+      "title": "BioShock",
+      "year": 2007,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "bloodborne",
+      "title": "Bloodborne",
+      "year": 2015,
+      "genres": [
+        "action",
+        "rpg"
+      ]
+    },
+    {
+      "id": "bridge",
+      "title": "Contract Bridge",
+      "year": 1925,
+      "genres": [
+        "card",
+        "strategy"
+      ]
+    },
+    {
+      "id": "cluedo",
+      "title": "Cluedo (Clue)",
+      "year": 1949,
+      "genres": [
+        "board"
+      ]
+    },
+    {
+      "id": "connect-four",
+      "title": "Connect Four",
+      "year": 1974,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "crash-bandicoot",
+      "title": "Crash Bandicoot",
+      "year": 1996,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "crusader-kings-3",
+      "title": "Crusader Kings III",
+      "year": 2020,
+      "genres": [
+        "strategy",
+        "simulation",
+        "rpg"
+      ]
+    },
+    {
+      "id": "cyberpunk-2077",
+      "title": "Cyberpunk 2077",
+      "year": 2020,
+      "genres": [
+        "action",
+        "adventure",
+        "rpg"
+      ]
+    },
+    {
+      "id": "dead-by-daylight",
+      "title": "Dead by Daylight",
+      "year": 2016,
+      "genres": [
+        "action",
+        "other"
+      ]
+    },
+    {
       "id": "dead-cells",
       "title": "Dead Cells",
       "year": 2018,
@@ -945,12 +1026,303 @@
       ]
     },
     {
+      "id": "donkey-kong",
+      "title": "Donkey Kong",
+      "year": 1981,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "dune-2",
+      "title": "Dune II",
+      "year": 1992,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
+      "id": "final-fantasy-7",
+      "title": "Final Fantasy VII",
+      "year": 1997,
+      "genres": [
+        "rpg"
+      ]
+    },
+    {
+      "id": "galaga",
+      "title": "Galaga",
+      "year": 1981,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "god-of-war-2018",
+      "title": "God of War (2018)",
+      "year": 2018,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "half-life",
+      "title": "Half-Life",
+      "year": 1998,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "heroes-3",
+      "title": "Heroes of Might and Magic III",
+      "year": 1999,
+      "genres": [
+        "strategy"
+      ]
+    },
+    {
+      "id": "kerbal-space-program",
+      "title": "Kerbal Space Program",
+      "year": 2015,
+      "genres": [
+        "simulation",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "mass-effect-2",
+      "title": "Mass Effect 2",
+      "year": 2010,
+      "genres": [
+        "rpg",
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "mortal-kombat",
+      "title": "Mortal Kombat",
+      "year": 1992,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "pac-man",
+      "title": "Pac-Man",
+      "year": 1980,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "path-of-exile",
+      "title": "Path of Exile",
+      "year": 2013,
+      "genres": [
+        "rpg",
+        "action"
+      ]
+    },
+    {
+      "id": "pong",
+      "title": "Pong",
+      "year": 1972,
+      "genres": [
+        "sports",
+        "action"
+      ]
+    },
+    {
+      "id": "portal",
+      "title": "Portal",
+      "year": 2007,
+      "genres": [
+        "puzzle",
+        "adventure"
+      ]
+    },
+    {
+      "id": "red-alert",
+      "title": "Command & Conquer: Red Alert",
+      "year": 1996,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
+      "id": "red-dead-redemption-2",
+      "title": "Red Dead Redemption 2",
+      "year": 2018,
+      "genres": [
+        "action",
+        "adventure",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "resident-evil-4",
+      "title": "Resident Evil 4",
+      "year": 2005,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "rollercoaster-tycoon",
+      "title": "RollerCoaster Tycoon",
+      "year": 1999,
+      "genres": [
+        "simulation",
+        "management"
+      ]
+    },
+    {
+      "id": "simcity",
+      "title": "SimCity",
+      "year": 1989,
+      "genres": [
+        "simulation",
+        "management"
+      ]
+    },
+    {
+      "id": "sonic-the-hedgehog",
+      "title": "Sonic the Hedgehog",
+      "year": 1991,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "space-invaders",
+      "title": "Space Invaders",
+      "year": 1978,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
       "id": "splendor",
       "title": "Splendor",
       "year": 2014,
       "genres": [
         "board",
         "strategy"
+      ]
+    },
+    {
+      "id": "stratego",
+      "title": "Stratego",
+      "year": 1946,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "street-fighter-2",
+      "title": "Street Fighter II",
+      "year": 1991,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "super-mario-64",
+      "title": "Super Mario 64",
+      "year": 1996,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "team-fortress-2",
+      "title": "Team Fortress 2",
+      "year": 2007,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "tekken-3",
+      "title": "Tekken 3",
+      "year": 1997,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "the-last-of-us",
+      "title": "The Last of Us",
+      "year": 2013,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "thps-2",
+      "title": "Tony Hawk's Pro Skater 2",
+      "year": 2000,
+      "genres": [
+        "sports",
+        "action"
+      ]
+    },
+    {
+      "id": "valorant",
+      "title": "Valorant",
+      "year": 2020,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "warcraft-1",
+      "title": "Warcraft: Orcs & Humans",
+      "year": 1994,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
+      "id": "warcraft-2",
+      "title": "Warcraft II: Tides of Darkness",
+      "year": 1995,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
+      "id": "warcraft-3",
+      "title": "Warcraft III: Reign of Chaos",
+      "year": 2002,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
+      "id": "zelda-oot",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "year": 1998,
+      "genres": [
+        "action",
+        "adventure"
       ]
     }
   ]
