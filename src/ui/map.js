@@ -178,7 +178,9 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
   const { markers, points } = computeMarkers(state, width, height);
 
   // Жанровые подписи-ориентиры — фон, поверх них точки и подписи игр.
-  drawGenreLabels(ctx, state, t);
+  // Прямоугольники жанровых плашек запоминаются: подписи игр обходят их.
+  const genreRects = genreLabelRects(ctx, state, t);
+  drawGenreLabels(ctx, state, t, genreRects);
 
   const selected = state.selection?.type === "game" ? state.selection.index : null;
 
@@ -226,7 +228,7 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
 
   // Подписи: при приближении — все отдельные точки, иначе только выбранная.
   if (state.view.scale > 1.6 || selected !== null) {
-    drawLabels(ctx, state, t, points, selected);
+    drawLabels(ctx, state, t, points, selected, genreRects);
   }
 
   return { markers, points };
@@ -346,27 +348,43 @@ function drawMarker(ctx, marker) {
  * Жанры — просто ориентиры: крупная подпись над якорной игрой жанра,
  * без кругов и границ. Жанры не ограничивают расположение игр.
  */
-function drawGenreLabels(ctx, state, t) {
-  if (!state.layers.genreLabels) return;
-  const centers = genreCenters(state);
+function drawGenreLabels(ctx, state, t, rects) {
+  if (!rects) return;
 
   ctx.font = "600 16px system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 
+  for (const r of rects) {
+    ctx.fillStyle = "rgba(7, 11, 20, 0.55)";
+    ctx.fillRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
+
+    ctx.fillStyle = PALETTE.genreLabel;
+    ctx.fillText(r.genre, r.sx, r.ly);
+  }
+
+  ctx.textBaseline = "alphabetic";
+}
+
+/**
+ * Прямоугольники жанровых плашек (пусто, если слой выключен).
+ * Общие для отрисовки жанров и для обхода их подписями игр:
+ * иначе название игры, нарисованное поверх, перекрывает жанр.
+ */
+function genreLabelRects(ctx, state, t) {
+  if (!state.layers.genreLabels) return [];
+  const centers = genreCenters(state);
+
+  ctx.font = "600 16px system-ui, sans-serif";
+
+  const out = [];
   for (const center of centers) {
     const [sx, sy] = t.toScreen([center.x, center.y]);
     const ly = sy - 18;
     const w = ctx.measureText(center.genre).width;
-
-    ctx.fillStyle = "rgba(7, 11, 20, 0.55)";
-    ctx.fillRect(sx - w / 2 - 6, ly - 11, w + 12, 22);
-
-    ctx.fillStyle = PALETTE.genreLabel;
-    ctx.fillText(center.genre, sx, ly);
+    out.push({ genre: center.genre, sx, ly, x0: sx - w / 2 - 6, y0: ly - 11, x1: sx + w / 2 + 6, y1: ly + 11 });
   }
-
-  ctx.textBaseline = "alphabetic";
+  return out;
 }
 
 /**
@@ -374,8 +392,12 @@ function drawGenreLabels(ctx, state, t) {
  * сливается с голубыми кружками. Подпись смещена ВЫШЕ круга, чтобы не
  * накрывать точку: при приближении подписываются все отдельно стоящие
  * точки, и плашка поверх маленького круга делала его невидимым.
+ *
+ * Если плашка перекрывает жанровый ориентир, подпись переносится ПОД
+ * точку; при повторном пересечении подпись пропускается (кроме выбранной
+ * игры — она видна всегда).
  */
-function drawLabels(ctx, state, t, points, selected) {
+function drawLabels(ctx, state, t, points, selected, genreRects = []) {
   const { model } = state;
   ctx.font = "12px system-ui, sans-serif";
   ctx.textAlign = "center";
@@ -388,6 +410,9 @@ function drawLabels(ctx, state, t, points, selected) {
     for (const i of points) labeled.add(i);
   }
 
+  const overlapsGenre = (rect) =>
+    genreRects.some((g) => rect.x0 < g.x1 && rect.x1 > g.x0 && rect.y0 < g.y1 && rect.y1 > g.y0);
+
   for (const index of labeled) {
     const [sx, sy] = t.toScreen(state.coords[index]);
     const text = model.games[index].title;
@@ -396,10 +421,17 @@ function drawLabels(ctx, state, t, points, selected) {
     const h = 17;
 
     const radius = pointRadius(hoursOf(model.games[index]), model.hoursExtent) + (index === selected ? 3 : 0);
-    const ly = sy - radius - h / 2 - 4;
+
+    let ly = sy - radius - h / 2 - 4;
+    let rect = { x0: sx - w / 2 - padX, y0: ly - h / 2, x1: sx + w / 2 + padX, y1: ly + h / 2 };
+    if (overlapsGenre(rect)) {
+      ly = sy + radius + h / 2 + 4;
+      rect = { x0: sx - w / 2 - padX, y0: ly - h / 2, x1: sx + w / 2 + padX, y1: ly + h / 2 };
+      if (overlapsGenre(rect) && index !== selected) continue;
+    }
 
     ctx.fillStyle = "rgba(7, 11, 20, 0.85)";
-    ctx.fillRect(sx - w / 2 - padX, ly - h / 2, w + padX * 2, h);
+    ctx.fillRect(rect.x0, rect.y0, rect.x1 - rect.x0, rect.y1 - rect.y0);
 
     ctx.fillStyle = index === selected ? PALETTE.label : "rgba(220, 228, 245, 0.88)";
     ctx.fillText(text, sx, ly);

@@ -251,12 +251,13 @@ export function renderClusterCard(root, state, cluster, onSelect) {
 
   for (const index of sorted) {
     const game = model.games[index];
+    const hours = game.activity?.hours;
     const row = document.createElement("div");
     row.className = "neighbor";
     row.innerHTML = `
       <span class="rank">·</span>
       <span class="name">${escapeHtml(game.title)}</span>
-      <span class="dist">${game.year > 0 ? game.year : `−${Math.abs(game.year)}`}</span>
+      <span class="dist">${hours ? formatHours(hours) : "—"}</span>
     `;
     row.addEventListener("click", () => {
       state.selection = { type: "game", index };
