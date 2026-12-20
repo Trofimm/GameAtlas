@@ -1,6 +1,6 @@
 {
   "modelVersion": "profile-1.1.0",
-  "count": 107,
+  "count": 200,
   "note": "Индекс существующих профилей. Используйте, чтобы проверить, нет ли игры в датасете; полные профили — data/games/<id>.json.",
   "games": [
     {
@@ -918,12 +918,176 @@
       ]
     },
     {
+      "id": "agricola",
+      "title": "Agricola",
+      "year": 2007,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "anno-1800",
+      "title": "Anno 1800",
+      "year": 2019,
+      "genres": [
+        "strategy",
+        "simulation",
+        "management"
+      ]
+    },
+    {
+      "id": "arkham-horror-lcg",
+      "title": "Arkham Horror: The Card Game",
+      "year": 2016,
+      "genres": [
+        "card",
+        "board",
+        "rpg"
+      ]
+    },
+    {
+      "id": "assassins-creed-2",
+      "title": "Assassin's Creed II",
+      "year": 2009,
+      "genres": [
+        "action",
+        "adventure",
+        "sandbox"
+      ]
+    },
+    {
       "id": "azul",
       "title": "Azul",
       "year": 2017,
       "genres": [
         "board",
         "strategy"
+      ]
+    },
+    {
+      "id": "banished",
+      "title": "Banished",
+      "year": 2014,
+      "genres": [
+        "simulation",
+        "management"
+      ]
+    },
+    {
+      "id": "bayonetta",
+      "title": "Bayonetta",
+      "year": 2009,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "bioshock",
+      "title": "BioShock",
+      "year": 2007,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "bloodborne",
+      "title": "Bloodborne",
+      "year": 2015,
+      "genres": [
+        "action",
+        "rpg"
+      ]
+    },
+    {
+      "id": "bridge",
+      "title": "Contract Bridge",
+      "year": 1925,
+      "genres": [
+        "card",
+        "strategy"
+      ]
+    },
+    {
+      "id": "castlevania-sotn",
+      "title": "Castlevania: Symphony of the Night",
+      "year": 1997,
+      "genres": [
+        "action",
+        "adventure",
+        "rpg"
+      ]
+    },
+    {
+      "id": "chrono-trigger",
+      "title": "Chrono Trigger",
+      "year": 1995,
+      "genres": [
+        "rpg"
+      ]
+    },
+    {
+      "id": "cluedo",
+      "title": "Cluedo (Clue)",
+      "year": 1949,
+      "genres": [
+        "board"
+      ]
+    },
+    {
+      "id": "connect-four",
+      "title": "Connect Four",
+      "year": 1974,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "contra",
+      "title": "Contra",
+      "year": 1987,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "crash-bandicoot",
+      "title": "Crash Bandicoot",
+      "year": 1996,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "crusader-kings-3",
+      "title": "Crusader Kings III",
+      "year": 2020,
+      "genres": [
+        "strategy",
+        "simulation",
+        "rpg"
+      ]
+    },
+    {
+      "id": "cyberpunk-2077",
+      "title": "Cyberpunk 2077",
+      "year": 2020,
+      "genres": [
+        "action",
+        "adventure",
+        "rpg"
+      ]
+    },
+    {
+      "id": "dead-by-daylight",
+      "title": "Dead by Daylight",
+      "year": 2016,
+      "genres": [
+        "action",
+        "other"
       ]
     },
     {
@@ -945,12 +1109,687 @@
       ]
     },
     {
+      "id": "detroit-become-human",
+      "title": "Detroit: Become Human",
+      "year": 2018,
+      "genres": [
+        "adventure",
+        "narrative"
+      ]
+    },
+    {
+      "id": "devil-may-cry",
+      "title": "Devil May Cry",
+      "year": 2001,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "diplomacy",
+      "title": "Diplomacy",
+      "year": 1959,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "donkey-kong",
+      "title": "Donkey Kong",
+      "year": 1981,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "dont-starve",
+      "title": "Don't Starve",
+      "year": 2013,
+      "genres": [
+        "sandbox",
+        "simulation",
+        "adventure"
+      ]
+    },
+    {
+      "id": "dune-2",
+      "title": "Dune II",
+      "year": 1992,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
+      "id": "everquest",
+      "title": "EverQuest",
+      "year": 1999,
+      "genres": [
+        "rpg",
+        "mmo"
+      ]
+    },
+    {
+      "id": "fallout-new-vegas",
+      "title": "Fallout: New Vegas",
+      "year": 2010,
+      "genres": [
+        "rpg",
+        "action",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "far-cry-3",
+      "title": "Far Cry 3",
+      "year": 2012,
+      "genres": [
+        "shooter",
+        "action",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "final-fantasy-7",
+      "title": "Final Fantasy VII",
+      "year": 1997,
+      "genres": [
+        "rpg"
+      ]
+    },
+    {
+      "id": "firewatch",
+      "title": "Firewatch",
+      "year": 2016,
+      "genres": [
+        "adventure",
+        "narrative"
+      ]
+    },
+    {
+      "id": "galaga",
+      "title": "Galaga",
+      "year": 1981,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "god-of-war-2018",
+      "title": "God of War (2018)",
+      "year": 2018,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "half-life",
+      "title": "Half-Life",
+      "year": 1998,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "heroes-3",
+      "title": "Heroes of Might and Magic III",
+      "year": 1999,
+      "genres": [
+        "strategy"
+      ]
+    },
+    {
+      "id": "kerbal-space-program",
+      "title": "Kerbal Space Program",
+      "year": 2015,
+      "genres": [
+        "simulation",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "kingdomino",
+      "title": "Kingdomino",
+      "year": 2016,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "life-is-strange",
+      "title": "Life Is Strange",
+      "year": 2015,
+      "genres": [
+        "adventure",
+        "narrative"
+      ]
+    },
+    {
+      "id": "mass-effect-2",
+      "title": "Mass Effect 2",
+      "year": 2010,
+      "genres": [
+        "rpg",
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "max-payne",
+      "title": "Max Payne",
+      "year": 2001,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "mega-man-2",
+      "title": "Mega Man 2",
+      "year": 1988,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "memoir-44",
+      "title": "Memoir '44",
+      "year": 2004,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "metal-gear-solid",
+      "title": "Metal Gear Solid",
+      "year": 1998,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "metro-2033",
+      "title": "Metro 2033",
+      "year": 2010,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "metroid-prime",
+      "title": "Metroid Prime",
+      "year": 2002,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "mortal-kombat",
+      "title": "Mortal Kombat",
+      "year": 1992,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "netrunner",
+      "title": "Android: Netrunner",
+      "year": 2012,
+      "genres": [
+        "card",
+        "strategy"
+      ]
+    },
+    {
+      "id": "nier-automata",
+      "title": "NieR: Automata",
+      "year": 2017,
+      "genres": [
+        "action",
+        "rpg"
+      ]
+    },
+    {
+      "id": "ori-and-the-blind-forest",
+      "title": "Ori and the Blind Forest",
+      "year": 2015,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "oxygen-not-included",
+      "title": "Oxygen Not Included",
+      "year": 2019,
+      "genres": [
+        "simulation",
+        "management",
+        "strategy"
+      ]
+    },
+    {
+      "id": "pac-man",
+      "title": "Pac-Man",
+      "year": 1980,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "patchwork",
+      "title": "Patchwork",
+      "year": 2014,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "path-of-exile",
+      "title": "Path of Exile",
+      "year": 2013,
+      "genres": [
+        "rpg",
+        "action"
+      ]
+    },
+    {
+      "id": "persona-5",
+      "title": "Persona 5",
+      "year": 2016,
+      "genres": [
+        "rpg",
+        "adventure"
+      ]
+    },
+    {
+      "id": "pong",
+      "title": "Pong",
+      "year": 1972,
+      "genres": [
+        "sports",
+        "action"
+      ]
+    },
+    {
+      "id": "portal",
+      "title": "Portal",
+      "year": 2007,
+      "genres": [
+        "puzzle",
+        "adventure"
+      ]
+    },
+    {
+      "id": "power-grid",
+      "title": "Power Grid",
+      "year": 2004,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "puerto-rico",
+      "title": "Puerto Rico",
+      "year": 2002,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "red-alert",
+      "title": "Command & Conquer: Red Alert",
+      "year": 1996,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
+      "id": "red-dead-redemption-2",
+      "title": "Red Dead Redemption 2",
+      "year": 2018,
+      "genres": [
+        "action",
+        "adventure",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "resident-evil-4",
+      "title": "Resident Evil 4",
+      "year": 2005,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "rollercoaster-tycoon",
+      "title": "RollerCoaster Tycoon",
+      "year": 1999,
+      "genres": [
+        "simulation",
+        "management"
+      ]
+    },
+    {
+      "id": "root",
+      "title": "Root",
+      "year": 2018,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "runescape",
+      "title": "RuneScape",
+      "year": 2001,
+      "genres": [
+        "rpg",
+        "mmo",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "satisfactory",
+      "title": "Satisfactory",
+      "year": 2024,
+      "genres": [
+        "simulation",
+        "management",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "scythe",
+      "title": "Scythe",
+      "year": 2016,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "secret-hitler",
+      "title": "Secret Hitler",
+      "year": 2016,
+      "genres": [
+        "social",
+        "board"
+      ]
+    },
+    {
+      "id": "seven-wonders",
+      "title": "7 Wonders",
+      "year": 2010,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "shovel-knight",
+      "title": "Shovel Knight",
+      "year": 2014,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "silent-hill-2",
+      "title": "Silent Hill 2",
+      "year": 2001,
+      "genres": [
+        "adventure",
+        "action"
+      ]
+    },
+    {
+      "id": "simcity",
+      "title": "SimCity",
+      "year": 1989,
+      "genres": [
+        "simulation",
+        "management"
+      ]
+    },
+    {
+      "id": "sonic-the-hedgehog",
+      "title": "Sonic the Hedgehog",
+      "year": 1991,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "space-invaders",
+      "title": "Space Invaders",
+      "year": 1978,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "spirit-island",
+      "title": "Spirit Island",
+      "year": 2017,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
       "id": "splendor",
       "title": "Splendor",
       "year": 2014,
       "genres": [
         "board",
         "strategy"
+      ]
+    },
+    {
+      "id": "stalker-soc",
+      "title": "S.T.A.L.K.E.R.: Shadow of Chernobyl",
+      "year": 2007,
+      "genres": [
+        "shooter",
+        "action",
+        "rpg"
+      ]
+    },
+    {
+      "id": "stratego",
+      "title": "Stratego",
+      "year": 1946,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "street-fighter-2",
+      "title": "Street Fighter II",
+      "year": 1991,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "super-mario-64",
+      "title": "Super Mario 64",
+      "year": 1996,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "super-metroid",
+      "title": "Super Metroid",
+      "year": 1994,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "team-fortress-2",
+      "title": "Team Fortress 2",
+      "year": 2007,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "tekken-3",
+      "title": "Tekken 3",
+      "year": 1997,
+      "genres": [
+        "action"
+      ]
+    },
+    {
+      "id": "the-last-of-us",
+      "title": "The Last of Us",
+      "year": 2013,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "the-resistance",
+      "title": "The Resistance",
+      "year": 2009,
+      "genres": [
+        "social",
+        "board"
+      ]
+    },
+    {
+      "id": "the-walking-dead",
+      "title": "The Walking Dead: The Game",
+      "year": 2012,
+      "genres": [
+        "adventure",
+        "narrative"
+      ]
+    },
+    {
+      "id": "this-war-of-mine",
+      "title": "This War of Mine",
+      "year": 2014,
+      "genres": [
+        "simulation",
+        "strategy",
+        "adventure"
+      ]
+    },
+    {
+      "id": "thps-2",
+      "title": "Tony Hawk's Pro Skater 2",
+      "year": 2000,
+      "genres": [
+        "sports",
+        "action"
+      ]
+    },
+    {
+      "id": "twilight-struggle",
+      "title": "Twilight Struggle",
+      "year": 2005,
+      "genres": [
+        "board",
+        "strategy"
+      ]
+    },
+    {
+      "id": "undertale",
+      "title": "Undertale",
+      "year": 2015,
+      "genres": [
+        "rpg",
+        "adventure"
+      ]
+    },
+    {
+      "id": "valorant",
+      "title": "Valorant",
+      "year": 2020,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "warcraft-1",
+      "title": "Warcraft: Orcs & Humans",
+      "year": 1994,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
+      "id": "warcraft-2",
+      "title": "Warcraft II: Tides of Darkness",
+      "year": 1995,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
+      "id": "warcraft-3",
+      "title": "Warcraft III: Reign of Chaos",
+      "year": 2002,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
+      "id": "watch-dogs",
+      "title": "Watch Dogs",
+      "year": 2014,
+      "genres": [
+        "action",
+        "adventure",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "zelda-alttp",
+      "title": "The Legend of Zelda: A Link to the Past",
+      "year": 1991,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "zelda-oot",
+      "title": "The Legend of Zelda: Ocarina of Time",
+      "year": 1998,
+      "genres": [
+        "action",
+        "adventure"
       ]
     }
   ]
