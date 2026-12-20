@@ -22,7 +22,11 @@ jobs:
           node-version: 20
 
       - name: Build aggregate and API
-        run: node tools/build_data.mjs
+        run: |
+          node tools/build_data.mjs
+          # Пул идей ротируется отдельным workflow (rotate-ideas.yml), чтобы
+          # пересборка данных не сбрасывала его на seed по умолчанию.
+          git checkout -- api/ideas.json
 
       - name: Commit regenerated files
         run: |

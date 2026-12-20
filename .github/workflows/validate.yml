@@ -63,6 +63,9 @@ jobs:
           git fetch origin main
           git checkout -B main origin/main
           node tools/build_data.mjs
+          # Пул идей ротируется отдельным workflow (rotate-ideas.yml), чтобы
+          # пересборка данных не сбрасывала его на seed по умолчанию.
+          git checkout -- api/ideas.json
           git add data/games.json api/
           git diff --cached --quiet || git commit -m "chore: rebuild data and api [skip ci]"
           git push origin main
