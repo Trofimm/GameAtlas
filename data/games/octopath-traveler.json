@@ -1,0 +1,52 @@
+{
+  "id": "octopath-traveler",
+  "title": "Octopath Traveler",
+  "year": 2018,
+  "developer": "Square Enix / Acquire",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Классическая пошаговая JRPG: восемь путников с личными главами и уникальными «путями» (уговорить, украсть, призвать в бой), бои с системой Boost и Break, система профессий.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.5,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.3,
+    "res": 0.5,
+    "spatial": 0.4,
+    "random": 0.2,
+    "prog": 0.8,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0.2,
+    "construct": 0.2,
+    "explore": 0.6,
+    "goals": 0.3,
+    "react": 0.2,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.3,
+    "variety": 0.8,
+    "continuous": 0.1,
+    "timepressure": 0.1
+  },
+  "rationale": "Боевая система Boost (накопление очков действий) и Break (слом стойки врага) делает тактику высокой (0.7): распределение BP между союзниками и тайминг усиления. Восемь персонажей с разными путями, двенадцать профессий и свободный порядок глав дают вариативность 0.8; прогрессия 0.8 — уровни, профессии и JP на способности. Деньги, HP и SP ограничены (ресурсы 0.5); исследование мира и укрытий — 0.6; пошаговый бой без давления времени; социальные «пути» — это инструменты боя и зачистки, а не переговоры (0.2).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Octopath_Traveler"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

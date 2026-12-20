@@ -1,0 +1,56 @@
+{
+  "id": "sons-of-the-forest",
+  "title": "Sons of the Forest",
+  "year": 2023,
+  "developer": "Endnight Games",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "sandbox",
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
+  "description": "Продолжение The Forest: выживание на полуострове с продвинутым строительством, крафтом и напарниками-компаньонами, которых можно снабжать и использовать в бою. Кооператив до восьми игроков.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.7,
+    "spatial": 0.7,
+    "random": 0.3,
+    "prog": 0.7,
+    "conflict": 0.5,
+    "coop": 0.5,
+    "social": 0.1,
+    "construct": 0.8,
+    "explore": 0.8,
+    "goals": 0.7,
+    "react": 0.6,
+    "motor": 0.5,
+    "precision": 0.5,
+    "dynamic": 0.5,
+    "variety": 0.6,
+    "continuous": 0.8,
+    "timepressure": 0.3
+  },
+  "rationale": "Наследует ритм The Forest: реальное время (непрерывность 0.8), бой от первого лица (реакция 0.6), строительство баз и ловушек (конструирование 0.8), исследование мира и пещер (0.8). Тактика 0.5 — ближний бой против мутантов и засады. Прогрессия 0.7 — новое снаряжение и улучшение лагеря. Кооперация 0.5: совместное прохождение — типовой способ игры, но одиночный режим полноценен. Социальность 0.1: напарники — ИИ-инструмент, а не переговоры.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Sons_of_the_Forest"
+  ],
+  "confidence": 0.8,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

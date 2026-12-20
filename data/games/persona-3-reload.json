@@ -1,0 +1,53 @@
+{
+  "id": "persona-3-reload",
+  "title": "Persona 3 Reload",
+  "year": 2024,
+  "developer": "Atlus",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Ремейк Persona 3: школьник вступает в отряд SEES, днём учится и строит социальные связи, ночью проходит башню Тартар; пошаговые бои с системами One More, Shift и Теургией, слияние персон.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.6,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.4,
+    "res": 0.5,
+    "spatial": 0.3,
+    "random": 0.2,
+    "prog": 0.9,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0.6,
+    "construct": 0.3,
+    "explore": 0.6,
+    "goals": 0.5,
+    "react": 0.2,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.2,
+    "variety": 0.7,
+    "continuous": 0.1,
+    "timepressure": 0.1
+  },
+  "rationale": "Как Persona 4 Golden (тот же цикл «школа + подземелье»): тактика высокая (0.8) из-за систем All-Out Attack, Теургии и One More за попадание в слабость; социальность 0.6 — социальные связи (Social Links) и диалоги; история 0.4 — календарь, дедлайны и выборы влияют на контент. Прогрессия 0.9 — уровни, слияние персон, ранги Social Links. Ресурсы — SP, деньги и дни расписания; исполнение минимально (пошаговый бой), давления времени нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Persona_3"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

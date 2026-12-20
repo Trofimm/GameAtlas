@@ -1,0 +1,54 @@
+{
+  "id": "the-outer-worlds",
+  "title": "The Outer Worlds",
+  "year": 2019,
+  "developer": "Obsidian Entertainment",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Ролевой шутер от первого лица в сатирической космической колонии: диалоговые проверки и выборы, отношение спутников, настройка оружия и корабля, несколько концовок.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.3,
+    "res": 0.5,
+    "spatial": 0.5,
+    "random": 0.2,
+    "prog": 0.6,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0.4,
+    "construct": 0.3,
+    "explore": 0.7,
+    "goals": 0.4,
+    "react": 0.6,
+    "motor": 0.5,
+    "precision": 0.6,
+    "dynamic": 0.6,
+    "variety": 0.6,
+    "continuous": 0.7,
+    "timepressure": 0.1
+  },
+  "rationale": "Стрельба от первого лица с укрытиями и модификациями оружия: реакция и точность умеренно высоки (0.6). Навыки, выбранное снаряжение и недостатки персонажа создают широкое пространство решений (0.6) и разные подходы к заданиям; диалоги с проверками и одобрение спутников — социальность 0.4. Настройка корабля и модов — конструирование 0.3; боеприпасы и деньги ограничены (ресурсы 0.5). Прогрессия 0.6 — уровни и навыки; исследование колоний 0.7; случайность мала.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Outer_Worlds"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}
