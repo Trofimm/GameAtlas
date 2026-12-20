@@ -1,6 +1,6 @@
 {
   "modelVersion": "profile-1.1.0",
-  "count": 300,
+  "count": 330,
   "note": "Индекс существующих профилей. Используйте, чтобы проверить, нет ли игры в датасете; полные профили — data/games/<id>.json.",
   "games": [
     {
@@ -918,6 +918,15 @@
       ]
     },
     {
+      "id": "age-of-empires-4",
+      "title": "Age of Empires IV",
+      "year": 2021,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
       "id": "age-of-mythology",
       "title": "Age of Mythology",
       "year": 2002,
@@ -939,6 +948,15 @@
       "id": "alan-wake",
       "title": "Alan Wake",
       "year": 2010,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "alien-isolation",
+      "title": "Alien: Isolation",
+      "year": 2014,
       "genres": [
         "action",
         "adventure"
@@ -1037,6 +1055,15 @@
       ]
     },
     {
+      "id": "batman-arkham-asylum",
+      "title": "Batman: Arkham Asylum",
+      "year": 2009,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
       "id": "batman-arkham-city",
       "title": "Batman: Arkham City",
       "year": 2011,
@@ -1075,6 +1102,15 @@
       "id": "bioshock",
       "title": "BioShock",
       "year": 2007,
+      "genres": [
+        "shooter",
+        "action"
+      ]
+    },
+    {
+      "id": "bioshock-infinite",
+      "title": "BioShock Infinite",
+      "year": 2013,
       "genres": [
         "shooter",
         "action"
@@ -1203,6 +1239,15 @@
       ]
     },
     {
+      "id": "command-and-conquer-generals",
+      "title": "Command & Conquer: Generals",
+      "year": 2003,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
       "id": "company-of-heroes",
       "title": "Company of Heroes",
       "year": 2006,
@@ -1276,6 +1321,24 @@
       ]
     },
     {
+      "id": "dark-souls-3",
+      "title": "Dark Souls III",
+      "year": 2016,
+      "genres": [
+        "action",
+        "rpg"
+      ]
+    },
+    {
+      "id": "darkest-dungeon",
+      "title": "Darkest Dungeon",
+      "year": 2016,
+      "genres": [
+        "roguelike",
+        "rpg"
+      ]
+    },
+    {
       "id": "dayz",
       "title": "DayZ",
       "year": 2018,
@@ -1301,6 +1364,15 @@
       "genres": [
         "action",
         "roguelike"
+      ]
+    },
+    {
+      "id": "dead-space",
+      "title": "Dead Space",
+      "year": 2008,
+      "genres": [
+        "action",
+        "adventure"
       ]
     },
     {
@@ -1376,6 +1448,14 @@
       ]
     },
     {
+      "id": "divinity-original-sin-2",
+      "title": "Divinity: Original Sin 2",
+      "year": 2017,
+      "genres": [
+        "rpg"
+      ]
+    },
+    {
       "id": "donkey-kong",
       "title": "Donkey Kong",
       "year": 1981,
@@ -1399,6 +1479,14 @@
         "sandbox",
         "simulation",
         "adventure"
+      ]
+    },
+    {
+      "id": "dragon-age-origins",
+      "title": "Dragon Age: Origins",
+      "year": 2009,
+      "genres": [
+        "rpg"
       ]
     },
     {
@@ -1474,6 +1562,16 @@
       "genres": [
         "action",
         "sports"
+      ]
+    },
+    {
+      "id": "fallout-4",
+      "title": "Fallout 4",
+      "year": 2015,
+      "genres": [
+        "rpg",
+        "action",
+        "adventure"
       ]
     },
     {
@@ -1558,6 +1656,16 @@
       ]
     },
     {
+      "id": "genshin-impact",
+      "title": "Genshin Impact",
+      "year": 2020,
+      "genres": [
+        "action",
+        "rpg",
+        "adventure"
+      ]
+    },
+    {
       "id": "ghost-of-tsushima",
       "title": "Ghost of Tsushima",
       "year": 2020,
@@ -1573,6 +1681,16 @@
       "genres": [
         "action",
         "adventure"
+      ]
+    },
+    {
+      "id": "gta-san-andreas",
+      "title": "Grand Theft Auto: San Andreas",
+      "year": 2004,
+      "genres": [
+        "action",
+        "adventure",
+        "sandbox"
       ]
     },
     {
@@ -1611,12 +1729,29 @@
       ]
     },
     {
+      "id": "hearts-of-iron-4",
+      "title": "Hearts of Iron IV",
+      "year": 2016,
+      "genres": [
+        "strategy"
+      ]
+    },
+    {
       "id": "hellblade-senua",
       "title": "Hellblade: Senua's Sacrifice",
       "year": 2017,
       "genres": [
         "action",
         "adventure"
+      ]
+    },
+    {
+      "id": "helldivers-2",
+      "title": "Helldivers 2",
+      "year": 2024,
+      "genres": [
+        "shooter",
+        "action"
       ]
     },
     {
@@ -1682,6 +1817,15 @@
       ]
     },
     {
+      "id": "it-takes-two",
+      "title": "It Takes Two",
+      "year": 2021,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
       "id": "katana-zero",
       "title": "Katana Zero",
       "year": 2019,
@@ -1726,6 +1870,15 @@
       ]
     },
     {
+      "id": "lethal-company",
+      "title": "Lethal Company",
+      "year": 2023,
+      "genres": [
+        "action",
+        "other"
+      ]
+    },
+    {
       "id": "life-is-strange",
       "title": "Life Is Strange",
       "year": 2015,
@@ -1764,6 +1917,16 @@
       "id": "mass-effect-2",
       "title": "Mass Effect 2",
       "year": 2010,
+      "genres": [
+        "rpg",
+        "action",
+        "adventure"
+      ]
+    },
+    {
+      "id": "mass-effect-3",
+      "title": "Mass Effect 3",
+      "year": 2012,
       "genres": [
         "rpg",
         "action",
@@ -1830,6 +1993,14 @@
       "genres": [
         "action",
         "adventure"
+      ]
+    },
+    {
+      "id": "microsoft-flight-simulator",
+      "title": "Microsoft Flight Simulator",
+      "year": 2020,
+      "genres": [
+        "simulation"
       ]
     },
     {
@@ -1921,6 +2092,16 @@
       ]
     },
     {
+      "id": "palworld",
+      "title": "Palworld",
+      "year": 2024,
+      "genres": [
+        "action",
+        "rpg",
+        "sandbox"
+      ]
+    },
+    {
       "id": "patchwork",
       "title": "Patchwork",
       "year": 2014,
@@ -1939,12 +2120,29 @@
       ]
     },
     {
+      "id": "persona-4-golden",
+      "title": "Persona 4 Golden",
+      "year": 2012,
+      "genres": [
+        "rpg",
+        "adventure"
+      ]
+    },
+    {
       "id": "persona-5",
       "title": "Persona 5",
       "year": 2016,
       "genres": [
         "rpg",
         "adventure"
+      ]
+    },
+    {
+      "id": "phasmophobia",
+      "title": "Phasmophobia",
+      "year": 2020,
+      "genres": [
+        "other"
       ]
     },
     {
@@ -1963,6 +2161,15 @@
       "genres": [
         "action",
         "adventure"
+      ]
+    },
+    {
+      "id": "plants-vs-zombies",
+      "title": "Plants vs. Zombies",
+      "year": 2009,
+      "genres": [
+        "strategy",
+        "puzzle"
       ]
     },
     {
@@ -2094,6 +2301,15 @@
       ]
     },
     {
+      "id": "red-dead-redemption",
+      "title": "Red Dead Redemption",
+      "year": 2010,
+      "genres": [
+        "action",
+        "adventure"
+      ]
+    },
+    {
       "id": "red-dead-redemption-2",
       "title": "Red Dead Redemption 2",
       "year": 2018,
@@ -2101,6 +2317,15 @@
         "action",
         "adventure",
         "sandbox"
+      ]
+    },
+    {
+      "id": "resident-evil-2-remake",
+      "title": "Resident Evil 2",
+      "year": 2019,
+      "genres": [
+        "action",
+        "adventure"
       ]
     },
     {
@@ -2120,6 +2345,15 @@
         "action",
         "roguelike",
         "shooter"
+      ]
+    },
+    {
+      "id": "roblox",
+      "title": "Roblox",
+      "year": 2006,
+      "genres": [
+        "sandbox",
+        "social"
       ]
     },
     {
@@ -2340,6 +2574,15 @@
       ]
     },
     {
+      "id": "starcraft",
+      "title": "StarCraft",
+      "year": 1998,
+      "genres": [
+        "rts",
+        "strategy"
+      ]
+    },
+    {
       "id": "stratego",
       "title": "Stratego",
       "year": 1946,
@@ -2371,6 +2614,15 @@
       "year": 1988,
       "genres": [
         "action"
+      ]
+    },
+    {
+      "id": "super-mario-odyssey",
+      "title": "Super Mario Odyssey",
+      "year": 2017,
+      "genres": [
+        "action",
+        "adventure"
       ]
     },
     {
@@ -2432,6 +2684,16 @@
       "year": 1997,
       "genres": [
         "action"
+      ]
+    },
+    {
+      "id": "the-elder-scrolls-oblivion",
+      "title": "The Elder Scrolls IV: Oblivion",
+      "year": 2006,
+      "genres": [
+        "rpg",
+        "action",
+        "adventure"
       ]
     },
     {
@@ -2689,6 +2951,16 @@
       "genres": [
         "action",
         "adventure"
+      ]
+    },
+    {
+      "id": "zelda-totk",
+      "title": "The Legend of Zelda: Tears of the Kingdom",
+      "year": 2023,
+      "genres": [
+        "action",
+        "adventure",
+        "sandbox"
       ]
     }
   ]
