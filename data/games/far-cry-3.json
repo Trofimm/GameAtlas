@@ -1,0 +1,56 @@
+{
+  "id": "far-cry-3",
+  "title": "Far Cry 3",
+  "year": 2012,
+  "developer": "Ubisoft Montreal",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "shooter",
+    "action",
+    "sandbox"
+  ],
+  "modes": [
+    "single",
+    "online",
+    "coop"
+  ],
+  "description": "Шутер от первого лица в открытом тропическом архипелаге: захват аванпостов, охота, крафт и освобождение пленников.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.4,
+    "history": 0.2,
+    "res": 0.4,
+    "spatial": 0.7,
+    "random": 0.2,
+    "prog": 0.7,
+    "conflict": 0.8,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.3,
+    "explore": 0.8,
+    "goals": 0.7,
+    "react": 0.8,
+    "motor": 0.8,
+    "precision": 0.8,
+    "dynamic": 0.7,
+    "variety": 0.7,
+    "continuous": 0.8,
+    "timepressure": 0.3
+  },
+  "rationale": "Шутер в открытом мире: исследование архипелага, свобода целей и захват аванпостов — ведущие оси; тактика стелса и выбора подхода (тихий или штурм). Прогрессия — навыки, крафт и оружие; ресурсы — патроны, аптечки и материалы. Случайность — патрули и животные; бой требует реакции и точности. Кооперация — только в отдельных онлайн-режимах.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Far_Cry_3"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 100000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

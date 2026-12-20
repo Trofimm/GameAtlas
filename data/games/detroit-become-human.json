@@ -1,0 +1,53 @@
+{
+  "id": "detroit-become-human",
+  "title": "Detroit: Become Human",
+  "year": 2018,
+  "developer": "Quantic Dream",
+  "platforms": [
+    "Console",
+    "PC"
+  ],
+  "genres": [
+    "adventure",
+    "narrative"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Интерактивная драма об андроидах, обретающих сознание: разветвлённый сюжет, выборы с последствиями и QTE-сцены.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.3,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.7,
+    "res": 0.1,
+    "spatial": 0.4,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 0.3,
+    "coop": 0,
+    "social": 0.5,
+    "construct": 0.1,
+    "explore": 0.4,
+    "goals": 0.2,
+    "react": 0.6,
+    "motor": 0.5,
+    "precision": 0.5,
+    "dynamic": 0.4,
+    "variety": 0.8,
+    "continuous": 0.5,
+    "timepressure": 0.5
+  },
+  "rationale": "Интерактивная драма: разветвлённый сюжет с множеством концовок и последствий выборов — ведущие оси (история и вариативность). Пространство решений широкое, социальность — диалоги и убеждение. QTE-сцены и таймеры требуют реакции и точности и создают давление времени. Ресурсов, прогрессии и конструирования почти нет; случайность минимальна.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Detroit:_Become_Human"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 60000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

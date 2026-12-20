@@ -1,0 +1,54 @@
+{
+  "id": "the-walking-dead",
+  "title": "The Walking Dead: The Game",
+  "year": 2012,
+  "developer": "Telltale Games",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "adventure",
+    "narrative"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Эпизодическое нарративное приключение: Ли и девочка Клементина выживают среди зомби, принимая моральные решения под таймер.",
+  "features": {
+    "tact": 0.3,
+    "strat": 0.2,
+    "decspace": 0.5,
+    "info": 0.2,
+    "history": 0.6,
+    "res": 0.2,
+    "spatial": 0.3,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 0.4,
+    "coop": 0,
+    "social": 0.6,
+    "construct": 0.1,
+    "explore": 0.3,
+    "goals": 0.1,
+    "react": 0.5,
+    "motor": 0.4,
+    "precision": 0.4,
+    "dynamic": 0.4,
+    "variety": 0.4,
+    "continuous": 0.5,
+    "timepressure": 0.5
+  },
+  "rationale": "Нарративное приключение Telltale: диалоги, выборы и их последствия в следующих эпизодах — ведущие оси (история и социальность). QTE-сцены требуют реакции и точности, а таймеры выбора в диалогах создают давление времени. Прогрессии, ресурсов и конструирования почти нет; случайность минимальна.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Walking_Dead_(video_game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 60000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

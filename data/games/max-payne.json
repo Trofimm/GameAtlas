@@ -1,0 +1,53 @@
+{
+  "id": "max-payne",
+  "title": "Max Payne",
+  "year": 2001,
+  "developer": "Remedy Entertainment",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Нуарный шутер от третьего лица: полицейский Макс Пэйн мстит за семью, используя замедление времени и точную стрельбу.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.3,
+    "decspace": 0.4,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.3,
+    "spatial": 0.6,
+    "random": 0.1,
+    "prog": 0.2,
+    "conflict": 0.9,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0,
+    "explore": 0.3,
+    "goals": 0.1,
+    "react": 0.9,
+    "motor": 0.8,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.3,
+    "continuous": 0.8,
+    "timepressure": 0.5
+  },
+  "rationale": "Шутер от третьего лица: реакция, моторика и точность прицеливания (включая замедление времени) — ведущие оси; тактика — использование укрытий и bullet time. Ресурсы — обезболивающие и боеприпасы; прогрессия минимальна (оружие по сюжету). История линейна и состояние видно, случайность мала. Кооперации и социальных механик нет; давление времени умеренное.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Max_Payne_(video_game)"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

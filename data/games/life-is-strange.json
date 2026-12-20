@@ -1,0 +1,54 @@
+{
+  "id": "life-is-strange",
+  "title": "Life Is Strange",
+  "year": 2015,
+  "developer": "Dontnod Entertainment",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "adventure",
+    "narrative"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Нарративное приключение о школьнице Макс, которая обнаруживает способность перематывать время и влиять на судьбы друзей.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.3,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.6,
+    "res": 0.1,
+    "spatial": 0.4,
+    "random": 0.1,
+    "prog": 0.2,
+    "conflict": 0.2,
+    "coop": 0,
+    "social": 0.6,
+    "construct": 0.1,
+    "explore": 0.4,
+    "goals": 0.2,
+    "react": 0.4,
+    "motor": 0.3,
+    "precision": 0.3,
+    "dynamic": 0.2,
+    "variety": 0.5,
+    "continuous": 0.4,
+    "timepressure": 0.2
+  },
+  "rationale": "Нарративное приключение: диалоги и социальные выборы — основа, а способность перематывать время делает историю ключевой осью (последствия прошлых решений и альтернативные ветки). Пространство решений умеренное (выборы в диалогах и действиях), прогрессии и ресурсов почти нет, конфликт слабый. Исполнение минимально, давление времени низкое.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Life_Is_Strange"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

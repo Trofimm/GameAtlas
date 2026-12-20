@@ -1,0 +1,53 @@
+{
+  "id": "firewatch",
+  "title": "Firewatch",
+  "year": 2016,
+  "developer": "Campo Santo",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "adventure",
+    "narrative"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Нарративное приключение: сторож пожарной вышки в Вайоминге исследует леса и общается по рации с напарницей Делилой.",
+  "features": {
+    "tact": 0.2,
+    "strat": 0.2,
+    "decspace": 0.4,
+    "info": 0.3,
+    "history": 0.4,
+    "res": 0.1,
+    "spatial": 0.6,
+    "random": 0.1,
+    "prog": 0,
+    "conflict": 0.1,
+    "coop": 0,
+    "social": 0.4,
+    "construct": 0.1,
+    "explore": 0.7,
+    "goals": 0.1,
+    "react": 0.3,
+    "motor": 0.4,
+    "precision": 0.3,
+    "dynamic": 0.2,
+    "variety": 0.2,
+    "continuous": 0.5,
+    "timepressure": 0.1
+  },
+  "rationale": "Нарративное приключение: исследование леса и диалоги по рации — основные механики; социальность через выборы реплик и отношения с напарницей. История умеренная (выборы в диалогах влияют на тон общения), прогрессии, ресурсов и конфликта почти нет. Исполнение минимально, давление времени отсутствует.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Firewatch"
+  ],
+  "confidence": 0.85,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}
