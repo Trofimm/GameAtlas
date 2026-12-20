@@ -1,0 +1,52 @@
+{
+  "id": "super-mario-bros-3",
+  "title": "Super Mario Bros. 3",
+  "year": 1988,
+  "developer": "Nintendo EAD",
+  "platforms": [
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "2D-платформер с картой мира, уровнями-мини-играми, костюмами (лист, лягушка, танооки) и боссами Купалингами.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.3,
+    "decspace": 0.5,
+    "info": 0.2,
+    "history": 0.2,
+    "res": 0.2,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.2,
+    "conflict": 0.4,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.5,
+    "goals": 0.3,
+    "react": 0.8,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.5,
+    "continuous": 0.7,
+    "timepressure": 0.5
+  },
+  "rationale": "Платформер: моторика, точность и реакция — ведущие оси; пространство уровней и выбор маршрута по карте мира дают умеренные тактику и исследование. Прогрессия — костюмы и карта, но в пределах уровня бонусы временны (0.2). Случайность мала; ресурсы — жизни и монеты; таймер уровня давит по времени. Кооперации нет (поочерёдный режим двух игроков).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Super_Mario_Bros._3"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

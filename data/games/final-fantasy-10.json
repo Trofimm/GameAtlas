@@ -1,0 +1,54 @@
+{
+  "id": "final-fantasy-10",
+  "title": "Final Fantasy X",
+  "year": 2001,
+  "developer": "Square",
+  "platforms": [
+    "Console",
+    "PC",
+    "Mobile"
+  ],
+  "genres": [
+    "rpg"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Японская ролевая игра: пошаговые бои с очередностью CTB, огромная сфера-сетка развития способностей, переключение персонажей на ходу и мини-игра блицбол.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.7,
+    "decspace": 0.6,
+    "info": 0.2,
+    "history": 0.2,
+    "res": 0.6,
+    "spatial": 0.3,
+    "random": 0.2,
+    "prog": 1,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.7,
+    "explore": 0.5,
+    "goals": 0.4,
+    "react": 0.2,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.3,
+    "variety": 0.6,
+    "continuous": 0.2,
+    "timepressure": 0.2
+  },
+  "rationale": "Сфера-сетка — эталонная накопительная прогрессия (якорь Pokémon Red = 1.0): пути развития персонажей и крафт способностей (узлы Overdrive → Ability) дают и прогрессию, и конструирование билда. Пошаговые бои с CTB и переключением персонажей требуют тактики и долгосрочного плана партии. Случайность ниже, чем в классических JRPG: враги видны на локации, случайных встреч нет. Скрытой информации мало, состояние боя и квестов видно. Давление времени минимально, кроме таймингов переключений.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Final_Fantasy_X",
+    "https://store.steampowered.com/app/2779020/FINAL_FANTASY_X_X2_HD_Remaster/"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины: HD Remaster и переиздания поддерживают активность",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

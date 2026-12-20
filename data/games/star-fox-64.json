@@ -1,0 +1,54 @@
+{
+  "id": "star-fox-64",
+  "title": "Star Fox 64",
+  "year": 1997,
+  "developer": "Nintendo EAD",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local"
+  ],
+  "description": "Рельсовый 3D-шутер: Фокс МакКлауд на Арвинге летит по уровням, уклоняется от врагов, проходит боссов и выбирает ветки маршрута.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.3,
+    "decspace": 0.4,
+    "info": 0.3,
+    "history": 0.1,
+    "res": 0.2,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.4,
+    "conflict": 0.9,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.4,
+    "goals": 0.3,
+    "react": 0.9,
+    "motor": 0.8,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.5,
+    "continuous": 0.9,
+    "timepressure": 0.5
+  },
+  "rationale": "Рельсовый шутер: реакция, точность прицеливания и моторика — ведущие оси; пространство 3D-полёта и тактика приоритета целей. Прогрессия — улучшения Арвинга между уровнями (0.4), ресурсы — здоровье и бомбы. Случайность мала; ветвление маршрутов даёт вариативность; кооперации нет (есть локальный PvP).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Star_Fox_64"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 20000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

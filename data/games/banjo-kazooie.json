@@ -1,0 +1,52 @@
+{
+  "id": "banjo-kazooie",
+  "title": "Banjo-Kazooie",
+  "year": 1998,
+  "developer": "Rare",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "3D-платформер-коллекционер: медведь Банджо и птица Казуи собирают джигги, ноты и способности в открытых уровнях.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.3,
+    "decspace": 0.5,
+    "info": 0.2,
+    "history": 0.2,
+    "res": 0.2,
+    "spatial": 0.9,
+    "random": 0.1,
+    "prog": 0.5,
+    "conflict": 0.4,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.9,
+    "goals": 0.6,
+    "react": 0.7,
+    "motor": 0.8,
+    "precision": 0.8,
+    "dynamic": 0.7,
+    "variety": 0.6,
+    "continuous": 0.8,
+    "timepressure": 0.1
+  },
+  "rationale": "3D-платформер: пространственное чтение уровней, моторика и точность прыжков — ведущие оси; исследование открытых уровней и сбор коллекционных предметов — высокая ось. Прогрессия — новые способности от волшебника (0.5), ресурсы — жизни и золотые слитки. Случайность мала; таймеров почти нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Banjo-Kazooie_(video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "metroid-nes",
+  "title": "Metroid",
+  "year": 1986,
+  "developer": "Nintendo R&D1",
+  "platforms": [
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "2D-метроидвания: Сэмус Аран исследует Зебес, собирая способности (морфосфера, ракеты, варп-лучи) для доступа к новым зонам.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.4,
+    "decspace": 0.5,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.3,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.8,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0,
+    "construct": 0.1,
+    "explore": 0.9,
+    "goals": 0.4,
+    "react": 0.8,
+    "motor": 0.9,
+    "precision": 0.8,
+    "dynamic": 0.7,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.2
+  },
+  "rationale": "Метроидвания: исследование взаимосвязанного мира и открытие способностей (прогрессия) — ведущие оси; пространственное чтение уровней, моторика и точность платформинга. Тактика умеренная, ресурсы — энергия и ракеты. Случайность мала, история низкая (карта и состояние видимы). Свобода целей ограничена сюжетом, но исследование очень высокое.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Metroid_(video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

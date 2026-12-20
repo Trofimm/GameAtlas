@@ -1,0 +1,52 @@
+{
+  "id": "super-mario-world",
+  "title": "Super Mario World",
+  "year": 1990,
+  "developer": "Nintendo EAD",
+  "platforms": [
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "2D-платформер с разветвлённой картой мира, секретными выходами, Йоши и множеством уровней.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.3,
+    "decspace": 0.5,
+    "info": 0.2,
+    "history": 0.2,
+    "res": 0.2,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.2,
+    "conflict": 0.4,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.6,
+    "goals": 0.4,
+    "react": 0.8,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.6,
+    "continuous": 0.7,
+    "timepressure": 0.5
+  },
+  "rationale": "Платформер: моторика, точность и реакция — ведущие оси; карта мира с секретными выходами повышает исследование и вариативность. Прогрессия — Йоши и перья, но временные; ресурсы — жизни и монеты. Случайность мала; таймер уровня давит по времени. Кооперации нет, второй игрок управляет Луиджи поочерёдно.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Super_Mario_World"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 50000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

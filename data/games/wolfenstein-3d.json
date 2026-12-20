@@ -1,0 +1,54 @@
+{
+  "id": "wolfenstein-3d",
+  "title": "Wolfenstein 3D",
+  "year": 1992,
+  "developer": "id Software",
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Родоначальник жанра шутеров от первого лица: побег из замка Вольфенштейн с поиском ключей и секретных проходов.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.3,
+    "decspace": 0.4,
+    "info": 0.4,
+    "history": 0.1,
+    "res": 0.4,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 0.9,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.5,
+    "goals": 0.2,
+    "react": 0.8,
+    "motor": 0.8,
+    "precision": 0.8,
+    "dynamic": 0.8,
+    "variety": 0.3,
+    "continuous": 0.8,
+    "timepressure": 0.5
+  },
+  "rationale": "Шутер от первого лица: реакция, моторика и точность стрельбы — ведущие оси; лабиринты с ключами и секретами дают пространственное мышление и исследование. Скрытая информация — скрытые проходы и комнаты (0.4). Прогрессия минимальна, ресурсы — здоровье, патроны и броня; случайность мала; кооперации и социальных механик нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Wolfenstein_3D"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

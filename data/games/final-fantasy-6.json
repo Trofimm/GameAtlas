@@ -1,0 +1,54 @@
+{
+  "id": "final-fantasy-6",
+  "title": "Final Fantasy VI",
+  "year": 1994,
+  "developer": "Square",
+  "platforms": [
+    "Console",
+    "PC",
+    "Mobile"
+  ],
+  "genres": [
+    "rpg"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Японская ролевая игра с большим отрядом и сюжетом: пошаговые бои с ATB, магокиты-эсперы вместо обычной прокачки, глобальная магия, хора-прыжки и разветвлённый сюжет.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.7,
+    "decspace": 0.6,
+    "info": 0.2,
+    "history": 0.3,
+    "res": 0.6,
+    "spatial": 0.2,
+    "random": 0.3,
+    "prog": 0.8,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.6,
+    "explore": 0.6,
+    "goals": 0.4,
+    "react": 0.2,
+    "motor": 0.1,
+    "precision": 0.2,
+    "dynamic": 0.3,
+    "variety": 0.6,
+    "continuous": 0.2,
+    "timepressure": 0.2
+  },
+  "rationale": "Пошаговая JRPG: тактика боёв и долгосрочная сборка отряда (кто в пати, какие эсперы и relics) — ведущие оси. Прогрессия через магокиты и снаряжение, а не через уровни, поэтому чуть ниже классических 0.9. Ресурсы — MP, предметы, гилы и ограниченные эсперы. Случайность — случайные встречи и разброс урона. Скрытой информации мало, состояние боя и квестов видно, история умеренная из-за сюжетных веток и пропущенных событий. Конструирование — сборка отряда и комбо умений (blitz, shock, lores).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Final_Fantasy_VI",
+    "https://store.steampowered.com/app/616750/FINAL_FANTASY_VI_Pixel_Remaster/"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины: ремастер Pixel Remaster поддерживает активность",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "zelda-nes",
+  "title": "The Legend of Zelda",
+  "year": 1986,
+  "developer": "Nintendo R&D4",
+  "platforms": [
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Открытая 2D-адвенчура: Линк исследует Хайрул, находит подземелья, собирает предметы и побеждает Ганона.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.4,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.3,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.7,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0.1,
+    "construct": 0.1,
+    "explore": 0.9,
+    "goals": 0.6,
+    "react": 0.6,
+    "motor": 0.7,
+    "precision": 0.7,
+    "dynamic": 0.6,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.2
+  },
+  "rationale": "Открытая адвенчура: исследование мира и подземелий, пространственное чтение экранов и постепенное получение предметов (прогрессия) — ведущие оси. Скрытая информация — секреты и необозначенные проходы; история низкая (состояние и карта видимы). Бой требует реакции и точности, но не предельной скорости; свобода целей высокая.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "donkey-kong-country",
+  "title": "Donkey Kong Country",
+  "year": 1994,
+  "developer": "Rare",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "local"
+  ],
+  "description": "2D-платформер с пререндеренной графикой: Донки и Диди Конг проходят уровни, собирают бананы и находят секретные комнаты.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.2,
+    "decspace": 0.4,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.2,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.3,
+    "conflict": 0.5,
+    "coop": 0.2,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.5,
+    "goals": 0.3,
+    "react": 0.8,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.5,
+    "continuous": 0.8,
+    "timepressure": 0.4
+  },
+  "rationale": "Платформер: моторика, точность и реакция — ведущие оси; пространство уровней, секретные комнаты и бонусы дают исследование. Прогрессия — смена персонажа и карта (0.3), ресурсы — жизни и бананы. Случайность мала; кооперация ограничена поочерёдной игрой двух игроков (0.2).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Donkey_Kong_Country"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

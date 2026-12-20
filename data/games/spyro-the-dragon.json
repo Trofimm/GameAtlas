@@ -1,0 +1,52 @@
+{
+  "id": "spyro-the-dragon",
+  "title": "Spyro the Dragon",
+  "year": 1998,
+  "developer": "Insomniac Games",
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "3D-платформер: дракон Spyro проходит хаб-миры, прыгает по платформам, бьёт врагов рогом и огнём, собирает самоцветы и яйца драконов для открытия новых локаций.",
+  "features": {
+    "tact": 0.4,
+    "strat": 0.2,
+    "decspace": 0.4,
+    "info": 0.1,
+    "history": 0.1,
+    "res": 0.2,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.3,
+    "conflict": 0.5,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.6,
+    "goals": 0.3,
+    "react": 0.6,
+    "motor": 0.8,
+    "precision": 0.8,
+    "dynamic": 0.7,
+    "variety": 0.4,
+    "continuous": 0.8,
+    "timepressure": 0.2
+  },
+  "rationale": "Платформер с видом сзади: ведущие оси — чтение геометрии уровня, моторика и точность прыжков, как у Crash Bandicoot. Скрытой информации нет, правила не опираются на память о прошлых состояниях. Ресурсы минимальны (жизни, самоцветы). Прогрессия умеренная: яйца драконов открывают новые миры, сбор всех предметов даёт 100%. Конфликт — встречные враги и боссы, но бой прост. Исследование среднее: секреты и спрятанные сундуки в уровнях. Давление времени низкое, кроме секций погонь.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Spyro_the_Dragon",
+    "https://store.steampowered.com/app/1248510/Spyro_Reignited_Trilogy/"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 15000000,
+    "period": "2025",
+    "source": "оценка порядка величины: переиздание Reignited Trilogy поддерживает активность",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

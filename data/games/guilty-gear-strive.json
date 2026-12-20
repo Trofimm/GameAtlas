@@ -1,0 +1,55 @@
+{
+  "id": "guilty-gear-strive",
+  "title": "Guilty Gear Strive",
+  "year": 2021,
+  "developer": "Arc System Works",
+  "platforms": [
+    "PC",
+    "Console",
+    "_arcade"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "single",
+    "online"
+  ],
+  "description": "Файтинг один на один с длинными комбо, разрывами в воздухе, Roman Cancel и шкалой Tension для усиленных приёмов.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.3,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.2,
+    "res": 0.3,
+    "spatial": 0.6,
+    "random": 0.1,
+    "prog": 0.2,
+    "conflict": 1,
+    "coop": 0.1,
+    "social": 0.1,
+    "construct": 0.2,
+    "explore": 0.2,
+    "goals": 0.3,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.4,
+    "continuous": 0.8,
+    "timepressure": 0.8
+  },
+  "rationale": "Исполнение и противостояние предельны: реакция, моторика и точность 0.9, непрерывность 0.8, давление времени 0.8 (таймер раунда и постоянно текущий бой). Шкала Tension и Roman Cancel — ограниченный боевой ресурс (res 0.3), но накопительного развития возможностей внутри матча нет (prog 0.2 — рост мастерства и внешний ростер). Состояние видно: здоровье, шкалы и позиции доступны обоим игрокам (info 0.3 — только намерения и психология соперника). Случайность минимальна (0.1). Тактика 0.7 — миксы, паниши и чтение. Вариативность 0.4 — заданный ростер и фиксированные наборы приёмов.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Guilty_Gear_Strive"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 20000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

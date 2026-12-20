@@ -1,0 +1,52 @@
+{
+  "id": "castlevania-nes",
+  "title": "Castlevania",
+  "year": 1986,
+  "developer": "Konami",
+  "platforms": [
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Линейный 2D-экшен-платформер: Саймон Бельмонт идёт через замок Дракулы с хлыстом, подсвечниками и суб-оружием.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.3,
+    "decspace": 0.4,
+    "info": 0.2,
+    "history": 0.1,
+    "res": 0.2,
+    "spatial": 0.7,
+    "random": 0.1,
+    "prog": 0.3,
+    "conflict": 0.8,
+    "coop": 0,
+    "social": 0,
+    "construct": 0,
+    "explore": 0.3,
+    "goals": 0.2,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.8,
+    "variety": 0.3,
+    "continuous": 0.8,
+    "timepressure": 0.3
+  },
+  "rationale": "Экшен-платформер: реакция, моторика и точность прыжков и ударов — ведущие оси; пространство уровней и выбор суб-оружия дают умеренную тактику. Прогрессия — улучшение хлыста и суб-оружие (0.3), ресурсы — здоровье и сердца. Случайность мала, история низкая. Кооперации и социальных механик нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Castlevania_(1986_video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

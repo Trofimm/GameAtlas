@@ -1,0 +1,56 @@
+{
+  "id": "unreal-tournament",
+  "title": "Unreal Tournament",
+  "year": 1999,
+  "developer": "Epic Games",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "local",
+    "online"
+  ],
+  "description": "Арена-шутер с бойцами разных рас: на карте куча режимов (Deathmatch, CTF, DOM), необычное оружие (Link Gun, Redeemer) и разветвлённые многоуровневые арены.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.2,
+    "decspace": 0.6,
+    "info": 0.3,
+    "history": 0.3,
+    "res": 0.4,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 1,
+    "coop": 0.2,
+    "social": 0.1,
+    "construct": 0.1,
+    "explore": 0.3,
+    "goals": 0.2,
+    "react": 1,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.6,
+    "continuous": 0.9,
+    "timepressure": 0.6
+  },
+  "rationale": "Арена-шутер: исполнение предельно (реакция, моторика, точность), состояние меняется непрерывно. Многоуровневые арены с лифтами и окнами повышают пространственное мышление и пространство решений (несколько вертикальных маршрутов, Link Gun, телепорт). История чуть выше нуля — контроль респавнов и память о противнике. Ресурсы — оружие, броня, здоровье и ограниченные по времени супероружия. Прогрессии нет; вариативность выше, чем у Quake III, за счёт числа режимов и карт.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Unreal_Tournament",
+    "https://store.steampowered.com/app/13240/Unreal_Tournament_GOTY/"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 30000000,
+    "period": "2025",
+    "source": "оценка порядка величины: модифицируемая классика с активным остатком сообщества",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}

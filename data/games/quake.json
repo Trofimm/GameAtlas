@@ -1,0 +1,55 @@
+{
+  "id": "quake",
+  "title": "Quake",
+  "year": 1996,
+  "developer": "id Software",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online",
+    "coop"
+  ],
+  "description": "Быстрый 3D-шутер от первого лица: Рейнджер сражается с монстрами в тёмных измерениях, есть и многопользовательские арены.",
+  "features": {
+    "tact": 0.6,
+    "strat": 0.3,
+    "decspace": 0.5,
+    "info": 0.5,
+    "history": 0.2,
+    "res": 0.4,
+    "spatial": 0.8,
+    "random": 0.1,
+    "prog": 0.1,
+    "conflict": 0.9,
+    "coop": 0.2,
+    "social": 0.1,
+    "construct": 0,
+    "explore": 0.5,
+    "goals": 0.2,
+    "react": 0.9,
+    "motor": 0.9,
+    "precision": 0.9,
+    "dynamic": 0.9,
+    "variety": 0.4,
+    "continuous": 0.8,
+    "timepressure": 0.6
+  },
+  "rationale": "Быстрый шутер: реакция, моторика и точность прицеливания — ведущие оси; пространство 3D-уровней и тактика боя с врагами. Скрытая информация повышена (тёмные уровни, скрытые враги), история низкая. Прогрессия минимальна (оружие по уровням), ресурсы — здоровье, броня и патроны. Случайность мала; кооперация возможна в отдельном режиме.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Quake_(video_game)"
+  ],
+  "confidence": 0.9,
+  "activity": {
+    "hours": 40000000,
+    "period": "2025",
+    "source": "оценка порядка величины",
+    "coverage": "мир, все платформы (приблизительно)"
+  }
+}
