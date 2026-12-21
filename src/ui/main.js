@@ -4,7 +4,7 @@
  */
 
 import { buildModel, createState, visibleIndices } from "./state.js";
-import { renderMap, pickPoint, pickCluster, makeTransform, computeMarkers, spaceFill } from "./map.js";
+import { renderMap, pickPoint, pickLabel, pickCluster, makeTransform, computeMarkers, spaceFill } from "./map.js";
 import { renderGameCard, renderClusterCard, renderHypothesisCard } from "./inspector.js";
 import { renderLab, refreshLabResults } from "./lab.js";
 import { openPromptSettings } from "./promptSettings.js";
@@ -450,6 +450,16 @@ function bindEvents() {
     const rect = canvas.getBoundingClientRect();
     const mx = event.clientX - rect.left;
     const my = event.clientY - rect.top;
+
+    // Клик по имени выделяет игру даже если кружок перекрыт соседней
+    // плашкой: читаем то, по чему кликнули.
+    const labelHit = pickLabel(mx, my);
+    if (labelHit) {
+      state.selection = labelHit;
+      renderInspector();
+      requestRender();
+      return;
+    }
 
     const hit = pickPoint(state, mx, my, canvas.clientWidth, canvas.clientHeight, hypotheses, spacePoints);
     if (hit) {

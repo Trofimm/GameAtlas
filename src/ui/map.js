@@ -254,6 +254,8 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
   // пальца, и без названий карту не прочитать.
   if (state.view.scale > labelZoom(state) || selected !== null) {
     drawLabels(ctx, state, t, points, selected, genreRects);
+  } else {
+    labelHits.length = 0;
   }
 
   return { markers, points };
@@ -450,6 +452,7 @@ export function drawLabels(ctx, state, t, points, selected, genreRects = []) {
   ctx.font = "12px system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
+  labelHits.length = 0;
 
   const labeled = [];
   if (selected !== null) labeled.push(selected);
@@ -496,6 +499,7 @@ export function drawLabels(ctx, state, t, points, selected, genreRects = []) {
 
     const rect = rectAt(spot);
     placed.push(rect);
+    labelHits.push({ index, ...rect });
     ctx.fillStyle = "rgba(7, 11, 20, 0.85)";
     ctx.fillRect(rect.x0, rect.y0, rect.x1 - rect.x0, rect.y1 - rect.y0);
 
@@ -504,6 +508,20 @@ export function drawLabels(ctx, state, t, points, selected, genreRects = []) {
   }
 
   ctx.textBaseline = "alphabetic";
+  return labelHits;
+}
+
+// Плашки подписей последнего кадра: клик по имени выделяет ту же игру,
+// что и клик по кружку (у совпадающих точек кружок один, а имён два).
+let labelHits = [];
+
+/** Выбор игры кликом по плашке её подписи; иначе null. */
+export function pickLabel(sx, sy) {
+  for (let i = labelHits.length - 1; i >= 0; i -= 1) {
+    const r = labelHits[i];
+    if (sx >= r.x0 && sx <= r.x1 && sy >= r.y0 && sy <= r.y1) return { type: "game", index: r.index };
+  }
+  return null;
 }
 
 /** Поиск ближайшей точки к экранной позиции. */

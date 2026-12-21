@@ -4,7 +4,7 @@
  */
 import { readFileSync } from "node:fs";
 import { buildModel, createState, visibleIndices, neighborsOf, genreCenters } from "../src/ui/state.js";
-import { computeMarkers, pointRadius, hoursOf, drawLabels, makeTransform } from "../src/ui/map.js";
+import { computeMarkers, pointRadius, hoursOf, drawLabels, pickLabel, makeTransform } from "../src/ui/map.js";
 import { placeAmongAnchors, convexHull } from "../src/core/projection.js";
 import { makeRandom } from "../src/core/metrics.js";
 import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildDesignPrompt, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
@@ -80,7 +80,7 @@ for (const scale of [2, 4, 8]) {
     fillRect: (x, y, w, h) => rects.push({ x0: x, y0: y, x1: x + w, y1: y + h }),
     fillText: () => {},
   };
-  drawLabels(stubCtx, state, makeTransform(state, 1200, 800), points, null, []);
+  const hits = drawLabels(stubCtx, state, makeTransform(state, 1200, 800), points, null, []);
   let overlaps = 0;
   for (let i = 0; i < rects.length; i += 1) {
     for (let j = i + 1; j < rects.length; j += 1) {
@@ -91,6 +91,13 @@ for (const scale of [2, 4, 8]) {
   }
   console.log(`  масштаб ${scale}×: плашек ${rects.length}, пересечений ${overlaps}`);
   if (overlaps) throw new Error(`Подписи игр пересекаются на масштабе ${scale}`);
+  // Клик по центру плашки выделяет именно её игру.
+  for (const h of hits) {
+    const picked = pickLabel((h.x0 + h.x1) / 2, (h.y0 + h.y1) / 2);
+    if (!picked || picked.type !== "game" || picked.index !== h.index) {
+      throw new Error(`Клик по плашке не выделяет свою игру на масштабе ${scale}`);
+    }
+  }
 }
 state.view.scale = 1;
 
