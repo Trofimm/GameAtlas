@@ -11,7 +11,7 @@ import { readFileSync } from "node:fs";
 
 import { FEATURES, toVector } from "../src/core/features.js";
 import { pairwiseDistances, knnIndices, trustworthiness } from "../src/core/metrics.js";
-import { projectLinear } from "../src/core/projection.js";
+import { projectTo2D } from "../src/core/projection.js";
 import { buildWardTree, sliceAtHeight, heightForClusterCount } from "../src/core/clustering.js";
 import { knnDensity, novelty } from "../src/core/density.js";
 import { mutate, combine, findUnusualCombinations, detectTensions } from "../src/core/hypotheses.js";
@@ -41,9 +41,11 @@ for (const id of ["dota-2", "chess", "factorio", "tetris", "minecraft"]) {
 }
 
 // ---- Проекция ----
-console.log("\nЕдиная линейная проекция (PCA, 2 компоненты)...");
+// Рабочая карта сайта — совместный t-SNE игр и посева (фиксируется офлайн);
+// здесь проверяется t-SNE по играм как база качества соседства.
+console.log("\nПроекция t-SNE (база совместной карты)...");
 const t0 = Date.now();
-const projection = projectLinear(vectors, { seed: 42 });
+const projection = projectTo2D(vectors, { perplexity: 20, nIter: 600, seed: 42 });
 console.log(`  заняло ${Date.now() - t0} мс`);
 
 const projDist = pairwiseDistances(projection.coords);
@@ -51,9 +53,8 @@ const t5 = trustworthiness(dist, projDist, 5);
 const t10 = trustworthiness(dist, projDist, 10);
 console.log(`  Trustworthiness: k=5 → ${t5.toFixed(4)}, k=10 → ${t10.toFixed(4)}`);
 
-// Sanity-пары: похожие по правилам игры. Линейная карта сохраняет
-// глобальные оси пространства, а не локальные ранги, поэтому ранги
-// здесь информационные (нормы t-SNE к ней неприменимы).
+// Sanity-пары: похожие по правилам игры. t-SNE сохраняет локальное
+// соседство, поэтому ранги ожидаются малыми; отчёт информационный.
 const PAIRS = [
   ["dota-2", "league-of-legends"],
   ["dark-souls", "sekiro"],
@@ -80,7 +81,7 @@ for (const [a, b] of PAIRS) {
   const rank = order.indexOf(ib) + 1;
   console.log(`  ${games[ia].title} ↔ ${games[ib].title}: ранг ${rank}`);
 }
-console.log(`  Объяснённая дисперсия (2 комп.): ${projection.explained.slice(0, 2).map((v) => v.toFixed(3)).join(", ")}`);
+console.log(`  Объяснённая дисперсия PCA-базовой линии (2 комп.): ${projection.pca.explained.slice(0, 2).map((v) => v.toFixed(3)).join(", ")}`);
 
 // ---- Кластеризация ----
 console.log("\nИерархическая кластеризация (Ward в 22-мерном пространстве):");

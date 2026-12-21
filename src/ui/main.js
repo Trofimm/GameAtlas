@@ -21,7 +21,7 @@ import {
 } from "../core/hypotheses.js";
 import { decodeSpec, randomSeed } from "../core/lexicon.js";
 import { makeRandom } from "../core/metrics.js";
-import { applyLinear, seedSpace } from "../core/projection.js";
+import { placeAmongAnchors, seedSpace } from "../core/projection.js";
 import { novelty } from "../core/density.js";
 
 const app = document.getElementById("app");
@@ -793,7 +793,7 @@ function applyVectorEdit(hypothesis, vector) {
     .map((d, i) => (Math.abs(d) > 1e-6 ? i : -1))
     .filter((i) => i >= 0);
 
-  hypothesis.coords = applyLinear(vector, model.linearMap);
+  hypothesis.coords = placeAmongAnchors(vector, model.anchors);
   hypothesis.novelty = describeHypothesis(vector, model.games, model.vectors, hypothesis.origins);
 
   const tensionModel = getTensionModel();
@@ -877,9 +877,9 @@ function generateHypotheses() {
       changed: result.changed,
       deltas: result.deltas,
       origins: result.origins,
-      // Размещение на ФИКСИРОВАННОЙ карте той же линейной формулой, что
-      // и игры: карта не пересчитывается и не «уезжает» при генерации.
-      coords: applyLinear(result.vector, model.linearMap),
+      // Размещение на ФИКСИРОВАННОЙ совместной карте интерполяцией по
+      // якорям: карта не пересчитывается и не «уезжает» при генерации.
+      coords: placeAmongAnchors(result.vector, model.anchors),
       novelty: noveltyInfo,
       tensions: detectTensions(result.vector, model.vectors, tensionModel),
       tensionSum: tension.sum,
@@ -915,11 +915,11 @@ function applyHypothesisFilter() {
 
 /**
  * Посев всего пространства: count случайных векторов, равномерных в
- * гиперкубе [0,1]^22, спроецированных на карту ТОЙ ЖЕ линейной картой,
- * что и игры. В 2D облако неравномерно (плотное ядро, разреженные края) —
- * это честная проекция куба; контур — зонотоп, граница проекции куба.
- * В список попадают самые далёкие от известных систем точки — «новые
- * земли»; остальные доступны кликом.
+ * гиперкубе [0,1]^22, поставленных на совместную карту интерполяцией по
+ * якорям (игры + посевные якоря) — тем же правилом, что и новые игры.
+ * Контур — выпуклая оболочка показанных точек (игры + посев). В список
+ * попадают самые далёкие от известных систем точки — «новые земли»;
+ * остальные доступны кликом.
  */
 function generateSpacePoints() {
   const { model } = state;
@@ -932,7 +932,7 @@ function generateSpacePoints() {
     renderInspector();
   }
 
-  const seeded = seedSpace(model.vectors, model.linearMap, count, random);
+  const seeded = seedSpace(model.vectors, model.anchors, count, random);
 
   // Вид не меняем: пользователь сам отмасштабирует карту.
 
@@ -1140,7 +1140,7 @@ function helpContentHtml() {
         их комбинация, поиск редких сочетаний или случайный посев всего пространства
         возможных систем (тысячи точек, равномерных в 22D и спроецированных на карту;
         клик по точке — её профиль, цвет — противоречия правил от зелёного к красному,
-        яркость — дальность от известных игр, пунктир — граница проекции пространства).
+        яркость — дальность от известных игр, пунктир — граница облака карты).
         Каждый запуск даёт профиль — набор характеристик, «отойдя» в сторону от всех
         известных игр. Чекбокс «Убрать противоречивые» скрывает идеи с силой противоречий
         выше порога: сила — сумма напряжений пар характеристик, редко встречающихся вместе
@@ -1168,7 +1168,7 @@ function helpContentHtml() {
       кластеры и новизна считаются в исходном 22-мерном пространстве.</p>
       <table>
         <tr><th>Задача</th><th>Метод</th></tr>
-        <tr><td>Проекция</td><td>единая линейная карта (PCA, ракурс максимального разброса), зафиксирована; игры, посев, контур и новые точки — по одной формуле</td></tr>
+        <tr><td>Проекция</td><td>совместный t-SNE игр и посева одной картой (соседство честно по всем 22 осям), зафиксирована; новые точки — интерполяцией по якорям той же карты</td></tr>
         <tr><td>Кластеры</td><td>иерархический Уорд в 22-мерном пространстве, слияние при отдалении</td></tr>
         <tr><td>Гипотезы</td><td>мутация от всех игр, комбинация, поиск редких сочетаний, случайный посев пространства</td></tr>
       </table>

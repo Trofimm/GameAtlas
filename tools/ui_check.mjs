@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { buildModel, createState, visibleIndices, neighborsOf, genreCenters } from "../src/ui/state.js";
 import { computeMarkers, pointRadius, hoursOf } from "../src/ui/map.js";
-import { applyLinear, cubeOutline } from "../src/core/projection.js";
+import { placeAmongAnchors, convexHull } from "../src/core/projection.js";
 import { makeRandom } from "../src/core/metrics.js";
 import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildDesignPrompt, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
 import { decodeSpec } from "../src/core/lexicon.js";
@@ -27,7 +27,7 @@ function pointInConvex(poly, [x, y]) {
 
 const raw = JSON.parse(readFileSync(new URL("../data/games.json", import.meta.url), "utf8"));
 
-console.log("Построение модели (единая линейная проекция PCA + дерево Уорда)...");
+console.log("Построение модели (совместная t-SNE-карта + дерево Уорда)...");
 const t0 = Date.now();
 const model = buildModel(raw.games);
 console.log(`  заняло ${Date.now() - t0} мс`);
@@ -84,28 +84,25 @@ const centers = genreCenters(state);
 console.log(`\nЖанровых центров: ${centers.length}`);
 console.log("  крупнейшие:", centers.sort((a, b) => b.count - a.count).slice(0, 5).map((c) => `${c.genre}(${c.count})`).join(", "));
 
-// Размещение гипотез на фиксированной карте той же линейной формулой, что и игры.
+// Размещение гипотез на фиксированной совместной карте интерполяцией по якорям.
 console.log("\nРазмещение гипотез на фиксированной карте:");
 const factorioIndex = model.games.findIndex((g) => g.id === "factorio");
 const mutatedForPlace = mutate(model.vectors[factorioIndex], 0.3, makeRandom(5));
-const placed = applyLinear(mutatedForPlace.vector, model.linearMap);
+const placed = placeAmongAnchors(mutatedForPlace.vector, model.anchors);
 const originCoords = model.coords[factorioIndex];
 const drift = Math.hypot(placed[0] - originCoords[0], placed[1] - originCoords[1]);
 console.log(`  мутация Factorio (сила 0.3): смещение от исходной точки ${drift.toFixed(3)}`);
-// Смещение обязано равняться W·Δ: карта линейна, без приближений.
-const delta = mutatedForPlace.vector.map((v, i) => v - model.vectors[factorioIndex][i]);
-const linearDrift = applyLinear(delta, { W: model.linearMap.W, b: [0, 0] });
-const exact =
-  Math.abs(placed[0] - originCoords[0] - linearDrift[0]) < 1e-9 &&
-  Math.abs(placed[1] - originCoords[1] - linearDrift[1]) < 1e-9;
-console.log("  смещение равно W·Δ (точная линейность):", exact);
-if (!exact) throw new Error("Размещение гипотезы не совпадает с линейной картой");
-// Профиль внутри куба [0,1]^22 → точка внутри зонотопа, границы пространства.
-const outline = cubeOutline(model.linearMap.W, model.linearMap.b);
+// Интерполяция обязана воспроизводить якорь в его собственной точке.
+const selfPlace = placeAmongAnchors(model.vectors[factorioIndex], model.anchors);
+const exact = selfPlace[0] === originCoords[0] && selfPlace[1] === originCoords[1];
+console.log("  интерполяция воспроизводит якорь в его точке:", exact);
+if (!exact) throw new Error("Интерполяция не воспроизводит координаты якоря");
+// Взвешенное среднее якорей → точка внутри оболочки якорей (контура карты).
+const outline = convexHull(model.anchors.coords);
 const inBounds = pointInConvex(outline, placed);
-console.log("  точка внутри контура пространства:", inBounds);
-if (!inBounds) throw new Error("Гипотеза вне контура пространства");
-const samePlace = applyLinear(mutatedForPlace.vector, model.linearMap);
+console.log("  точка внутри контура карты:", inBounds);
+if (!inBounds) throw new Error("Гипотеза вне контура карты");
+const samePlace = placeAmongAnchors(mutatedForPlace.vector, model.anchors);
 console.log("  детерминированность размещения:", placed[0] === samePlace[0] && placed[1] === samePlace[1]);
 
 // Гипотезы.
@@ -158,17 +155,22 @@ const coordsFromFile = frozenModel.games.every((g, i) => {
   return frozenModel.coords[i][0] === saved.coords[j][0] && frozenModel.coords[i][1] === saved.coords[j][1];
 });
 const extendedCount = frozenModel.games.filter((g) => !saved.ids.includes(g.id)).length;
-console.log("  координаты известных игр из файла:", coordsFromFile, "| frozen:", frozenModel.projection.frozen, "| новых по той же формуле:", extendedCount);
+console.log("  координаты известных игр из файла:", coordsFromFile, "| frozen:", frozenModel.projection.frozen, "| новых интерполяцией:", extendedCount);
 if (!coordsFromFile || !frozenModel.projection.frozen) throw new Error("Зафиксированная проекция не использована");
 if (frozenModel.projection.extended !== extendedCount) throw new Error("Счётчик новых игр не совпадает");
 
-// Единое правило для всех точек: координаты каждой игры равны W·v + b.
+// Единая карта: интерполяция по якорям воспроизводит координаты каждой игры.
 const singleRule = frozenModel.games.every((g, i) => {
-  const [x, y] = applyLinear(g.vector, frozenModel.linearMap);
-  return Math.abs(x - frozenModel.coords[i][0]) < 1e-9 && Math.abs(y - frozenModel.coords[i][1]) < 1e-9;
+  const [x, y] = placeAmongAnchors(g.vector, frozenModel.anchors);
+  return x === frozenModel.coords[i][0] && y === frozenModel.coords[i][1];
 });
-console.log("  единое правило coords === W·v + b для всех игр:", singleRule);
-if (!singleRule) throw new Error("Координаты игр не совпадают с единой линейной картой");
+console.log("  единая карта: интерполяция воспроизводит все игры:", singleRule);
+if (!singleRule) throw new Error("Интерполяция не воспроизводит координаты игр");
+const anchorsOk =
+  frozenModel.anchors.vectors.length === raw.games.length + saved.seeds.vectors.length &&
+  frozenModel.anchors.coords.length === frozenModel.anchors.vectors.length;
+console.log("  якоря карты: игры + посев из файла:", anchorsOk, `(${frozenModel.anchors.vectors.length})`);
+if (!anchorsOk) throw new Error("Якоря карты не совпадают с файлом проекции");
 
 const subset = { ...saved, ids: saved.ids.slice(0, 100), coords: saved.coords.slice(0, 100) };
 const extModel = buildModel(raw.games, subset);
