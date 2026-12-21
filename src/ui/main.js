@@ -105,7 +105,7 @@ function layout() {
     <header class="header">
       <div class="brand">
         <span class="brand-title">GAME ATLAS</span>
-        <span class="brand-sub">карта пространства игровых правил</span>
+        <span class="brand-sub">карта игровых систем по сходству правил</span>
       </div>
       <div class="header-spacer"></div>
       <span class="header-stat" id="stat-count"></span>

@@ -8,7 +8,7 @@
  * живьём; копирование отдаёт текущий настроенный вариант.
  */
 
-import { FEATURES, GROUP_HUES, MODEL_VERSION } from "../core/features.js";
+import { FEATURES, GROUP_HUES } from "../core/features.js";
 import { decodeSpec, randomSeed } from "../core/lexicon.js";
 import { copyText, escapeHtml } from "./inspector.js";
 
@@ -257,7 +257,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
 
     q("[data-reroll]").disabled = false;
     q("[data-inv-count]").textContent = `${spec.invariants.length} инвариантов · ${spec.pairs.length} связки`;
-    q("[data-chips]").innerHTML = `<span class="ps-chip">модель ${escapeHtml(MODEL_VERSION)}</span>`;
+    q("[data-chips]").innerHTML = "";
 
     q("[data-inv-list]").innerHTML = spec.invariants
       .map((it) => {

@@ -115,8 +115,7 @@ export function renderGameCard(root, state, index, onSelect) {
     <dt>Режимы</dt><dd>${escapeHtml(game.modes.join(", ") || "—")}</dd>
     ${game.mode ? `<dt>Вариант</dt><dd>${escapeHtml(game.mode)}</dd>` : ""}
     ${parentGame ? `<dt>Базовая игра</dt><dd><a href="#" data-parent style="color:var(--accent)">${escapeHtml(parentGame.title)}</a></dd>` : ""}
-    <dt>Уверенность</dt><dd>${game.confidence !== null ? `${(game.confidence * 100).toFixed(0)}%` : "—"}</dd>
-    <dt>Модель</dt><dd>${escapeHtml(model.modelVersion)}</dd>
+    <dt>Уверенность<span class="ps-help" tabindex="0" aria-label="Подсказка: уверенность">?<span class="ps-tooltip" role="tooltip">Насколько оценки характеристик подкреплены описанием правил и источниками. Чем ниже процент, тем меньше достоверных данных и тем приблизительнее профиль.</span></span></dt><dd>${game.confidence !== null ? `${(game.confidence * 100).toFixed(0)}%` : "—"}</dd>
   `;
   root.appendChild(meta);
 

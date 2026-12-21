@@ -829,10 +829,18 @@ input[type="checkbox"] {
 }
 
 .kv {
+  position: relative;
   display: grid;
   grid-template-columns: 6.875rem 1fr;
   gap: 0.25rem 0.625rem;
   font-size: 0.75rem;
+}
+
+/* Тултип в .kv раскрывается вниз на всю ширину списка, а не от маркера «?». */
+.kv .ps-help .ps-tooltip {
+  left: 0;
+  right: 0;
+  width: auto;
 }
 
 .kv dt {
