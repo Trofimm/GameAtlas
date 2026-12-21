@@ -11,7 +11,7 @@ import { readFileSync } from "node:fs";
 
 import { FEATURES, toVector } from "../src/core/features.js";
 import { pairwiseDistances, knnIndices, trustworthiness } from "../src/core/metrics.js";
-import { projectTo2D } from "../src/core/projection.js";
+import { projectLinear } from "../src/core/projection.js";
 import { buildWardTree, sliceAtHeight, heightForClusterCount } from "../src/core/clustering.js";
 import { knnDensity, novelty } from "../src/core/density.js";
 import { mutate, combine, findUnusualCombinations, detectTensions } from "../src/core/hypotheses.js";
@@ -41,9 +41,9 @@ for (const id of ["dota-2", "chess", "factorio", "tetris", "minecraft"]) {
 }
 
 // ---- Проекция ----
-console.log("\nПроекция t-SNE...");
+console.log("\nЕдиная линейная проекция (PCA, 2 компоненты)...");
 const t0 = Date.now();
-const projection = projectTo2D(vectors, { perplexity: 20, nIter: 600, seed: 42 });
+const projection = projectLinear(vectors, { seed: 42 });
 console.log(`  заняло ${Date.now() - t0} мс`);
 
 const projDist = pairwiseDistances(projection.coords);
@@ -51,25 +51,26 @@ const t5 = trustworthiness(dist, projDist, 5);
 const t10 = trustworthiness(dist, projDist, 10);
 console.log(`  Trustworthiness: k=5 → ${t5.toFixed(4)}, k=10 → ${t10.toFixed(4)}`);
 
-// Sanity-пары: игры, которые по правилам обязаны быть рядом.
+// Sanity-пары: похожие по правилам игры. Линейная карта сохраняет
+// глобальные оси пространства, а не локальные ранги, поэтому ранги
+// здесь информационные (нормы t-SNE к ней неприменимы).
 const PAIRS = [
-  ["dota-2", "league-of-legends", 4],
-  ["dark-souls", "sekiro", 5],
-  ["chess", "go", 8],
-  ["starcraft-2", "age-of-empires-2", 5],
-  ["hearthstone", "mtg", 5],
-  ["civ6", "eu4", 6],
-  ["botw", "minecraft", 8],
-  ["animal-crossing", "stardew-valley", 5],
-  ["factorio", "rimworld", 8],
-  ["mafia", "among-us", 7],
-  ["tetris", "celeste", 12],
-  ["portal-2", "the-witness", 10],
+  ["dota-2", "league-of-legends"],
+  ["dark-souls", "sekiro"],
+  ["chess", "go"],
+  ["starcraft-2", "age-of-empires-2"],
+  ["hearthstone", "mtg"],
+  ["civ6", "eu4"],
+  ["botw", "minecraft"],
+  ["animal-crossing", "stardew-valley"],
+  ["factorio", "rimworld"],
+  ["mafia", "among-us"],
+  ["tetris", "celeste"],
+  ["portal-2", "the-witness"],
 ];
 
-console.log("\nSanity-пары (ранг в проекции):");
-let ok = 0;
-for (const [a, b, limit] of PAIRS) {
+console.log("\nSanity-пары (ранг в проекции, информационно):");
+for (const [a, b] of PAIRS) {
   const ia = games.findIndex((g) => g.id === a);
   const ib = games.findIndex((g) => g.id === b);
   if (ia < 0 || ib < 0) continue;
@@ -77,16 +78,9 @@ for (const [a, b, limit] of PAIRS) {
     (x, y) => projDist.values[ia * n + x] - projDist.values[ia * n + y],
   );
   const rank = order.indexOf(ib) + 1;
-  const good = rank <= limit;
-  ok += good ? 1 : 0;
-  console.log(`  ${good ? "OK " : "BAD"} ${games[ia].title} ↔ ${games[ib].title}: ранг ${rank} (норма ≤${limit})`);
+  console.log(`  ${games[ia].title} ↔ ${games[ib].title}: ранг ${rank}`);
 }
-console.log(`  Итог: ${ok}/${PAIRS.length}`);
-
-// ---- PCA как базовая линия ----
-const pcaDist = pairwiseDistances(projection.pca.coords);
-console.log(`\nPCA Trustworthiness: k=5 → ${trustworthiness(dist, pcaDist, 5).toFixed(4)}`);
-console.log(`  Объяснённая дисперсия (2 комп.): ${projection.pca.explained.slice(0, 2).map((v) => v.toFixed(3)).join(", ")}`);
+console.log(`  Объяснённая дисперсия (2 комп.): ${projection.explained.slice(0, 2).map((v) => v.toFixed(3)).join(", ")}`);
 
 // ---- Кластеризация ----
 console.log("\nИерархическая кластеризация (Ward в 22-мерном пространстве):");

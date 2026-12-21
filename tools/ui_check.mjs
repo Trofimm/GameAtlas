@@ -5,14 +5,29 @@
 import { readFileSync } from "node:fs";
 import { buildModel, createState, visibleIndices, neighborsOf, genreCenters } from "../src/ui/state.js";
 import { computeMarkers, pointRadius, hoursOf } from "../src/ui/map.js";
-import { placeOutOfSample } from "../src/core/projection.js";
+import { applyLinear, cubeOutline } from "../src/core/projection.js";
 import { makeRandom } from "../src/core/metrics.js";
 import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildDesignPrompt, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
 import { decodeSpec } from "../src/core/lexicon.js";
 
+/** Точка внутри выпуклого многоугольника (вершины по порядку обхода). */
+function pointInConvex(poly, [x, y]) {
+  let sign = 0;
+  for (let i = 0; i < poly.length; i += 1) {
+    const [ax, ay] = poly[i];
+    const [bx, by] = poly[(i + 1) % poly.length];
+    const cr = (bx - ax) * (y - ay) - (by - ay) * (x - ax);
+    if (Math.abs(cr) < 1e-12) continue;
+    const s = Math.sign(cr);
+    if (sign && s !== sign) return false;
+    sign = s;
+  }
+  return true;
+}
+
 const raw = JSON.parse(readFileSync(new URL("../data/games.json", import.meta.url), "utf8"));
 
-console.log("Построение модели (проекция t-SNE + дерево Уорда)...");
+console.log("Построение модели (единая линейная проекция PCA + дерево Уорда)...");
 const t0 = Date.now();
 const model = buildModel(raw.games);
 console.log(`  заняло ${Date.now() - t0} мс`);
@@ -69,19 +84,28 @@ const centers = genreCenters(state);
 console.log(`\nЖанровых центров: ${centers.length}`);
 console.log("  крупнейшие:", centers.sort((a, b) => b.count - a.count).slice(0, 5).map((c) => `${c.genre}(${c.count})`).join(", "));
 
-// Размещение гипотез на фиксированной карте (out-of-sample).
+// Размещение гипотез на фиксированной карте той же линейной формулой, что и игры.
 console.log("\nРазмещение гипотез на фиксированной карте:");
 const factorioIndex = model.games.findIndex((g) => g.id === "factorio");
 const mutatedForPlace = mutate(model.vectors[factorioIndex], 0.3, makeRandom(5));
-const placed = placeOutOfSample(mutatedForPlace.vector, model.vectors, model.coords, 4);
+const placed = applyLinear(mutatedForPlace.vector, model.linearMap);
 const originCoords = model.coords[factorioIndex];
 const drift = Math.hypot(placed[0] - originCoords[0], placed[1] - originCoords[1]);
 console.log(`  мутация Factorio (сила 0.3): смещение от исходной точки ${drift.toFixed(3)}`);
-if (!(drift < 0.25)) throw new Error("Гипотеза улетела далеко от исходной системы");
-const inBounds = Math.abs(placed[0]) <= 1 && Math.abs(placed[1]) <= 1;
-console.log("  координаты в пределах карты:", inBounds);
-if (!inBounds) throw new Error("Гипотеза вне границ карты");
-const samePlace = placeOutOfSample(mutatedForPlace.vector, model.vectors, model.coords, 4);
+// Смещение обязано равняться W·Δ: карта линейна, без приближений.
+const delta = mutatedForPlace.vector.map((v, i) => v - model.vectors[factorioIndex][i]);
+const linearDrift = applyLinear(delta, { W: model.linearMap.W, b: [0, 0] });
+const exact =
+  Math.abs(placed[0] - originCoords[0] - linearDrift[0]) < 1e-9 &&
+  Math.abs(placed[1] - originCoords[1] - linearDrift[1]) < 1e-9;
+console.log("  смещение равно W·Δ (точная линейность):", exact);
+if (!exact) throw new Error("Размещение гипотезы не совпадает с линейной картой");
+// Профиль внутри куба [0,1]^22 → точка внутри зонотопа, границы пространства.
+const outline = cubeOutline(model.linearMap.W, model.linearMap.b);
+const inBounds = pointInConvex(outline, placed);
+console.log("  точка внутри контура пространства:", inBounds);
+if (!inBounds) throw new Error("Гипотеза вне контура пространства");
+const samePlace = applyLinear(mutatedForPlace.vector, model.linearMap);
 console.log("  детерминированность размещения:", placed[0] === samePlace[0] && placed[1] === samePlace[1]);
 
 // Гипотезы.
@@ -127,21 +151,29 @@ console.log("\nЗафиксированная проекция:");
 const saved = JSON.parse(readFileSync(new URL("../data/projection.json", import.meta.url), "utf8"));
 const frozenModel = buildModel(raw.games, saved);
 // Координаты из файла проверяются только для игр, есть в проекции;
-// новые игры (база выросла) размещаются out-of-sample и в файле отсутствуют.
+// новые игры (база выросла) размещаются той же формулой и в файле отсутствуют.
 const coordsFromFile = frozenModel.games.every((g, i) => {
   const j = saved.ids.indexOf(g.id);
   if (j < 0) return true;
   return frozenModel.coords[i][0] === saved.coords[j][0] && frozenModel.coords[i][1] === saved.coords[j][1];
 });
 const extendedCount = frozenModel.games.filter((g) => !saved.ids.includes(g.id)).length;
-console.log("  координаты известных игр из файла:", coordsFromFile, "| frozen:", frozenModel.projection.frozen, "| новых out-of-sample:", extendedCount);
+console.log("  координаты известных игр из файла:", coordsFromFile, "| frozen:", frozenModel.projection.frozen, "| новых по той же формуле:", extendedCount);
 if (!coordsFromFile || !frozenModel.projection.frozen) throw new Error("Зафиксированная проекция не использована");
-if (frozenModel.projection.extended !== extendedCount) throw new Error("Счётчик out-of-sample не совпадает");
+if (frozenModel.projection.extended !== extendedCount) throw new Error("Счётчик новых игр не совпадает");
+
+// Единое правило для всех точек: координаты каждой игры равны W·v + b.
+const singleRule = frozenModel.games.every((g, i) => {
+  const [x, y] = applyLinear(g.vector, frozenModel.linearMap);
+  return Math.abs(x - frozenModel.coords[i][0]) < 1e-9 && Math.abs(y - frozenModel.coords[i][1]) < 1e-9;
+});
+console.log("  единое правило coords === W·v + b для всех игр:", singleRule);
+if (!singleRule) throw new Error("Координаты игр не совпадают с единой линейной картой");
 
 const subset = { ...saved, ids: saved.ids.slice(0, 100), coords: saved.coords.slice(0, 100) };
 const extModel = buildModel(raw.games, subset);
 console.log("  новые игры размещены без пересчёта:", extModel.projection.extended, "| frozen:", extModel.projection.frozen);
-if (extModel.projection.extended !== raw.games.length - 100 || !extModel.projection.frozen) throw new Error("Out-of-sample пополнение не работает");
+if (extModel.projection.extended !== raw.games.length - 100 || !extModel.projection.frozen) throw new Error("Пополнение без пересчёта не работает");
 
 const removedModel = buildModel(raw.games.slice(0, 100), saved);
 console.log("  удаление игр вызывает пересчёт:", !removedModel.projection.frozen);

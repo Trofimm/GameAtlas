@@ -8,9 +8,8 @@
 
 import { FEATURES, FEATURE_KEYS, toVector, MODEL_VERSION } from "../core/features.js";
 import { pairwiseDistances, knnIndices } from "../core/metrics.js";
-import { projectTo2D } from "../core/projection.js";
+import { projectLinear, applyLinear } from "../core/projection.js";
 import { buildWardTree } from "../core/clustering.js";
-import { placeOutOfSample } from "../core/projection.js";
 
 /**
  * Приводит сырой JSON датасета к внутренней модели.
@@ -18,8 +17,8 @@ import { placeOutOfSample } from "../core/projection.js";
  * savedProjection — зафиксированная проекция (data/projection.json).
  * Если она покрывает все игры и ничего не удалено, координаты берутся
  * из неё: карта не перестраивается при пополнении базы. Новые игры
- * размещаются на фиксированной карте через out-of-sample. Полная
- * пересборка — только явной командой tools/build_projection.mjs.
+ * размещаются той же линейной формулой (карта W·v + b хранится в файле).
+ * Полная пересборка — только явной командой tools/build_projection.mjs.
  */
 export function buildModel(rawGames, savedProjection = null) {
   const games = rawGames.map((game, index) => ({
@@ -50,9 +49,14 @@ export function buildModel(rawGames, savedProjection = null) {
 
   let coords;
   let projectionInfo;
+  let linearMap;
 
   const savedById =
-    savedProjection && Array.isArray(savedProjection.ids) && Array.isArray(savedProjection.coords)
+    savedProjection &&
+    Array.isArray(savedProjection.ids) &&
+    Array.isArray(savedProjection.coords) &&
+    savedProjection.linear &&
+    Array.isArray(savedProjection.linear.W)
       ? new Map(savedProjection.ids.map((id, i) => [id, savedProjection.coords[i]]))
       : null;
   const idSet = new Set(games.map((g) => g.id));
@@ -61,20 +65,21 @@ export function buildModel(rawGames, savedProjection = null) {
   if (savedById && noRemovals && games.every((g) => savedById.has(g.id))) {
     // Все игры есть в зафиксированной проекции — используем её как есть.
     coords = games.map((g) => savedById.get(g.id));
+    linearMap = savedProjection.linear;
     projectionInfo = { version: savedProjection.version ?? null, frozen: true, extended: 0 };
   } else if (savedById && noRemovals) {
-    // База пополнена: старые точки неподвижны, новые — out-of-sample.
-    const knownIdx = games.map((g, i) => (savedById.has(g.id) ? i : -1)).filter((i) => i >= 0);
-    const knownVectors = knownIdx.map((i) => vectors[i]);
-    const knownCoords = knownIdx.map((i) => savedById.get(games[i].id));
+    // База пополнена: старые точки неподвижны, новые — той же формулой.
+    const knownCount = games.filter((g) => savedById.has(g.id)).length;
     coords = games.map((g, i) =>
-      savedById.has(g.id) ? savedById.get(g.id) : placeOutOfSample(vectors[i], knownVectors, knownCoords, 4),
+      savedById.has(g.id) ? savedById.get(g.id) : applyLinear(vectors[i], savedProjection.linear),
     );
-    projectionInfo = { version: savedProjection.version ?? null, frozen: true, extended: games.length - knownIdx.length };
+    linearMap = savedProjection.linear;
+    projectionInfo = { version: savedProjection.version ?? null, frozen: true, extended: games.length - knownCount };
   } else {
     // Нет зафиксированной проекции или игры удалялись — полный пересчёт.
-    const projection = projectTo2D(vectors, { perplexity: 20, nIter: 900, seed: 42 });
-    coords = normalizeCoords(projection.coords);
+    const projection = projectLinear(vectors, { seed: 42 });
+    coords = projection.coords;
+    linearMap = projection.linear;
     projectionInfo = { version: null, frozen: false, extended: 0 };
   }
 
@@ -94,6 +99,7 @@ export function buildModel(rawGames, savedProjection = null) {
     neighbors,
     projection: projectionInfo,
     coords,
+    linearMap,
     tree,
     yearRange: years.length ? [Math.min(...years), Math.max(...years)] : [0, 0],
     hoursExtent: knownHours.length ? [Math.min(...knownHours), Math.max(...knownHours)] : null,
@@ -105,20 +111,6 @@ export function buildModel(rawGames, savedProjection = null) {
 
 function uniqueSorted(values) {
   return [...new Set(values)].sort((a, b) => String(a).localeCompare(String(b), "ru"));
-}
-
-function fitBounds(coords) {
-  const xs = coords.map((c) => c[0]);
-  const ys = coords.map((c) => c[1]);
-  const minX = Math.min(...xs);
-  const maxX = Math.max(...xs);
-  const minY = Math.min(...ys);
-  const maxY = Math.max(...ys);
-  return {
-    cx: (minX + maxX) / 2,
-    cy: (minY + maxY) / 2,
-    half: Math.max(maxX - minX, maxY - minY) / 2 || 1,
-  };
 }
 
 /** Начальное состояние приложения. */
@@ -265,15 +257,6 @@ export function genreCenters(state) {
     out.push({ genre, x: state.coords[anchor][0], y: state.coords[anchor][1], count: list.length });
   }
   return out;
-}
-
-/** Нормировка проекции в квадрат [-0.92, 0.92] под стартовый зум. */
-export function normalizeCoords(coords) {
-  const bounds = fitBounds(coords);
-  return coords.map(([x, y]) => [
-    ((x - bounds.cx) / bounds.half) * 0.92,
-    ((y - bounds.cy) / bounds.half) * 0.92,
-  ]);
 }
 
 export { FEATURES, FEATURE_KEYS };
