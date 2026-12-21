@@ -4,7 +4,7 @@
  */
 import { readFileSync } from "node:fs";
 import { buildModel, createState, visibleIndices, neighborsOf, genreCenters } from "../src/ui/state.js";
-import { computeMarkers, pointRadius, hoursOf } from "../src/ui/map.js";
+import { computeMarkers, pointRadius, hoursOf, drawLabels, makeTransform } from "../src/ui/map.js";
 import { placeAmongAnchors, convexHull } from "../src/core/projection.js";
 import { makeRandom } from "../src/core/metrics.js";
 import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildDesignPrompt, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
@@ -61,6 +61,36 @@ for (const scale of [0.5, 1, 2, 4, 8]) {
       (top ? `, крупнейшая группа: ${top.members.length} систем / ${top.hours} ч` : ""),
   );
   if (covered !== model.games.length) throw new Error(`Нарушено покрытие видимых игр на масштабе ${scale}`);
+}
+state.view.scale = 1;
+
+// Подписи игр не должны перекрывать друг друга (жалоба: Warcraft I/II
+// в одной точке, вторая плашка накрывала первую).
+console.log("\nПодписи игр без пересечений:");
+for (const scale of [2, 4, 8]) {
+  state.view.scale = scale;
+  const { points } = computeMarkers(state, 1200, 800);
+  const rects = [];
+  const stubCtx = {
+    font: "",
+    textAlign: "",
+    textBaseline: "",
+    fillStyle: "",
+    measureText: (s) => ({ width: s.length * 6.2 }),
+    fillRect: (x, y, w, h) => rects.push({ x0: x, y0: y, x1: x + w, y1: y + h }),
+    fillText: () => {},
+  };
+  drawLabels(stubCtx, state, makeTransform(state, 1200, 800), points, null, []);
+  let overlaps = 0;
+  for (let i = 0; i < rects.length; i += 1) {
+    for (let j = i + 1; j < rects.length; j += 1) {
+      const a = rects[i];
+      const b = rects[j];
+      if (a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0) overlaps += 1;
+    }
+  }
+  console.log(`  масштаб ${scale}×: плашек ${rects.length}, пересечений ${overlaps}`);
+  if (overlaps) throw new Error(`Подписи игр пересекаются на масштабе ${scale}`);
 }
 state.view.scale = 1;
 

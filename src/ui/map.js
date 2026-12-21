@@ -434,30 +434,36 @@ function genreLabelRects(ctx, state, t) {
 }
 
 /**
- * Подписи игр: над точкой на тёмной подложке — иначе белый текст
- * сливается с голубыми кружками. Подпись смещена ВЫШЕ круга, чтобы не
- * накрывать точку: при приближении подписываются все отдельно стоящие
- * точки, и плашка поверх маленького круга делала его невидимым.
+ * Подписи игр: на тёмной подложке рядом с точкой — иначе белый текст
+ * сливается с голубыми кружками. При приближении подписываются все
+ * отдельно стоящие точки.
  *
- * Если плашка перекрывает жанровый ориентир, подпись переносится ПОД
- * точку; при повторном пересечении подпись пропускается (кроме выбранной
- * игры — она видна всегда).
+ * Плашки не должны накрывать друг друга и жанровые ориентиры: у каждой
+ * подписи четыре позиции-кандидата (выше, ниже, правее, левее точки),
+ * берётся первая свободная. Приоритет — выбранная игра, затем крупнейшие по
+ * часам: у совпадающих точек (Warcraft I/II) метки разъезжаются по
+ * разные стороны. Если свободного места нет, подпись пропускается
+ * (кроме выбранной игры — она видна всегда).
  */
-function drawLabels(ctx, state, t, points, selected, genreRects = []) {
+export function drawLabels(ctx, state, t, points, selected, genreRects = []) {
   const { model } = state;
   ctx.font = "12px system-ui, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 
-  const labeled = new Set();
-  if (selected !== null) labeled.add(selected);
-
+  const labeled = [];
+  if (selected !== null) labeled.push(selected);
   if (state.view.scale > labelZoom(state)) {
-    for (const i of points) labeled.add(i);
+    for (const i of points) if (i !== selected) labeled.push(i);
   }
+  labeled.sort((a, b) => {
+    if (a === selected) return -1;
+    if (b === selected) return 1;
+    return hoursOf(model.games[b]) - hoursOf(model.games[a]) || a - b;
+  });
 
-  const overlapsGenre = (rect) =>
-    genreRects.some((g) => rect.x0 < g.x1 && rect.x1 > g.x0 && rect.y0 < g.y1 && rect.y1 > g.y0);
+  const placed = [...genreRects];
+  const hits = (r) => placed.some((k) => r.x0 < k.x1 && r.x1 > k.x0 && r.y0 < k.y1 && r.y1 > k.y0);
 
   for (const index of labeled) {
     const [sx, sy] = t.toScreen(state.coords[index]);
@@ -465,22 +471,36 @@ function drawLabels(ctx, state, t, points, selected, genreRects = []) {
     const w = ctx.measureText(text).width;
     const padX = 5;
     const h = 17;
+    const hw = w / 2 + padX;
 
     const radius = pointRadius(hoursOf(model.games[index]), model.hoursExtent) + (index === selected ? 3 : 0);
+    const candidates = [
+      [sx, sy - radius - h / 2 - 4],
+      [sx, sy + radius + h / 2 + 4],
+      [sx + radius + 4 + hw, sy],
+      [sx - radius - 4 - hw, sy],
+    ];
+    const rectAt = ([lx, ly]) => ({ x0: lx - hw, y0: ly - h / 2, x1: lx + hw, y1: ly + h / 2 });
 
-    let ly = sy - radius - h / 2 - 4;
-    let rect = { x0: sx - w / 2 - padX, y0: ly - h / 2, x1: sx + w / 2 + padX, y1: ly + h / 2 };
-    if (overlapsGenre(rect)) {
-      ly = sy + radius + h / 2 + 4;
-      rect = { x0: sx - w / 2 - padX, y0: ly - h / 2, x1: sx + w / 2 + padX, y1: ly + h / 2 };
-      if (overlapsGenre(rect) && index !== selected) continue;
+    let spot = null;
+    for (const c of candidates) {
+      if (!hits(rectAt(c))) {
+        spot = c;
+        break;
+      }
+    }
+    if (!spot) {
+      if (index !== selected) continue;
+      spot = candidates[0];
     }
 
+    const rect = rectAt(spot);
+    placed.push(rect);
     ctx.fillStyle = "rgba(7, 11, 20, 0.85)";
     ctx.fillRect(rect.x0, rect.y0, rect.x1 - rect.x0, rect.y1 - rect.y0);
 
     ctx.fillStyle = index === selected ? PALETTE.label : "rgba(220, 228, 245, 0.88)";
-    ctx.fillText(text, sx, ly);
+    ctx.fillText(text, spot[0], spot[1]);
   }
 
   ctx.textBaseline = "alphabetic";
