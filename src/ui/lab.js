@@ -8,6 +8,8 @@
  * в режиме посева вместо них — ползунок числа точек.
  */
 
+import { escapeHtml } from "./dom.js";
+
 /**
  * @param {HTMLElement} host контейнер
  * @param {object} state состояние приложения
@@ -371,12 +373,4 @@ function buildParentPicker(state, callbacks) {
 
   refreshChips();
   return field;
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 }

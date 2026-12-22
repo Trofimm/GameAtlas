@@ -21,6 +21,17 @@ export function distance(a, b) {
 }
 
 /**
+ * k ближайших векторов к заданному (евклидово расстояние в исходном
+ * пространстве). Возвращает массив { index, distance }, отсортированный
+ * по возрастанию расстояния (при равенстве — по индексу).
+ */
+export function nearestVectors(vector, vectors, k) {
+  const out = vectors.map((row, index) => ({ index, distance: distance(vector, row) }));
+  out.sort((a, b) => a.distance - b.distance || a.index - b.index);
+  return out.slice(0, Math.min(k, vectors.length));
+}
+
+/**
  * Матрица попарных расстояний по набору векторов.
  * O(n²·d) по времени и O(n²) по памяти: приемлемо для тысяч точек,
  * но не для сотен тысяч (матрица 100k×100k — это ~80 ГБ).

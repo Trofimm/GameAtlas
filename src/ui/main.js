@@ -10,6 +10,7 @@ import { renderGameCard, renderClusterCard, renderHypothesisCard } from "./inspe
 import { renderLab, refreshLabResults } from "./lab.js";
 import { openPromptSettings } from "./promptSettings.js";
 import { isMobile, mobileMQ } from "./mobile.js";
+import { escapeHtml } from "./dom.js";
 import {
   mutate,
   mutateMechanics,
@@ -17,6 +18,7 @@ import {
   combineMechanics,
   findUnusualCombinations,
   describeHypothesis,
+  suggestStrengths,
   detectTensions,
   buildTensionModel,
   tensionScore,
@@ -1263,7 +1265,7 @@ function spacePointCard(index) {
       nearestGame: model.games[near.nearest]?.title ?? null,
       activeAxes: vector.filter((v) => v >= 0.5).length,
     },
-    tensions: detectTensions(vector, model.vectors),
+    tensions: detectTensions(vector, model.vectors, getTensionModel()),
     tensionSum: sp.tensionSum[index],
     tensionCount: sp.tensionCount[index],
     strengths: suggestStrengths(vector),
@@ -1271,40 +1273,6 @@ function spacePointCard(index) {
 
   sp.cards.set(index, card);
   return card;
-}
-
-const STRENGTH_NAMES = [
-  "тактическая глубина",
-  "стратегическая глубина",
-  "большое пространство решений",
-  "работа со скрытой информацией",
-  "значение накопленной истории",
-  "глубокое управление ресурсами",
-  "пространственные задачи",
-  "элемент случайности",
-  "выраженная прогрессия",
-  "острое противостояние",
-  "кооперативная составляющая",
-  "социальное взаимодействие",
-  "системное конструирование",
-  "исследовательская составляющая",
-  "свобода постановки целей",
-  "требование скорости реакции",
-  "моторная сложность",
-  "требование точности",
-  "динамичность состояния",
-  "высокая вариативность",
-  "непрерывность процесса",
-  "давление времени",
-];
-
-/** Предположения о сильных сторонах: какие оси профиля особенно задействованы. */
-function suggestStrengths(vector) {
-  return vector
-    .map((value, i) => ({ value, i }))
-    .sort((a, b) => b.value - a.value)
-    .slice(0, 3)
-    .map(({ value, i }) => `${STRENGTH_NAMES[i]} — ${value.toFixed(2)}`);
 }
 
 /** Содержимое справки: общее для модального окна и мобильной вкладки. */
@@ -1425,14 +1393,6 @@ function showInfo() {
     if (event.target === backdrop) backdrop.remove();
   });
   document.body.appendChild(backdrop);
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 }
 
 boot();

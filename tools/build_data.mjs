@@ -28,6 +28,7 @@ import {
 import { buildIdeaSpec } from "../src/core/lexicon.js";
 import { novelty } from "../src/core/density.js";
 import { loadAndValidate } from "./validate_games.mjs";
+import { round } from "./lib.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const gamesDir = join(root, "data", "games");
@@ -208,7 +209,6 @@ const vectors = games.map((g) => toVector(g.features));
 const random = makeRandom(seed);
 const ideas = [];
 
-const round = (v) => v.map((x) => Math.round(x * 100) / 100);
 const nearestOf = (vector) => {
   const n = novelty(vector, vectors);
   return { id: games[n.nearest].id, title: games[n.nearest].title, distance: Math.round(n.nearestDistance * 1000) / 1000 };

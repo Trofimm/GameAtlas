@@ -11,7 +11,9 @@
 import { FEATURES, GROUP_HUES } from "../core/features.js";
 import { MECHANICS } from "../core/mechanics.js";
 import { decodeSpec, randomSeed } from "../core/lexicon.js";
-import { copyText, escapeHtml } from "./inspector.js";
+import { nearestVectors } from "../core/metrics.js";
+import { copyText } from "./inspector.js";
+import { escapeHtml } from "./dom.js";
 
 /** Один рычаг детализации вместо двух лимитов: расшифровки + связки вместе. */
 const DETAIL_LEVELS = [
@@ -304,14 +306,10 @@ export function openPromptSettings(state, hypothesis, callbacks) {
   /* ---------- ближайшие системы (реальная база) ---------- */
 
   function renderNeighbors() {
-    const v = hypothesis.vector;
-    const nearest = model.vectors
-      .map((row, i) => ({ i, d: Math.sqrt(row.reduce((s, x, j) => s + (x - v[j]) ** 2, 0)) }))
-      .sort((a, b) => a.d - b.d || a.i - b.i)
-      .slice(0, 3);
+    const nearest = nearestVectors(hypothesis.vector, model.vectors, 3);
 
     q("[data-neighbors]").innerHTML = nearest
-      .map(({ i, d }) => {
+      .map(({ index: i, distance: d }) => {
         const game = model.games[i];
         const top = model.vectors[i]
           .map((x, j) => ({ x, j }))

@@ -11,6 +11,7 @@
  */
 
 import { visibleIndices, genreCenters } from "./state.js";
+import { formatHoursCompact } from "./format.js";
 
 /** Палитра: научный атлас, а не игровая витрина. */
 export const PALETTE = {
@@ -91,14 +92,6 @@ function markerRadius(totalHours, hoursTotal) {
   if (!totalHours) return 13;
   const total = hoursTotal > 0 ? hoursTotal : totalHours;
   return 10 + 36 * Math.min(1, Math.sqrt(totalHours / total));
-}
-
-/** Компактный формат часов для подписи внутри маркера: 500млн, 4.0млрд. */
-export function formatHoursCompact(hours) {
-  if (hours >= 1_000_000_000) return `${(hours / 1_000_000_000).toFixed(hours >= 10_000_000_000 ? 0 : 1)}млрд`;
-  if (hours >= 1_000_000) return `${Math.round(hours / 1_000_000)}млн`;
-  if (hours >= 1000) return `${Math.round(hours / 1000)}к`;
-  return String(hours);
 }
 
 /** Перевод координат модели в экранные. */

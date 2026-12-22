@@ -14,9 +14,43 @@
 
 import { FEATURES } from "./features.js";
 import { MECHANICS } from "./mechanics.js";
-import { makeRandom, pairwiseDistances, knnIndices, sqDistance } from "./metrics.js";
+import { makeRandom, distance, nearestVectors } from "./metrics.js";
 import { novelty } from "./density.js";
 import { formatSpecBlock } from "./lexicon.js";
+
+export const STRENGTH_NAMES = [
+  "тактическая глубина",
+  "стратегическая глубина",
+  "большое пространство решений",
+  "работа со скрытой информацией",
+  "значение накопленной истории",
+  "глубокое управление ресурсами",
+  "пространственные задачи",
+  "элемент случайности",
+  "выраженная прогрессия",
+  "острое противостояние",
+  "кооперативная составляющая",
+  "социальное взаимодействие",
+  "системное конструирование",
+  "исследовательская составляющая",
+  "свобода постановки целей",
+  "требование скорости реакции",
+  "моторная сложность",
+  "требование точности",
+  "динамичность состояния",
+  "высокая вариативность",
+  "непрерывность процесса",
+  "давление времени",
+];
+
+/** Предположения о сильных сторонах: какие оси профиля особенно задействованы. */
+export function suggestStrengths(vector) {
+  return vector
+    .map((value, i) => ({ value, i }))
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 3)
+    .map(({ value, i }) => `${STRENGTH_NAMES[i]} — ${value.toFixed(2)}`);
+}
 
 /** Ограничение значения характеристики диапазоном [0, 1]. */
 function clamp01(value) {
@@ -239,7 +273,7 @@ export function describeHypothesis(vector, games, vectors, originIndexes) {
   const neighbors = originIndexes
     .map((i) => ({ index: i, game: games[i] }))
     .filter(Boolean)
-    .sort((a, b) => distTo(a.index, vector, vectors) - distTo(b.index, vector, vectors))
+    .sort((a, b) => distance(vector, vectors[a.index]) - distance(vector, vectors[b.index]))
     .slice(0, 3);
 
   // Сколько осей профиля задействовано на уровне «существенно».
@@ -252,16 +286,6 @@ export function describeHypothesis(vector, games, vectors, originIndexes) {
     closestOrigins: neighbors,
     activeAxes: active,
   };
-}
-
-function distTo(index, vector, vectors) {
-  const row = vectors[index];
-  let sum = 0;
-  for (let i = 0; i < vector.length; i += 1) {
-    const d = vector[i] - row[i];
-    sum += d * d;
-  }
-  return Math.sqrt(sum);
 }
 
 /**
@@ -287,6 +311,35 @@ export function buildTensionModel(vectors) {
   return { coOccurrence, totals, n: vectors.length, dim };
 }
 
+// Пороги оценки противоречий: характеристика «существенна» при >= 0.6,
+// пара считается напряжённой при напряжении выше 0.55.
+const TENSION_FEATURE_MIN = 0.6;
+const TENSION_PAIR_MIN = 0.55;
+
+/**
+ * Пары характеристик профиля, редко встречающиеся вместе в датасете.
+ * Общий проход для tensionScore (сводка) и detectTensions (топ пар).
+ *
+ * @returns {{i:number, j:number, tension:number}[]}
+ */
+function tensionPairs(vector, tensionModel, threshold = TENSION_PAIR_MIN) {
+  const { coOccurrence, totals, n, dim } = tensionModel;
+  const pairs = [];
+
+  for (let i = 0; i < dim; i += 1) {
+    if (vector[i] < TENSION_FEATURE_MIN) continue;
+    for (let j = i + 1; j < dim; j += 1) {
+      if (vector[j] < TENSION_FEATURE_MIN) continue;
+      const expected = (totals[i] * totals[j]) / Math.max(1, n);
+      const actual = coOccurrence[i][j];
+      // Чем реже пара встречается вместе при высоких значениях, тем сильнее напряжение.
+      const raw = expected > 0 ? 1 - actual / expected : 1;
+      if (raw > threshold) pairs.push({ i, j, tension: Math.min(1, raw) });
+    }
+  }
+  return pairs;
+}
+
 /**
  * Противоречия профиля: пары характеристик (обе >= 0.6), которые редко
  * встречаются вместе в датасете. Возвращает сводку: сумму напряжений,
@@ -296,29 +349,15 @@ export function buildTensionModel(vectors) {
  * @param {object} tensionModel результат buildTensionModel
  * @param {number} threshold порог напряжения пары
  */
-export function tensionScore(vector, tensionModel, threshold = 0.55) {
-  const { coOccurrence, totals, n, dim } = tensionModel;
+export function tensionScore(vector, tensionModel, threshold = TENSION_PAIR_MIN) {
   let sum = 0;
-  let count = 0;
   let max = 0;
-
-  for (let i = 0; i < dim; i += 1) {
-    if (vector[i] < 0.6) continue;
-    for (let j = i + 1; j < dim; j += 1) {
-      if (vector[j] < 0.6) continue;
-      const expected = (totals[i] * totals[j]) / Math.max(1, n);
-      const actual = coOccurrence[i][j];
-      // Чем реже пара встречается вместе при высоких значениях, тем сильнее напряжение.
-      const tension = expected > 0 ? Math.min(1, 1 - actual / expected) : 1;
-      if (tension > threshold) {
-        sum += tension;
-        count += 1;
-        if (tension > max) max = tension;
-      }
-    }
+  const pairs = tensionPairs(vector, tensionModel, threshold);
+  for (const { tension } of pairs) {
+    sum += tension;
+    if (tension > max) max = tension;
   }
-
-  return { sum, count, max };
+  return { sum, count: pairs.length, max };
 }
 
 /**
@@ -327,24 +366,11 @@ export function tensionScore(vector, tensionModel, threshold = 0.55) {
  */
 export function detectTensions(vector, vectors, prebuiltModel = null) {
   const model = prebuiltModel ?? buildTensionModel(vectors);
-  const { coOccurrence, totals, n, dim } = model;
-
-  const tensions = [];
-  for (let i = 0; i < dim; i += 1) {
-    for (let j = i + 1; j < dim; j += 1) {
-      if (vector[i] < 0.6 || vector[j] < 0.6) continue;
-      const expected = (totals[i] * totals[j]) / Math.max(1, n);
-      const actual = coOccurrence[i][j];
-      const tension = expected > 0 ? 1 - actual / expected : 1;
-      if (tension > 0.55) {
-        tensions.push({
-          a: FEATURES[i].label,
-          b: FEATURES[j].label,
-          tension: Math.min(1, tension),
-        });
-      }
-    }
-  }
+  const tensions = tensionPairs(vector, model).map(({ i, j, tension }) => ({
+    a: FEATURES[i].label,
+    b: FEATURES[j].label,
+    tension,
+  }));
 
   tensions.sort((a, b) => b.tension - a.tension);
   return tensions.slice(0, 4);
@@ -388,12 +414,9 @@ function designPromptText(vector, fmt, games = null, vectors = null, k = 3, opti
 
   let neighborsBlock = "";
   if (includeNeighbors && vector && games && vectors && vectors.length) {
-    const nearest = vectors
-      .map((row, i) => ({ i, d: Math.sqrt(sqDistance(vector, row)) }))
-      .sort((a, b) => a.d - b.d || a.i - b.i)
-      .slice(0, Math.min(k, vectors.length));
+    const nearest = nearestVectors(vector, vectors, k);
 
-    const neighborLines = nearest.map(({ i, d }, rank) => {
+    const neighborLines = nearest.map(({ index: i, distance: d }, rank) => {
       // Расстояние 0 — профиль совпадает с игрой: она взята за основу,
       // характеристики не дублируем.
       if (d < 1e-9) {

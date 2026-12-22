@@ -28,6 +28,7 @@ import {
 } from "../src/core/hypotheses.js";
 import { decodeSpec, buildIdeaSpec } from "../src/core/lexicon.js";
 import { novelty } from "../src/core/density.js";
+import { round } from "./lib.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -44,7 +45,6 @@ const lexicon = JSON.parse(readFileSync(join(root, "data", "lexicon.json"), "utf
 
 const seed = randomInt(0, 2 ** 31);
 const random = makeRandom(seed);
-const round = (v) => v.map((x) => Math.round(x * 100) / 100);
 
 const kinds = ["mutation", "combination", "unusual"];
 const kind = kinds[Math.floor(random() * kinds.length)];

@@ -12,6 +12,8 @@ import { MECHANICS } from "../core/mechanics.js";
 import { buildDesignPrompt } from "../core/hypotheses.js";
 import { decodeSpec, hash32 } from "../core/lexicon.js";
 import { neighborsOf } from "./state.js";
+import { escapeHtml } from "./dom.js";
+import { formatHours } from "./format.js";
 
 /** Профиль характеристик сгруппированными блоками, цвет группы — по GROUP_HUES. */
 export function renderProfile(container, vector, options = {}) {
@@ -596,19 +598,4 @@ export async function copyText(text) {
   }
   ta.remove();
   return ok;
-}
-
-function formatHours(hours) {
-  if (hours >= 1_000_000_000) return `${(hours / 1_000_000_000).toFixed(1)} млрд`;
-  if (hours >= 1_000_000) return `${(hours / 1_000_000).toFixed(1)} млн`;
-  if (hours >= 1000) return `${(hours / 1000).toFixed(0)} тыс.`;
-  return String(hours);
-}
-
-export function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 }
