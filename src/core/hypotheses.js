@@ -18,6 +18,9 @@ import { makeRandom, distance, nearestVectors } from "./metrics.js";
 import { novelty } from "./density.js";
 import { formatSpecBlock } from "./lexicon.js";
 
+/** Порядок механик в словаре — для сортировки наборов по словарю. */
+const MECHANIC_ORDER = new Map(MECHANICS.map((m, i) => [m.id, i]));
+
 export const STRENGTH_NAMES = [
   "тактическая глубина",
   "стратегическая глубина",
@@ -45,11 +48,19 @@ export const STRENGTH_NAMES = [
 
 /** Предположения о сильных сторонах: какие оси профиля особенно задействованы. */
 export function suggestStrengths(vector) {
-  return vector
-    .map((value, i) => ({ value, i }))
-    .sort((a, b) => b.value - a.value)
-    .slice(0, 3)
-    .map(({ value, i }) => `${STRENGTH_NAMES[i]} — ${value.toFixed(2)}`);
+  // Топ-3 вставкой за один проход: при равных значениях впереди остаётся
+  // меньший индекс — тай-брейк как у стабильной сортировки.
+  const top = [];
+  for (let i = 0; i < vector.length; i += 1) {
+    const value = vector[i];
+    let t = top.length;
+    while (t > 0 && top[t - 1].value < value) t -= 1;
+    if (t < 3) {
+      top.splice(t, 0, { value, i });
+      if (top.length > 3) top.pop();
+    }
+  }
+  return top.map(({ value, i }) => `${STRENGTH_NAMES[i]} — ${value.toFixed(2)}`);
 }
 
 /** Ограничение значения характеристики диапазоном [0, 1]. */
@@ -143,8 +154,7 @@ export function mutateMechanics(mechanicIds, mutationStrength, random) {
   }
 
   // Порядок — как в словаре MECHANICS.
-  const order = new Map(MECHANICS.map((m, i) => [m.id, i]));
-  return [...next].sort((a, b) => (order.get(a) ?? Infinity) - (order.get(b) ?? Infinity));
+  return [...next].sort((a, b) => (MECHANIC_ORDER.get(a) ?? Infinity) - (MECHANIC_ORDER.get(b) ?? Infinity));
 }
 
 /** Объединение наборов механик родителей (без мутаций). */
@@ -153,8 +163,7 @@ export function combineMechanics(parentsIds) {
   for (const ids of parentsIds) {
     for (const id of ids ?? []) out.add(id);
   }
-  const order = new Map(MECHANICS.map((m, i) => [m.id, i]));
-  return [...out].sort((a, b) => (order.get(a) ?? Infinity) - (order.get(b) ?? Infinity));
+  return [...out].sort((a, b) => (MECHANIC_ORDER.get(a) ?? Infinity) - (MECHANIC_ORDER.get(b) ?? Infinity));
 }
 
 /**

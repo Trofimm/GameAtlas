@@ -325,6 +325,9 @@ export function resolveProjection(games, vectors, savedProjection = null) {
  * далёкие точки не «улетают в бесконечность», как в out-of-sample t-SNE
  * по одним играм: результат всегда внутри оболочки якорей.
  *
+ * Ближайшие k якорей выбираются вставкой в топ-k за один проход, без
+ * полной сортировки всех якорей (тот же приём, что в батч-проходе seedSpace).
+ *
  * @param {number[]} vector вектор новой точки (22D)
  * @param {{vectors:number[][], coords:number[][]}} anchors якоря карты
  * @param {number} k число опорных соседей
@@ -334,19 +337,44 @@ export function placeAmongAnchors(vector, anchors, k = 4) {
   const n = vectors.length;
   if (n === 0) return [0, 0];
 
-  const order = Array.from({ length: n }, (_, i) => i);
-  const d2 = order.map((i) => sqDistance(vector, vectors[i]));
-  order.sort((a, b) => d2[a] - d2[b] || a - b);
-
   const kk = Math.min(k, n);
-  if (d2[order[0]] < 1e-12) return [coords[order[0]][0], coords[order[0]][1]];
+  // Индексы растут, поэтому при равных d2 меньший индекс остаётся
+  // впереди — тай-брейк как в сортировке по (d2, индекс).
+  const topIdx = new Int32Array(kk);
+  const topD2 = new Float64Array(kk);
+  let filled = 0;
+  for (let i = 0; i < n; i += 1) {
+    const d2 = sqDistance(vector, vectors[i]);
+    if (filled < kk) {
+      let t = filled;
+      while (t > 0 && topD2[t - 1] > d2) {
+        topD2[t] = topD2[t - 1];
+        topIdx[t] = topIdx[t - 1];
+        t -= 1;
+      }
+      topD2[t] = d2;
+      topIdx[t] = i;
+      filled += 1;
+    } else if (d2 < topD2[kk - 1]) {
+      let t = kk - 1;
+      while (t > 0 && topD2[t - 1] > d2) {
+        topD2[t] = topD2[t - 1];
+        topIdx[t] = topIdx[t - 1];
+        t -= 1;
+      }
+      topD2[t] = d2;
+      topIdx[t] = i;
+    }
+  }
+
+  if (topD2[0] < 1e-12) return [coords[topIdx[0]][0], coords[topIdx[0]][1]];
 
   let wx = 0;
   let wy = 0;
   let wSum = 0;
   for (let t = 0; t < kk; t += 1) {
-    const i = order[t];
-    const w = 1 / (Math.sqrt(d2[i]) + 1e-6);
+    const i = topIdx[t];
+    const w = 1 / (Math.sqrt(topD2[t]) + 1e-6);
     wx += coords[i][0] * w;
     wy += coords[i][1] * w;
     wSum += w;
