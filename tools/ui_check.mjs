@@ -9,6 +9,7 @@ import { placeAmongAnchors, convexHull } from "../src/core/projection.js";
 import { makeRandom } from "../src/core/metrics.js";
 import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildDesignPrompt, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
 import { decodeSpec } from "../src/core/lexicon.js";
+import { matchesSearch, searchGames } from "../src/ui/search.js";
 
 /** Точка внутри выпуклого многоугольника (вершины по порядку обхода). */
 function pointInConvex(poly, [x, y]) {
@@ -246,5 +247,40 @@ const template = buildDesignPromptTemplate() + "\n";
 const savedTemplate = readFileSync(new URL("../api/prompt.txt", import.meta.url), "utf8");
 if (template !== savedTemplate) throw new Error("Шаблон api/prompt.txt изменился — обратная совместимость нарушена");
 console.log("  шаблон api/prompt.txt неизменен: OK");
+
+// Поиск: «war» больше не находит студии «... Software» и BioWare.
+console.log("\nПоиск игр:");
+const searchWar = searchGames(model.games, "war", 12);
+const warIds = searchWar.map((g) => g.id);
+const warExcluded = ["doom", "dark-souls", "sekiro", "factorio"];
+const warIncluded = ["total-war-wh3", "warcraft-3"];
+const warOk =
+  warExcluded.every((id) => !warIds.includes(id)) && warIncluded.every((id) => warIds.includes(id));
+console.log("  «war»: без DOOM/Dark Souls/Sekiro/Factorio, есть Total War и Warcraft:", warOk);
+if (!warOk) throw new Error(`Поиск «war» вернул неверный набор: ${warIds.join(", ")}`);
+
+const searchW = searchGames(model.games, "w", 12).map((g) => g.id);
+const wOk = !searchW.includes("doom") && !searchW.includes("dark-souls");
+console.log("  «w»: без DOOM и Dark Souls:", wOk);
+if (!wOk) throw new Error(`Поиск «w» вернул лишнее: ${searchW.join(", ")}`);
+
+const doom = model.games.find((g) => g.id === "doom");
+const doomWar = matchesSearch(doom, "war");
+const doomW = matchesSearch(doom, "w");
+const doomDoom = matchesSearch(doom, "doom");
+console.log(`  matchesSearch(DOOM, 'war'/'w'/'doom'): ${doomWar}/${doomW}/${doomDoom}`);
+if (doomWar !== false || doomW !== false || doomDoom !== true) throw new Error("matchesSearch неверно обрабатывает DOOM");
+
+const darkSoulsFirst = searchGames(model.games, "dark souls", 12)[0]?.id === "dark-souls";
+console.log("  «dark souls»: первым Dark Souls:", darkSoulsFirst);
+if (!darkSoulsFirst) throw new Error("Ранжирование поиска: Dark Souls не первый");
+
+const fromHasDarkSouls = searchGames(model.games, "from", 12).some((g) => g.id === "dark-souls");
+console.log("  «from»: находит Dark Souls по разработчику:", fromHasDarkSouls);
+if (!fromHasDarkSouls) throw new Error("Поиск «from» не находит Dark Souls");
+
+const blankEmpty = searchGames(model.games, "   ", 12).length === 0;
+console.log("  пробельный запрос: пусто:", blankEmpty);
+if (!blankEmpty) throw new Error("Пробельный запрос должен возвращать пустой список");
 
 console.log("\nВсе проверки пройдены.");

@@ -6,6 +6,7 @@
 
 import { MECHANICS } from "../core/mechanics.js";
 import { escapeHtml } from "./dom.js";
+import { searchGames } from "./search.js";
 
 /**
  * Разметка и привязка событий боковой панели.
@@ -247,12 +248,8 @@ function renderSearchResults(state, callbacks) {
   if (!container) return;
   container.innerHTML = "";
 
-  const query = state.search.trim().toLowerCase();
-  if (!query) return;
-
-  const matches = state.model.games
-    .filter((game) => `${game.title} ${game.developer}`.toLowerCase().includes(query))
-    .slice(0, 12);
+  const matches = searchGames(state.model.games, state.search, 12);
+  if (!matches.length) return;
 
   for (const game of matches) {
     const item = document.createElement("div");

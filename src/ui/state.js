@@ -11,6 +11,7 @@ import { MECHANICS } from "../core/mechanics.js";
 import { pairwiseDistances, knnIndices } from "../core/metrics.js";
 import { resolveProjection } from "../core/projection.js";
 import { buildWardTree } from "../core/clustering.js";
+import { matchesSearch } from "./search.js";
 
 /**
  * Приводит сырой JSON датасета к внутренней модели.
@@ -175,10 +176,7 @@ export function visibleIndices(state) {
     if (state.mechanics.size && !(game.mechanics ?? []).some((m) => state.mechanics.has(m.id))) continue;
     if (state.onlyHighConfidence && (game.confidence ?? 1) < 0.85) continue;
 
-    if (query) {
-      const haystack = `${game.title} ${game.developer} ${game.genres.join(" ")}`.toLowerCase();
-      if (!haystack.includes(query)) continue;
-    }
+    if (query && !matchesSearch(game, query)) continue;
 
     out.push(game.index);
   }
