@@ -8,8 +8,9 @@
  */
 
 import { FEATURES, GROUP_HUES } from "../core/features.js";
+import { MECHANICS } from "../core/mechanics.js";
 import { buildDesignPrompt } from "../core/hypotheses.js";
-import { decodeSpec } from "../core/lexicon.js";
+import { decodeSpec, hash32 } from "../core/lexicon.js";
 import { neighborsOf } from "./state.js";
 
 /** Профиль характеристик сгруппированными блоками, цвет группы — по GROUP_HUES. */
@@ -53,7 +54,7 @@ export function renderProfile(container, vector, options = {}) {
 }
 
 /** Карточка игровой системы. */
-export function renderGameCard(root, state, index, onSelect) {
+export function renderGameCard(root, state, index, onSelect, actions = {}) {
   const { model } = state;
   const game = model.games[index];
 
@@ -88,32 +89,6 @@ export function renderGameCard(root, state, index, onSelect) {
     root.appendChild(desc);
   }
 
-  // Слой механик: теги устройства правил (не входят в 22-мерный профиль).
-  // null — запись не размечена; [] — размечена, механик нет.
-  if (game.mechanics !== null && game.mechanics !== undefined) {
-    const section = document.createElement("div");
-    section.className = "section";
-    section.innerHTML = `<div class="section-title">Механики</div>`;
-    if (game.mechanics.length) {
-      const chips = document.createElement("div");
-      chips.className = "chips";
-      for (const mechanic of game.mechanics) {
-        const chip = document.createElement("span");
-        chip.className = "tag mech";
-        chip.textContent = mechanic.label;
-        chip.title = `${mechanic.label}: ${mechanic.desc}`;
-        chips.appendChild(chip);
-      }
-      section.appendChild(chips);
-    } else {
-      const note = document.createElement("div");
-      note.className = "desc";
-      note.textContent = "Механики не отмечены.";
-      section.appendChild(note);
-    }
-    root.appendChild(section);
-  }
-
   // Текстовые поля (описание, обоснование, источники) не входят в агрегат
   // data/games.json — догружаем их из исходного профиля при открытии карточки.
   if (!game.detailsLoaded) {
@@ -126,7 +101,7 @@ export function renderGameCard(root, state, index, onSelect) {
         game.sources = detail.sources ?? [];
         game.detailsLoaded = true;
         if (state.selection?.type === "game" && state.selection.index === index) {
-          renderGameCard(root, state, index, onSelect);
+          renderGameCard(root, state, index, onSelect, actions);
         }
       })
       .catch(() => {});
@@ -170,15 +145,6 @@ export function renderGameCard(root, state, index, onSelect) {
     root.appendChild(act);
   }
 
-  // Профиль характеристик.
-  const profileSection = document.createElement("div");
-  profileSection.className = "section";
-  profileSection.innerHTML = `<div class="section-title">Профиль характеристик</div>`;
-  const profile = document.createElement("div");
-  profileSection.appendChild(profile);
-  root.appendChild(profileSection);
-  renderProfile(profile, game.vector);
-
   // Ближайшие соседи — расстояние считается в 22-мерном пространстве.
   const neighbors = neighborsOf(state, index, 6);
   const neighborSection = document.createElement("div");
@@ -201,18 +167,7 @@ export function renderGameCard(root, state, index, onSelect) {
   }
   root.appendChild(neighborSection);
 
-  // Обоснование и источники.
-  if (game.rationale) {
-    const section = document.createElement("div");
-    section.className = "section";
-    section.innerHTML = `<div class="section-title">Обоснование профиля</div>`;
-    const note = document.createElement("div");
-    note.className = "note";
-    note.textContent = game.rationale;
-    section.appendChild(note);
-    root.appendChild(section);
-  }
-
+  // Источники.
   if (game.sources.length) {
     const section = document.createElement("div");
     section.className = "section";
@@ -230,6 +185,33 @@ export function renderGameCard(root, state, index, onSelect) {
     section.appendChild(list);
     root.appendChild(section);
   }
+
+  // Характеристики и механики — в конце, после всей справочной информации.
+  const profileSection = document.createElement("div");
+  profileSection.className = "section";
+  profileSection.innerHTML = `<div class="section-title">Профиль характеристик</div>`;
+  const profile = document.createElement("div");
+  profileSection.appendChild(profile);
+  root.appendChild(profileSection);
+  renderProfile(profile, game.vector);
+
+  // Слой механик: теги устройства правил (не входят в 22-мерный профиль).
+  renderMechanicsSection(root, game.mechanics);
+
+  // Обоснование профиля — под механиками, перед кнопками промпта.
+  if (game.rationale) {
+    const section = document.createElement("div");
+    section.className = "section";
+    section.innerHTML = `<div class="section-title">Обоснование профиля</div>`;
+    const note = document.createElement("div");
+    note.className = "note";
+    note.textContent = game.rationale;
+    section.appendChild(note);
+    root.appendChild(section);
+  }
+
+  // Промпт для внешнего ИИ: игру можно взять за основу как есть.
+  renderPromptSection(root, state, game.vector, actions.seed ?? hash32(game.id), actions);
 }
 
 /** Карточка кластера: состав и вход в содержимое. */
@@ -371,30 +353,6 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
   origin.appendChild(originList);
   root.appendChild(origin);
 
-  // Что изменено (у точки посева нет исходной системы — дельты показаны в профиле).
-  if (!hypothesis.fromSpace) {
-    const changedSection = document.createElement("div");
-    changedSection.className = "section";
-    changedSection.innerHTML = `<div class="section-title">Изменённые характеристики</div>`;
-    const changedList = document.createElement("div");
-    changedList.className = "desc";
-    changedList.textContent = hypothesis.changed
-      .map((i) => `${FEATURES[i].label} → ${hypothesis.vector[i].toFixed(2)}`)
-      .join("; ");
-    changedList.style.color = "var(--muted)";
-    changedSection.appendChild(changedList);
-    root.appendChild(changedSection);
-  }
-
-  // Профиль с дельтами относительно исходной системы (у точки посева — ближайшей).
-  const profileSection = document.createElement("div");
-  profileSection.className = "section";
-  profileSection.innerHTML = `<div class="section-title">${hypothesis.fromSpace ? "Профиль · дельты к ближайшей системе" : "Профиль характеристик"}</div>`;
-  const profile = document.createElement("div");
-  profileSection.appendChild(profile);
-  root.appendChild(profileSection);
-  renderProfile(profile, hypothesis.vector, { deltas: hypothesis.deltas, hypothesis: true });
-
   // Почему комбинация необычна: задействованные оси, редкие характеристики
   // (которых мало у существующих систем) и противоречия (редкие пары).
   const whySection = document.createElement("div");
@@ -431,6 +389,21 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
   `;
   whySection.appendChild(stats);
   root.appendChild(whySection);
+
+  // Что изменено (у точки посева нет исходной системы — дельты показаны в профиле).
+  if (!hypothesis.fromSpace) {
+    const changedSection = document.createElement("div");
+    changedSection.className = "section";
+    changedSection.innerHTML = `<div class="section-title">Изменённые характеристики</div>`;
+    const changedList = document.createElement("div");
+    changedList.className = "desc";
+    changedList.textContent = hypothesis.changed
+      .map((i) => `${FEATURES[i].label} → ${hypothesis.vector[i].toFixed(2)}`)
+      .join("; ");
+    changedList.style.color = "var(--muted)";
+    changedSection.appendChild(changedList);
+    root.appendChild(changedSection);
+  }
 
   // Возможные противоречия правил.
   if (hypothesis.tensions?.length) {
@@ -484,18 +457,74 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
     root.appendChild(strengthSection);
   }
 
+  // Характеристики и механики — в конце, после всей справочной информации.
+  // Профиль с дельтами относительно исходной системы (у точки посева — ближайшей).
+  const profileSection = document.createElement("div");
+  profileSection.className = "section";
+  profileSection.innerHTML = `<div class="section-title">${hypothesis.fromSpace ? "Профиль · дельты к ближайшей системе" : "Профиль характеристик"}</div>`;
+  const profile = document.createElement("div");
+  profileSection.appendChild(profile);
+  root.appendChild(profileSection);
+  renderProfile(profile, hypothesis.vector, { deltas: hypothesis.deltas, hypothesis: true });
+
+  // Механики гипотезы: мутированный набор тегов исходной системы.
+  renderMechanicsSection(root, hypothesis.mechanics);
+
   // Промпт для внешнего ИИ: настройка над копированием.
+  renderPromptSection(root, state, hypothesis.vector, hypothesis.seed, actions);
+}
+
+/**
+ * Блок механик: чипы тегов (или пометка, что механики не отмечены).
+ * Общий для карточек игры и гипотезы. null/undefined — запись не размечена.
+ */
+function renderMechanicsSection(root, mechanics) {
+  if (mechanics === null || mechanics === undefined) return;
+
+  const section = document.createElement("div");
+  section.className = "section";
+  section.innerHTML = `<div class="section-title">Механики</div>`;
+  const list = mechanics
+    .map((m) => (typeof m === "string" ? MECHANICS.find((x) => x.id === m) : m))
+    .filter(Boolean);
+  if (list.length) {
+    const chips = document.createElement("div");
+    chips.className = "chips";
+    for (const mechanic of list) {
+      const chip = document.createElement("span");
+      chip.className = "tag mech";
+      chip.textContent = mechanic.label;
+      chip.title = `${mechanic.label}: ${mechanic.desc}`;
+      chips.appendChild(chip);
+    }
+    section.appendChild(chips);
+  } else {
+    const note = document.createElement("div");
+    note.className = "desc";
+    note.textContent = "Механики не отмечены.";
+    section.appendChild(note);
+  }
+  root.appendChild(section);
+}
+
+/**
+ * Блок промпта: сводка трактовки, кнопки «Настроить промпт» и «Скопировать
+ * промпт». Общий для карточек гипотезы и существующей игры.
+ * actions: { onConfigure(), buildPrompt() }.
+ */
+function renderPromptSection(root, state, vector, seed, actions = {}) {
+  const { model } = state;
   const promptSection = document.createElement("div");
   promptSection.className = "section";
 
-  // Краткая сводка текущей трактовки (seed воспроизводим на гипотезе).
+  // Краткая сводка текущей трактовки (seed воспроизводим).
   if (state.lexicon) {
-    const spec = decodeSpec(hypothesis.vector, state.lexicon, hypothesis.seed, state.promptSettings);
+    const spec = decodeSpec(vector, state.lexicon, seed, state.promptSettings);
     const summary = document.createElement("div");
     summary.className = "chips";
     summary.style.marginBottom = "0.5rem";
     summary.innerHTML = `
-      <span class="tag accent">трактовка 0x${(hypothesis.seed >>> 0).toString(16)}</span>
+      <span class="tag accent">трактовка 0x${(seed >>> 0).toString(16)}</span>
       <span class="tag">${spec.invariants.length} инвариантов</span>
       <span class="tag">${spec.pairs.length} связок</span>
     `;
@@ -513,7 +542,7 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
       Настроить промпт
     `;
     configureBtn.title = "Профиль, трактовки и параметры промпта — в отдельном окне";
-    configureBtn.addEventListener("click", () => actions.onConfigure(hypothesis));
+    configureBtn.addEventListener("click", () => actions.onConfigure());
     promptActions.appendChild(configureBtn);
   }
 
@@ -523,8 +552,8 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
   promptBtn.title = "Промпт для любого ИИ: придумать правила новой игры по этому профилю";
   promptBtn.addEventListener("click", async () => {
     const text = actions.buildPrompt
-      ? actions.buildPrompt(hypothesis)
-      : buildDesignPrompt(hypothesis.vector, model.games, model.vectors);
+      ? actions.buildPrompt()
+      : buildDesignPrompt(vector, model.games, model.vectors);
     const ok = await copyText(text);
     promptBtn.textContent = ok ? "Скопировано ✓" : "Не удалось скопировать";
     setTimeout(() => {

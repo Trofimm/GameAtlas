@@ -231,10 +231,12 @@ const promptWithSpec = buildDesignPrompt(mutated.vector, model.games, model.vect
 if (!promptWithSpec.includes("РАСШИФРОВКА ПРОФИЛЯ")) throw new Error("Промпт со spec не содержит блок инвариантов");
 if (!promptWithSpec.includes("8. Жанр, сеттинг и носитель")) throw new Error("Свобода жанра не добавила пункт 8");
 const promptGenre = buildDesignPrompt(mutated.vector, model.games, model.vectors, 3, { spec: specA, genres: ["strategy", "board"] });
-if (!promptGenre.includes("Жанры игры заданы пользователем: «strategy», «board»")) throw new Error("Заданные жанры не попали в промпт");
+if (!promptGenre.includes("ЖАНРЫ (ЗАДАНЫ ПОЛЬЗОВАТЕЛЕМ)")) throw new Error("Заданные жанры не попали в промпт");
+if (!promptGenre.includes("«strategy», «board»")) throw new Error("Список заданных жанров не попал в промпт");
 if (promptGenre.includes("Жанр, сеттинг и носитель")) throw new Error("Заданные жанры должны вытеснять свободу жанра");
 const promptPlatform = buildDesignPrompt(mutated.vector, model.games, model.vectors, 3, { spec: specA, platforms: ["PC", "настольная"] });
-if (!promptPlatform.includes("Носители игры заданы пользователем: «PC», «настольная»")) throw new Error("Заданные платформы не попали в промпт");
+if (!promptPlatform.includes("НОСИТЕЛИ (ЗАДАНЫ ПОЛЬЗОВАТЕЛЕМ)")) throw new Error("Заданные платформы не попали в промпт");
+if (!promptPlatform.includes("«PC», «настольная»")) throw new Error("Список заданных платформ не попал в промпт");
 if (promptPlatform.includes("Жанр, сеттинг и носитель")) throw new Error("Заданные платформы должны вытеснять свободу жанра");
 const promptBase = buildDesignPrompt(mutated.vector, model.games, model.vectors);
 if (promptBase.includes("РАСШИФРОВКА ПРОФИЛЯ")) throw new Error("Базовый промпт не должен содержать блок трактовок");

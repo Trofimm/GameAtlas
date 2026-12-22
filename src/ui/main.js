@@ -12,7 +12,9 @@ import { openPromptSettings } from "./promptSettings.js";
 import { isMobile, mobileMQ } from "./mobile.js";
 import {
   mutate,
+  mutateMechanics,
   combine,
+  combineMechanics,
   findUnusualCombinations,
   describeHypothesis,
   detectTensions,
@@ -20,7 +22,7 @@ import {
   tensionScore,
   buildDesignPrompt,
 } from "../core/hypotheses.js";
-import { decodeSpec, randomSeed } from "../core/lexicon.js";
+import { decodeSpec, hash32, randomSeed } from "../core/lexicon.js";
 import { makeRandom } from "../core/metrics.js";
 import { placeAmongAnchors, seedSpace } from "../core/projection.js";
 import { novelty } from "../core/density.js";
@@ -111,7 +113,7 @@ function layout() {
       <div class="header-spacer"></div>
       <span class="header-stat" id="stat-count"></span>
       <a class="btn ghost gh-btn" href="https://github.com/Trofimm/GameAtlas" target="_blank" rel="noopener noreferrer" title="Исходники и датасет на GitHub"><svg class="gh-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="gh-label">GitHub</span></a>
-      <button class="btn" id="btn-lab">Генерация систем</button>
+      <button class="btn" id="btn-lab" title="Лаборатория гипотез: мутация, комбинация и поиск новых игровых систем">Лаборатория гипотез</button>
       <button class="btn ghost info-btn" id="btn-info" title="Справка">?</button>
     </header>
 
@@ -218,13 +220,13 @@ function renderSidebar() {
     </div>
 
     <div class="panel">
-      <div class="panel-title">Жанровые обозначения</div>
-      <div class="chips" id="genre-chips"></div>
+      <div class="panel-title">Платформы</div>
+      <div class="chips" id="platform-chips"></div>
     </div>
 
     <div class="panel">
-      <div class="panel-title">Платформы</div>
-      <div class="chips" id="platform-chips"></div>
+      <div class="panel-title">Жанровые обозначения</div>
+      <div class="chips" id="genre-chips"></div>
     </div>
 
     <div class="panel">
@@ -702,7 +704,7 @@ function renderInspector() {
   inspector.innerHTML = "";
 
   if (selection.type === "game") {
-    renderGameCard(inspector, state, selection.index, renderInspector);
+    renderGameCard(inspector, state, selection.index, renderInspector, gameActions(selection.index));
   } else if (selection.type === "cluster") {
     renderClusterCard(inspector, state, selection.cluster, renderInspector);
   } else if (selection.type === "hypothesis") {
@@ -823,35 +825,122 @@ function getTensionModel() {
   return tensionModelCache;
 }
 
-/** Промпт гипотезы с текущими настройками и трактовкой (seed на гипотезе). */
-function buildHypothesisPrompt(hypothesis) {
+/**
+ * Промпт по вектору и seed с текущими настройками трактовки.
+ * settings (необязательно) — контекстный набор жанров/платформ (для игры);
+ * без него берутся общие настройки сессии (для гипотез).
+ */
+function buildPromptFor(vector, seed, settings = null) {
   const { model, promptSettings, lexicon } = state;
-  const spec = lexicon
-    ? decodeSpec(hypothesis.vector, lexicon, hypothesis.seed, promptSettings)
-    : null;
-  return buildDesignPrompt(hypothesis.vector, model.games, model.vectors, 3, {
+  const spec = lexicon ? decodeSpec(vector, lexicon, seed, promptSettings) : null;
+  const genres = settings?.genres ?? promptSettings.genres;
+  const platforms = settings?.platforms ?? promptSettings.platforms;
+  const mechanicIds = settings?.mechanics ?? promptSettings.mechanics;
+  const mechanics = mechanicIds
+    .map((id) => MECHANICS.find((m) => m.id === id))
+    .filter(Boolean);
+  return buildDesignPrompt(vector, model.games, model.vectors, 3, {
     spec,
     // Сырой вектор всегда в промпте (includeRaw по умолчанию true).
     includeNeighbors: promptSettings.includeNeighbors,
-    genres: promptSettings.genres,
-    platforms: promptSettings.platforms,
-    genreFreedom: !promptSettings.genres.length && !promptSettings.platforms.length,
+    genres,
+    platforms,
+    mechanics,
+    genreFreedom: !genres.length && !platforms.length,
   });
+}
+
+/** Промпт гипотезы с её унаследованными жанрами, платформами и механиками. */
+function buildHypothesisPrompt(hypothesis) {
+  return buildPromptFor(hypothesis.vector, hypothesis.seed, {
+    genres: hypothesis.genres ?? [],
+    platforms: hypothesis.platforms ?? [],
+    mechanics: hypothesis.mechanics ?? [],
+  });
+}
+
+// Черновики промптов от существующих игр: правки в окне настроек не меняют
+// саму игру в базе — игру можно взять за основу как есть.
+const gameDrafts = new Map();
+
+/** Колбэки карточки игры: окно настроек и копирование промпта от игры. */
+function gameActions(index) {
+  const game = state.model.games[index];
+  let draft = gameDrafts.get(game.id);
+  if (!draft) {
+    draft = {
+      title: game.title,
+      vector: game.vector.slice(),
+      originalVector: game.vector.slice(),
+      // Стабильная трактовка игры: одинаковый seed при каждом открытии.
+      seed: hash32(game.id),
+      baseGame: true,
+      // Контекстные выборы для промпта на основе игры: её жанры, платформы
+      // и механики. Массивы общие со state.promptSettings во время окна.
+      settings: {
+        genres: game.genres.slice(),
+        platforms: game.platforms.slice(),
+        mechanics: (game.mechanics ?? []).map((m) => m.id),
+      },
+    };
+    gameDrafts.set(game.id, draft);
+  }
+  return {
+    seed: draft.seed,
+    buildPrompt: () => buildPromptFor(draft.vector, draft.seed, draft.settings),
+    onConfigure: () => {
+      // Прокидываем выборы игры в окно настроек: жанры, платформы, механики.
+      // Прежние ссылки (контекст гипотез) восстанавливаем при закрытии окна.
+      const ps = state.promptSettings;
+      const prev = { genres: ps.genres, platforms: ps.platforms, mechanics: ps.mechanics };
+      ps.genres = draft.settings.genres;
+      ps.platforms = draft.settings.platforms;
+      ps.mechanics = draft.settings.mechanics;
+      openPromptSettings(state, draft, {
+        buildPrompt: () => buildPromptFor(draft.vector, draft.seed, draft.settings),
+        onVectorChange: (vector) => {
+          draft.vector = vector.slice();
+        },
+        refresh: () => {},
+        onClose: () => {
+          ps.genres = prev.genres;
+          ps.platforms = prev.platforms;
+          ps.mechanics = prev.mechanics;
+        },
+      });
+    },
+  };
 }
 
 /** Колбэки карточки гипотезы: окно настроек и копирование настроенного промпта. */
 function hypothesisActions(hypothesis) {
   return {
     buildPrompt: () => buildHypothesisPrompt(hypothesis),
-    onConfigure: () =>
+    onConfigure: () => {
+      // Жанры, платформы и механики гипотезы наследуются от исходных систем
+      // и прокидываются в окно настроек. Правки сохраняются в гипотезу.
+      const ps = state.promptSettings;
+      const prev = { genres: ps.genres, platforms: ps.platforms, mechanics: ps.mechanics };
+      ps.genres = hypothesis.genres ? [...hypothesis.genres] : [];
+      ps.platforms = hypothesis.platforms ? [...hypothesis.platforms] : [];
+      ps.mechanics = hypothesis.mechanics ? [...hypothesis.mechanics] : [];
       openPromptSettings(state, hypothesis, {
-        buildPrompt: () => buildHypothesisPrompt(hypothesis),
+        buildPrompt: () => buildPromptFor(hypothesis.vector, hypothesis.seed),
         onVectorChange: (vector) => applyVectorEdit(hypothesis, vector),
         refresh: () => {
           renderInspector();
           requestRender();
         },
-      }),
+        onClose: () => {
+          hypothesis.genres = ps.genres.slice();
+          hypothesis.platforms = ps.platforms.slice();
+          hypothesis.mechanics = ps.mechanics.slice();
+          ps.genres = prev.genres;
+          ps.platforms = prev.platforms;
+          ps.mechanics = prev.mechanics;
+        },
+      });
+    },
   };
 }
 
@@ -902,20 +991,45 @@ function generateHypotheses() {
 
   let results = [];
 
+  // Механики игры в модели — массив объектов словаря (или null, если запись
+  // не размечена). Для мутации и промпта удобнее массив id.
+  const gameMechanicIds = (game) =>
+    Array.isArray(game.mechanics) ? game.mechanics.map((m) => m.id) : null;
+
+  // Жанры и платформы гипотеза наследует от исходных систем без мутации —
+  // просто объединяет наборы родителей.
+  const unionSorted = (lists) => [...new Set(lists.flat())].sort((a, b) => String(a).localeCompare(String(b), "ru"));
+  const gameGenres = (game) => game.genres ?? [];
+  const gamePlatforms = (game) => game.platforms ?? [];
+
   if (state.lab.mode === "mutate") {
     // Посев от всех игр сразу: каждая система порождает одну мутировавшую
     // гипотезу — «новые территории» по всему пространству правил.
     for (let i = 0; i < model.games.length; i += 1) {
       const result = mutate(model.vectors[i], state.lab.mutation, random);
+      const sourceMechanics = gameMechanicIds(model.games[i]);
       results.push({
         vector: result.vector,
         changed: result.changed,
         deltas: result.deltas,
         origins: [i],
+        mechanics:
+          sourceMechanics === null
+            ? null
+            : mutateMechanics(sourceMechanics, state.lab.mechanicMutation, random),
+        genres: gameGenres(model.games[i]).slice(),
+        platforms: gamePlatforms(model.games[i]).slice(),
       });
     }
   } else if (state.lab.mode === "combine") {
     const parents = state.lab.parents.length ? state.lab.parents : [0, 1];
+    const parentMechanics = parents.map((p) => gameMechanicIds(model.games[p]));
+    // Комбинация без мутаций: механики родителей объединяются как есть.
+    const mechanics = parentMechanics.some((ids) => ids !== null)
+      ? combineMechanics(parentMechanics)
+      : null;
+    const genres = unionSorted(parents.map((p) => gameGenres(model.games[p])));
+    const platforms = unionSorted(parents.map((p) => gamePlatforms(model.games[p])));
     for (let i = 0; i < 12; i += 1) {
       const result = combine(parents.map((p) => model.vectors[p]), random);
       results.push({
@@ -923,6 +1037,9 @@ function generateHypotheses() {
         changed: result.changed,
         deltas: result.deltas,
         origins: parents,
+        mechanics,
+        genres,
+        platforms,
       });
     }
   } else {
@@ -933,6 +1050,9 @@ function generateHypotheses() {
         changed: candidate.changed,
         deltas: candidate.vector.map((v, i) => v - model.vectors[candidate.origin][i]),
         origins: [candidate.origin],
+        mechanics: gameMechanicIds(model.games[candidate.origin]),
+        genres: gameGenres(model.games[candidate.origin]).slice(),
+        platforms: gamePlatforms(model.games[candidate.origin]).slice(),
       });
     }
   }
@@ -955,6 +1075,11 @@ function generateHypotheses() {
       changed: result.changed,
       deltas: result.deltas,
       origins: result.origins,
+      // Набор механик гипотезы (id словаря) или null, если не размечен.
+      mechanics: result.mechanics ?? null,
+      // Унаследованные жанры и платформы исходных систем (без мутации).
+      genres: result.genres ?? [],
+      platforms: result.platforms ?? [],
       // Размещение на ФИКСИРОВАННОЙ совместной карте интерполяцией по
       // якорям: карта не пересчитывается и не «уезжает» при генерации.
       coords: placeAmongAnchors(result.vector, model.anchors),
@@ -1214,8 +1339,8 @@ function helpContentHtml() {
         <li><b>Карточка игры.</b> Открывается кликом или тапом по точке: профиль из 22
         характеристик, ближайшие системы по правилам, обоснование и источники.
         Закрывается крестиком в заголовке карточки.</li>
-        <li><b>Кнопка «Генерация систем».</b> Лаборатория гипотез: мутация существующих игр,
-        их комбинация, поиск редких сочетаний или случайный посев всего пространства
+        <li><b>Кнопка «Лаборатория гипотез».</b> Мутация существующих игр
+        (ползунки «Мутация правил» и «Мутация механик»), их комбинация, поиск редких сочетаний или случайный посев всего пространства
         возможных систем (тысячи точек, равномерных в 22D и спроецированных на карту;
         клик по точке — её профиль, цвет — противоречия правил от зелёного к красному,
         яркость — дальность от известных игр, пунктир — граница облака карты).
@@ -1223,15 +1348,18 @@ function helpContentHtml() {
         известных игр. Чекбокс «Убрать противоречивые» скрывает идеи с силой противоречий
         выше порога: сила — сумма напряжений пар характеристик, редко встречающихся вместе
         в существующих играх.</li>
-        <li><b>Кнопка «Скопировать промпт»</b> (в карточке гипотезы). Готовый промпт
-        вставляется в любой ИИ-чат — он попытается придумать правила новой игры
+        <li><b>Кнопка «Скопировать промпт»</b> (в карточке игры или гипотезы). Готовый
+        промпт вставляется в любой ИИ-чат — он попытается придумать правила новой игры
         по этому профилю. Сам сайт правила не придумывает: он даёт только
-        «свободные» характеристики.</li>
+        «свободные» характеристики. Любую существующую игру можно взять за основу как есть.</li>
         <li><b>Кнопка «Настроить промпт»</b> (над «Скопировать промпт»). Открывает окно
-        настроек: 22 ползунка профиля по цветам групп (правка сразу меняет гипотезу
-        на карте), трактовки характеристик — случайные жанрово-нейтральные способы
-        обеспечить профиль («Другая трактовка» меняет только их, не профиль),
-        параметры промпта и живое превью. Копирование отдаёт настроенный промпт.</li>
+        настроек: 22 ползунка профиля по цветам групп (в карточке гипотезы правка сразу
+        меняет гипотезу на карте; в карточке игры — только черновик промпта), трактовки
+        характеристик — случайные жанрово-нейтральные способы обеспечить профиль
+        («Другая трактовка» меняет только их, не профиль), параметры промпта и живое
+        превью. Для промпта на основе существующей игры жанры, платформы и механики
+        подставляются из неё; у гипотез они не выбраны. Копирование отдаёт настроенный
+        промпт.</li>
       </ul>
 
       <h3>Что характеристики значат — и не значат</h3>

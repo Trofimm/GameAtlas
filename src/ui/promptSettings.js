@@ -9,6 +9,7 @@
  */
 
 import { FEATURES, GROUP_HUES } from "../core/features.js";
+import { MECHANICS } from "../core/mechanics.js";
 import { decodeSpec, randomSeed } from "../core/lexicon.js";
 import { copyText, escapeHtml } from "./inspector.js";
 
@@ -29,6 +30,8 @@ export function openPromptSettings(state, hypothesis, callbacks) {
   const prevFocus = document.activeElement;
   let prevSpec = null;
   let undoVector = null;
+  let undoMechanics = null;
+  let undoGenres = null;
   let toastTimer = null;
 
   const backdrop = document.createElement("div");
@@ -38,7 +41,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
       <div class="ps-head">
         <div>
           <h2>Настроить промпт</h2>
-          <div class="ps-sub">${escapeHtml(hypothesis.title)} · правки профиля сразу меняют гипотезу на карте</div>
+          <div class="ps-sub">${escapeHtml(hypothesis.title)} · ${hypothesis.baseGame ? "игра взята за основу · правки профиля действуют в этом окне" : "правки профиля сразу меняют гипотезу на карте"}</div>
         </div>
         <button class="btn ghost small" data-close title="Закрыть">✕</button>
       </div>
@@ -92,6 +95,15 @@ export function openPromptSettings(state, hypothesis, callbacks) {
           <div class="ps-ctl">
             <div class="ps-ctl-head">
               <span class="ps-ctl-name">
+                <span>Платформы</span>
+                <span class="ps-help" tabindex="0" aria-label="Подсказка: платформы">?<span class="ps-tooltip" role="tooltip">Отметь носители, на которых должна работать игра: компьютер, консоль, настольная и другие. Ничего не отмечено — носитель свободен.</span></span>
+              </span>
+            </div>
+            <div class="chips" data-platform-tags></div>
+          </div>
+          <div class="ps-ctl">
+            <div class="ps-ctl-head">
+              <span class="ps-ctl-name">
                 <span>Жанры</span>
                 <span class="ps-help" tabindex="0" aria-label="Подсказка: жанры">?<span class="ps-tooltip" role="tooltip">Отметь один или несколько жанров — ИИ придумает правила в них, сочетание жанров допустимо. Ничего не отмечено — жанр свободен, ИИ сам предложит 2–3 разных ядра механики.</span></span>
               </span>
@@ -101,23 +113,24 @@ export function openPromptSettings(state, hypothesis, callbacks) {
           <div class="ps-ctl">
             <div class="ps-ctl-head">
               <span class="ps-ctl-name">
-                <span>Платформы</span>
-                <span class="ps-help" tabindex="0" aria-label="Подсказка: платформы">?<span class="ps-tooltip" role="tooltip">Отметь носители, на которых должна работать игра: компьютер, консоль, настольная и другие. Ничего не отмечено — носитель свободен.</span></span>
+                <span>Механики</span>
+                <span class="ps-help" tabindex="0" aria-label="Подсказка: механики">?<span class="ps-tooltip" role="tooltip">Отметь механики, которые должны быть в игре. У промпта на основе существующей игры отмечены её механики; у гипотез ничего не выбрано.</span></span>
               </span>
             </div>
-            <div class="chips" data-platform-tags></div>
+            <div data-mechanic-tags></div>
           </div>
           <div class="ps-ctl-head ps-switch-row">
             <label class="ps-switch"><input type="checkbox" data-tgl-neighbors /><span class="ps-track"></span>Ближайшие соседи</label>
             <span class="ps-help" tabindex="0" aria-label="Подсказка: ближайшие соседи">?<span class="ps-tooltip" role="tooltip">Три ближайшие существующие игры из базы попадают в промпт как ориентир: какие сочетания характеристик уже заняты. Выключи — ИИ не будет оглядываться на них.</span></span>
           </div>
-          <div class="ps-ctl-actions">
-            <button class="btn ghost small" data-reset>Сбросить профиль</button>
-            <button class="btn ghost small" data-random>Случайный профиль</button>
-          </div>
           <div class="ps-divider"></div>
           <h3>Ближайшие системы</h3>
           <div data-neighbors></div>
+          <div class="ps-divider"></div>
+          <div class="ps-ctl-actions">
+            <button class="btn small ps-action" data-reset title="Вернуть профиль к исходному: для гипотезы — каким он был сгенерирован, для игры — её собственный профиль">Сбросить профиль</button>
+            <button class="btn small ps-action" data-random>Случайный профиль</button>
+          </div>
         </aside>
       </div>
 
@@ -345,6 +358,16 @@ export function openPromptSettings(state, hypothesis, callbacks) {
       callbacks.onVectorChange(undoVector);
       undoVector = null;
       syncProfile();
+      if (undoMechanics) {
+        promptSettings.mechanics.splice(0, promptSettings.mechanics.length, ...undoMechanics);
+        undoMechanics = null;
+        syncMechanicChips();
+      }
+      if (undoGenres) {
+        promptSettings.genres.splice(0, promptSettings.genres.length, ...undoGenres);
+        undoGenres = null;
+        syncTagChips(genreTags);
+      }
       refreshAll(false);
     }
     toast.classList.remove("show");
@@ -370,8 +393,18 @@ export function openPromptSettings(state, hypothesis, callbacks) {
 
   // Теги жанров и платформ — из реальной базы; выбор множественный,
   // повторный клик снимает отметку. Пусто = свобода жанра/носителя.
+  function syncTagChips(container) {
+    const key = container.dataset.key;
+    const selected = promptSettings[key];
+    container.querySelectorAll(".chip[data-value]").forEach((btn) => {
+      const on = selected.includes(btn.dataset.value);
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+  }
   function wireTags(container, values, key) {
     const selected = promptSettings[key];
+    container.dataset.key = key;
     container.innerHTML = values
       .map(
         (v) =>
@@ -390,8 +423,57 @@ export function openPromptSettings(state, hypothesis, callbacks) {
       refreshAll(false);
     });
   }
-  wireTags(q("[data-genre-tags]"), model.genres, "genres");
-  wireTags(q("[data-platform-tags]"), model.platforms, "platforms");
+  const genreTags = q("[data-genre-tags]");
+  const platformTags = q("[data-platform-tags]");
+  wireTags(genreTags, model.genres, "genres");
+  wireTags(platformTags, model.platforms, "platforms");
+
+  // Механики — по семействам, множественный выбор; повторный клик снимает.
+  const mechanicTags = q("[data-mechanic-tags]");
+  function syncMechanicChips() {
+    const selected = promptSettings.mechanics;
+    mechanicTags.querySelectorAll(".chip[data-mech]").forEach((btn) => {
+      const on = selected.includes(btn.dataset.mech);
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+  }
+  function wireMechanics(container) {
+    const selected = promptSettings.mechanics;
+    const families = new Map();
+    for (const mechanic of MECHANICS) {
+      if (!families.has(mechanic.family)) families.set(mechanic.family, []);
+      families.get(mechanic.family).push(mechanic);
+    }
+    container.innerHTML = [...families.entries()]
+      .map(
+        ([family, list]) => `
+          <div class="mech-family">
+            <div class="mech-family-title">${escapeHtml(family)}</div>
+            <div class="chips">
+              ${list
+                .map(
+                  (m) =>
+                    `<button class="chip${selected.includes(m.id) ? " on" : ""}" data-mech="${escapeHtml(m.id)}" aria-pressed="${selected.includes(m.id)}" title="${escapeHtml(m.desc)}">${escapeHtml(m.label)}</button>`,
+                )
+                .join("")}
+            </div>
+          </div>`,
+      )
+      .join("");
+    container.addEventListener("click", (event) => {
+      const btn = event.target.closest(".chip");
+      if (!btn) return;
+      const id = btn.dataset.mech;
+      const at = selected.indexOf(id);
+      if (at >= 0) selected.splice(at, 1);
+      else selected.push(id);
+      btn.classList.toggle("on", at < 0);
+      btn.setAttribute("aria-pressed", String(at < 0));
+      refreshAll(false);
+    });
+  }
+  wireMechanics(mechanicTags);
 
   const tglNeighbors = q("[data-tgl-neighbors]");
   tglNeighbors.checked = promptSettings.includeNeighbors;
@@ -410,6 +492,8 @@ export function openPromptSettings(state, hypothesis, callbacks) {
 
   q("[data-random]").addEventListener("click", () => {
     undoVector = hypothesis.vector.slice();
+    undoMechanics = promptSettings.mechanics.slice();
+    undoGenres = promptSettings.genres.slice();
     // Крайние значения чаще середины: профиль выразительнее для трактовок.
     const vector = FEATURES.map(() => {
       const r = Math.random();
@@ -419,6 +503,16 @@ export function openPromptSettings(state, hypothesis, callbacks) {
     });
     callbacks.onVectorChange(vector);
     syncProfile();
+    // Случайный набор механик: 2–7 тегов из словаря.
+    const shuffled = MECHANICS.map((m) => m.id).sort(() => Math.random() - 0.5);
+    const count = 2 + Math.floor(Math.random() * 6);
+    promptSettings.mechanics.splice(0, promptSettings.mechanics.length, ...shuffled.slice(0, count));
+    syncMechanicChips();
+    // Случайный набор жанров: 1–3 из базы; платформы не трогаем.
+    const shuffledGenres = model.genres.slice().sort(() => Math.random() - 0.5);
+    const genreCount = 1 + Math.floor(Math.random() * 3);
+    promptSettings.genres.splice(0, promptSettings.genres.length, ...shuffledGenres.slice(0, genreCount));
+    syncTagChips(genreTags);
     refreshAll(false);
     showToast("Сгенерирован случайный профиль", true);
   });
@@ -447,6 +541,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
     document.removeEventListener("keydown", onKeydown);
     backdrop.remove();
     toast.remove();
+    callbacks.onClose?.();
     // Карточка за время работы окна могла перерисоваться — исходная кнопка
     // уже не в DOM; тогда фокус возвращается на её новый аналог.
     if (prevFocus?.isConnected) prevFocus.focus();

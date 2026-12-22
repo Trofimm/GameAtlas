@@ -6,12 +6,14 @@
  *   B. Комбинация нескольких систем
  *   C. Поиск необычных сочетаний характеристик
  *
- * Все операции идут по ИСХОДНЫМ 22-мерным векторам. Ползунок «Мутация»
- * масштабирует отклонение в многомерном пространстве, а не перемещение
- * точки по 2D-карте.
+ * Все операции идут по ИСХОДНЫМ 22-мерным векторам. Ползунок «Мутация
+ * правил» масштабирует отклонение в многомерном пространстве, а не
+ * перемещение точки по 2D-карте; «Мутация механик» меняет набор тегов
+ * механик (см. mutateMechanics).
  */
 
 import { FEATURES } from "./features.js";
+import { MECHANICS } from "./mechanics.js";
 import { makeRandom, pairwiseDistances, knnIndices, sqDistance } from "./metrics.js";
 import { novelty } from "./density.js";
 import { formatSpecBlock } from "./lexicon.js";
@@ -60,6 +62,65 @@ export function mutate(vector, mutationStrength, random, options = {}) {
   }
 
   return { vector: next, changed, deltas };
+}
+
+/**
+ * Мутация механик: набор тегов меняется — часть исходных убирается,
+ * часть новых добавляется из словаря. Сила 0..1 задаёт долю изменений.
+ *
+ * @param {string[]} mechanicIds исходные id механик (может быть пустым)
+ * @param {number} mutationStrength 0..1 — сила мутации
+ * @param {function} random ГПСЧ
+ * @returns {string[]} новые id механик в порядке словаря
+ */
+export function mutateMechanics(mechanicIds, mutationStrength, random) {
+  const current = new Set(mechanicIds ?? []);
+  const strength = clamp01(mutationStrength);
+  if (strength <= 0) return [...current];
+
+  const next = new Set(current);
+
+  // Убираем часть исходных тегов: при слабой мутации редко, при сильной — часто.
+  const removeProb = strength * 0.6;
+  for (const id of current) {
+    if (random() < removeProb) next.delete(id);
+  }
+
+  // Добавляем новые теги из словаря: тем больше, чем сильнее мутация.
+  const target = Math.max(1, Math.round(MECHANICS.length * strength * 0.12));
+  const pool = MECHANICS.filter((m) => !next.has(m.id));
+  for (let i = pool.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  for (let i = 0; i < pool.length && i < target; i += 1) {
+    next.add(pool[i].id);
+  }
+
+  // Ненулевая мутация всегда меняет набор тегов.
+  const unchanged = next.size === current.size && [...next].every((id) => current.has(id));
+  if (unchanged) {
+    if (next.size) {
+      const drop = [...next][Math.floor(random() * next.size)];
+      next.delete(drop);
+    } else {
+      next.add(MECHANICS[Math.floor(random() * MECHANICS.length)].id);
+    }
+  }
+
+  // Порядок — как в словаре MECHANICS.
+  const order = new Map(MECHANICS.map((m, i) => [m.id, i]));
+  return [...next].sort((a, b) => (order.get(a) ?? Infinity) - (order.get(b) ?? Infinity));
+}
+
+/** Объединение наборов механик родителей (без мутаций). */
+export function combineMechanics(parentsIds) {
+  const out = new Set();
+  for (const ids of parentsIds) {
+    for (const id of ids ?? []) out.add(id);
+  }
+  const order = new Map(MECHANICS.map((m, i) => [m.id, i]));
+  return [...out].sort((a, b) => (order.get(a) ?? Infinity) - (order.get(b) ?? Infinity));
 }
 
 /**
@@ -295,12 +356,14 @@ export function detectTensions(vector, vectors, prebuiltModel = null) {
  * значения и ближайших существующих соседей как ориентир. Человек копирует
  * его и вставляет в любой ИИ-чат.
  *
- * options (необязательно): { spec, includeRaw, includeNeighbors, genreFreedom, genres, platforms }
+ * options (необязательно): { spec, includeRaw, includeNeighbors, genreFreedom, genres, platforms, mechanics }
  *   spec — спецификация трактовок из decodeSpec (src/core/lexicon.js);
  *   includeRaw — показывать ли сырой вектор в блоке профиля;
  *   includeNeighbors — включать ли блок ближайших существующих игр;
  *   genres — заданные пользователем жанры (массив, допустимо несколько);
  *   platforms — заданные пользователем носители (массив);
+ *   mechanics — заданные пользователем механики (массив {label, desc} или строк);
+ *     если пусто — механики ИИ придумывает сам;
  *   genreFreedom — свобода жанра/сеттинга/носителя + 2–3 ядра механики
  *     (только если genres и platforms пусты).
  * Без options вывод совпадает с базовым промптом (обратная совместимость).
@@ -318,7 +381,7 @@ export function buildDesignPromptTemplate() {
 }
 
 function designPromptText(vector, fmt, games = null, vectors = null, k = 3, options = {}) {
-  const { spec = null, includeRaw = true, includeNeighbors = true, genreFreedom = false, genres = [], platforms = [] } = options;
+  const { spec = null, includeRaw = true, includeNeighbors = true, genreFreedom = false, genres = [], platforms = [], mechanics = [] } = options;
   const lines = FEATURES.map(
     (f, i) => `${i + 1}. ${f.label} — ${fmt(i)}. ${f.desc}`,
   );
@@ -331,6 +394,11 @@ function designPromptText(vector, fmt, games = null, vectors = null, k = 3, opti
       .slice(0, Math.min(k, vectors.length));
 
     const neighborLines = nearest.map(({ i, d }, rank) => {
+      // Расстояние 0 — профиль совпадает с игрой: она взята за основу,
+      // характеристики не дублируем.
+      if (d < 1e-9) {
+        return `${rank + 1}. «${games[i].title}» — расстояние 0.00. Эта игра взята за основу; её характеристики идентичны перечисленным выше.`;
+      }
       const profile = FEATURES.map((f, j) => `${f.short} ${vectors[i][j].toFixed(2)}`).join(", ");
       return `${rank + 1}. «${games[i].title}» — расстояние ${d.toFixed(2)}.\n   Профиль: ${profile}.`;
     });
@@ -346,6 +414,38 @@ ${neighborLines.join("\n")}`;
     ? lines.join("\n")
     : "(полный вектор скрыт настройкой; ориентир — инварианты ниже)";
 
+  // Самостоятельные блоки заданных пользователем параметров (как профиль).
+  let platformsBlock = "";
+  if (platforms.length) {
+    platformsBlock = `
+
+НОСИТЕЛИ (ЗАДАНЫ ПОЛЬЗОВАТЕЛЕМ)
+${platforms.map((p) => `«${p}»`).join(", ")}.
+Правила новой игры должны быть реализуемы на этих носителях.`;
+  }
+  let genresBlock = "";
+  if (genres.length) {
+    genresBlock = `
+
+ЖАНРЫ (ЗАДАНЫ ПОЛЬЗОВАТЕЛЕМ)
+${genres.map((g) => `«${g}»`).join(", ")}.
+Реализуй профиль именно в этих жанрах; сочетание жанров допустимо, сеттинг свободен.`;
+  }
+  let mechanicsBlock = "";
+  if (mechanics.length) {
+    const list = mechanics
+      .map((m) => {
+        const label = typeof m === "string" ? m : m.label;
+        return typeof m === "string" || !m.desc ? `«${label}»` : `«${label}» (${m.desc})`;
+      })
+      .join("\n");
+    mechanicsBlock = `
+
+МЕХАНИКИ (ЗАДАНЫ ПОЛЬЗОВАТЕЛЕМ)
+${list}
+Обязательно включи их в правила новой игры и сделай работающими вместе с профилем; если заданная механика плохо согласуется с профилем, честно укажи это и предложи компромисс (см. п. 5).`;
+  }
+
   // Блок трактовок и дополнительные пункты задачи (нумерация после базовых 6).
   let specBlock = "";
   const extras = [];
@@ -353,16 +453,19 @@ ${neighborLines.join("\n")}`;
     specBlock = `\n\n${formatSpecBlock(spec)}`;
     extras.push("Спецификация инвариантов обязательна: каждая выбранная трактовка должна быть узнаваема в правилах.");
   }
-  if (genres.length) {
-    extras.push(`Жанры игры заданы пользователем: ${genres.map((g) => `«${g}»`).join(", ")}. Реализуй профиль именно в этих жанрах; сочетание жанров допустимо, сеттинг свободен.`);
-  }
-  if (platforms.length) {
-    extras.push(`Носители игры заданы пользователем: ${platforms.map((p) => `«${p}»`).join(", ")}. Правила новой игры должны быть реализуемы на этих носителях.`);
+  if (platforms.length || genres.length || mechanics.length) {
+    extras.push("Учитывай заданные пользователем носители, жанры и механики (блоки выше): они обязательны наравне с профилем.");
   }
   if (!genres.length && !platforms.length && genreFreedom) {
     extras.push("Жанр, сеттинг и носитель (настольная/цифровая/гибрид) свободны: сначала предложи 2–3 принципиально разных ядра механики, затем разверни лучшее по формату ниже.");
   }
   const taskExtra = extras.map((text, i) => `\n${7 + i}. ${text}`).join("");
+
+  // Пункт 2 согласуется с заданными механиками: если они есть, ИИ не
+  // придумывает их заново, а строит правила вокруг них.
+  const taskRules = mechanics.length
+    ? "2. Придумай конкретные правила игры вокруг заданных механик (см. блок выше), обеспечивающие этот профиль: характеристики с высокими значениями должны быть определяющими, с низкими — почти отсутствовать."
+    : "2. Придумай конкретные правила и механики, обеспечивающие этот профиль: характеристики с высокими значениями должны быть определяющими, с низкими — почти отсутствовать.";
 
   return `Ты — опытный геймдизайнер. Придумай правила НОВОЙ игры, которой не существует: не клон и не рескин известной игры, а оригинальная система, реализующая заданный профиль характеристик.
 
@@ -371,14 +474,14 @@ ${neighborLines.join("\n")}`;
 - 0 — свойство практически не участвует в игровом процессе;
 - 1 — свойство является одним из определяющих факторов игры;
 - промежуточные значения — степень значимости свойства.
-Оценивается типичный игровой процесс в стандартной конфигурации правил. Характеристики описывают свойства самих правил, а не графику, тематику, сюжет или навыки игрока. Косвенные последствия одной механики не должны повышать другие характеристики.
+Оценивается типичный игровой процесс в стандартной конфигурации правил. Характеристики описывают свойства самих правил, а не графику, тематику, сюжет или навыки игрока. Косвенные последствия одной механики не должны повышать другие характеристики. Пространство профиля описывает только правила игры и не включает слой механик: механики — отдельный словарь тегов, они не входят в эти 22 характеристики.
 
 ЦЕЛЕВОЙ ПРОФИЛЬ НОВОЙ ИГРЫ
-${profileBlock}${neighborsBlock}${specBlock}
+${profileBlock}${neighborsBlock}${specBlock}${platformsBlock}${genresBlock}${mechanicsBlock}
 
 ЗАДАЧА
 1. Опиши ядро игры: цель игрока, игровой цикл, основные действия и способ победы/завершения.
-2. Придумай конкретные правила и механики, обеспечивающие этот профиль: характеристики с высокими значениями должны быть определяющими, с низкими — почти отсутствовать.
+${taskRules}
 3. Для каждой характеристики со значением 0.5 и выше объясни, какая именно механика её реализует и почему значение соответствует степени значимости.
 4. Соблюдай границы определений характеристик (они даны выше): не подменяй одну характеристику косвенным эффектом другой.
 5. Если какие-то сочетания характеристик противоречивы или трудно реализуемы, честно укажи это и предложи компромисс, а не замалчивай.

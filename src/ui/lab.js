@@ -2,9 +2,10 @@
  * Панель генерации гипотетических игровых систем.
  *
  * Режимы: мутация, комбинация, поиск необычных сочетаний и случайный
- * посев всего пространства возможных систем. Ползунок «Мутация» управляет
- * степенью отклонения в 22-мерном пространстве; в режиме посева вместо
- * него — ползунок числа точек.
+ * посев всего пространства возможных систем. В режиме мутации два
+ * ползунка: «Мутация правил» управляет отклонением в 22-мерном
+ * пространстве, «Мутация механик» — изменением набора тегов механик;
+ * в режиме посева вместо них — ползунок числа точек.
  */
 
 /**
@@ -96,13 +97,13 @@ function renderBody(body, state, callbacks) {
     left.appendChild(note);
   } else {
     if (lab.mode === "mutate") {
-      // Ползунок мутации — только для режима мутации. Минимум 1%: 0% дал бы
+      // Ползунки мутации — только для режима мутации. Минимум 1%: 0% дал бы
       // исходную систему без изменений, что не является гипотезой.
       const mutationField = document.createElement("div");
       mutationField.className = "field";
       mutationField.innerHTML = `
         <div class="field-label">
-          <span>Мутация</span>
+          <span>Мутация правил</span>
           <b>${(lab.mutation * 100).toFixed(0)}%</b>
         </div>
         <input type="range" id="lab-mutation" min="1" max="100" value="${lab.mutation * 100}" />
@@ -126,6 +127,35 @@ function renderBody(body, state, callbacks) {
               : "Радикальные конфигурации";
         callbacks.onMutationChange();
       });
+
+      const mechanicField = document.createElement("div");
+      mechanicField.className = "field";
+      mechanicField.innerHTML = `
+        <div class="field-label">
+          <span>Мутация механик</span>
+          <b>${(lab.mechanicMutation * 100).toFixed(0)}%</b>
+        </div>
+        <input type="range" id="lab-mechanic-mutation" min="1" max="100" value="${lab.mechanicMutation * 100}" />
+        <div class="desc" style="margin-top:0.25rem">
+          ${lab.mechanicMutation < 0.33 ? "Пара тегов добавлена или убрана" : lab.mechanicMutation < 0.66 ? "Заметная перестройка набора механик" : "Почти полностью новый набор механик"}
+        </div>
+      `;
+      left.appendChild(mechanicField);
+
+      const mechanicSlider = mechanicField.querySelector("#lab-mechanic-mutation");
+      mechanicSlider.addEventListener("input", (event) => {
+        lab.mechanicMutation = Math.max(0.01, Number(event.target.value) / 100);
+        const label = mechanicField.querySelector("b");
+        label.textContent = `${(lab.mechanicMutation * 100).toFixed(0)}%`;
+        const hint = mechanicField.querySelector(".desc");
+        hint.textContent =
+          lab.mechanicMutation < 0.33
+            ? "Пара тегов добавлена или убрана"
+            : lab.mechanicMutation < 0.66
+              ? "Заметная перестройка набора механик"
+              : "Почти полностью новый набор механик";
+        callbacks.onMutationChange();
+      });
     }
 
     left.appendChild(buildConflictFilter(state, callbacks));
@@ -135,7 +165,8 @@ function renderBody(body, state, callbacks) {
       note.className = "callout";
       note.textContent =
         `Посев от всех ${model.games.length} систем сразу: каждая игра порождает одну мутировавшую гипотезу — ` +
-        "«новые территории» по всему пространству правил. Сила отклонения задаётся ползунком.";
+        "«новые территории» по всему пространству правил. «Мутация правил» меняет характеристики профиля, " +
+        "«Мутация механик» — набор тегов механик.";
       left.appendChild(note);
     } else if (lab.mode === "combine") {
       const note = document.createElement("div");

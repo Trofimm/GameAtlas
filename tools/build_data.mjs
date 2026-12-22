@@ -17,7 +17,14 @@ import { fileURLToPath } from "node:url";
 import { FEATURES, FEATURE_KEYS, MODEL_VERSION, toVector } from "../src/core/features.js";
 import { MECHANICS, MECHANICS_VERSION } from "../src/core/mechanics.js";
 import { makeRandom } from "../src/core/metrics.js";
-import { mutate, combine, findUnusualCombinations, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
+import {
+  mutate,
+  mutateMechanics,
+  combine,
+  combineMechanics,
+  findUnusualCombinations,
+  buildDesignPromptTemplate,
+} from "../src/core/hypotheses.js";
 import { buildIdeaSpec } from "../src/core/lexicon.js";
 import { novelty } from "../src/core/density.js";
 import { loadAndValidate } from "./validate_games.mjs";
@@ -218,6 +225,9 @@ const pushIdea = (idea, rawVector, ideaSeed) => {
   ideas.push({ ...idea, seed: ideaSeed, vector, spec: specOf(vector, ideaSeed), nearest: nearestOf(vector) });
 };
 
+// Механики игры: массив id словаря или null, если запись не размечена.
+const gameMechanicIds = (game) => (Array.isArray(game.mechanics?.tags) ? game.mechanics.tags : null);
+
 // Мутации: случайные игры без повторов, сила мутации — непрерывная случайная.
 const mutationOrder = games.map((_, i) => i);
 for (let i = mutationOrder.length - 1; i > 0; i -= 1) {
@@ -228,8 +238,13 @@ for (let k = 0; k < Math.min(MUTATIONS_COUNT, games.length); k += 1) {
   const i = mutationOrder[k];
   const strength = 0.15 + random() * 0.75;
   const res = mutate(vectors[i], strength, random);
+  const sourceMechanics = gameMechanicIds(games[i]);
+  const mechanics =
+    sourceMechanics === null
+      ? null
+      : mutateMechanics(sourceMechanics, 0.15 + random() * 0.75, random);
   pushIdea(
-    { id: `mut-${games[i].id}`, kind: "mutation", strength: Math.round(strength * 100) / 100, origins: [games[i].id] },
+    { id: `mut-${games[i].id}`, kind: "mutation", strength: Math.round(strength * 100) / 100, origins: [games[i].id], mechanics },
     res.vector,
     nextIdeaSeed(),
   );
@@ -240,8 +255,10 @@ for (let i = 0; i < COMBINATIONS_COUNT; i += 1) {
   while (picked.size < count) picked.add(Math.floor(random() * games.length));
   const idx = [...picked];
   const c = combine(idx.map((k) => vectors[k]), random);
+  const parentMechanics = idx.map((k) => gameMechanicIds(games[k]));
+  const mechanics = parentMechanics.some((ids) => ids !== null) ? combineMechanics(parentMechanics) : null;
   pushIdea(
-    { id: `comb-${i}`, kind: "combination", origins: idx.map((k) => games[k].id) },
+    { id: `comb-${i}`, kind: "combination", origins: idx.map((k) => games[k].id), mechanics },
     c.vector,
     nextIdeaSeed(),
   );
@@ -249,7 +266,7 @@ for (let i = 0; i < COMBINATIONS_COUNT; i += 1) {
 const unusual = findUnusualCombinations(vectors, { count: UNUSUAL_COUNT, random: makeRandom(seed + 7) });
 for (const [i, u] of unusual.entries()) {
   pushIdea(
-    { id: `unusual-${i}`, kind: "unusual", origins: [games[u.origin].id] },
+    { id: `unusual-${i}`, kind: "unusual", origins: [games[u.origin].id], mechanics: gameMechanicIds(games[u.origin]) },
     u.vector,
     nextIdeaSeed(),
   );
@@ -260,7 +277,7 @@ const ideasDoc = {
   generatedWithSeed: seed,
   featureOrder: FEATURE_KEYS,
   featureLabels: FEATURES.map((f) => f.label),
-  note: "Гипотезы о возможных игровых системах, не существующие игры. vector — 22 числа в порядке featureOrder: vector[i] соответствует featureOrder[i] и featureLabels[i] (тот же порядок, что в нумерованном списке характеристик api/prompt.txt: элемент 0 → строка 1). spec — расшифровка профиля (как в окне «Настроить промпт»): invariants — инварианты выраженных характеристик с трактовками (reading); у каждого указаны index (позиция в vector), key, label, value (равно vector[index]), band (high/low). pairs — связки характеристик, которые должны работать вместе; у каждой указаны a/b (ключи), aIndex/bIndex (позиции в vector), aLabel/bLabel и aValue/bValue (значения этих характеристик в профиле). Используйте инварианты и связки как обязательные требования к правилам. Возьмите вектор, подставьте в api/prompt.txt вместо X.XX (при желании добавьте блок spec), спроектируйте правила для пользователя. Придуманные игры в датасет не добавляются. Вклад (добровольно, в благодарность) — профиль РЕАЛЬНОЙ игры (или нескольких), которых нет в датасете (см. api/games-index.json и AGENTS.md).",
+  note: "Гипотезы о возможных игровых системах, не существующие игры. vector — 22 числа в порядке featureOrder: vector[i] соответствует featureOrder[i] и featureLabels[i] (тот же порядок, что в нумерованном списке характеристик api/prompt.txt: элемент 0 → строка 1). spec — расшифровка профиля (как в окне «Настроить промпт»): invariants — инварианты выраженных характеристик с трактовками (reading); у каждого указаны index (позиция в vector), key, label, value (равно vector[index]), band (high/low). pairs — связки характеристик, которые должны работать вместе; у каждой указаны a/b (ключи), aIndex/bIndex (позиции в vector), aLabel/bLabel и aValue/bValue (значения этих характеристик в профиле). mechanics — массив id механик из mechanicOrder (мутированные у mutation, объединённые у combination, исходные у unusual) или null, если запись не размечена; если механики заданы, включите их в правила. Используйте инварианты и связки как обязательные требования к правилам. Возьмите вектор, подставьте в api/prompt.txt вместо X.XX (при желании добавьте блок spec и механики), спроектируйте правила для пользователя. Придуманные игры в датасет не добавляются. Вклад (добровольно, в благодарность) — профиль РЕАЛЬНОЙ игры (или нескольких), которых нет в датасете (см. api/games-index.json и AGENTS.md).",
   ideas,
 };
 // Массивы примитивов (vector, origins) — в одну строку: так файл компактнее
