@@ -5,9 +5,10 @@
 import { readFileSync } from "node:fs";
 import { buildModel, createState, visibleIndices, neighborsOf, genreCenters } from "../src/ui/state.js";
 import { computeMarkers, pointRadius, hoursOf, drawLabels, pickLabel, makeTransform } from "../src/ui/map.js";
-import { placeAmongAnchors, convexHull } from "../src/core/projection.js";
+import { placeAmongAnchors, convexHull, seedSpace } from "../src/core/projection.js";
+import { sobolPoints } from "../src/core/sobol.js";
 import { makeRandom } from "../src/core/metrics.js";
-import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildDesignPrompt, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
+import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildTensionModel, tensionScore, buildDesignPrompt, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
 import { decodeSpec } from "../src/core/lexicon.js";
 import { matchesSearch, searchGames } from "../src/ui/search.js";
 
@@ -217,6 +218,73 @@ if (extModel.projection.extended !== raw.games.length - 100 || !extModel.project
 const removedModel = buildModel(raw.games.slice(0, 100), saved);
 console.log("  удаление игр вызывает пересчёт:", !removedModel.projection.frozen);
 if (removedModel.projection.frozen) throw new Error("Удаление игр должно вызывать пересчёт");
+
+// Посев пространства: быстрый проход бит-в-бит совпадает с эталоном
+// (placeAmongAnchors + полный перебор игр + tensionScore), Соболь равномерен.
+console.log("\nПосев пространства (Соболь + быстрый проход):");
+const seedCount = 1500;
+const seeded = seedSpace(frozenModel.vectors, frozenModel.anchors, seedCount, makeRandom(42));
+const seedTensionModel = buildTensionModel(frozenModel.vectors);
+let placeMismatch = 0;
+let noveltyMismatch = 0;
+let tensionMismatch = 0;
+for (let i = 0; i < seedCount; i += 1) {
+  const vector = Array.from(seeded.vectors.subarray(i * seeded.dim, (i + 1) * seeded.dim));
+  const [rx, ry] = placeAmongAnchors(vector, frozenModel.anchors);
+  if (Math.fround(rx) !== seeded.coords[i * 2] || Math.fround(ry) !== seeded.coords[i * 2 + 1]) placeMismatch += 1;
+
+  let bestI = 0;
+  let bestD2 = Infinity;
+  for (let g = 0; g < frozenModel.vectors.length; g += 1) {
+    let sum = 0;
+    for (let d = 0; d < vector.length; d += 1) {
+      const diff = vector[d] - frozenModel.vectors[g][d];
+      sum += diff * diff;
+    }
+    if (sum < bestD2) {
+      bestD2 = sum;
+      bestI = g;
+    }
+  }
+  if (bestI !== seeded.nearest[i] || Math.fround(Math.sqrt(bestD2)) !== seeded.nearestDist[i]) noveltyMismatch += 1;
+
+  const tension = tensionScore(vector, seedTensionModel);
+  if (Math.fround(tension.sum) !== seeded.tensionSum[i] || Math.min(255, tension.count) !== seeded.tensionCount[i]) {
+    tensionMismatch += 1;
+  }
+}
+console.log(`  ${seedCount} точек: расхождений с эталоном — размещение ${placeMismatch}, новизна ${noveltyMismatch}, противоречия ${tensionMismatch}`);
+if (placeMismatch || noveltyMismatch || tensionMismatch) throw new Error("Быстрый посев расходится с эталоном");
+
+const seededAgain = seedSpace(frozenModel.vectors, frozenModel.anchors, seedCount, makeRandom(42));
+const seedDeterministic = seededAgain.coords.every((v, i) => v === seeded.coords[i]);
+console.log("  один seed даёт один посев:", seedDeterministic);
+if (!seedDeterministic) throw new Error("Посев не детерминирован при одном seed");
+
+const sobolN = 10000;
+const sobolA = sobolPoints(22, sobolN, makeRandom(7));
+const sobolB = sobolPoints(22, sobolN, makeRandom(7));
+const sobolC = sobolPoints(22, sobolN, makeRandom(8));
+let sobolSame = true;
+let sobolDiff = false;
+let sobolInRange = true;
+const axisMean = new Array(22).fill(0);
+const axisMin = new Array(22).fill(Infinity);
+const axisMax = new Array(22).fill(-Infinity);
+for (let i = 0; i < sobolA.length; i += 1) {
+  if (sobolA[i] !== sobolB[i]) sobolSame = false;
+  if (sobolA[i] !== sobolC[i]) sobolDiff = true;
+  if (sobolA[i] < 0 || sobolA[i] >= 1) sobolInRange = false;
+  const d = i % 22;
+  axisMean[d] += sobolA[i];
+  if (sobolA[i] < axisMin[d]) axisMin[d] = sobolA[i];
+  if (sobolA[i] > axisMax[d]) axisMax[d] = sobolA[i];
+}
+for (let d = 0; d < 22; d += 1) axisMean[d] /= sobolN;
+const sobolUniform = axisMean.every((m) => Math.abs(m - 0.5) < 0.02) && axisMin.every((v) => v < 0.05) && axisMax.every((v) => v > 0.95);
+console.log(`  Соболь: детерминизм ${sobolSame}, разные seed различаются ${sobolDiff}, значения в [0,1) ${sobolInRange}, равномерность по осям ${sobolUniform}`);
+console.log(`  среднее по осям: min ${Math.min(...axisMean).toFixed(4)}, max ${Math.max(...axisMean).toFixed(4)}`);
+if (!sobolSame || !sobolDiff || !sobolInRange || !sobolUniform) throw new Error("Соболь: нарушены детерминизм, диапазон или равномерность");
 
 // Лексикон трактовок: детерминизм seed и обратная совместимость промпта.
 console.log("\nЛексикон трактовок:");

@@ -1,6 +1,6 @@
 /**
  * Контроллер лаборатории гипотез: панель лаборатории, генерация гипотез
- * в исходном 22-мерном пространстве, случайный посев пространства и
+ * в исходном 22-мерном пространстве, равномерный посев пространства и
  * карточка точки посева.
  */
 
@@ -30,9 +30,11 @@ import { novelty } from "../core/density.js";
 export function createLabController(state, hooks) {
   const { renderInspector, requestRender, promptActions } = hooks;
   let labHost = null;
+  let seedWorker = null;
 
   const labCallbacks = {
     onModeChange: () => {
+      cancelSeed();
       state.lab.results = [];
       state.lab.allResults = [];
       session.hypotheses = [];
@@ -74,6 +76,7 @@ export function createLabController(state, hooks) {
     },
     onCountChange: () => {
       // Смена числа точек обесценивает старый посев.
+      cancelSeed();
       state.lab.results = [];
       session.hypotheses = [];
       session.spacePoints = null;
@@ -95,9 +98,32 @@ export function createLabController(state, hooks) {
   }
 
   function closeLab() {
+    cancelSeed();
     const existing = document.getElementById("lab-host");
     if (existing) existing.remove();
     labHost = null;
+  }
+
+  /** Отмена идущего посева: смена режима/числа точек, закрытие лаборатории. */
+  function cancelSeed() {
+    if (seedWorker) {
+      seedWorker.terminate();
+      seedWorker = null;
+    }
+    setSeedProgress(null);
+  }
+
+  /** Кнопка «Сгенерировать» во время посева: процент прогресса или null — сброс. */
+  function setSeedProgress(percent) {
+    const button = labHost?.querySelector("#lab-generate");
+    if (!button) return;
+    if (percent === null) {
+      button.disabled = false;
+      button.textContent = "Сгенерировать";
+    } else {
+      button.disabled = true;
+      button.textContent = `Посев… ${percent}%`;
+    }
   }
 
   function isOpen() {
@@ -242,9 +268,11 @@ export function createLabController(state, hooks) {
   }
 
   /**
-   * Посев всего пространства: count случайных векторов, равномерных в
-   * гиперкубе [0,1]^22, поставленных на совместную карту интерполяцией по
-   * якорям (игры + посевные якоря) — тем же правилом, что и новые игры.
+   * Посев всего пространства: count точек Соболя (QMC, случайный цифровой
+   * сдвиг), равномерных в гиперкубе [0,1]^22, поставленных на совместную
+   * карту интерполяцией по якорям (игры + посевные якоря) — тем же правилом,
+   * что и новые игры. Расчёт идёт в воркере с прогрессом на кнопке; смена
+   * режима/числа точек или закрытие лаборатории отменяет его.
    * Контур — выпуклая оболочка показанных точек (игры + посев). В список
    * попадают самые далёкие от известных систем точки — «новые земли»;
    * остальные доступны кликом.
@@ -252,7 +280,7 @@ export function createLabController(state, hooks) {
   function generateSpacePoints() {
     const { model } = state;
     const count = state.lab.spaceCount || 10_000;
-    const random = makeRandom(Date.now() % 100000);
+    const seed = Date.now() % 100000;
 
     // Новый посев — прежняя выбранная точка больше не существует.
     if (state.selection?.type === "space") {
@@ -260,7 +288,54 @@ export function createLabController(state, hooks) {
       renderInspector();
     }
 
-    const seeded = seedSpace(model.vectors, model.anchors, count, random);
+    cancelSeed();
+
+    // Посев идёт в воркере: главный поток остаётся отзывчивым даже на 50К
+    // точек. Если Worker недоступен (например, file://) — синхронный расчёт.
+    let worker = null;
+    try {
+      worker = new Worker(new URL("./seedWorker.js", import.meta.url), { type: "module" });
+    } catch {
+      worker = null;
+    }
+
+    if (!worker) {
+      finalizeSeeding(seedSpace(model.vectors, model.anchors, count, makeRandom(seed)));
+      return;
+    }
+
+    seedWorker = worker;
+    setSeedProgress(0);
+    worker.onmessage = (event) => {
+      if (seedWorker !== worker) return;
+      const message = event.data;
+      if (message.type === "progress") {
+        setSeedProgress(Math.round((message.done / message.count) * 100));
+      } else if (message.type === "done") {
+        seedWorker = null;
+        worker.terminate();
+        finalizeSeeding(message);
+      }
+    };
+    worker.onerror = () => {
+      if (seedWorker !== worker) return;
+      seedWorker = null;
+      worker.terminate();
+      setSeedProgress(null);
+      finalizeSeeding(seedSpace(model.vectors, model.anchors, count, makeRandom(seed)));
+    };
+    worker.postMessage({ gameVectors: model.vectors, anchors: model.anchors, count, seed });
+  }
+
+  /** Результат посева: цветовые группы, порядок отрисовки, список «новых земель». */
+  function finalizeSeeding(seeded) {
+    const count = seeded.count;
+
+    // Пока шёл расчёт, пользователь мог кликнуть старую точку — сбрасываем.
+    if (state.selection?.type === "space") {
+      state.selection = null;
+      renderInspector();
+    }
 
     // Вид не меняем: пользователь сам отмасштабирует карту.
 
@@ -325,6 +400,7 @@ export function createLabController(state, hooks) {
     seeded.byDistance = byDistance;
     refreshSpaceResults();
 
+    setSeedProgress(null);
     requestRender();
   }
 

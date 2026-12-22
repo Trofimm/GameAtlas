@@ -20,6 +20,7 @@
 import { makeRandom, pairwiseDistances, sqDistance } from "./metrics.js";
 import { project as pcaProject } from "./pca.js";
 import { buildTensionModel, tensionScore } from "./hypotheses.js";
+import { sobolPoints } from "./sobol.js";
 
 /**
  * Вычисление условных вероятностей P(j|i) бинарным поиском beta
@@ -380,15 +381,16 @@ export function convexHull(points) {
 }
 
 /**
- * Случайный посев всего пространства возможных систем.
+ * Посев всего пространства возможных систем.
  *
- * Точки равномерны в гиперкубе [0,1]^dim: каждая характеристика —
- * независимая случайная величина 0..1. На карту они ставятся интерполяцией
- * по якорям совместной карты (игры + посевные якоря) — тем же правилом,
- * что и новые игры и гипотезы. Интерполяция — приближение: у равномерного
- * посева нет многообразия, и усреднение соседей слегка сжимает облако
- * к середине. Контур — выпуклая оболочка того, что реально показано:
- * игр и посеянных точек вместе.
+ * Точки — последовательность Соболя (QMC) в гиперкубе [0,1]^dim со
+ * случайным цифровым сдвигом: покрытие равномернее чистого рандома,
+ * без комков и пустот, при этом каждый запуск даёт новое облако.
+ * На карту точки ставятся интерполяцией по якорям совместной карты
+ * (игры + посевные якоря) — тем же правилом, что и новые игры и гипотезы.
+ * Интерполяция — приближение: у равномерного посева нет многообразия,
+ * и усреднение соседей слегка сжимает облако к середине. Контур —
+ * выпуклая оболочка того, что реально показано: игр и посеянных точек вместе.
  *
  * Новизна точки — расстояние до ближайшей известной ИГРЫ в ИСХОДНОМ
  * 22-мерном пространстве: она считается по настоящему вектору точки.
@@ -398,17 +400,34 @@ export function convexHull(points) {
  * Результат — типизированные массивы: компактно хранятся десятки тысяч
  * точек, тяжёлые характеристики карточки досчитываются лениво по клику.
  *
+ * Размещение и новизна считаются одним проходом по плоскому массиву
+ * якорей с выбором топ-k вставкой (без полной сортировки на каждую точку):
+ * результат бит-в-бит совпадает с placeAmongAnchors + полным перебором игр.
+ *
  * @param {number[][]} gameVectors векторы известных игр (для новизны и противоречий)
  * @param {{vectors:number[][], coords:number[][]}} anchors якоря совместной карты
  * @param {number} count число посеянных точек
- * @param {function} random ГПСЧ
+ * @param {function} random ГПСЧ (цифровой сдвиг Соболя)
+ * @param {function|null} onProgress колбэк прогресса (обработано точек)
  * @returns {{vectors:Float32Array, coords:Float32Array, nearest:Uint16Array, nearestDist:Float32Array, tensionSum:Float32Array, tensionCount:Uint8Array, count:number, dim:number, outline:number[][]}}
  */
-export function seedSpace(gameVectors, anchors, count, random) {
+export function seedSpace(gameVectors, anchors, count, random, onProgress = null) {
   const n = gameVectors.length;
   const dim = gameVectors[0].length;
+  const k = anchors.k ?? 4;
 
   const tensionModel = buildTensionModel(gameVectors);
+
+  // Якоря — в плоский Float64Array: один последовательный проход по памяти
+  // вместо массива массивов с аллокациями на каждую точку.
+  const anchorCount = anchors.vectors.length;
+  const flat = new Float64Array(anchorCount * dim);
+  for (let i = 0; i < anchorCount; i += 1) {
+    const row = anchors.vectors[i];
+    const aoff = i * dim;
+    for (let d = 0; d < dim; d += 1) flat[aoff + d] = row[d];
+  }
+  const anchorCoords = anchors.coords;
 
   const outVectors = new Float32Array(count * dim);
   const outCoords = new Float32Array(count * 2);
@@ -417,38 +436,95 @@ export function seedSpace(gameVectors, anchors, count, random) {
   const tensionSum = new Float32Array(count);
   const tensionCount = new Uint8Array(count);
 
+  const points = sobolPoints(dim, count, random);
+
+  // Топ-k ближайших якорей: слоты по возрастанию (d2, индекс). Индексы
+  // растут, поэтому при равных d2 раньше вставленный (меньший) индекс
+  // остаётся впереди — тай-брейк как в сортировке placeAmongAnchors.
+  const topIdx = new Int32Array(k);
+  const topD2 = new Float64Array(k);
+
   for (let p = 0; p < count; p += 1) {
     const off = p * dim;
-    for (let d = 0; d < dim; d += 1) outVectors[off + d] = random();
+    for (let d = 0; d < dim; d += 1) outVectors[off + d] = points[off + d];
 
-    // Размещение на совместной карте: интерполяция по якорям.
-    const [x, y] = placeAmongAnchors(outVectors.subarray(off, off + dim), anchors);
+    let filled = 0;
+    let bestGame = 0;
+    let bestGameD2 = Infinity;
+
+    for (let i = 0; i < anchorCount; i += 1) {
+      const aoff = i * dim;
+      let sum = 0;
+      for (let d = 0; d < dim; d += 1) {
+        const diff = outVectors[off + d] - flat[aoff + d];
+        sum += diff * diff;
+      }
+
+      // Игры — первые n якорей: новизна считается в том же проходе.
+      if (i < n && sum < bestGameD2) {
+        bestGameD2 = sum;
+        bestGame = i;
+      }
+
+      if (filled < k) {
+        let t = filled;
+        while (t > 0 && topD2[t - 1] > sum) {
+          topD2[t] = topD2[t - 1];
+          topIdx[t] = topIdx[t - 1];
+          t -= 1;
+        }
+        topD2[t] = sum;
+        topIdx[t] = i;
+        filled += 1;
+      } else if (sum < topD2[k - 1]) {
+        let t = k - 1;
+        while (t > 0 && topD2[t - 1] > sum) {
+          topD2[t] = topD2[t - 1];
+          topIdx[t] = topIdx[t - 1];
+          t -= 1;
+        }
+        topD2[t] = sum;
+        topIdx[t] = i;
+      }
+    }
+
+    // Размещение на совместной карте: взвешенное среднее топ-k якорей
+    // (порядок суммирования — от ближайшего, как в placeAmongAnchors).
+    let x = 0;
+    let y = 0;
+    if (anchorCount > 0) {
+      if (topD2[0] < 1e-12) {
+        x = anchorCoords[topIdx[0]][0];
+        y = anchorCoords[topIdx[0]][1];
+      } else {
+        let wx = 0;
+        let wy = 0;
+        let wSum = 0;
+        for (let t = 0; t < filled; t += 1) {
+          const i = topIdx[t];
+          const w = 1 / (Math.sqrt(topD2[t]) + 1e-6);
+          wx += anchorCoords[i][0] * w;
+          wy += anchorCoords[i][1] * w;
+          wSum += w;
+        }
+        x = wx / wSum;
+        y = wy / wSum;
+      }
+    }
     outCoords[p * 2] = x;
     outCoords[p * 2 + 1] = y;
 
-    // Новизна: расстояние до ближайшей известной игры в 22D.
-    let bestI = 0;
-    let bestD2 = Infinity;
-    for (let i = 0; i < n; i += 1) {
-      const row = gameVectors[i];
-      let sum = 0;
-      for (let d = 0; d < dim; d += 1) {
-        const diff = outVectors[off + d] - row[d];
-        sum += diff * diff;
-      }
-      if (sum < bestD2) {
-        bestD2 = sum;
-        bestI = i;
-      }
-    }
-    nearest[p] = bestI;
-    nearestDist[p] = Math.sqrt(bestD2);
+    nearest[p] = bestGame;
+    nearestDist[p] = Math.sqrt(bestGameD2);
 
     // Противоречия: сумма напряжений редких пар характеристик профиля.
     const tension = tensionScore(outVectors.subarray(off, off + dim), tensionModel);
     tensionSum[p] = tension.sum;
     tensionCount[p] = Math.min(255, tension.count);
+
+    if (onProgress && (p & 1023) === 1023) onProgress(p + 1);
   }
+  if (onProgress) onProgress(count);
 
   const shown = anchors.coords.slice(0, n);
   for (let p = 0; p < count; p += 1) shown.push([outCoords[p * 2], outCoords[p * 2 + 1]]);
