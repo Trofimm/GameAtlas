@@ -44,6 +44,26 @@
     "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(video_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Открытый мир с экранами и секретами без подсказок.",
+      "Подземелья с ключами и картами.",
+      "Сохранение прогресса по батарее (save)."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта мира открывается по мере исследования: экраны скрыты до входа на них, секреты не обозначены.",
+      "real-time": "Действия и бой идут непрерывно, без дискретных ходов.",
+      "item-gating": "Новые области и проходы открываются после получения предметов (например, плот для воды, лестница, свеча).",
+      "direct-conflict": "Линк атакует врагов мечом и предметами, враги наносят урон.",
+      "system-opponent": "Основной режим — одиночное прохождение против врагов и подземелий под управлением игры."
+    },
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?title=The_Legend_of_Zelda_(video_game)&oldid=1390765819 (обращено 2026-12-22)"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

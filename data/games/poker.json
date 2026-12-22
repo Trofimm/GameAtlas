@@ -45,6 +45,28 @@
     "https://en.wikipedia.org/wiki/Texas_hold_%27em"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "betting", "bluffing", "card-draw-random", "elimination"],
+    "unique": [
+      "Блайнды и дилерский маркер (баттон).",
+      "Торговля в четыре круга (префлоп, флоп, тёрн, ривер).",
+      "Комбинации покерных рук (старшая карта, пара, стрит, флеш и т. д.).",
+      "Олл-ин и побочные банки."
+    ],
+    "reasons": {
+      "hidden-hand": "Карманные карты каждого игрока скрыты от остальных (en.wikipedia, раздел Play).",
+      "turn-alternating": "Торговля идёт по очереди по часовой стрелке от дилера.",
+      "betting": "Участники ставят фишки в банк, банк распределяется по результату вскрытия (en.wikipedia, раздел Betting).",
+      "bluffing": "Правила позволяют ставить с слабой рукой, подавая ложный сигнал о силе, и это влияет на исход.",
+      "card-draw-random": "Общие и личные карты поступают случайно из перетасованной колоды.",
+      "elimination": "Игрок, потерявший все фишки, выбывает из партии."
+    },
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?title=Texas_hold_%27em&oldid=1392355616 (обращено 2026-12-22)"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 1500000000,
     "period": "2025",

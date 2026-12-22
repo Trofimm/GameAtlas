@@ -44,6 +44,31 @@
     "https://www.fide.com/fide/handbook.html"
   ],
   "confidence": 0.95,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "turn-alternating", "grid-move", "capture-by-displacement", "promotion", "direct-conflict", "deterministic-combat", "checkmate-win"],
+    "unique": [
+      "Рокировка: король и ладья перемещаются одновременно при соблюдении условий.",
+      "Взятие на проходе (en passant).",
+      "Пат как ничья при отсутствии легальных ходов и отсутствии шаха.",
+      "Правило 50 ходов и троекратное повторение позиции."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция всех фигур на доске 8×8 открыта обоим игрокам; скрытых зон и закрытых компонентов нет (FIDE Laws of Chess, ст. 3–4).",
+      "turn-alternating": "Игроки ходят строго по очереди: белые, затем чёрные (FIDE Laws of Chess, ст. 1.2).",
+      "grid-move": "Каждая фигура перемещается по клеткам доски по своим правилам доступности (FIDE Laws of Chess, ст. 3).",
+      "capture-by-displacement": "Взятие выполняется постановкой своей фигуры на клетку с фигурой противника (FIDE Laws of Chess, ст. 3.1.1).",
+      "promotion": "Пешка, достигшая последней горизонтали, заменяется на ферзя, ладью, слона или коня (FIDE Laws of Chess, ст. 3.7.3).",
+      "direct-conflict": "Взятие фигур напрямую уничтожает компоненты противника (FIDE Laws of Chess, ст. 3.1.1).",
+      "deterministic-combat": "Исход взятия и позиция определяются правилами без случайного элемента; кубиков и карт нет.",
+      "checkmate-win": "Партия заканчивается матом — положением, из которого нет легального хода под шахом (FIDE Laws of Chess, ст. 5.1.1)."
+    },
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?title=Chess&oldid=1391507586 (обращено 2026-12-22)",
+      "https://www.fide.com/fide/handbook.html"
+    ],
+    "confidence": 0.95
+  },
   "activity": {
     "hours": 4000000000,
     "period": "2025",

@@ -4,6 +4,7 @@
  */
 
 import { buildModel, createState, visibleIndices } from "./state.js";
+import { MECHANICS } from "../core/mechanics.js";
 import { renderMap, pickPoint, pickLabel, pickCluster, makeTransform, computeMarkers, spaceFill } from "./map.js";
 import { renderGameCard, renderClusterCard, renderHypothesisCard } from "./inspector.js";
 import { renderLab, refreshLabResults } from "./lab.js";
@@ -227,6 +228,15 @@ function renderSidebar() {
     </div>
 
     <div class="panel">
+      <div class="panel-title">Механики</div>
+      <div id="mechanic-chips"></div>
+      <div class="callout" style="margin-top:0.625rem">
+        Механики описывают устройство правил (как игра сделана) — отдельный слой,
+        не входящий в 22-мерный профиль. Размечена часть датасета.
+      </div>
+    </div>
+
+    <div class="panel">
       <div class="panel-title">Визуальные слои</div>
       <div id="layers"></div>
       <div class="callout" style="margin-top:0.625rem">
@@ -322,6 +332,64 @@ function renderChips() {
       requestRender();
     });
     platformChips.appendChild(chip);
+  }
+
+  renderMechanicChips();
+}
+
+/** Чипы фильтра механик: только теги, встретившиеся в размеченных играх, по семействам. */
+function renderMechanicChips() {
+  const container = document.getElementById("mechanic-chips");
+  if (!container) return;
+  container.innerHTML = "";
+
+  const { model } = state;
+  const used = new Map();
+  for (const game of model.games) {
+    if (!Array.isArray(game.mechanics)) continue;
+    for (const mechanic of game.mechanics) used.set(mechanic.id, (used.get(mechanic.id) ?? 0) + 1);
+  }
+
+  const families = new Map();
+  for (const mechanic of MECHANICS) {
+    if (!used.has(mechanic.id)) continue;
+    if (!families.has(mechanic.family)) families.set(mechanic.family, []);
+    families.get(mechanic.family).push(mechanic);
+  }
+
+  if (!families.size) {
+    const empty = document.createElement("div");
+    empty.className = "desc";
+    empty.textContent = "В датасете пока нет размеченных механик.";
+    container.appendChild(empty);
+    return;
+  }
+
+  for (const [family, list] of families) {
+    const group = document.createElement("div");
+    group.className = "mech-family";
+    const title = document.createElement("div");
+    title.className = "mech-family-title";
+    title.textContent = family;
+    group.appendChild(title);
+
+    const chips = document.createElement("div");
+    chips.className = "chips";
+    for (const mechanic of list) {
+      const chip = document.createElement("span");
+      chip.className = `chip ${state.mechanics.has(mechanic.id) ? "on" : ""}`;
+      chip.textContent = mechanic.label;
+      chip.title = mechanic.desc;
+      chip.addEventListener("click", () => {
+        if (state.mechanics.has(mechanic.id)) state.mechanics.delete(mechanic.id);
+        else state.mechanics.add(mechanic.id);
+        chip.classList.toggle("on");
+        requestRender();
+      });
+      chips.appendChild(chip);
+    }
+    group.appendChild(chips);
+    container.appendChild(group);
   }
 }
 

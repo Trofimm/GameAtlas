@@ -47,6 +47,28 @@
     "https://en.wikipedia.org/wiki/Warcraft_II:_Tides_of_Darkness"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "tech-tree", "asym-factions", "direct-conflict", "elimination"],
+    "unique": [
+      "Морские и воздушные юниты как отдельные среды перемещения.",
+      "Редактор карт."
+    ],
+    "reasons": {
+      "fog-of-war": "Неисследованные области карты скрыты и открываются разведкой (en.wikipedia, раздел Gameplay).",
+      "real-time": "Экономика и бой идут непрерывно, без дискретных ходов.",
+      "placement": "Здания строятся на карте и остаются, открывая производство юнитов.",
+      "resource-conversion": "Золото, дерево и нефть тратятся на постройку зданий, юнитов и кораблей.",
+      "tech-tree": "Доступ к юнитам и улучшениям задан зависимостями между зданиями.",
+      "asym-factions": "Люди и орки имеют разные юниты, здания и кампании.",
+      "direct-conflict": "Юниты атакуют и уничтожают юниты и здания противника.",
+      "elimination": "Победа достигается уничтожением всех зданий и юнитов противника."
+    },
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?title=Warcraft_II:_Tides_of_Darkness&oldid=1390571092 (обращено 2026-12-22)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

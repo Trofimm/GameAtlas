@@ -47,6 +47,31 @@
     "https://en.wikipedia.org/wiki/Hearthstone"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "action-points", "deck-construction", "hand-management", "direct-conflict", "card-draw-random", "deterministic-combat", "elimination"],
+    "unique": [
+      "Мана-кристаллы, растущие каждый ход до 10.",
+      "Геройская сила (Hero Power) раз в ход за 2 маны.",
+      "Провокация, заклинания и эффекты карт.",
+      "Усталость при пустой колоде."
+    ],
+    "reasons": {
+      "hidden-hand": "Карты на руке каждого игрока скрыты от остальных.",
+      "turn-alternating": "Игроки ходят строго по очереди, завершая ход до начала следующего.",
+      "action-points": "На ход выдаётся бюджет мана-кристаллов, тратимый на карты и геройскую силу.",
+      "deck-construction": "Состав личной колоды выбирается вне партии и фиксируется на игру.",
+      "card-draw-random": "Карты поступают в руку случайно из перетасованной колоды.",
+      "hand-management": "Ограниченная рука и бюджет маны требуют решать, какие карты и в каком порядке разыгрывать.",
+      "direct-conflict": "Существа и заклинания наносят урон и уничтожают существ и героя противника.",
+      "deterministic-combat": "Исход боя существ определяется их атакой и здоровьем без случайного элемента.",
+      "elimination": "Игрок выбывает при потере всех очков здоровья героя (30)."
+    },
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?title=Hearthstone&oldid=1389702657 (обращено 2026-12-22)"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 1500000000,
     "period": "2025",

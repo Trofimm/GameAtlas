@@ -45,6 +45,26 @@
     "https://en.wikipedia.org/wiki/Tekken_3"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "real-time", "direct-conflict", "deterministic-combat"],
+    "unique": [
+      "Таймер раунда; победа по истечении времени по остатку здоровья.",
+      "Броски и захваты с разрывом по вводу.",
+      "Боковое смещение (sidestep) по глубине арены.",
+      "Комбо и джаггл-цепочки."
+    ],
+    "reasons": {
+      "perfect-information": "Состояние обоих бойцов (здоровье, позиция, стойка) полностью видно на экране; скрытых зон нет.",
+      "real-time": "Бой идёт непрерывно в реальном времени, без дискретных ходов.",
+      "direct-conflict": "Удары и броски напрямую отнимают здоровье и влияют на состояние соперника.",
+      "deterministic-combat": "Попадание, блок и урон определяются вводом и кадрами без случайного элемента."
+    },
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?title=Tekken_3&oldid=1392756050 (обращено 2026-12-22)"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

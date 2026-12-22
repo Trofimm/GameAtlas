@@ -7,6 +7,7 @@
  */
 
 import { FEATURES, FEATURE_KEYS, toVector, MODEL_VERSION } from "../core/features.js";
+import { MECHANICS } from "../core/mechanics.js";
 import { pairwiseDistances, knnIndices, makeRandom } from "../core/metrics.js";
 import { projectTo2D, placeAmongAnchors } from "../core/projection.js";
 import { buildWardTree } from "../core/clustering.js";
@@ -42,6 +43,14 @@ export function buildModel(rawGames, savedProjection = null) {
     activity: game.activity ?? null,
     features: game.features,
     vector: toVector(game.features),
+    // Слой механик: в агрегате — индексы по mechanicOrder (порядок MECHANICS)
+    // или null, если запись не размечена. Разворачиваем в описания тегов.
+    mechanics:
+      Array.isArray(game.mechanics)
+        ? game.mechanics.map((i) => MECHANICS[i]).filter(Boolean)
+        : game.mechanics === undefined
+          ? null
+          : game.mechanics,
   }));
 
   const vectors = games.map((game) => game.vector);
@@ -173,6 +182,7 @@ export function createState(model) {
     yearTo: model.yearRange[1],
     genres: new Set(),
     platforms: new Set(),
+    mechanics: new Set(),
     onlyHighConfidence: false,
 
     // Слои. Точки — база карты, не отключаются.
@@ -214,6 +224,7 @@ export function visibleIndices(state) {
     if (game.year < state.yearFrom || game.year > state.yearTo) continue;
     if (state.genres.size && !game.genres.some((g) => state.genres.has(g))) continue;
     if (state.platforms.size && !game.platforms.some((p) => state.platforms.has(p))) continue;
+    if (state.mechanics.size && !(game.mechanics ?? []).some((m) => state.mechanics.has(m.id))) continue;
     if (state.onlyHighConfidence && (game.confidence ?? 1) < 0.85) continue;
 
     if (query) {

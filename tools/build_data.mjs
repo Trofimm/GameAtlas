@@ -15,6 +15,7 @@ import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { FEATURES, FEATURE_KEYS, MODEL_VERSION, toVector } from "../src/core/features.js";
+import { MECHANICS, MECHANICS_VERSION } from "../src/core/mechanics.js";
 import { makeRandom } from "../src/core/metrics.js";
 import { mutate, combine, findUnusualCombinations, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
 import { buildIdeaSpec } from "../src/core/lexicon.js";
@@ -63,6 +64,15 @@ const compactGame = (g) => {
   out.confidence = g.confidence;
   if (g.activity !== undefined) out.activity = g.activity;
   out.features = FEATURE_KEYS.map((k) => g.features[k]);
+  // Слой механик: null — запись не размечена; [] — размечена, механик нет.
+  // В агрегат идут только индексы по mechanicOrder; текстовые поля остаются
+  // в data/games/<id>.json.
+  if (g.mechanics === undefined) {
+    out.mechanics = null;
+  } else {
+    const index = new Map(MECHANICS.map((m, i) => [m.id, i]));
+    out.mechanics = g.mechanics.tags.map((id) => index.get(id));
+  }
   return out;
 };
 const lines = games.map((g) => "    " + JSON.stringify(compactGame(g)));
@@ -72,6 +82,8 @@ const json =
   `  "methodology": ${JSON.stringify(meta.methodology)},\n` +
   `  "modelVersion": ${JSON.stringify(MODEL_VERSION)},\n` +
   `  "featureOrder": ${JSON.stringify(FEATURE_KEYS)},\n` +
+  `  "mechanicsVersion": ${JSON.stringify(MECHANICS_VERSION)},\n` +
+  `  "mechanicOrder": ${JSON.stringify(MECHANICS.map((m) => m.id))},\n` +
   `  "note": ${JSON.stringify(meta.note)},\n` +
   '  "games": [\n' +
   lines.join(",\n") +
@@ -130,13 +142,15 @@ const schema = {
   featureOrder: FEATURE_KEYS,
   valueRange: [0, 1],
   aggregateFormat:
-    "data/games.json: features — массив чисел в порядке featureOrder (совпадает с features[]); description, rationale и sources в агрегат не входят и лежат в data/games/<id>.json",
+    "data/games.json: features — массив чисел в порядке featureOrder (совпадает с features[]); mechanics — массив индексов по mechanicOrder или null (не размечено); description, rationale и sources в агрегат не входят и лежат в data/games/<id>.json",
+  mechanicsVersion: MECHANICS_VERSION,
+  mechanicOrder: MECHANICS.map((m) => m.id),
   calibration: "Сверяйте оценки с features[].anchors: эталонные игры с низкими и высокими значениями. Если ваша игра похожа на якорь, значение должно быть близким. Не завышайте характеристику из-за косвенных эффектов другой.",
   features: FEATURES.map((f) => ({ key: f.key, label: f.label, short: f.short, group: f.group, definition: f.desc, anchors: anchorsFor(f.key) })),
   profileFile: {
     location: "data/games/<id>.json",
     required: ["id", "title", "year", "developer", "platforms", "genres", "description", "features", "rationale", "sources", "confidence"],
-    optional: ["modes", "mode", "parent", "activity"],
+    optional: ["modes", "mode", "parent", "activity", "mechanics"],
     rules: [
       "id — строчный латинский slug, уникален; имя файла = <id>.json",
       "features — объект ровно с 22 ключами из features[], значения в [0,1]",
@@ -146,6 +160,7 @@ const schema = {
       "confidence — число в [0,1]; при недостатке информации снижайте, не выдумывайте",
       "в одном PR можно добавить одну или несколько игр; самостоятельные режимы — отдельные записи с mode и parent",
       "activity — человеко-часы за год (оценка с указанием source/coverage) или null",
+      "mechanics — опциональный объект: version (версия словаря), tags (id из mechanicOrder, 3–25, по порядку словаря), unique (строки уникальных правил), reasons (обоснование для каждого тега), sources (http(s)-ссылки), confidence; отсутствие поля = не размечено",
     ],
   },
   endpoints: {

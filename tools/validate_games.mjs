@@ -8,6 +8,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FEATURE_KEYS } from "../src/core/features.js";
+import { validateMechanics } from "./validate_mechanics.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -79,11 +80,12 @@ export function validateGame(game, ctx = {}) {
   return errors;
 }
 
-/** Загрузка и проверка всех файлов каталога. Возвращает { games, problems }. */
+/** Загрузка и проверка всех файлов каталога. Возвращает { games, problems, warnings }. */
 export function loadAndValidate(dir) {
   const problems = [];
+  const warnings = [];
   const games = [];
-  if (!existsSync(dir)) return { games, problems: [`каталог не найден: ${dir}`] };
+  if (!existsSync(dir)) return { games, problems: [`каталог не найден: ${dir}`], warnings };
 
   const files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
   const ids = new Map();
@@ -111,15 +113,23 @@ export function loadAndValidate(dir) {
   for (const [i, game] of games.entries()) {
     const errs = validateGame(game, { ids: idSet });
     for (const e of errs) problems.push(`${files[i] ?? game.id}: ${e}`);
+    // Слой механик опционален: проверяем только записи с полем mechanics.
+    const mech = validateMechanics(game);
+    for (const e of mech.errors) problems.push(`${files[i] ?? game.id}: ${e}`);
+    for (const w of mech.warnings) warnings.push(`${files[i] ?? game.id}: ${w}`);
   }
 
-  return { games, problems };
+  return { games, problems, warnings };
 }
 
 // CLI
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dir = process.argv[2] ? resolve(process.argv[2]) : join(root, "data", "games");
-  const { games, problems } = loadAndValidate(dir);
+  const { games, problems, warnings } = loadAndValidate(dir);
+  if (warnings?.length) {
+    console.warn(`Предупреждений механик: ${warnings.length}`);
+    for (const w of warnings) console.warn("  ! " + w);
+  }
   if (problems.length) {
     console.error(`Ошибок: ${problems.length}`);
     for (const p of problems) console.error("  " + p);

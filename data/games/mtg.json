@@ -47,6 +47,30 @@
     "https://en.wikipedia.org/wiki/Magic:_The_Gathering"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "deck-construction", "hand-management", "direct-conflict", "card-draw-random", "deterministic-combat", "elimination"],
+    "unique": [
+      "Стек и приоритет ответов на заклинания.",
+      "Земли и мана-стоимость карт.",
+      "Цвета маны и цветовая принадлежность карт.",
+      "Сайдборд и формат конструирования колоды."
+    ],
+    "reasons": {
+      "hidden-hand": "Карты на руке каждого игрока скрыты от остальных (en.wikipedia, раздел Gameplay).",
+      "turn-alternating": "Игроки ходят по очереди, проходя фазы хода (untap, upkeep, draw, main, combat, end).",
+      "deck-construction": "Состав личной колоды выбирается вне партии по правилам формата и фиксируется на игру.",
+      "card-draw-random": "Карты поступают в руку случайно из перетасованной колоды.",
+      "hand-management": "Ограниченная рука и выбор момента розыгрыша карт с мана-стоимостью требуют решений.",
+      "direct-conflict": "Заклинания и существа наносят урон и уничтожают существа и игрока противника.",
+      "deterministic-combat": "Исход боя определяется силами и способностями существ без случайного элемента.",
+      "elimination": "Игрок выбывает при потере всех очков жизни (20)."
+    },
+    "sources": [
+      "https://en.wikipedia.org/w/index.php?title=Magic:_The_Gathering&oldid=1388459172 (обращено 2026-12-22)"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 2500000000,
     "period": "2025",

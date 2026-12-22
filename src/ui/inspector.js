@@ -88,6 +88,32 @@ export function renderGameCard(root, state, index, onSelect) {
     root.appendChild(desc);
   }
 
+  // Слой механик: теги устройства правил (не входят в 22-мерный профиль).
+  // null — запись не размечена; [] — размечена, механик нет.
+  if (game.mechanics !== null && game.mechanics !== undefined) {
+    const section = document.createElement("div");
+    section.className = "section";
+    section.innerHTML = `<div class="section-title">Механики</div>`;
+    if (game.mechanics.length) {
+      const chips = document.createElement("div");
+      chips.className = "chips";
+      for (const mechanic of game.mechanics) {
+        const chip = document.createElement("span");
+        chip.className = "tag mech";
+        chip.textContent = mechanic.label;
+        chip.title = `${mechanic.label}: ${mechanic.desc}`;
+        chips.appendChild(chip);
+      }
+      section.appendChild(chips);
+    } else {
+      const note = document.createElement("div");
+      note.className = "desc";
+      note.textContent = "Механики не отмечены.";
+      section.appendChild(note);
+    }
+    root.appendChild(section);
+  }
+
   // Текстовые поля (описание, обоснование, источники) не входят в агрегат
   // data/games.json — догружаем их из исходного профиля при открытии карточки.
   if (!game.detailsLoaded) {
