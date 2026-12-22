@@ -43,6 +43,23 @@
     "https://en.wikipedia.org/wiki/Super_Mario_Bros._3"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "promotion", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Костюмы (лист/лягушка/танооки); карта мира; дирижабли; Koopalings; P-метр."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "promotion": "Марио при получении костюма заменяется на более сильную форму.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровней и Koopalings."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Super_Mario_Bros._3"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

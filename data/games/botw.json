@@ -44,6 +44,26 @@
     "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "resource-conversion", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Открытый мир; лазание и выносливость; готовка; руны (магнезис/стазис); святилища; Короки; прочность оружия."
+    ],
+    "reasons": {
+      "real-time": "Бой и исследование идут непрерывно.",
+      "fog-of-war": "Карта Хайрула открывается по мере исследования.",
+      "line-of-sight": "Стрельба и способности проверяют прямую видимость.",
+      "item-gating": "Новые зоны и возможности открываются после получения рун и предметов.",
+      "resource-conversion": "Ингредиенты конверсируются в еду и эликсиры по рецептам.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и Ганона."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 300000000,
     "period": "2025",

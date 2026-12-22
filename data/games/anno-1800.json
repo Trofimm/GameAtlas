@@ -47,6 +47,27 @@
     "https://en.wikipedia.org/wiki/Anno_1800"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "route-building", "trading", "resource-conversion", "engine-building", "tech-tree", "system-opponent"],
+    "unique": [
+      "Промышленная революция; производственные цепочки; торговые пути; острова; дипломатия; экспедиции."
+    ],
+    "reasons": {
+      "real-time": "Симуляция городов идёт непрерывно.",
+      "placement": "Здания и производства выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в производственные цепочки по рецептам.",
+      "engine-building": "Развитая экономика даёт нарастающую отдачу.",
+      "tech-tree": "Доступ к технологиям задан графом зависимостей.",
+      "route-building": "Торговые маршруты связывают острова, связность даёт доход.",
+      "trading": "Торговля с другими сторонами по согласованным условиям.",
+      "system-opponent": "Игрок действует против автомата экономики и соперников."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Anno_1800"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 80000000,
     "period": "2025",

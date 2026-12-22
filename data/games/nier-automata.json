@@ -44,6 +44,25 @@
     "https://en.wikipedia.org/wiki/Nier:_Automata"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Андроиды; война машин; модульные чипы; маршруты и концовки; 2B/9S/A2; взлом; bullet-hell."
+    ],
+    "reasons": {
+      "real-time": "Бой и исследование идут непрерывно.",
+      "leveling": "Опыт повышает уровень внутри партии.",
+      "upgrade-track": "Улучшение чипами по шкале даёт бонусы.",
+      "item-gating": "Новые зоны открываются после получения предметов и прогресса.",
+      "direct-conflict": "Атаки напрямую уничтожают машин.",
+      "system-opponent": "Игрок действует против автомата мира и машин."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nier:_Automata"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 200000000,
     "period": "2025",

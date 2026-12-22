@@ -43,6 +43,22 @@
     "https://en.wikipedia.org/wiki/Castlevania_(1986_video_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Хлыст; суб-оружие и сердца; подсвечники; Дракула; этапы; святая вода."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата замка и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Castlevania_(1986_video_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

@@ -44,6 +44,25 @@
     "https://en.wikipedia.org/wiki/Metroid_(video_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "upgrade-track", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Морфосфера; ракеты; лучи; Varia suit; процедурность отсутствует — фиксированный мир."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта Зебеса открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "upgrade-track": "Улучшения ракет и энергии по шкале дают бонусы.",
+      "item-gating": "Новые зоны открываются после получения способностей (морфосфера, ракеты, лучи).",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата Зебеса и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Metroid_(video_game)"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

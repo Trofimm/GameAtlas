@@ -44,6 +44,25 @@
     "https://en.wikipedia.org/wiki/Love_Letter_(card_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "deduction", "turn-alternating", "hand-management", "card-draw-random", "elimination"],
+    "unique": [
+      "Всего 16 карт; эффекты выбивают игроков или защищают; победа — донести письмо принцессе."
+    ],
+    "reasons": {
+      "hidden-hand": "Карта в руке закрыта от соперников.",
+      "turn-alternating": "Игроки ходят по очереди: добор и розыгрыш одной карты.",
+      "hand-management": "Выбор между двумя картами требует решения о моменте и порядке розыгрыша.",
+      "deduction": "Из вышедших карт и эффектов требуется выводить скрытые карты соперников.",
+      "card-draw-random": "Карты добираются случайно из колоды.",
+      "elimination": "Игроки выбывают от эффектов карт; побеждает оставшийся (или с старшей картой)."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Love_Letter_(card_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 8000000,
     "period": "2025",

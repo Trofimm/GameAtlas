@@ -46,6 +46,28 @@
     "https://en.wikipedia.org/wiki/Satisfactory"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "engine-building", "tech-tree", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Фабрика от первого лица; конвейеры; milestones; энергия; чужая планета; существа; awesome shop."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта планеты открывается по мере исследования.",
+      "real-time": "Добыча, строительство и производство идут непрерывно.",
+      "placement": "Машины, конвейеры и постройки выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в производственные цепочки по рецептам.",
+      "engine-building": "Построенная фабрика даёт нарастающую отдачу.",
+      "tech-tree": "Доступ к технологиям задан графом зависимостей milestones.",
+      "item-gating": "Новые зоны и технологии открываются после прогресса.",
+      "direct-conflict": "Атаки напрямую уничтожают существ.",
+      "system-opponent": "Игрок действует против автомата планеты и существ."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Satisfactory"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 150000000,
     "period": "2025",

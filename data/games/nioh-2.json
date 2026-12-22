@@ -46,6 +46,28 @@
     "https://en.wikipedia.org/wiki/Nioh_2"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "resource-conversion", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "card-draw-random", "item-gating"],
+    "unique": [
+      "Ки-пульс и сброс ки; формы ёкаев; burst counter; ядра душ; кузница."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Навыки и способности ёкаев после применения недоступны время перезарядки.",
+      "resource-conversion": "Амрита и золото конверсируются в уровни и улучшения.",
+      "upgrade-track": "Улучшение оружия и брони по шкале даёт бонусы.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "item-gating": "Новые миссии открываются после получения ключевых предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата миссий и ёкаев.",
+      "card-draw-random": "Снаряжение выпадает случайно с произвольными характеристиками."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nioh_2"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

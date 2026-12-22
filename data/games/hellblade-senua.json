@@ -46,6 +46,25 @@
     "https://www.ninjatheory.com/games/hellblade"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["deduction", "real-time", "line-of-sight", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Бинауральные голоса; рунические головоломки; без интерфейса; угроза permadeath (гниль); фокус."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Бой и головоломки проверяют прямую видимость и перспективу.",
+      "deduction": "Рунические головоломки требуют выводить скрытое из перспективы и следов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hellblade:_Senua%27s_Sacrifice",
+      "https://www.ninjatheory.com/games/hellblade"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

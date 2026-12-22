@@ -46,6 +46,29 @@
     "https://en.wikipedia.org/wiki/Dune:_Imperium"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "worker-placement", "area-control", "deck-building", "hand-management", "direct-conflict", "card-draw-random", "points-race"],
+    "unique": [
+      "Карты интриг разыгрываются скрытно и дают эффекты в конфликтах.",
+      "Конфликты за фракции разыгрываются силой войск каждый раунд."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт закрыта от соперников.",
+      "turn-alternating": "Игроки ходят по очереди, размещая агентов или вскрывая карты.",
+      "worker-placement": "Агенты ставятся на общие слоты доски; занятый слот недоступен другим.",
+      "deck-building": "Колода пополняется покупкой карт прямо в партии — основной двигатель наряду с размещением.",
+      "hand-management": "Ограниченная рука требует решений, какие карты разыграть для агентов и конфликтов.",
+      "area-control": "Владение фракциями определяется присутствием войск и даёт очки и влияние.",
+      "direct-conflict": "Войска напрямую участвуют в конфликтах, уничтожая силы соперников.",
+      "card-draw-random": "Карты добираются случайно из личной колоды.",
+      "points-race": "Побеждает первый набравший 10 очков влияния."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dune:_Imperium"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

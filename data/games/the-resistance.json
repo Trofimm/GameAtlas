@@ -44,6 +44,25 @@
     "https://en.wikipedia.org/wiki/The_Resistance_(game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-roles", "deduction", "turn-alternating", "bluffing", "voting", "points-race"],
+    "unique": [
+      "Формирование команд миссий и саботаж; пять миссий до трёх успехов/провалов."
+    ],
+    "reasons": {
+      "hidden-roles": "Повстанцы и шпионы скрыто назначены, задавая цели.",
+      "turn-alternating": "Раунды идут по очереди: формирование команды, голосование, миссия.",
+      "bluffing": "Шпионы подают ложный сигнал о принадлежности и намерениях.",
+      "deduction": "Из голосований и результатов миссий требуется выводить скрытые роли.",
+      "voting": "Исход утверждения команды и миссии определяется подсчётом голосов.",
+      "points-race": "Побеждает сторона, первой набравшая три успешных (или проваленных) миссии."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Resistance_(game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

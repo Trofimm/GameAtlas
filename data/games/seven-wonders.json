@@ -44,6 +44,27 @@
     "https://en.wikipedia.org/wiki/7_Wonders_(board_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "simultaneous-reveal", "draft", "hand-management", "resource-conversion", "engine-building", "direct-conflict", "points-race"],
+    "unique": [
+      "Военные конфликты с соседями по эпохам; чудо света строится поэтапно."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт закрыта от остальных до вскрытия выбора.",
+      "simultaneous-reveal": "Все игроки скрытно выбирают карту из руки и вскрывают выбор одновременно.",
+      "draft": "Игроки по кругу выбирают карту из передаваемой руки, остаток передаётся соседу.",
+      "hand-management": "Ограниченная рука требует решений, какую карту разыграть, сбросить за монеты или отдать на чудо.",
+      "resource-conversion": "Ресурсы конверсируются в постройки и очки по фиксированным курсам, торговля с соседями по цене.",
+      "engine-building": "Построенные здания дают ресурсы, очки и скидки, усиливая последующие ходы.",
+      "direct-conflict": "Военные карты напрямую ослабляют соседей: поражения отнимают очки победы.",
+      "points-race": "Победитель определяется подсчётом очков после трёх эпох."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/7_Wonders_(board_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

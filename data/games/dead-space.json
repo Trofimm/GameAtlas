@@ -3,9 +3,17 @@
   "title": "Dead Space",
   "year": 2008,
   "developer": "EA Redwood Shores",
-  "platforms": ["PC", "Console"],
-  "genres": ["action", "adventure"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Survival horror-экшен от третьего лица на космическом корабле «Ишимура»: инженер Айзек Секст выживает среди некроморфов, отрубая им конечности, с ограниченным боезапасом и HUD здоровья на костюме.",
   "features": {
     "tact": 0.5,
@@ -32,7 +40,33 @@
     "timepressure": 0.4
   },
   "rationale": "Тактика 0.5 — ключевая механика «стратегического расчленения»: прицеливание по конечностям вместо тела требует выбора под тип некроморфа. Ресурсы 0.6 — дефицит патронов, аптечек и зарядов стазиса. Информация 0.4 — враги появляются из темноты и слепых зон, звук важен, но общая картина уровня видна. Прогрессия 0.5 — улучшение оружия через узлы и новые инструменты (кинезис). Реакция и точность 0.8–0.7 — уклонения и прицеливание в подвижном бою. Давление времени 0.4 — погони и сюжетные сцены с ограничением, но явных таймеров мало. Вариативность 0.4 — линейный корабль с фиксированными сценариями встреч. Кооперации и социальных механик нет.",
-  "sources": ["https://en.wikipedia.org/wiki/Dead_Space"],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dead_Space"
+  ],
   "confidence": 0.85,
-  "activity": { "hours": null, "period": "2025", "source": "no data", "coverage": "—" }
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "line-of-sight", "resource-conversion", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Стратегическое расчленение; стазис и кинезис; некроморфы; Ишимура; HUD на костюме; zero-g."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Стазис и кинезис после применения недоступны время перезарядки.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "resource-conversion": "Патроны и кредиты конверсируются в улучшения и снаряжение.",
+      "direct-conflict": "Атаки напрямую уничтожают некроморфов.",
+      "system-opponent": "Игрок действует против автомата корабля и некроморфов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dead_Space"
+    ],
+    "confidence": 0.85
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
 }

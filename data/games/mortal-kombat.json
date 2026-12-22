@@ -46,6 +46,25 @@
     "https://en.wikipedia.org/wiki/Mortal_Kombat_(1992_video_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "real-time", "asym-factions", "direct-conflict", "deterministic-combat", "elimination"],
+    "unique": [
+      "Фаталити и бруталити; блок-кнопка; раунды с таймером; бойцы; комбо."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция и состояние бойцов открыты обоим игрокам.",
+      "real-time": "Бой идёт непрерывно.",
+      "direct-conflict": "Атаки напрямую уничтожают бойцов.",
+      "deterministic-combat": "Исход ударов вычисляется из состояний без случайного элемента.",
+      "elimination": "Побеждает игрок, выигравший раунды (обнуливший здоровье).",
+      "asym-factions": "Бойцы имеют разные наборы приёмов, фаталити и характеристик."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mortal_Kombat_(1992_video_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 60000000,
     "period": "2025",

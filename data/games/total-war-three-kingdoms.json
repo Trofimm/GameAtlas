@@ -3,9 +3,18 @@
   "title": "Total War: Three Kingdoms",
   "year": 2019,
   "developer": "Creative Assembly",
-  "platforms": ["PC"],
-  "genres": ["strategy", "rts"],
-  "modes": ["single", "pvp", "online"],
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "strategy",
+    "rts"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
   "description": "Гранд-стратегия эпохи Трёх царств Китая: поворотная карта кампании с управлением государством, дипломатией и армией, а крупномасштабные сражения в реальном времени с отрядами, моралью, усталостью и фланговыми атаками.",
   "features": {
     "tact": 0.7,
@@ -37,6 +46,34 @@
     "https://www.totalwar.com/games/total-war-three-kingdoms/"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "turn-alternating", "real-time", "grid-move", "area-control", "resource-conversion", "tech-tree", "leveling", "asym-factions", "direct-conflict", "negotiation", "alliance", "elimination"],
+    "unique": [
+      "Два слоя: пошаговая кампания и бои в реальном времени; персонажи и гуаньси.",
+      "Мораль, усталость и фланговые атаки в бою."
+    ],
+    "reasons": {
+      "turn-alternating": "Кампания пошаговая: игроки ходят по очереди на карте.",
+      "fog-of-war": "Неоткрытая карта кампании скрыта и открывается разведкой.",
+      "real-time": "Сражения разрешаются непрерывно в реальном времени.",
+      "grid-move": "Армии перемещаются по провинциям, отряды — по полю боя.",
+      "area-control": "Контроль провинций даёт доход и возможности.",
+      "resource-conversion": "Золото и еда конверсируются в армии и здания.",
+      "tech-tree": "Доступ к зданиям и реформам задан графом зависимостей.",
+      "leveling": "Персонажи получают опыт и уровни внутри кампании.",
+      "asym-factions": "Фракции и персонажи имеют разные бонусы и уникальные юниты.",
+      "direct-conflict": "Сражения напрямую уничтожают армии противника.",
+      "negotiation": "Правила допускают дипломатические сделки и договорённости.",
+      "alliance": "Коалиции и союзы механически закреплены.",
+      "elimination": "Фракция выбывает при потере всех провинций; побеждает доминирующая."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Total_War:_Three_Kingdoms",
+      "https://www.totalwar.com/games/total-war-three-kingdoms/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

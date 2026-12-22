@@ -45,6 +45,27 @@
     "https://store.steampowered.com/app/2779020/FINAL_FANTASY_X_X2_HD_Remaster/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "initiative-order", "resource-conversion", "tech-tree", "leveling", "direct-conflict", "system-opponent"],
+    "unique": [
+      "CTB-очерёдность; сфера-сетка развития; переключение отряда на ходу; эоны; блицбол."
+    ],
+    "reasons": {
+      "turn-alternating": "Бой пошаговый: персонажи и враги ходят по очереди.",
+      "initiative-order": "Очерёдность CTB определяется скоростью и меняется каждый раунд.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "tech-tree": "Доступ к способностям задан графом зависимостей сфера-сетки.",
+      "resource-conversion": "MP конверсируется в заклинания и способности.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Отряд действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Final_Fantasy_X",
+      "https://store.steampowered.com/app/2779020/FINAL_FANTASY_X_X2_HD_Remaster/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

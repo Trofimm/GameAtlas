@@ -46,6 +46,29 @@
     "https://en.wikipedia.org/wiki/Through_the_Ages:_A_Story_of_Civilization"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "action-points", "draft", "hand-management", "resource-conversion", "engine-building", "direct-conflict", "card-draw-random", "points-race"],
+    "unique": [
+      "Лидеры, чудеса и военные события по эпохам; агрессии и войны между цивилизациями."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт закрыта от соперников.",
+      "turn-alternating": "Игроки ходят по очереди, тратя гражданские и военные действия.",
+      "action-points": "На ход выдаётся бюджет гражданских и военных действий, тратимый по прейскуранту карт.",
+      "draft": "Карты технологий и лидеров выбираются по очереди из общего открытого ряда.",
+      "hand-management": "Ограниченная рука требует решений, какие карты разыграть и когда.",
+      "resource-conversion": "Пища, производство, наука и культура конверсируются в развитие по фиксированным курсам.",
+      "engine-building": "Построенные здания и технологии дают нарастающую отдачу.",
+      "direct-conflict": "Агрессии и войны напрямую ослабляют соперников.",
+      "card-draw-random": "Карты добираются случайно из колоды.",
+      "points-race": "Победитель определяется подсчётом очков культуры в конце четвёртой эпохи."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Through_the_Ages:_A_Story_of_Civilization"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 8000000,
     "period": "2025",

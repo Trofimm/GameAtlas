@@ -46,6 +46,24 @@
     "https://en.wikipedia.org/wiki/Mario_Kart_8_Deluxe"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "direct-conflict", "card-draw-random", "points-race", "race-to-goal"],
+    "unique": [
+      "Предметы (панцири/бананы); дрифт; трассы; до 12 игроков; антигравитация; Гран-при; монеты."
+    ],
+    "reasons": {
+      "real-time": "Гонка идёт непрерывно.",
+      "race-to-goal": "Побеждает первый достигший финиша.",
+      "card-draw-random": "Бонусы из блоков выпадают случайно.",
+      "direct-conflict": "Предметы напрямую атакуют соперников.",
+      "points-race": "Гран-при определяется очками за места."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mario_Kart_8_Deluxe"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 800000000,
     "period": "2025",

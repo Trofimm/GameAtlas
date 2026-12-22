@@ -47,6 +47,21 @@
     "https://en.wikipedia.org/wiki/Portal_2"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "system-opponent"],
+    "unique": [
+      "Два робота (Atlas/P-body); четыре портала; согласованные головоломки; жесты; кооперативная кампания."
+    ],
+    "reasons": {
+      "real-time": "Перемещение и решение головоломок идут непрерывно.",
+      "system-opponent": "Команда действует против автомата камер."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Portal_2"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 6000000,
     "period": "2025",

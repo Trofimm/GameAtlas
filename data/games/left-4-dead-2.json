@@ -45,6 +45,23 @@
     "https://en.wikipedia.org/wiki/Left_4_Dead_2"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "direct-conflict", "system-opponent"],
+    "unique": [
+      "AI Director; волны заражённых; особые заражённые; безопасные комнаты; ближний бой."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "direct-conflict": "Атаки напрямую уничтожают заражённых.",
+      "system-opponent": "Отряд действует против автомата волн и AI Director."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Left_4_Dead_2"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 200000000,
     "period": "2025",

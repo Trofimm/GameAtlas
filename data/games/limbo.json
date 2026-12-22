@@ -46,6 +46,23 @@
     "https://www.playdead.com/games/limbo/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "run-reset", "system-opponent"],
+    "unique": [
+      "Чёрно-белый 2D; мальчик ищет сестру; ловушки и физика; метод «пробуй и умирай»."
+    ],
+    "reasons": {
+      "real-time": "Перемещение и физические головоломки идут непрерывно.",
+      "run-reset": "Участок проходится попытками; смерть перезапускает его.",
+      "system-opponent": "Игрок действует против автомата ловушек и существ."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Limbo_(video_game)",
+      "https://www.playdead.com/games/limbo/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

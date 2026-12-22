@@ -3,9 +3,18 @@
   "title": "The Finals",
   "year": 2023,
   "developer": "Embark Studios",
-  "platforms": ["PC", "Console"],
-  "genres": ["shooter", "action"],
-  "modes": ["pvp", "online"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "online"
+  ],
   "description": "Командный шутер: отряды из трёх игроков охотятся за хранилищами с деньгами в полностью разрушаемом городе, удерживая и обналичивая добычу в точках выплаты.",
   "features": {
     "tact": 0.6,
@@ -32,7 +41,35 @@
     "timepressure": 0.7
   },
   "rationale": "Шутер с разрушаемостью: геометрия арены постоянно меняется, прострелы и проломы делают пространственное мышление ключевым (spatial 0.8). Реакция и моторика близки к якорю Counter-Strike 2. Командная кооперация важна (перерождения, роли классов), но противник — другие команды (conflict 1). Случайность умеренная: события в режимных ротациях и случайное появление денег; деньги и обналичивание — временный ресурс матча, внеигровая прогрессия ограничена сезонным пропуском (prog 0.2).",
-  "sources": ["https://en.wikipedia.org/wiki/The_Finals"],
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Finals"
+  ],
   "confidence": 0.85,
-  "activity": { "hours": null, "period": "2025", "source": "no data", "coverage": "—" }
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "area-control", "line-of-sight", "asym-factions", "direct-conflict", "alliance", "elimination", "race-to-goal"],
+    "unique": [
+      "Полная разрушаемость; хранилища и обналичивание; классы (лёгкий/средний/тяжёлый); жетоны респауна."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом разрушений.",
+      "area-control": "Контроль хранилищ и точек выплаты даёт преимущество.",
+      "asym-factions": "Классы имеют разные наборы гаджетов и ролей.",
+      "direct-conflict": "Атаки напрямую уничтожают противников.",
+      "alliance": "Отряды по три — механически закреплённые объединения.",
+      "elimination": "Отряд выбывает при исчерпании жетонов респауна.",
+      "race-to-goal": "Побеждает отряд, обналичивший больше добычи."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Finals"
+    ],
+    "confidence": 0.8
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
 }

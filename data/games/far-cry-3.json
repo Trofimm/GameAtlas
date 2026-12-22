@@ -47,6 +47,26 @@
     "https://en.wikipedia.org/wiki/Far_Cry_3"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "area-control", "line-of-sight", "resource-conversion", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Захват аванпостов; охота и крафт; татау-навыки; вингсьют; Ваас; скрытность."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта архипелага открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "area-control": "Захват аванпостов даёт контроль территории и возможности.",
+      "resource-conversion": "Шкуры и материалы конверсируются в крафт и улучшения.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата острова и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Far_Cry_3"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

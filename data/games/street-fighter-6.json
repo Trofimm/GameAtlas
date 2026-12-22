@@ -45,6 +45,26 @@
     "https://en.wikipedia.org/wiki/Street_Fighter_6"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "real-time", "ability-cooldown", "asym-factions", "direct-conflict", "deterministic-combat", "elimination"],
+    "unique": [
+      "Drive-система (parry/impact/rush); modern controls; World Tour; бойцы; комбо."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция и состояние бойцов открыты обоим игрокам.",
+      "real-time": "Бой идёт непрерывно.",
+      "ability-cooldown": "Drive-приёмы расходуют шкалу Drive и требуют восстановления.",
+      "direct-conflict": "Атаки напрямую уничтожают бойцов.",
+      "deterministic-combat": "Исход ударов вычисляется из состояний без случайного элемента.",
+      "elimination": "Побеждает игрок, выигравший раунды.",
+      "asym-factions": "Бойцы имеют разные наборы приёмов и характеристик."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Street_Fighter_6"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 60000000,
     "period": "2025",

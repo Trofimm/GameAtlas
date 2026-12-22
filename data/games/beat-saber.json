@@ -43,6 +43,21 @@
     "https://en.wikipedia.org/wiki/Beat_Saber"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "points-race"],
+    "unique": [
+      "Световые мечи; блоки в такт; разрезание; бомбы и стены; VR; песни."
+    ],
+    "reasons": {
+      "real-time": "Блоки идут непрерывно под музыку.",
+      "points-race": "Итог определяется очками за разрезы."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Beat_Saber"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

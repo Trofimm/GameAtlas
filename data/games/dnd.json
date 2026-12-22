@@ -44,6 +44,27 @@
     "https://en.wikipedia.org/wiki/Dungeons_%26_Dragons"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "initiative-order", "leveling", "asym-factions", "direct-conflict", "negotiation", "system-opponent", "dice-resolution"],
+    "unique": [
+      "Ведущий (DM) и свободная импровизация; проверки характеристик и спасброски; ячейки заклинаний; преимущество/помеха."
+    ],
+    "reasons": {
+      "turn-alternating": "Бой и действия структурированы по ходам.",
+      "initiative-order": "Очерёдность определяется броском инициативы и меняется между раундами.",
+      "leveling": "Опыт повышает уровень и характеристики персонажа внутри кампании.",
+      "asym-factions": "Классы и расы имеют разные наборы способностей и правил.",
+      "direct-conflict": "Атаки напрямую уничтожают и ослабляют врагов.",
+      "negotiation": "Правила допускают обсуждение и договорённости с NPC и между игроками.",
+      "system-opponent": "Игроки действуют против мира и автомата ведущего.",
+      "dice-resolution": "Исход действий и боя определяется бросками кубиков (d20 и др.)."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dungeons_%26_Dragons"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 2000000000,
     "period": "2025",

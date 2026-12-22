@@ -47,6 +47,28 @@
     "https://en.wikipedia.org/wiki/Path_of_Exile"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "resource-conversion", "engine-building", "tech-tree", "leveling", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Огромное дерево пассивных навыков; камни умений; валюта-крафт; лиги и карты."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта зон открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "tech-tree": "Доступ к пассивным навыкам задан графом зависимостей дерева.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "engine-building": "Билд из камней и пассивок даёт нарастающую силу.",
+      "resource-conversion": "Валюта конверсируется в крафт и улучшение предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата зон и боссов.",
+      "card-draw-random": "Снаряжение выпадает случайно с произвольными характеристиками."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Path_of_Exile"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 500000000,
     "period": "2025",

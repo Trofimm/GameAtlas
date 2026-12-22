@@ -44,6 +44,22 @@
     "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(1991_video_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Скорость и петли; кольца; spin dash; Chaos Emeralds; зоны; Эггман."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно на высокой скорости.",
+      "direct-conflict": "Атаки напрямую уничтожают роботов.",
+      "system-opponent": "Игрок действует против автомата зон и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(1991_video_game)"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 60000000,
     "period": "2025",

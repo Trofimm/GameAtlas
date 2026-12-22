@@ -47,6 +47,23 @@
     "https://en.wikipedia.org/wiki/Pac-Man"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "direct-conflict", "system-opponent", "points-race"],
+    "unique": [
+      "Энергизаторы; призраки с паттернами ИИ; фрукты; лабиринт; warp-туннели."
+    ],
+    "reasons": {
+      "real-time": "Движение и бой идут непрерывно.",
+      "direct-conflict": "Энергизатор позволяет напрямую уничтожать призраков.",
+      "system-opponent": "Игрок действует против автомата призраков.",
+      "points-race": "Итог определяется набранными очками."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pac-Man"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 300000000,
     "period": "2025",

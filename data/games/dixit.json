@@ -44,6 +44,26 @@
     "https://en.wikipedia.org/wiki/Dixit_(card_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "simultaneous-reveal", "turn-alternating", "bluffing", "voting", "card-draw-random", "points-race"],
+    "unique": [
+      "Рассказчик не должен называть карту слишком очевидно или слишком туманно: при угадывании всеми или никем он получает 0 очков."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт с иллюстрациями закрыта от остальных.",
+      "turn-alternating": "Роль рассказчика передаётся по очереди, ходы идут по кругу.",
+      "simultaneous-reveal": "Игроки скрытно подбирают карту под ассоциацию и вскрывают выбор одновременно.",
+      "bluffing": "Игроки намеренно подают ложный сигнал, выставляя карту, похожую на карту рассказчика, чтобы запутать голосующих.",
+      "voting": "Исход раунда определяется подсчётом голосов за карты.",
+      "card-draw-random": "Карты добираются случайно из колоды.",
+      "points-race": "Побеждает первый набравший 30 очков."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dixit_(card_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

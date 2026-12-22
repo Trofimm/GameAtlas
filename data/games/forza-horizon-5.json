@@ -3,9 +3,19 @@
   "title": "Forza Horizon 5",
   "year": 2021,
   "developer": "Playground Games",
-  "platforms": ["PC", "Console"],
-  "genres": ["sports", "action"],
-  "modes": ["single", "online", "pvp"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "sports",
+    "action"
+  ],
+  "modes": [
+    "single",
+    "online",
+    "pvp"
+  ],
   "description": "Аркадный гоночный фестиваль в открытом мире Мексики: игрок свободен кататься по карте, участвовать в десятках типов событий, собирать коллекцию машин, настраивать подвеску и передачу и выполнять трюки и опасные гонки.",
   "features": {
     "tact": 0.3,
@@ -37,6 +47,26 @@
     "https://forzamotorsport.net/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "set-collection", "upgrade-track", "card-draw-random", "race-to-goal"],
+    "unique": [
+      "Открытый мир Мексики; фестиваль; коллекция машин; тюнинг; трюки и опасные знаки; wheelspin; сезоны."
+    ],
+    "reasons": {
+      "real-time": "Вождение и события идут непрерывно.",
+      "fog-of-war": "Карта Мексики открывается по мере исследования.",
+      "race-to-goal": "Побеждает первый достигший финиша события.",
+      "set-collection": "Прогресс начисляется за собранные коллекции машин.",
+      "upgrade-track": "Улучшение и настройка машин по шкале даёт бонусы.",
+      "card-draw-random": "Награды wheelspin выпадают случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Forza_Horizon_5",
+      "https://forzamotorsport.net/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 150000000,
     "period": "2025",

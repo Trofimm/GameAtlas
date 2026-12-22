@@ -43,6 +43,24 @@
     "https://en.wikipedia.org/wiki/Super_Mario_World"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "promotion", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Йоши; плащ; секретные выходы; Star Road; разветвлённая карта; динозавры."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "promotion": "Марио при получении предмета заменяется на более сильную форму.",
+      "item-gating": "Новые зоны открываются через секретные выходы и предметы.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровней и Bowser."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Super_Mario_World"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

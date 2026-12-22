@@ -46,6 +46,22 @@
     "https://en.wikipedia.org/wiki/Overcooked_2"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "resource-conversion", "system-opponent"],
+    "unique": [
+      "Кооперативная готовка; меняющиеся кухни; общий таймер заказа; рецепты; броски; хаос."
+    ],
+    "reasons": {
+      "real-time": "Готовка и заказы идут непрерывно.",
+      "resource-conversion": "Ингредиенты конверсируются в блюда по рецептам.",
+      "system-opponent": "Команда действует против автомата заказов и таймера."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Overcooked_2"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

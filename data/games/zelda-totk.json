@@ -44,6 +44,27 @@
     "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Tears_of_the_Kingdom"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "line-of-sight", "resource-conversion", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Ultrahand-сборка; Fuse; Ascend; Recall; небо и глубины; устройства Зонаи; святилища."
+    ],
+    "reasons": {
+      "real-time": "Бой и исследование идут непрерывно.",
+      "fog-of-war": "Хайрул, небо и глубины открываются по мере исследования.",
+      "line-of-sight": "Стрельба и способности проверяют прямую видимость.",
+      "placement": "Ultrahand собирает транспорт и механизмы из предметов.",
+      "item-gating": "Новые зоны открываются после получения способностей.",
+      "resource-conversion": "Ингредиенты и Fuse конверсируются в еду и усиленное оружие.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и Ганондорфа."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Tears_of_the_Kingdom"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

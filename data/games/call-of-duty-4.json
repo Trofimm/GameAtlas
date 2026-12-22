@@ -46,6 +46,25 @@
     "https://store.steampowered.com/app/7940/Call_of_Duty_Modern_Warfare/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "unlock-progression", "direct-conflict", "elimination"],
+    "unique": [
+      "Перки; серии убийств; классы и create-a-class; прокачка звания; кампания."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "unlock-progression": "Прогресс звания открывает новое оружие, перки и классы для будущих матчей.",
+      "direct-conflict": "Атаки напрямую уничтожают противников.",
+      "elimination": "Раунд/матч выигрывается устранением команды противника."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Call_of_Duty_4",
+      "https://store.steampowered.com/app/7940/Call_of_Duty_Modern_Warfare/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

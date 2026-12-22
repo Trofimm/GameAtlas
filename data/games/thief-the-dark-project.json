@@ -43,6 +43,24 @@
     "https://en.wikipedia.org/wiki/Thief:_The_Dark_Project"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Индикатор света и шума; стелс; blackjack; добыча; патрули; Гарретт; тьма."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Обнаружение проверяет прямую видимость, свет и шум.",
+      "item-gating": "Новые зоны открываются после получения инструментов и ключей.",
+      "direct-conflict": "Атаки напрямую выводят врагов из строя.",
+      "system-opponent": "Игрок действует против автомата миссий и стражей."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Thief:_The_Dark_Project"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

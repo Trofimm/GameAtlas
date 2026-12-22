@@ -45,6 +45,25 @@
     "https://en.wikipedia.org/wiki/Subnautica"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "system-opponent", "item-gating"],
+    "unique": [
+      "Океанская планета; сканирование; базы и транспорт (Seamoth/Prawn); глубина; левиафаны; без оружия."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта океана открывается по мере исследования.",
+      "real-time": "Исследование, добыча и строительство идут непрерывно.",
+      "placement": "Базы и модули выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в крафт и постройки.",
+      "item-gating": "Новые глубины и зоны открываются после получения чертежей и транспорта.",
+      "system-opponent": "Игрок действует против автомата океана и левиафанов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Subnautica"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 150000000,
     "period": "2025",

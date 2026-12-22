@@ -3,9 +3,17 @@
   "title": "The Talos Principle",
   "year": 2014,
   "developer": "Croteam",
-  "platforms": ["PC", "Console"],
-  "genres": ["puzzle", "adventure"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "puzzle",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Первое лицо и головоломки: игрок-андроид решает пространственные задачи с кубами, связывающими «коннекторами» и лазерными излучателями, исследует зоны и читает терминалы, собирая сигилы ради финального выбора.",
   "features": {
     "tact": 0.5,
@@ -37,6 +45,24 @@
     "https://www.talosprinciple.com/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "deduction", "real-time", "item-gating"],
+    "unique": [
+      "Андроид; кубы/коннекторы/лазеры; сигилы; терминалы и философия; Элохим; зоны."
+    ],
+    "reasons": {
+      "real-time": "Перемещение и решение головоломок идут непрерывно.",
+      "fog-of-war": "Зоны открываются по мере исследования.",
+      "deduction": "Пространственные задачи выводятся из правил коннекторов и лазеров.",
+      "item-gating": "Новые зоны открываются после получения инструментов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Talos_Principle",
+      "https://www.talosprinciple.com/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

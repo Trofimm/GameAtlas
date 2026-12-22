@@ -44,6 +44,26 @@
     "https://en.wikipedia.org/wiki/Risk_(game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "area-control", "direct-conflict", "dice-resolution", "card-draw-random", "elimination"],
+    "unique": [
+      "Карты территорий обмениваются на подкрепления по растущей шкале.",
+      "Захват территории за ход даёт карту."
+    ],
+    "reasons": {
+      "turn-alternating": "Игроки ходят по очереди: подкрепления, атаки, манёвр.",
+      "area-control": "Владение территориями и континентами даёт подкрепления и очки; большинство определяет контроль.",
+      "direct-conflict": "Атаки напрямую уничтожают армии противника.",
+      "dice-resolution": "Исход боя определяется бросками кубиков атакующего и защищающегося.",
+      "card-draw-random": "Карты территорий поступают случайно из колоды.",
+      "elimination": "Игрок выбывает при потере всех территорий; побеждает последний оставшийся (или выполнивший цель)."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Risk_(game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 80000000,
     "period": "2025",

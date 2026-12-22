@@ -48,6 +48,28 @@
     "https://en.wikipedia.org/wiki/Stardew_Valley"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "set-collection", "resource-conversion", "engine-building", "upgrade-track", "leveling", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Сезоны и урожай; отношения; шахты; bundles; рыбалка; фестивали; Junimos."
+    ],
+    "reasons": {
+      "real-time": "Ферма, шахты и день-ночь идут непрерывно.",
+      "placement": "Грядки, постройки и декор выставляются и остаются.",
+      "set-collection": "Прогресс начисляется за собранные bundles и коллекции.",
+      "resource-conversion": "Урожай и ресурсы конверсируются в товары и деньги.",
+      "engine-building": "Развитое хозяйство даёт нарастающий доход.",
+      "upgrade-track": "Улучшение инструментов по шкале даёт бонусы.",
+      "leveling": "Опыт повышает навыки внутри партии.",
+      "direct-conflict": "Атаки напрямую уничтожают монстров шахт.",
+      "system-opponent": "Игрок действует против автомата шахт и сезонов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Stardew_Valley"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 300000000,
     "period": "2025",

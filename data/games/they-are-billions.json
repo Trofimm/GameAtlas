@@ -3,9 +3,17 @@
   "title": "They Are Billions",
   "year": 2019,
   "developer": "Numantian Games",
-  "platforms": ["PC", "Console"],
-  "genres": ["strategy", "rts"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "strategy",
+    "rts"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Стратегия в реальном времени с элементами tower defense: игрок строит и защищает поселение в степи от волн зомби, расширяет базу, собирает ресурсы и возводит стены, готовясь к финальной осаде.",
   "features": {
     "tact": 0.7,
@@ -37,6 +45,27 @@
     "https://store.steampowered.com/app/644930/They_Are_Billions/"
   ],
   "confidence": 0.8,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "engine-building", "tech-tree", "system-opponent"],
+    "unique": [
+      "RTS с tower defense; поселение в степи; волны зомби; стены; ресурсы; финальная осада."
+    ],
+    "reasons": {
+      "fog-of-war": "Степь открывается по мере исследования.",
+      "real-time": "Строительство и оборона идут непрерывно.",
+      "placement": "Постройки и стены выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в постройки и войска.",
+      "engine-building": "Развитая база даёт нарастающую отдачу.",
+      "tech-tree": "Доступ к технологиям задан графом зависимостей.",
+      "system-opponent": "Игрок действует против автомата волн зомби."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/They_Are_Billions",
+      "https://store.steampowered.com/app/644930/They_Are_Billions/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

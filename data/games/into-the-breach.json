@@ -45,6 +45,29 @@
     "https://en.wikipedia.org/wiki/Into_the_Breach"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "turn-alternating", "grid-move", "unlock-progression", "run-reset", "direct-conflict", "system-opponent", "deterministic-combat", "elimination"],
+    "unique": [
+      "Ходы врага показаны заранее; малая сетка 8×8; цели миссий и острова.",
+      "Сетка и телеграфия атак — ядро головоломки."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция и намерения врага полностью открыты игроку.",
+      "turn-alternating": "Игрок и враги ходят по очереди.",
+      "grid-move": "Мехи перемещаются по клеткам сетки 8×8.",
+      "direct-conflict": "Атаки напрямую уничтожают и отталкивают врагов.",
+      "deterministic-combat": "Исход столкновения вычисляется из состояний без случайного элемента.",
+      "system-opponent": "Игрок действует против автомата врагов по правилам миссии.",
+      "run-reset": "Забег состоит из попыток по островам; провал завершает попытку.",
+      "unlock-progression": "Достижения открывают новые мехи и пилотов для будущих забегов.",
+      "elimination": "Миссия проваливается при потере мехов или невыполнении целей."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Into_the_Breach"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

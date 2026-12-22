@@ -43,6 +43,26 @@
     "https://en.wikipedia.org/wiki/Ratchet_%26_Clank"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "resource-conversion", "upgrade-track", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Необычное оружие; болты на улучшения; RYNO; платформинг; секции Clank; планеты."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "resource-conversion": "Болты конверсируются в оружие и улучшения.",
+      "upgrade-track": "Улучшение оружия по шкале даёт бонусы.",
+      "item-gating": "Новые зоны открываются после получения гаджетов и оружия.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровней и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ratchet_%26_Clank"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 20000000,
     "period": "2025",

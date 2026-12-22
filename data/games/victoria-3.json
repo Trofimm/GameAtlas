@@ -3,9 +3,18 @@
   "title": "Victoria 3",
   "year": 2022,
   "developer": "Paradox Development Studio",
-  "platforms": ["PC"],
-  "genres": ["strategy", "simulation"],
-  "modes": ["single", "pvp", "online"],
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "strategy",
+    "simulation"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
   "description": "Гранд-стратегия о XIX веке: управление государством через экономику и общество — население и его классы, производственные цепочки, рынок, законы, дипломатия и колониальная экспансия.",
   "features": {
     "tact": 0.3,
@@ -37,6 +46,32 @@
     "https://www.paradoxinteractive.com/games/victoria-3/about"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "area-control", "resource-conversion", "engine-building", "market-pricing", "tech-tree", "asym-factions", "direct-conflict", "negotiation", "alliance", "elimination"],
+    "unique": [
+      "Население и классы (pops); производственные цепочки и рынок; законы и институты.",
+      "Интерес-группы и GDP."
+    ],
+    "reasons": {
+      "real-time": "Время идёт непрерывно (с паузой), действия разрешаются в реальном времени.",
+      "area-control": "Контроль государств и колоний даёт ресурсы и рынок.",
+      "resource-conversion": "Производственные цепочки конверсируют сырьё в товары по фиксированным курсам.",
+      "engine-building": "Построенная экономика даёт нарастающий доход и производство.",
+      "market-pricing": "Цены товаров меняются по правилам рынка в зависимости от спроса и предложения.",
+      "tech-tree": "Доступ к технологиям задан графом зависимостей.",
+      "asym-factions": "Нации имеют разные законы, институты и стартовые условия.",
+      "direct-conflict": "Войны напрямую уничтожают армии и захватывают государства.",
+      "negotiation": "Правила допускают дипломатические сделки и договорённости.",
+      "alliance": "Союзы и таможенные союзы механически закреплены.",
+      "elimination": "Нация выбывает при аннексии; побеждает доминирующая держава."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Victoria_3",
+      "https://www.paradoxinteractive.com/games/victoria-3/about"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": null,
     "period": "2025",

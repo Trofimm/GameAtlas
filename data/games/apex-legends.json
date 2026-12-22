@@ -47,6 +47,29 @@
     "https://store.steampowered.com/app/1172470/Apex_Legends/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "ability-cooldown", "line-of-sight", "asym-factions", "direct-conflict", "alliance", "card-draw-random", "elimination"],
+    "unique": [
+      "Легенды и способности; лут; сужающееся кольцо; респаун союзников; ping-система."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта королевской битвы открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Способности легенд после применения недоступны время перезарядки.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "asym-factions": "Легенды имеют разные наборы способностей и ролей.",
+      "direct-conflict": "Атаки напрямую уничтожают противников.",
+      "alliance": "Отряды по три — механически закреплённые объединения.",
+      "elimination": "Побеждает последний выживший отряд.",
+      "card-draw-random": "Лут выпадает случайно из контейнеров и зон."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Apex_Legends",
+      "https://store.steampowered.com/app/1172470/Apex_Legends/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 2000000000,
     "period": "2025",

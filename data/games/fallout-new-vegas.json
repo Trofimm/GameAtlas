@@ -45,6 +45,27 @@
     "https://en.wikipedia.org/wiki/Fallout:_New_Vegas"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "tech-tree", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Мохаве; Курьер; конфликт фракций; S.P.E.C.I.A.L. и перки; репутация; несколько концовок; hardcore."
+    ],
+    "reasons": {
+      "fog-of-war": "Мохаве открывается по мере исследования.",
+      "real-time": "Бой и исследование идут непрерывно.",
+      "line-of-sight": "Стрельба и V.A.T.S. проверяют прямую видимость.",
+      "leveling": "Опыт повышает уровень внутри партии.",
+      "tech-tree": "Доступ к перкам задан графом зависимостей.",
+      "item-gating": "Новые зоны открываются после получения предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата пустоши и фракций."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fallout:_New_Vegas"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

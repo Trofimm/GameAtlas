@@ -46,6 +46,23 @@
     "https://en.wikipedia.org/wiki/Donkey_Kong_(video_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "direct-conflict", "system-opponent", "points-race"],
+    "unique": [
+      "Бочки и молот; Полина; лестницы; аркадный счёт; балки."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "direct-conflict": "Молот напрямую уничтожает бочки и врагов.",
+      "system-opponent": "Игрок действует против автомата бочек и Конга.",
+      "points-race": "Итог определяется набранными очками."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Donkey_Kong_(video_game)"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

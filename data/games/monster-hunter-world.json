@@ -47,6 +47,29 @@
     "https://www.monsterhunter.com/world/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "resource-conversion", "engine-building", "upgrade-track", "unlock-progression", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Чтение паттернов монстров; зоны удара; крафт из частей; мантии и ловушки."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Мантии и инструменты после применения недоступны время перезарядки.",
+      "resource-conversion": "Части монстров конверсируются в снаряжение по фиксированным рецептам.",
+      "upgrade-track": "Улучшение оружия и брони по шкале даёт бонусы.",
+      "unlock-progression": "Ранг охотника открывает новые квесты и монстров.",
+      "engine-building": "Билд из навыков и снаряжения даёт нарастающую силу.",
+      "direct-conflict": "Атаки напрямую уничтожают монстров.",
+      "system-opponent": "Игрок действует против автомата монстров и локаций.",
+      "card-draw-random": "Части и награды выпадают случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Monster_Hunter:_World",
+      "https://www.monsterhunter.com/world/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 200000000,
     "period": "2025",

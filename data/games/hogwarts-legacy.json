@@ -45,6 +45,27 @@
     "https://en.wikipedia.org/wiki/Hogwarts_Legacy"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "tech-tree", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Мир Гарри Поттера; заклинания; магия в реальном времени; замок; Выручай-комната; студент; таланты."
+    ],
+    "reasons": {
+      "real-time": "Магический бой и исследование идут непрерывно.",
+      "fog-of-war": "Замок и окрестности открываются по мере исследования.",
+      "line-of-sight": "Заклинания проверяют прямую видимость.",
+      "leveling": "Опыт повышает уровень внутри партии.",
+      "tech-tree": "Доступ к талантам задан графом зависимостей.",
+      "item-gating": "Новые зоны открываются после получения заклинаний и предметов.",
+      "direct-conflict": "Заклинания напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и врагов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hogwarts_Legacy"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": null,
     "period": "2025",

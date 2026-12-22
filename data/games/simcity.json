@@ -45,6 +45,25 @@
     "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "route-building", "resource-conversion", "engine-building", "system-opponent"],
+    "unique": [
+      "Зонирование; дороги; коммунальные службы; бюджет; спрос RCI; катастрофы; жители."
+    ],
+    "reasons": {
+      "real-time": "Симуляция города идёт непрерывно.",
+      "placement": "Зоны и здания выставляются и остаются.",
+      "route-building": "Дороги и сети строятся, связность даёт доступ.",
+      "resource-conversion": "Бюджет конверсируется в услуги и инфраструктуру.",
+      "engine-building": "Развитой город даёт нарастающий доход.",
+      "system-opponent": "Игрок действует против автомата спроса, бюджета и катастроф."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

@@ -44,6 +44,24 @@
     "https://en.wikipedia.org/wiki/The_Last_of_Us"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "resource-conversion", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Крафт и заточки; listen mode; заражённые (щелкуны); Джоэл и Элли; скудные ресурсы."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стелс и стрельба проверяют прямую видимость и слух.",
+      "resource-conversion": "Материалы конверсируются в крафт расходников и улучшений.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов и заражённых.",
+      "system-opponent": "Игрок действует против автомата мира и заражённых."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Last_of_Us"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 400000000,
     "period": "2025",

@@ -46,6 +46,27 @@
     "https://en.wikipedia.org/wiki/Gwent"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "deck-construction", "hand-management", "direct-conflict", "card-draw-random", "push-your-luck", "points-race"],
+    "unique": [
+      "Три раунда, пас сохраняет карты на следующие; ряды пехоты/стрелков/осады и погода."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт закрыта от соперника.",
+      "turn-alternating": "Игроки ходят по очереди, разыгрывая одну карту или пасуя.",
+      "deck-construction": "Состав колоды выбирается вне партии по лимиту очков и фиксируется на матч.",
+      "hand-management": "Ограниченная рука требует решений, какие карты разыграть и когда пасовать.",
+      "push-your-luck": "Игрок сам решает, продолжать ли раунд, рискуя потерять темп и карты против паса соперника.",
+      "direct-conflict": "Карты напрямую уничтожают и ослабляют силы соперника.",
+      "card-draw-random": "Карты добираются случайно из колоды.",
+      "points-race": "Побеждает выигравший два из трёх раундов по сумме очков силы."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gwent"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 60000000,
     "period": "2025",

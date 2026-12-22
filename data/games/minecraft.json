@@ -46,6 +46,26 @@
     "https://en.wikipedia.org/wiki/Minecraft"
   ],
   "confidence": 0.95,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "engine-building", "system-opponent", "item-gating"],
+    "unique": [
+      "Блоки и крафт; redstone; голод и день-ночь; мобы; Nether/End; зачарование."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта мира открывается по мере исследования.",
+      "real-time": "Добыча, строительство и бой идут непрерывно.",
+      "placement": "Блоки и постройки выставляются в мир и остаются, определяя возможности.",
+      "resource-conversion": "Ресурсы конверсируются в крафт, еду и инструменты по рецептам.",
+      "engine-building": "Построенные фермы и механизмы дают нарастающую отдачу.",
+      "item-gating": "Новые зоны и возможности открываются после получения инструментов и предметов.",
+      "system-opponent": "Игрок действует против автомата мира и мобов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Minecraft"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 14000000000,
     "period": "2025",

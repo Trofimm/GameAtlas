@@ -45,6 +45,23 @@
     "https://en.wikipedia.org/wiki/Gran_Turismo_7"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "set-collection", "upgrade-track", "race-to-goal"],
+    "unique": [
+      "Симулятор автоспорта; тонкая настройка; трассы; коллекция машин; лицензии; физика."
+    ],
+    "reasons": {
+      "real-time": "Гонка идёт непрерывно.",
+      "race-to-goal": "Побеждает первый достигший финиша.",
+      "upgrade-track": "Улучшение и настройка машин по шкале даёт бонусы.",
+      "set-collection": "Прогресс начисляется за собранные коллекции машин."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gran_Turismo_7"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 60000000,
     "period": "2025",

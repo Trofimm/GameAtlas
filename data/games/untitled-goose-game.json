@@ -3,9 +3,19 @@
   "title": "Untitled Goose Game",
   "year": 2019,
   "developer": "House House",
-  "platforms": ["PC", "Console", "Mobile"],
-  "genres": ["adventure", "puzzle"],
-  "modes": ["single", "local"],
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "adventure",
+    "puzzle"
+  ],
+  "modes": [
+    "single",
+    "local"
+  ],
   "description": "Гусь в тихой деревне выполняет список прописных задач: украсть ключи, спрятать вещи, отвлечь хозяев и садовника. Игрок свободно ходит по деревне, ворует предметы и бесит жителей, а те реагируют и пытаются его прогнать.",
   "features": {
     "tact": 0.4,
@@ -37,6 +47,23 @@
     "https://untitledgoosegame.com/"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "system-opponent", "item-gating"],
+    "unique": [
+      "Гусь в деревне; список прописных задач; украсть и спрятать; отвлечь хозяев; садовник."
+    ],
+    "reasons": {
+      "real-time": "Перемещение и проказы идут непрерывно.",
+      "item-gating": "Новые задачи и зоны открываются после кражи и использования предметов.",
+      "system-opponent": "Игрок действует против автомата жителей и деревни."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Untitled_Goose_Game",
+      "https://untitledgoosegame.com/"
+    ],
+    "confidence": 0.75
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

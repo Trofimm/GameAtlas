@@ -48,6 +48,28 @@
     "https://en.wikipedia.org/wiki/RuneScape"
   ],
   "confidence": 0.8,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "trading", "resource-conversion", "market-pricing", "leveling", "direct-conflict", "alliance", "system-opponent"],
+    "unique": [
+      "Браузерная MMORPG; десятки навыков; квесты; торговля и Grand Exchange; PvP в пустыне; кланы."
+    ],
+    "reasons": {
+      "fog-of-war": "Мир открывается по мере исследования.",
+      "real-time": "Навыки, бой и исследование идут непрерывно.",
+      "leveling": "Опыт повышает навыки внутри партии.",
+      "resource-conversion": "Ресурсы конверсируются в предметы по рецептам навыков.",
+      "trading": "Игроки добровольно обменивают предметы.",
+      "market-pricing": "Цены Grand Exchange меняются по спросу.",
+      "alliance": "Кланы — механически закреплённые объединения.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов и игроков.",
+      "system-opponent": "Игрок действует против автомата мира и монстров."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/RuneScape"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

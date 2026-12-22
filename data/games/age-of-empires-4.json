@@ -46,6 +46,29 @@
     "https://en.wikipedia.org/wiki/Age_of_Empires_IV"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "tech-tree", "upgrade-track", "asym-factions", "direct-conflict", "elimination"],
+    "unique": [
+      "Вехи (landmarks) выбирают путь развития века; священные места и влияние.",
+      "Восемь цивилизаций с разными механиками."
+    ],
+    "reasons": {
+      "fog-of-war": "Неоткрытая карта скрыта и открывается разведкой.",
+      "real-time": "Экономика и бой идут непрерывно, без дискретных ходов.",
+      "placement": "Здания и вехи выставляются на карту и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в юнитов, здания и улучшения по фиксированным курсам.",
+      "tech-tree": "Доступ к технологиям задан графом зависимостей, открываемый за ресурсы.",
+      "upgrade-track": "Продвижение по векам через вехи даёт ступенчатые бонусы.",
+      "asym-factions": "Цивилизации имеют разные механики, уникальные юниты и бонусы.",
+      "direct-conflict": "Атаки напрямую уничтожают юниты и здания противника.",
+      "elimination": "Побеждает игрок, уничтоживший противника (или выполнивший условие sacred sites/чуда)."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Age_of_Empires_IV"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": null,
     "period": "2025",

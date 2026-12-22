@@ -47,6 +47,27 @@
     "https://en.wikipedia.org/wiki/Dead_by_Daylight"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "asym-factions", "direct-conflict", "alliance", "elimination", "race-to-goal"],
+    "unique": [
+      "Асимметрия 4 против 1; генераторы и побег; силы убийцы; крюки; перки; петли."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта скрыта вне обзора.",
+      "real-time": "Погоня и ремонт идут непрерывно.",
+      "line-of-sight": "Убийца и выжившие проверяют прямую видимость.",
+      "asym-factions": "Выжившие и убийца имеют разные правила и цели.",
+      "direct-conflict": "Убийца напрямую атакует выживших.",
+      "alliance": "Команда выживших — механически закреплённое объединение.",
+      "race-to-goal": "Выжившие побеждают, починив генераторы и сбежав.",
+      "elimination": "Убийца побеждает, принеся выживших в жертву."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dead_by_Daylight"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 500000000,
     "period": "2025",

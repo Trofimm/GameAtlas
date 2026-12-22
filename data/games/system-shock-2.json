@@ -45,6 +45,26 @@
     "https://store.steampowered.com/app/238260/System_Shock_2/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "resource-conversion", "leveling", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Псайкерские способности; аугментации; взлом панелей; дефицит патронов; SHODAN."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "resource-conversion": "Патроны и психогенергия конверсируются в способности и крафт.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата корабля и SHODAN."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/System_Shock_2",
+      "https://store.steampowered.com/app/238260/System_Shock_2/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

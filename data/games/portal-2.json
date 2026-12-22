@@ -45,6 +45,21 @@
     "https://en.wikipedia.org/wiki/Portal_2"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "system-opponent"],
+    "unique": [
+      "Гели (отталкивающий/разгонный/проводящий); световые мосты; воронки; Wheatley; камеры."
+    ],
+    "reasons": {
+      "real-time": "Перемещение и решение головоломок идут непрерывно.",
+      "system-opponent": "Игрок действует против автомата камер и Wheatley."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Portal_2"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 14000000,
     "period": "2025",

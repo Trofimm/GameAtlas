@@ -44,6 +44,24 @@
     "https://en.wikipedia.org/wiki/Silent_Hill_2"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Туманный Сайлент Хилл; Джеймс ищет жену; монстры и загадки; Пирамидоголовый; вина."
+    ],
+    "reasons": {
+      "real-time": "Исследование и бой идут непрерывно.",
+      "fog-of-war": "Город в тумане открывается по мере исследования.",
+      "item-gating": "Новые зоны открываются после получения ключей и предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают монстров.",
+      "system-opponent": "Игрок действует против автомата города и монстров."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Silent_Hill_2"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

@@ -3,9 +3,17 @@
   "title": "Hotline Miami",
   "year": 2012,
   "developer": "Dennaton Games",
-  "platforms": ["PC", "Console", "Mobile"],
-  "genres": ["action"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Экшен с видом сверху: один удар убивает и протагониста, и врага. Уровни-комнаты проходятся за секунды в очень быстром темпе; до входа в уровень игрок выбирает оружие и маску с особенностями, а после смерти уровень начинается заново.",
   "features": {
     "tact": 0.4,
@@ -37,6 +45,24 @@
     "https://hotlinegi.com/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "run-reset", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Один удар убивает; маски с особенностями; быстрый перезапуск; вид сверху; synthwave."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно в очень быстром темпе.",
+      "run-reset": "Уровни-комнаты проходятся попытками; смерть перезапускает уровень.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровней."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hotline_Miami",
+      "https://hotlinegi.com/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 20000000,
     "period": "2025",

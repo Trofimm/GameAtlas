@@ -48,6 +48,27 @@
     "https://en.wikipedia.org/wiki/Star_Realms"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "deck-building", "hand-management", "direct-conflict", "card-draw-random", "elimination", "shared-market"],
+    "unique": [
+      "Фракции карт дают синергии при розыгрыше; базы защищают и дают постоянные эффекты."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт закрыта от соперника.",
+      "turn-alternating": "Игроки ходят строго по очереди.",
+      "deck-building": "Колода пополняется покупкой кораблей и баз прямо в матче — основной двигатель.",
+      "hand-management": "Ограниченная рука требует решений о порядке розыгрыша карт и момента атаки.",
+      "direct-conflict": "Атаки напрямую наносят урон авторитету соперника и уничтожают его базы.",
+      "card-draw-random": "Карты добираются случайно из личной колоды.",
+      "elimination": "Побеждает игрок, снизивший авторитет соперника до нуля.",
+      "shared-market": "Карты покупаются из общего открытого торгового ряда по фиксированным ценам; купленная исчезает."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Star_Realms"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 3000000,
     "period": "2025",

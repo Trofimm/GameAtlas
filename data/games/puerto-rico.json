@@ -44,6 +44,24 @@
     "https://en.wikipedia.org/wiki/Puerto_Rico_(board_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "resource-conversion", "engine-building", "points-race"],
+    "unique": [
+      "Выбравший роль получает привилегию; роли выполняются всеми игроками.",
+      "Отгрузка товаров в Европу ограничена трюмами кораблей."
+    ],
+    "reasons": {
+      "turn-alternating": "Игроки ходят по очереди, выбирая роль-фазу для всех.",
+      "resource-conversion": "Товары производятся зданиями и конверсируются в деньги и победные очки по фиксированным курсам.",
+      "engine-building": "Построенные здания усиливают производство и доход последующих ходов.",
+      "points-race": "Победитель определяется подсчётом очков после исчерпания колоды поселенцев, очков строителей или отгрузки."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Puerto_Rico_(board_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 15000000,
     "period": "2025",

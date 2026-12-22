@@ -45,6 +45,26 @@
     "https://en.wikipedia.org/wiki/PUBG:_Battlegrounds"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "direct-conflict", "alliance", "card-draw-random", "elimination"],
+    "unique": [
+      "Реалистичная баллистика; лут и обвесы; синяя зона; техника; 100 игроков."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта королевской битвы открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "direct-conflict": "Атаки напрямую уничтожают противников.",
+      "alliance": "Отряды — механически закреплённые объединения.",
+      "elimination": "Побеждает последний выживший игрок/отряд.",
+      "card-draw-random": "Лут выпадает случайно из зон и контейнеров."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/PUBG:_Battlegrounds"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 2500000000,
     "period": "2025",

@@ -45,6 +45,25 @@
     "https://www.asobostudio.com/plaguetale"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "resource-conversion", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Рои крыс боятся света; праща; отвлечения; крафт; Амиция и Гуго; инквизиция; алхимия."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стелс и праща проверяют прямую видимость и свет.",
+      "resource-conversion": "Материалы конверсируются в крафт расходников.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата инквизиции и роёв."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/A_Plague_Tale:_Innocence",
+      "https://www.asobostudio.com/plaguetale"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 20000000,
     "period": "2025",

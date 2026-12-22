@@ -47,6 +47,25 @@
     "https://en.wikipedia.org/wiki/Brawlhalla"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "real-time", "asym-factions", "direct-conflict", "deterministic-combat", "elimination"],
+    "unique": [
+      "Проценты урона и выбивание за арену; легенды и оружие; stocks; платформы; dodge."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция и состояние бойцов открыты обоим игрокам.",
+      "real-time": "Бой идёт непрерывно.",
+      "direct-conflict": "Атаки напрямую наносят урон и выбивают соперника.",
+      "deterministic-combat": "Исход ударов вычисляется из состояний без случайного элемента.",
+      "elimination": "Побеждает игрок, выбивший соперника за арену (исчерпавший stocks).",
+      "asym-factions": "Легенды имеют разные наборы оружия, приёмов и характеристик."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Brawlhalla"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

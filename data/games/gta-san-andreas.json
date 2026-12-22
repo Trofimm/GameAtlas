@@ -45,6 +45,25 @@
     "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_San_Andreas"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "area-control", "line-of-sight", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Открытый мир Сан-Андреас; миссии; угон; банды и территории; Си-Джей; характеристики; мини-игры."
+    ],
+    "reasons": {
+      "real-time": "Вождение, стрельба и миссии идут непрерывно.",
+      "fog-of-war": "Штат открывается по мере исследования.",
+      "line-of-sight": "Стрельба проверяет прямую видимость.",
+      "area-control": "Контроль территорий банд даёт доход и влияние.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и банд."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_San_Andreas"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

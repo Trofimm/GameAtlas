@@ -47,6 +47,26 @@
     "https://en.wikipedia.org/wiki/Race_for_the_Galaxy"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "simultaneous-reveal", "hand-management", "engine-building", "card-draw-random", "points-race"],
+    "unique": [
+      "Карты в руке служат валютой оплаты других карт.",
+      "Выбранная фаза выполняется всеми, выбравший получает бонус."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт закрыта от соперников.",
+      "simultaneous-reveal": "Игроки скрытно выбирают карту-фазу и вскрывают выбор одновременно.",
+      "hand-management": "Ограниченная рука требует решений, какие карты разыграть, а какие сбросить как валюту.",
+      "engine-building": "Построенное табло миров и развитий даёт нарастающую отдачу и синергии.",
+      "card-draw-random": "Карты добираются случайно из колоды.",
+      "points-race": "Партия завершается по исчерпании колоды или порогу очков; победитель определяется подсчётом очков."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Race_for_the_Galaxy"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 4000000,
     "period": "2025",

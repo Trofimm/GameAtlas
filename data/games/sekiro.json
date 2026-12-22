@@ -43,6 +43,27 @@
     "https://en.wikipedia.org/wiki/Sekiro:_Shadows_Die_Twice"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "resource-conversion", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Постура и ритм парирований; воскрешение; протез-инструменты; без выносливости."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Протез-инструменты после применения недоступны время перезарядки.",
+      "resource-conversion": "Сен и опыт конверсируются в навыки и улучшения.",
+      "upgrade-track": "Улучшение протеза и навыков по шкале даёт бонусы.",
+      "leveling": "Опыт повышает уровень и открывает навыки внутри партии.",
+      "item-gating": "Новые области открываются после получения ключевых предметов и способностей.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sekiro:_Shadows_Die_Twice"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

@@ -44,6 +44,23 @@
     "https://en.wikipedia.org/wiki/Pikmin_3"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "resource-conversion", "system-opponent"],
+    "unique": [
+      "Отряды пикминов; ограниченные дни; сбор еды; нести на склад или в бой; капитаны; фрукты; луковицы."
+    ],
+    "reasons": {
+      "real-time": "Управление отрядами и бой идут непрерывно.",
+      "fog-of-war": "Мир открывается по мере исследования.",
+      "resource-conversion": "Еда конверсируется в выживание и новые пикмины.",
+      "system-opponent": "Игрок действует против автомата мира и существ."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pikmin_3"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 12000000,
     "period": "2025",

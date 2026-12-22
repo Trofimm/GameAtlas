@@ -45,6 +45,24 @@
     "https://en.wikipedia.org/wiki/SUPERHOT"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "direct-conflict", "system-opponent", "elimination"],
+    "unique": [
+      "Время движется только когда движетесь вы; планирование бросков и уклонений; убийства с одного попадания."
+    ],
+    "reasons": {
+      "real-time": "Действия разрешаются непрерывно (в темпе движения игрока).",
+      "line-of-sight": "Стрельба и броски проверяют прямую видимость с учётом препятствий.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровней и врагов.",
+      "elimination": "Уровень завершается устранением всех врагов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/SUPERHOT"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": null,
     "period": "2025",

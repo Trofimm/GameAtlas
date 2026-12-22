@@ -44,6 +44,27 @@
     "https://en.wikipedia.org/wiki/Pandemic_(board_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "action-points", "hand-management", "set-collection", "asym-factions", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Эпидемии ускоряют заражение; вспышки распространяют cubes по соседним городам.",
+      "Роли специалистов дают уникальные способности."
+    ],
+    "reasons": {
+      "turn-alternating": "Игроки ходят строго по очереди.",
+      "action-points": "На ход выдаётся бюджет из четырёх действий, тратимых по прейскуранту (перемещение, лечение, строительство, обмен).",
+      "asym-factions": "Роли специалистов имеют разные наборы правил и способностей, заданные до партии.",
+      "hand-management": "Ограниченная рука городов требует решений, какие карты сохранить для лечения и обмена.",
+      "set-collection": "Лечение требует собранных наборов карт одного цвета города.",
+      "system-opponent": "Команда действует против автомата эпидемий по правилам колод, а не друг против друга.",
+      "card-draw-random": "Карты городов и инфекций тянутся случайно из колод."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pandemic_(board_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 80000000,
     "period": "2025",

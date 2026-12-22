@@ -3,9 +3,16 @@
   "title": "Metroid Dread",
   "year": 2021,
   "developer": "MercurySteam / Nintendo EPD",
-  "platforms": ["Console"],
-  "genres": ["action", "adventure"],
-  "modes": ["single"],
+  "platforms": [
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Метроидвания: Самус Аран исследует планету ZDR, получая новые способности и оружие, сражается с боссами и убегает от преследующих охотников; карта связного мира открывается по мере получения способностей.",
   "features": {
     "tact": 0.3,
@@ -36,6 +43,26 @@
     "https://en.wikipedia.org/wiki/Metroid_Dread"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "ability-cooldown", "upgrade-track", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Преследование EMMI; контр-атаки; способности Aeion; связный мир ZDR."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта ZDR открывается по мере получения способностей.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Способности Aeion после применения недоступны время перезарядки.",
+      "upgrade-track": "Улучшения ракет и энергии по шкале дают бонусы.",
+      "item-gating": "Новые зоны открываются после получения способностей и оружия.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата ZDR, EMMI и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Metroid_Dread"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

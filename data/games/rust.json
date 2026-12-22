@@ -48,6 +48,27 @@
     "https://store.steampowered.com/app/252490/Rust/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "direct-conflict", "alliance", "card-draw-random"],
+    "unique": [
+      "Raid чужих баз; кланы; монументы с лутом; голод и жажда; wipes; чертежи; PvP."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта мира открывается по мере исследования.",
+      "real-time": "Добыча, строительство и бой идут непрерывно.",
+      "placement": "Постройки базы выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в крафт и постройки.",
+      "direct-conflict": "Атаки напрямую уничтожают игроков и базы.",
+      "alliance": "Кланы и команды — механически закреплённые объединения.",
+      "card-draw-random": "Лут выпадает случайно из монументов и ящиков."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rust_(video_game)",
+      "https://store.steampowered.com/app/252490/Rust/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 1000000000,
     "period": "2025",

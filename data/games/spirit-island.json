@@ -45,6 +45,30 @@
     "https://en.wikipedia.org/wiki/Spirit_Island"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "simultaneous-action", "grid-move", "area-control", "hand-management", "engine-building", "asym-factions", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Духи имеют уникальные панели сил и presence; страх колонизаторов — отдельный трек победы.",
+      "Фазы быстрых и медленных сил."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт сил закрыта от других.",
+      "simultaneous-action": "Духи планируют и действуют параллельно в общих фазах, не дожидаясь чужого хода.",
+      "hand-management": "Ограниченная рука сил требует решений, какие разыграть и когда.",
+      "grid-move": "Присутствие духов распространяется по регионам острова с правилами соседства.",
+      "area-control": "Присутствие в регионах определяет контроль и возможности сил.",
+      "engine-building": "Наращённое присутствие и карты усиливают последующие ходы.",
+      "asym-factions": "Духи имеют разные наборы сил, правил и темп, заданные до партии.",
+      "direct-conflict": "Силы напрямую уничтожают захватчиков.",
+      "system-opponent": "Команда духов действует против автомата колонизаторов по правилам колоды событий.",
+      "card-draw-random": "Карты сил и событий добираются случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Spirit_Island"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 15000000,
     "period": "2025",

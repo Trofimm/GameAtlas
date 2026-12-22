@@ -44,6 +44,24 @@
     "https://en.wikipedia.org/wiki/Kerbal_Space_Program"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "tech-tree"],
+    "unique": [
+      "Сборка ракет из деталей; орбитальная механика; планеты; карьера и наука; ступени; Мун."
+    ],
+    "reasons": {
+      "real-time": "Полёт и физика идут непрерывно.",
+      "placement": "Ракеты собираются из деталей и остаются конфигурацией.",
+      "resource-conversion": "Топливо конверсируется в тягу и дельта-v.",
+      "tech-tree": "Доступ к деталям задан графом науки в карьере.",
+      "fog-of-war": "Планеты открываются по мере исследования."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kerbal_Space_Program"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 80000000,
     "period": "2025",

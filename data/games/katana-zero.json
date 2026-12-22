@@ -3,9 +3,17 @@
   "title": "Katana Zero",
   "year": 2019,
   "developer": "Askiisoft",
-  "platforms": ["PC", "Console", "Mobile"],
-  "genres": ["action"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Двухмерный экшен-платформер об катане: один удар убивает и врага, и героя. Игрок режет врагов мечами и пистолетами, замедляет время и может отматывать недавнюю историю назад после смерти; уровни короткие и проходятся попытками за минуты.",
   "features": {
     "tact": 0.4,
@@ -37,6 +45,25 @@
     "https://katanazerogame.com/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "run-reset", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Один удар убивает; замедление времени; мгновенный перезапуск; выбор в диалогах; Chronos."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Замедление времени после применения недоступно время восстановления.",
+      "run-reset": "Уровни проходятся короткими попытками; смерть перезапускает уровень.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровней и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Katana_Zero",
+      "https://katanazerogame.com/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

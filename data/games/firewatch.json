@@ -44,6 +44,22 @@
     "https://en.wikipedia.org/wiki/Firewatch"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "deduction", "real-time"],
+    "unique": [
+      "Пожарная вышка в Вайоминге; рация и Делайла; исследование лесов; тайна."
+    ],
+    "reasons": {
+      "real-time": "Исследование и перемещение идут непрерывно.",
+      "fog-of-war": "Леса открываются по мере исследования.",
+      "deduction": "Тайна выводится из найденных следов и разговоров."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Firewatch"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

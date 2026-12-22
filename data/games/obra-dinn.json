@@ -44,6 +44,21 @@
     "https://en.wikipedia.org/wiki/Return_of_the_Obra_Dinn"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "deduction"],
+    "unique": [
+      "1-bit дизеринг; карманные часы и сцены смерти; 60 судеб; судовая роль; страховой следователь."
+    ],
+    "reasons": {
+      "fog-of-war": "Сцены и палубы открываются по мере расследования.",
+      "deduction": "Судьба каждого члена экипажа выводится из сцен и улик."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Return_of_the_Obra_Dinn"
+    ],
+    "confidence": 0.75
+  },
   "activity": {
     "hours": 5000000,
     "period": "2025",

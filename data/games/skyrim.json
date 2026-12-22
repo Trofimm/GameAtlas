@@ -45,6 +45,30 @@
     "https://en.wikipedia.org/wiki/The_Elder_Scrolls_V:_Skyrim"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "ability-cooldown", "resource-conversion", "tech-tree", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "card-draw-random", "item-gating"],
+    "unique": [
+      "Крики (Thu'um); перки; крафт (кузнечное, алхимия, зачарование); radiant-квесты; драконы."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта мира открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Крики и заклинания после применения недоступны время перезарядки.",
+      "resource-conversion": "Ингредиенты и материалы конверсируются в зелья, снаряжение и зачарования.",
+      "upgrade-track": "Улучшение снаряжения по шкале даёт бонусы.",
+      "leveling": "Опыт (использование навыков) повышает уровень внутри партии.",
+      "tech-tree": "Доступ к перкам задан графом зависимостей деревьев навыков.",
+      "item-gating": "Новые области и квесты открываются после получения ключевых предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов.",
+      "card-draw-random": "Снаряжение и добыча выпадают случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Elder_Scrolls_V:_Skyrim"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 1500000000,
     "period": "2025",

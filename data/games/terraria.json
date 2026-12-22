@@ -48,6 +48,27 @@
     "https://en.wikipedia.org/wiki/Terraria"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "direct-conflict", "system-opponent", "card-draw-random", "item-gating"],
+    "unique": [
+      "2D-блоки; боссы и NPC; wiring; биомы; крафт и аксессуары; подземелья."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта мира открывается по мере исследования.",
+      "real-time": "Добыча, строительство и бой идут непрерывно.",
+      "placement": "Блоки и постройки выставляются в мир и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в крафт и снаряжение по рецептам.",
+      "item-gating": "Новые зоны и боссы открываются после получения предметов и прогресса.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов.",
+      "card-draw-random": "Добыча и предметы выпадают случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Terraria"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 600000000,
     "period": "2025",

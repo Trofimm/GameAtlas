@@ -3,9 +3,18 @@
   "title": "Total Annihilation",
   "year": 1997,
   "developer": "Cavedog Entertainment",
-  "platforms": ["PC"],
-  "genres": ["rts", "strategy"],
-  "modes": ["single", "pvp", "online"],
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rts",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
   "description": "Классическая стратегия в реальном времени с трёхмерными юнитами: игрок строит базу, ставит экспериментальные лаборатории и строит армию из сотен юнитов; металл добывается непосредственно на карте, а бой идёт на огромных полях с учётом высоты.",
   "features": {
     "tact": 0.7,
@@ -37,6 +46,29 @@
     "https://www.totalannihilation.com/"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "line-of-sight", "resource-conversion", "tech-tree", "asym-factions", "direct-conflict", "elimination"],
+    "unique": [
+      "Металл и энергия как потоки; экспериментальные лаборатории; высота и баллистика."
+    ],
+    "reasons": {
+      "fog-of-war": "Неоткрытая карта скрыта и открывается разведкой.",
+      "real-time": "Добыча, постройка и бой идут непрерывно.",
+      "placement": "Здания выставляются на карту и остаются.",
+      "resource-conversion": "Металл и энергия конверсируются в юнитов и здания.",
+      "tech-tree": "Доступ к юнитам задан графом зависимостей построек (лаборатории).",
+      "asym-factions": "Arm и Core имеют разные юниты и commander.",
+      "direct-conflict": "Атаки напрямую уничтожают юниты и здания противника.",
+      "line-of-sight": "Дальний бой проверяет прямую видимость с учётом высоты и препятствий.",
+      "elimination": "Побеждает игрок, уничтоживший commander противника."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Total_Annihilation",
+      "https://www.totalannihilation.com/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 20000000,
     "period": "2025",

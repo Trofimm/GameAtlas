@@ -47,6 +47,27 @@
     "https://en.wikipedia.org/wiki/No_Man%27s_Sky"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "direct-conflict", "system-opponent", "card-draw-random", "item-gating"],
+    "unique": [
+      "Процедурная вселенная; планеты и корабли; базы; стражи; торговля и фракции; multi-tool."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта вселенной открывается по мере исследования.",
+      "real-time": "Исследование, добыча и бой идут непрерывно.",
+      "placement": "Базы и модули выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в крафт, топливо и постройки.",
+      "item-gating": "Новые возможности открываются после получения технологий.",
+      "direct-conflict": "Атаки напрямую уничтожают стражей и врагов.",
+      "system-opponent": "Игрок действует против автомата вселенной и стражей.",
+      "card-draw-random": "Планеты, ресурсы и существа генерируются процедурно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/No_Man%27s_Sky"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 200000000,
     "period": "2025",

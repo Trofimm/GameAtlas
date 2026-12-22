@@ -46,6 +46,26 @@
     "https://en.wikipedia.org/wiki/Team_Fortress_2"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "asym-factions", "direct-conflict", "alliance", "elimination", "race-to-goal"],
+    "unique": [
+      "Девять классов; сопровождение тележки; контроль точек; шапки и экономика предметов."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "asym-factions": "Девять классов имеют разные наборы оружия, способностей и ролей.",
+      "direct-conflict": "Атаки напрямую уничтожают противников.",
+      "alliance": "Команды — механически закреплённые объединения с общими целями.",
+      "elimination": "Бой выигрывается устранением команды противника.",
+      "race-to-goal": "Режимы выигрываются сопровождением тележки или контролем точек."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Team_Fortress_2"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 300000000,
     "period": "2025",

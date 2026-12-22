@@ -3,9 +3,17 @@
   "title": "Resident Evil 2",
   "year": 2019,
   "developer": "Capcom",
-  "platforms": ["PC", "Console"],
-  "genres": ["action", "adventure"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Ремейк survival horror: Леон и Клэр исследуют переполненный полицейский участок RPD, экономя патроны и аптечки, решая, что носить в ящиках, и убегая от преследователя Мистера Икс.",
   "features": {
     "tact": 0.7,
@@ -32,7 +40,33 @@
     "timepressure": 0.4
   },
   "rationale": "Ресурсы 0.9 — ведущая ось: патроны, аптечки и место в ящиках считаются до каждого боя (кампании Леона и Клэр жёстче, чем в RE4). Тактика 0.7 — выбор боя, бегства или крафта (цветная трава, химикаты) под тип врага. История 0.3 — маршруты между ящиками и знание расположения предметов требуют памяти, но планировка участка видна на карте. Прогрессия 0.5 — улучшение оружия и верстак. Исследование 0.6 — запутанный RPD с головоломками и скрытыми комнатами. Противостояние 0.8 — враги агрессивны и встречаются постоянно. Давление времени 0.4 — динамичные погони Мистера Икс. Динамичность 0.6 — бои плотные, но с паузами на осмотр. Вариативность 0.5 — два сценария с пересечениями и вариативная расстановка врагов.",
-  "sources": ["https://en.wikipedia.org/wiki/Resident_Evil_2_(2019_video_game)"],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Resident_Evil_2_(2019_video_game)"
+  ],
   "confidence": 0.85,
-  "activity": { "hours": null, "period": "2025", "source": "no data", "coverage": "—" }
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "resource-conversion", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Преследование Мистера Икс; слоты инвентаря и ящики; травы и крафт; ключи; RPD; зомби."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "resource-conversion": "Патроны, травы и порох конверсируются в боезапас и лечение.",
+      "item-gating": "Новые зоны открываются после получения ключей и предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают зомби и врагов.",
+      "system-opponent": "Игрок действует против автомата RPD и Мистера Икс."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Resident_Evil_2_(2019_video_game)"
+    ],
+    "confidence": 0.85
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
 }

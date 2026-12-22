@@ -3,9 +3,17 @@
   "title": "Slime Rancher",
   "year": 2016,
   "developer": "Monomi Park",
-  "platforms": ["PC", "Console"],
-  "genres": ["simulation", "sandbox"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "simulation",
+    "sandbox"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Симулятор фермы от первого лица: игрок ловит и разводит слаймов в загонах, кормит их, собирает производимые слаймами плорты и продаёт их, чтобы расширять ранчо и открывать новые территории.",
   "features": {
     "tact": 0.2,
@@ -37,6 +45,25 @@
     "https://www.slimerancher.com/"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "resource-conversion", "engine-building", "item-gating"],
+    "unique": [
+      "Слаймы и плорты; загоны и кормление; largos и tarr; slime-гейты; расширение ранчо."
+    ],
+    "reasons": {
+      "real-time": "Ферма и исследование идут непрерывно.",
+      "placement": "Загоны и постройки выставляются и остаются.",
+      "resource-conversion": "Плорты конверсируются в деньги и расширения.",
+      "engine-building": "Развитое ранчо даёт нарастающий доход плортов.",
+      "item-gating": "Новые территории открываются после получения ключей и slime-гейтов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Slime_Rancher",
+      "https://www.slimerancher.com/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 15000000,
     "period": "2025",

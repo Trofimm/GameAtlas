@@ -45,6 +45,30 @@
     "https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "ability-cooldown", "resource-conversion", "engine-building", "unlock-progression", "run-reset", "meta-progression", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Распределение энергии между системами; экипаж; прыжки по секторам; события."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта сектора открывается по мере прыжков.",
+      "real-time": "Бой идёт непрерывно (с паузой), системы перезаряжаются.",
+      "ability-cooldown": "Оружие и системы после применения недоступны время перезарядки.",
+      "resource-conversion": "Лом конверсируется в улучшения систем и реактор.",
+      "run-reset": "Забег начинается с нуля после гибели корабля.",
+      "meta-progression": "Между забегами открываются новые корабли.",
+      "unlock-progression": "Достижения открывают корабли и экипаж.",
+      "engine-building": "Улучшенные системы дают нарастающую силу корабля.",
+      "direct-conflict": "Атаки напрямую уничтожают системы и экипаж врага.",
+      "system-opponent": "Игрок действует против автомата флота и событий.",
+      "card-draw-random": "События и награды случайны."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 15000000,
     "period": "2025",

@@ -46,6 +46,30 @@
     "https://en.wikipedia.org/wiki/Arkham_Horror:_The_Card_Game"
   ],
   "confidence": 0.8,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "action-points", "deck-construction", "hand-management", "unlock-progression", "legacy-persistent", "asym-factions", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Хаос-мешок вместо кубиков; улики и акт/агенда; кампания с переносом травм и опыта."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука и неизвестные локации скрыты.",
+      "turn-alternating": "Игроки ходят по очереди в фазе сыщиков, затем фаза мифа.",
+      "action-points": "На ход выдаётся бюджет из трёх действий, тратимый по прейскуранту.",
+      "deck-construction": "Состав колоды сыщика выбирается вне партии по правилам конструирования.",
+      "hand-management": "Ограниченная рука требует решений о порядке и моменте разыгрывания.",
+      "unlock-progression": "Достижения кампании открывают новые карты и сыщиков для будущих партий.",
+      "legacy-persistent": "Кампания необратимо переносит травмы, безумие и последствия между сценариями.",
+      "asym-factions": "Сыщики имеют разные классы, колоды и способности, заданные до партии.",
+      "direct-conflict": "Атаки и эффекты напрямую уничтожают врагов.",
+      "system-opponent": "Команда действует против автомата мифа по правилам колод, а не друг против друга.",
+      "card-draw-random": "Карты сыщиков и мифа тянутся случайно, тесты — из хаос-мешка."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Arkham_Horror:_The_Card_Game"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

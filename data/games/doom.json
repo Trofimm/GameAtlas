@@ -47,6 +47,25 @@
     "https://en.wikipedia.org/wiki/DOOM_(1993_video_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Ключ-карты; секреты; арсенал без перезарядки; демоны; автокарта."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта уровня открывается по мере исследования (автомap).",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "item-gating": "Новые зоны открываются после получения ключ-карт.",
+      "direct-conflict": "Атаки напрямую уничтожают демонов.",
+      "system-opponent": "Игрок действует против автомата уровня и демонов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/DOOM_(1993_video_game)"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

@@ -44,6 +44,29 @@
     "https://en.wikipedia.org/wiki/Android:_Netrunner"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "action-points", "deck-construction", "hand-management", "asym-factions", "direct-conflict", "bluffing", "card-draw-random", "points-race"],
+    "unique": [
+      "Асимметрия бегун/корпорация: разные цели, ресурсы и ходы; закрытые серверы и айс-программы."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука и закрытые серверы скрыты от соперника.",
+      "turn-alternating": "Игроки ходят по очереди, выполняя действия за клики.",
+      "action-points": "На ход выдаётся бюджет кликов, тратимый по прейскуранту действий.",
+      "deck-construction": "Состав колоды выбирается вне партии по правилам конструирования и фиксируется на игру.",
+      "hand-management": "Ограниченная рука требует решений о порядке и моменте разыгрывания.",
+      "asym-factions": "Бегун и корпорация имеют разные наборы правил, ресурсов и условий победы.",
+      "direct-conflict": "Программы и айс напрямую уничтожают и ослабляют компоненты противника.",
+      "bluffing": "Корпорация подаёт ложный сигнал о содержимом закрытых серверов.",
+      "card-draw-random": "Карты добираются случайно из колоды.",
+      "points-race": "Побеждает первый набравший 7 очков повестки (или выполнивший условие)."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Android:_Netrunner"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

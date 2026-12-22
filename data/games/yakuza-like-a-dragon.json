@@ -44,6 +44,28 @@
     "https://en.wikipedia.org/wiki/Yakuza:_Like_a_Dragon"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "initiative-order", "grid-move", "resource-conversion", "engine-building", "tech-tree", "leveling", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Профессии (jobs); позиционирование в бою; управление компанией; побочные истории; poundmates."
+    ],
+    "reasons": {
+      "turn-alternating": "Бой пошаговый: отряд и враги ходят по очереди.",
+      "initiative-order": "Очерёдность определяется ловкостью и меняется каждый раунд.",
+      "grid-move": "Персонажи перемещаются по полю боя с правилами позиционирования.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "tech-tree": "Доступ к навыкам задан графом зависимостей профессий.",
+      "resource-conversion": "Деньги и ресурсы конверсируются в снаряжение и развитие компании.",
+      "engine-building": "Развитая компания даёт нарастающий доход и возможности.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Отряд действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Yakuza:_Like_a_Dragon"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": null,
     "period": "2025",

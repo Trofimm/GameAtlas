@@ -44,6 +44,28 @@
     "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "line-of-sight", "resource-conversion", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Топор Левиафан (возврат); Атрей и стрелы; рунические атаки; миры; скандинавские мифы; ярость."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Рунические атаки после применения недоступны время перезарядки.",
+      "line-of-sight": "Стрельба и броски топора проверяют прямую видимость.",
+      "resource-conversion": "Серебро и материалы конверсируются в крафт и улучшения.",
+      "upgrade-track": "Улучшение снаряжения по шкале даёт бонусы.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "item-gating": "Новые миры и зоны открываются после получения предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата миров и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 500000000,
     "period": "2025",

@@ -43,6 +43,24 @@
     "https://en.wikipedia.org/wiki/Banjo-Kazooie_(video_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "set-collection", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Сбор джигги и нот; способности от Bottles; превращения; Grunty; открытые уровни."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "set-collection": "Прогресс и эффекты начисляются за собранные коллекции джигги и нот.",
+      "item-gating": "Новые зоны открываются после получения способностей и предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровней и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Banjo-Kazooie_(video_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

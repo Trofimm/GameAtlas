@@ -43,6 +43,24 @@
     "https://en.wikipedia.org/wiki/Devil_May_Cry_(video_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "upgrade-track", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Стили боя; Devil Trigger; комбо и оценка стиля; Данте; сферы; замок."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Devil Trigger и способности после применения недоступны время перезарядки.",
+      "upgrade-track": "Улучшение навыков и оружия по шкале даёт бонусы.",
+      "direct-conflict": "Атаки напрямую уничтожают демонов.",
+      "system-opponent": "Игрок действует против автомата замка и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Devil_May_Cry_(video_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

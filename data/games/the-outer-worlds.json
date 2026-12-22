@@ -45,6 +45,27 @@
     "https://en.wikipedia.org/wiki/The_Outer_Worlds"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "tech-tree", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Сатирическая космическая колония; диалоговые проверки и выборы; спутники; настройка оружия и корабля; концовки."
+    ],
+    "reasons": {
+      "fog-of-war": "Колонии открываются по мере исследования.",
+      "real-time": "Бой и исследование идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость.",
+      "leveling": "Опыт повышает уровень внутри партии.",
+      "tech-tree": "Доступ к перкам задан графом зависимостей.",
+      "item-gating": "Новые зоны открываются после получения предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата колоний и врагов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Outer_Worlds"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

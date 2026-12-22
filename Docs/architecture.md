@@ -107,7 +107,6 @@ tools/      validate_games.mjs     — валидация профилей (ло
             build_projection.mjs   — явная пересборка и фиксация проекции карты
             make_idea.mjs          — генератор уникальной гипотезы для ИИ-агентов
             contribute.mjs         — автоматический вклад игр (форк → ветка → PR)
-            mechanics_report.mjs   — расчёт метрик отчёта по механикам
             core_check.mjs, ui_check.mjs, imports_check.mjs — проверки
             proj_compare.py        — сравнение проекций с эталонным sklearn
 data/games/ исходные профили (одна игра = один файл)

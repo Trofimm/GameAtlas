@@ -45,6 +45,29 @@
     "https://en.wikipedia.org/wiki/Fallout_4"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "line-of-sight", "resource-conversion", "tech-tree", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Бостонская пустошь; S.P.E.C.I.A.L. и перки; строительство поселений; крафт; выбор фракций; диалоги."
+    ],
+    "reasons": {
+      "fog-of-war": "Пустошь открывается по мере исследования.",
+      "real-time": "Бой и исследование идут непрерывно.",
+      "placement": "Постройки поселений выставляются и остаются.",
+      "line-of-sight": "Стрельба и V.A.T.S. проверяют прямую видимость.",
+      "leveling": "Опыт повышает уровень внутри партии.",
+      "tech-tree": "Доступ к перкам задан графом зависимостей.",
+      "item-gating": "Новые зоны открываются после получения предметов.",
+      "resource-conversion": "Хлам конверсируется в крафт и постройки по рецептам.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата пустоши и врагов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fallout_4"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

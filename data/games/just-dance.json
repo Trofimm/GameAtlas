@@ -46,6 +46,21 @@
     "https://en.wikipedia.org/wiki/Just_Dance_(video_game_series)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "points-race"],
+    "unique": [
+      "Танцевальная хореография; оценка движений; песни; аватары; sweat-режим; камера."
+    ],
+    "reasons": {
+      "real-time": "Танец под музыку идёт непрерывно.",
+      "points-race": "Итог определяется очками за движения."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Just_Dance_(video_game_series)"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 300000000,
     "period": "2025",

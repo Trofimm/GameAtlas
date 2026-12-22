@@ -3,9 +3,20 @@
   "title": "Prison Architect",
   "year": 2015,
   "developer": "Introversion Software",
-  "platforms": ["PC", "Console", "Mobile"],
-  "genres": ["simulation", "management", "strategy"],
-  "modes": ["single", "coop"],
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "simulation",
+    "management",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "coop"
+  ],
   "description": "Симулятор тюрьмы: игрок строит камера-блоки, кухню и медпункт, нанимает охрану и персонал, а затем управляет заключёнными с их потребностями, банды и настроениями; недовольство приводит к побегам и бунтам.",
   "features": {
     "tact": 0.3,
@@ -37,6 +48,25 @@
     "https://www.prisonarchitect.com/"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "resource-conversion", "engine-building", "system-opponent"],
+    "unique": [
+      "Камерные блоки; потребности заключённых; банды; бунты и побеги; персонал; режим; контрабанда."
+    ],
+    "reasons": {
+      "real-time": "Симуляция тюрьмы идёт непрерывно.",
+      "placement": "Блоки и комнаты выставляются и остаются.",
+      "resource-conversion": "Бюджет конверсируется в постройки, персонал и нужды.",
+      "engine-building": "Развитая тюрьма даёт нарастающую отдачу.",
+      "system-opponent": "Игрок действует против автомата заключённых и бунтов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Prison_Architect",
+      "https://www.prisonarchitect.com/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 20000000,
     "period": "2025",

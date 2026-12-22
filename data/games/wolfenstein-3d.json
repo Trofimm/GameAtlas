@@ -45,6 +45,24 @@
     "https://en.wikipedia.org/wiki/Wolfenstein_3D"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Ключи; секретные проходы; эпизоды; нацисты; родоначальник жанра."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом стен.",
+      "item-gating": "Новые зоны открываются после получения ключей.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата замка и врагов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wolfenstein_3D"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

@@ -45,6 +45,25 @@
     "https://en.wikipedia.org/wiki/Coup_(card_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "hidden-roles", "deduction", "turn-alternating", "bluffing", "elimination"],
+    "unique": [
+      "Оспаривание заявления: проигравший теряет влияние; монеты на госпереворот."
+    ],
+    "reasons": {
+      "hidden-hand": "Две карты ролей закрыты от соперников.",
+      "hidden-roles": "Роли задают доступные действия и скрыты от остальных.",
+      "turn-alternating": "Игроки ходят по очереди, заявляя действие.",
+      "bluffing": "Правила позволяют заявлять любую роль, подавая ложный сигнал о своих картах.",
+      "deduction": "Из заявлений, оспариваний и вышедших карт требуется выводить скрытые роли.",
+      "elimination": "Игрок выбывает при потере обоих влияний; побеждает последний оставшийся."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Coup_(card_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 4000000,
     "period": "2025",

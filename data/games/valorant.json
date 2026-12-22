@@ -45,6 +45,26 @@
     "https://en.wikipedia.org/wiki/Valorant"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "line-of-sight", "resource-conversion", "direct-conflict", "elimination", "race-to-goal"],
+    "unique": [
+      "Агенты и способности; закладка/защита spike; экономика; без респауна в раунде."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Способности агентов после применения недоступны время перезарядки.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "resource-conversion": "Кредиты конверсируются в оружие и способности по прейскуранту.",
+      "direct-conflict": "Атаки напрямую уничтожают противников.",
+      "elimination": "Раунд выигрывается устранением команды противника.",
+      "race-to-goal": "Раунд выигрывается закладкой/подрывом или защитой spike."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Valorant"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 2000000000,
     "period": "2025",

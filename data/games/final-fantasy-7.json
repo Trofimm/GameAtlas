@@ -44,6 +44,26 @@
     "https://en.wikipedia.org/wiki/Final_Fantasy_VII"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "initiative-order", "resource-conversion", "engine-building", "leveling", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Материя и связанные слоты; лимит-брейки; ATB; призывы; оружие."
+    ],
+    "reasons": {
+      "turn-alternating": "Бой пошаговый: персонажи и враги действуют дискретными ходами.",
+      "initiative-order": "Очерёдность определяется ATB-шкалой и меняется каждый раунд.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "resource-conversion": "MP конверсируется в заклинания и способности материи.",
+      "engine-building": "Связанная материя даёт нарастающие синергии и усиления.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Отряд действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Final_Fantasy_VII"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 80000000,
     "period": "2025",

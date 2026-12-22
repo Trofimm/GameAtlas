@@ -46,6 +46,26 @@
     "https://en.wikipedia.org/wiki/Don%27t_Starve"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "run-reset", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Голод/рассудок/здоровье; день-ночь и сезоны; science machine; мобы; permadeath; Уилсон."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта мира открывается по мере исследования.",
+      "real-time": "Выживание и бой идут непрерывно.",
+      "placement": "Постройки базы выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в крафт, еду и постройки.",
+      "run-reset": "Смерть завершает попытку и начинает мир заново.",
+      "direct-conflict": "Атаки напрямую уничтожают мобов.",
+      "system-opponent": "Игрок действует против автомата мира и сезонов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Don%27t_Starve"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 60000000,
     "period": "2025",

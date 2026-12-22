@@ -3,9 +3,19 @@
   "title": "Hyper Light Drifter",
   "year": 2016,
   "developer": "Heart Machine",
-  "platforms": ["PC", "Console", "Mobile"],
-  "genres": ["action", "adventure", "rpg"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action",
+    "adventure",
+    "rpg"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Экшен-приключение с видом сверху в мёртвом мире: игрок с мечом, пистолетами и технологиями проходит биомы, открывает новые области, собирает осколки улучшения и постоянные апгрейды здоровья и энергии.",
   "features": {
     "tact": 0.4,
@@ -37,6 +47,27 @@
     "https://www.hyperlightdrifter.com/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "upgrade-track", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Вид сверху; меч и пистолеты; биомы; осколки; апгрейды здоровья/энергии; мёртвый мир; рывок."
+    ],
+    "reasons": {
+      "real-time": "Бой и исследование идут непрерывно.",
+      "fog-of-war": "Биомы открываются по мере исследования.",
+      "line-of-sight": "Стрельба проверяет прямую видимость.",
+      "item-gating": "Новые области открываются после получения предметов.",
+      "upgrade-track": "Улучшение здоровья и энергии по шкале даёт бонусы.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата биомов и врагов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hyper_Light_Drifter",
+      "https://www.hyperlightdrifter.com/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

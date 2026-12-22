@@ -44,6 +44,24 @@
     "https://en.wikipedia.org/wiki/Patchwork_(board_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "tile-placement", "draft", "resource-conversion", "points-race"],
+    "unique": [
+      "Трек времени: отстающий игрок ходит, пока не догонит лидера; переход через отметки даёт пуговицы."
+    ],
+    "reasons": {
+      "turn-alternating": "Игроки ходят по очереди (ход определяется положением на треке времени).",
+      "draft": "Лоскуты выбираются по очереди из общего открытого круга.",
+      "tile-placement": "Одеяло собирается из выкладываемых лоскутов; форма и стыковка задают возможности заполнения.",
+      "resource-conversion": "Пуговицы конверсируются в лоскуты по фиксированным ценам, лоскуты дают доход пуговиц.",
+      "points-race": "Победитель определяется подсчётом очков (пуговицы минус пустые клетки) в конце трека времени."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Patchwork_(board_game)"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 15000000,
     "period": "2025",

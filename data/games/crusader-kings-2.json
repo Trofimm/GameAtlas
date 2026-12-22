@@ -3,9 +3,19 @@
   "title": "Crusader Kings II",
   "year": 2012,
   "developer": "Paradox Development Studio",
-  "platforms": ["PC"],
-  "genres": ["strategy", "simulation", "rpg"],
-  "modes": ["single", "pvp", "online"],
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "strategy",
+    "simulation",
+    "rpg"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
   "description": "Гранд-стратегия о средневековье: игрок правит не государством, а династией — заключает браки, интригует, ведёт войны и передаёт титулы наследникам, переживая поколения правителей.",
   "features": {
     "tact": 0.4,
@@ -36,6 +46,30 @@
     "https://en.wikipedia.org/wiki/Crusader_Kings_II"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "grid-move", "area-control", "resource-conversion", "asym-factions", "direct-conflict", "negotiation", "alliance", "betrayal", "elimination"],
+    "unique": [
+      "Династии и поколения правителей; браки и наследование; интриги и совет.",
+      "Игрок правит династией, а не государством."
+    ],
+    "reasons": {
+      "real-time": "Время идёт непрерывно (с паузой), действия разрешаются в реальном времени.",
+      "grid-move": "Армии перемещаются по провинциям карты с правилами смежности.",
+      "area-control": "Контроль титулов и де-юре земель даёт доход и вассалов.",
+      "resource-conversion": "Золото, престиж и благочестие конверсируются в войны, браки и интриги.",
+      "asym-factions": "Религии, культуры и правительства задают разные правила.",
+      "direct-conflict": "Войны напрямую уничтожают армии и захватывают титулы.",
+      "negotiation": "Правила допускают браки, союзы и договорённости.",
+      "alliance": "Союзы и вассальные связи механически закреплены.",
+      "betrayal": "Интриги и фракции предусматривают предательство сюзерена с выгодой.",
+      "elimination": "Династия выбывает при потере всех титулов; побеждает доминирующая."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Crusader_Kings_II"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": null,
     "period": "2025",

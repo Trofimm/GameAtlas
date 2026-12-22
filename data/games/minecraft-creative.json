@@ -48,6 +48,22 @@
     "https://en.wikipedia.org/wiki/Minecraft"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "engine-building"],
+    "unique": [
+      "Неограниченные ресурсы; полёт; без голода и угроз; redstone; чистое строительство."
+    ],
+    "reasons": {
+      "real-time": "Строительство и эксперименты идут непрерывно.",
+      "placement": "Блоки и постройки выставляются в мир и остаются, определяя возможности.",
+      "engine-building": "Построенные механизмы и фермы дают нарастающую отдачу."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Minecraft"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 6000000000,
     "period": "2025",

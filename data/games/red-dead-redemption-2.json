@@ -46,6 +46,26 @@
     "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "resource-conversion", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Дикий Запад; банда Ван дер Линде; охота; лагерь; честь; Артур Морган; Dead Eye; лошади."
+    ],
+    "reasons": {
+      "real-time": "Бой, охота и исследование идут непрерывно.",
+      "fog-of-war": "Мир открывается по мере исследования.",
+      "line-of-sight": "Стрельба и Dead Eye проверяют прямую видимость.",
+      "item-gating": "Новые зоны открываются после прогресса и предметов.",
+      "resource-conversion": "Добыча охоты конверсируется в крафт и припасы лагеря.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и врагов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 1000000000,
     "period": "2025",

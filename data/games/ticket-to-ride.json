@@ -44,6 +44,26 @@
     "https://en.wikipedia.org/wiki/Ticket_to_Ride_(board_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "secret-objectives", "turn-alternating", "route-building", "hand-management", "card-draw-random", "points-race"],
+    "unique": [
+      "Невыполненные маршруты вычитаются из очков в конце партии."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт вагонов закрыта от соперников.",
+      "turn-alternating": "Игроки ходят строго по очереди: добор карт, занятие маршрута или добор билетов.",
+      "secret-objectives": "Билеты маршрутов — тайные задачи, выполнение которых влияет на итог партии.",
+      "hand-management": "Ограниченная рука требует решений, какие карты копить и когда занимать маршрут.",
+      "route-building": "Маршруты строятся как связные пути между городами; связность выполняет билеты и даёт очки.",
+      "card-draw-random": "Карты вагонов добираются случайно из колоды.",
+      "points-race": "Победитель определяется подсчётом очков после исчерпания запасов вагонов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ticket_to_Ride_(board_game)"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

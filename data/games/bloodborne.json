@@ -45,6 +45,27 @@
     "https://en.wikipedia.org/wiki/Bloodborne"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "resource-conversion", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Ралли (возврат здоровья атакой); трансформирующееся оружие; парирование выстрелом; проницательность."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Инструменты и заклинания после применения недоступны время перезарядки.",
+      "resource-conversion": "Отголоски крови конверсируются в уровни и улучшения.",
+      "upgrade-track": "Улучшение оружия и камней крови по шкале даёт бонусы.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "item-gating": "Новые области открываются после получения ключевых предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата Ярнама и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bloodborne"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

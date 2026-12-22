@@ -44,6 +44,26 @@
     "https://en.wikipedia.org/wiki/Dwarf_Fortress"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "resource-conversion", "engine-building", "leveling", "system-opponent", "random-setup"],
+    "unique": [
+      "Режим крепости; потребности и личности гномов; физика; история мира; мегазвери; истерики; z-уровни."
+    ],
+    "reasons": {
+      "real-time": "Симуляция крепости идёт непрерывно.",
+      "placement": "Комнаты и постройки выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в предметы и постройки по рецептам.",
+      "engine-building": "Развитая крепость даёт нарастающую отдачу.",
+      "leveling": "Опыт повышает навыки гномов внутри партии.",
+      "system-opponent": "Игрок действует против автомата мира и угроз.",
+      "random-setup": "Мир и история генерируются случайно до партии."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dwarf_Fortress"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

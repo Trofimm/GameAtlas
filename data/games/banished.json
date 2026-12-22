@@ -43,6 +43,24 @@
     "https://en.wikipedia.org/wiki/Banished_(video_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "resource-conversion", "engine-building", "system-opponent"],
+    "unique": [
+      "Изгнанники; профессии жителей; голод и зима; старение и семьи; добыча ресурсов; без боя."
+    ],
+    "reasons": {
+      "real-time": "Симуляция поселения идёт непрерывно.",
+      "placement": "Здания выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в еду, инструменты и постройки.",
+      "engine-building": "Развитое поселение даёт нарастающую отдачу.",
+      "system-opponent": "Игрок действует против автомата голода, зимы и болезней."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Banished_(video_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 20000000,
     "period": "2025",

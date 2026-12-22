@@ -44,6 +44,25 @@
     "https://www.teamico.com/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["deduction", "real-time", "line-of-sight", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Шестнадцать колоссов; уязвимые места; удержание на шерсти с расходом сил; Ванда и Агро; пустой мир."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба из лука и поиск проверяют прямую видимость.",
+      "deduction": "Поиск уязвимых мест и пути подъёма требует выводить скрытое из наблюдения.",
+      "direct-conflict": "Атаки напрямую уничтожают колоссов.",
+      "system-opponent": "Игрок действует против автомата колоссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shadow_of_the_Colossus",
+      "https://www.teamico.com/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 20000000,
     "period": "2025",

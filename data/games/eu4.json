@@ -44,6 +44,31 @@
     "https://en.wikipedia.org/wiki/Europa_Universalis_IV"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "grid-move", "area-control", "resource-conversion", "tech-tree", "asym-factions", "direct-conflict", "negotiation", "alliance", "elimination"],
+    "unique": [
+      "Мана (админ/дип/воен); идеи и институты; торговые узлы; коалиции и HRE.",
+      "Гранд-стратегия с паузой."
+    ],
+    "reasons": {
+      "fog-of-war": "Неоткрытые регионы (terra incognita) скрыты и открываются исследованием.",
+      "real-time": "Время идёт непрерывно (с паузой), действия разрешаются в реальном времени.",
+      "grid-move": "Армии перемещаются по провинциям карты с правилами смежности.",
+      "area-control": "Контроль провинций и торговых узлов даёт доход и очки.",
+      "resource-conversion": "Мана, деньги и рабочая сила конверсируются в развитие, армию и стабильность.",
+      "tech-tree": "Доступ к технологиям и идеям задан графом зависимостей.",
+      "asym-factions": "Нации имеют разные идеи, бонусы и стартовые условия.",
+      "direct-conflict": "Войны напрямую уничтожают армии и захватывают провинции.",
+      "negotiation": "Правила допускают дипломатические сделки и договорённости.",
+      "alliance": "Союзы и коалиции механически закреплены.",
+      "elimination": "Нация выбывает при аннексии; побеждает доминирующая держава."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Europa_Universalis_IV"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

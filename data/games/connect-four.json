@@ -44,6 +44,23 @@
     "https://en.wikipedia.org/wiki/Connect_Four"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "turn-alternating", "placement", "race-to-goal"],
+    "unique": [
+      "Вертикальная решётка; сброс фишек; линия из четырёх; гравитация; два игрока; решённая игра."
+    ],
+    "reasons": {
+      "perfect-information": "Всё состояние решётки видно обоим игрокам.",
+      "turn-alternating": "Игроки сбрасывают фишки строго по очереди.",
+      "placement": "Фишки выставляются в решётку и остаются.",
+      "race-to-goal": "Побеждает первый собравший линию из четырёх."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Connect_Four"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

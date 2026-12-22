@@ -46,6 +46,27 @@
     "https://en.wikipedia.org/wiki/EverQuest"
   ],
   "confidence": 0.8,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "leveling", "asym-factions", "direct-conflict", "alliance", "system-opponent"],
+    "unique": [
+      "Классическая MMORPG; Норрат; группы и рейды; классы; гильдии; монстры."
+    ],
+    "reasons": {
+      "fog-of-war": "Мир открывается по мере исследования.",
+      "real-time": "Бой и исследование идут непрерывно.",
+      "line-of-sight": "Атаки и заклинания проверяют прямую видимость.",
+      "leveling": "Опыт повышает уровень внутри партии.",
+      "asym-factions": "Классы имеют разные наборы способностей и ролей.",
+      "direct-conflict": "Атаки напрямую уничтожают монстров.",
+      "alliance": "Гильдии и группы — механически закреплённые объединения.",
+      "system-opponent": "Игрок действует против автомата мира и монстров."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/EverQuest"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

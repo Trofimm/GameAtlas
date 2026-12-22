@@ -47,6 +47,28 @@
     "https://www.fromsoftware.jp/pc/demons_souls/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "resource-conversion", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Духовная форма; тенденция мира; аркстоны; выносливость и точный тайминг."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Заклинания и чудеса после применения недоступны время перезарядки.",
+      "resource-conversion": "Души конверсируются в уровни и улучшения.",
+      "upgrade-track": "Улучшение оружия по шкале даёт ступенчатые бонусы.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "item-gating": "Новые миры открываются после получения ключевых предметов и победы над боссами.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата миров и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Demon%27s_Souls",
+      "https://www.fromsoftware.jp/pc/demons_souls/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

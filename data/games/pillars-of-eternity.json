@@ -1,1 +1,74 @@
-{"id": "pillars-of-eternity", "title": "Pillars of Eternity", "year": 2015, "developer": "Obsidian Entertainment", "platforms": ["PC", "Console"], "genres": ["rpg"], "modes": ["single"], "description": "Изометрическая классическая CRPG: отряд из персонажей, бои в реальном времени с паузами, билды классов, отдых с расходом ресурсов и выборы с последствиями.", "features": {"tact": 0.8, "strat": 0.7, "decspace": 0.8, "info": 0.4, "history": 0.4, "res": 0.7, "spatial": 0.6, "random": 0.2, "prog": 0.8, "conflict": 0.7, "coop": 0, "social": 0.4, "construct": 0.4, "explore": 0.6, "goals": 0.6, "react": 0.2, "motor": 0.2, "precision": 0.3, "dynamic": 0.3, "variety": 0.8, "continuous": 0.3, "timepressure": 0.1}, "rationale": "Классическая CRPG: тактика и стратегия высокие (0.8/0.7) — паузы в реальном времени, позиции, контроль толпы, расстановка отряда. Ресурсы значимы (0.7): лимиты отдыха, зелий, свитков и длительных заклинаний. Билды классов и вариативность прохождения дают высокую оценку (0.8). Исполнение почти не важно (react 0.2, motor 0.2) — игра рассчитана на паузы. История умеренная: необратимые выборы и смерть персонажей.", "sources": ["https://en.wikipedia.org/wiki/Pillars_of_Eternity"], "confidence": 0.85, "activity": {"hours": null, "period": "2025", "source": "no data", "coverage": "—"}}
+{
+  "id": "pillars-of-eternity",
+  "title": "Pillars of Eternity",
+  "year": 2015,
+  "developer": "Obsidian Entertainment",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Изометрическая классическая CRPG: отряд из персонажей, бои в реальном времени с паузами, билды классов, отдых с расходом ресурсов и выборы с последствиями.",
+  "features": {
+    "tact": 0.8,
+    "strat": 0.7,
+    "decspace": 0.8,
+    "info": 0.4,
+    "history": 0.4,
+    "res": 0.7,
+    "spatial": 0.6,
+    "random": 0.2,
+    "prog": 0.8,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0.4,
+    "construct": 0.4,
+    "explore": 0.6,
+    "goals": 0.6,
+    "react": 0.2,
+    "motor": 0.2,
+    "precision": 0.3,
+    "dynamic": 0.3,
+    "variety": 0.8,
+    "continuous": 0.3,
+    "timepressure": 0.1
+  },
+  "rationale": "Классическая CRPG: тактика и стратегия высокие (0.8/0.7) — паузы в реальном времени, позиции, контроль толпы, расстановка отряда. Ресурсы значимы (0.7): лимиты отдыха, зелий, свитков и длительных заклинаний. Билды классов и вариативность прохождения дают высокую оценку (0.8). Исполнение почти не важно (react 0.2, motor 0.2) — игра рассчитана на паузы. История умеренная: необратимые выборы и смерть персонажей.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pillars_of_Eternity"
+  ],
+  "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "resource-conversion", "tech-tree", "leveling", "asym-factions", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Классы (cipher, chanter); отдых с расходом ресурсов; вовлечения (engagements); выборы с последствиями."
+    ],
+    "reasons": {
+      "real-time": "Бой идёт непрерывно (с паузой для тактики).",
+      "ability-cooldown": "Способности и заклинания после применения недоступны время перезарядки.",
+      "resource-conversion": "Ресурсы и припасы конверсируются в отдых и крафт.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "tech-tree": "Доступ к способностям задан графом зависимостей классов.",
+      "item-gating": "Новые области открываются после получения ключевых предметов.",
+      "asym-factions": "Классы и расы имеют разные наборы способностей и правил.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Отряд действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pillars_of_Eternity"
+    ],
+    "confidence": 0.85
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

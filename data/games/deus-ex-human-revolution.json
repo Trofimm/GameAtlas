@@ -1,1 +1,75 @@
-{"id": "deus-ex-human-revolution", "title": "Deus Ex: Human Revolution", "year": 2011, "developer": "Eidos Montreal", "platforms": ["PC", "Console"], "genres": ["rpg", "action", "adventure"], "modes": ["single"], "description": "Иммерсив-сим от первого лица: стелс, тактический бой, хакинг и аугментации; крупные миссии-хабы можно пройти скрытно, боевым или смешанным путём.", "features": {"tact": 0.7, "strat": 0.6, "decspace": 0.9, "info": 0.5, "history": 0.4, "res": 0.6, "spatial": 0.6, "random": 0.2, "prog": 0.7, "conflict": 0.6, "coop": 0, "social": 0.4, "construct": 0.3, "explore": 0.7, "goals": 0.7, "react": 0.5, "motor": 0.5, "precision": 0.6, "dynamic": 0.6, "variety": 0.9, "continuous": 0.6, "timepressure": 0.2}, "rationale": "Широкое пространство решений (0.9): каждая миссия-хаб проходится стелсом, боем, хакингом или обходными путями; альтернативные маршруты — основа дизайна. Информация умеренно высокая (0.5): ограниченный обзор охраны, камеры и звуковые подсказки, позволяющие вычислять патрули. Ресурсы — ограниченные боеприпасы, аугментации и их заряды. Прогрессия — прокачка аугментаций под билд. Вариативность высокая за счёт стилей прохождения.", "sources": ["https://en.wikipedia.org/wiki/Deus_Ex:_Human_Revolution"], "confidence": 0.85, "activity": {"hours": null, "period": "2025", "source": "no data", "coverage": "—"}}
+{
+  "id": "deus-ex-human-revolution",
+  "title": "Deus Ex: Human Revolution",
+  "year": 2011,
+  "developer": "Eidos Montreal",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Иммерсив-сим от первого лица: стелс, тактический бой, хакинг и аугментации; крупные миссии-хабы можно пройти скрытно, боевым или смешанным путём.",
+  "features": {
+    "tact": 0.7,
+    "strat": 0.6,
+    "decspace": 0.9,
+    "info": 0.5,
+    "history": 0.4,
+    "res": 0.6,
+    "spatial": 0.6,
+    "random": 0.2,
+    "prog": 0.7,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0.4,
+    "construct": 0.3,
+    "explore": 0.7,
+    "goals": 0.7,
+    "react": 0.5,
+    "motor": 0.5,
+    "precision": 0.6,
+    "dynamic": 0.6,
+    "variety": 0.9,
+    "continuous": 0.6,
+    "timepressure": 0.2
+  },
+  "rationale": "Широкое пространство решений (0.9): каждая миссия-хаб проходится стелсом, боем, хакингом или обходными путями; альтернативные маршруты — основа дизайна. Информация умеренно высокая (0.5): ограниченный обзор охраны, камеры и звуковые подсказки, позволяющие вычислять патрули. Ресурсы — ограниченные боеприпасы, аугментации и их заряды. Прогрессия — прокачка аугментаций под билд. Вариативность высокая за счёт стилей прохождения.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Deus_Ex:_Human_Revolution"
+  ],
+  "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "tech-tree", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Иммерсив-сим; аугментации (praxis); стелс/тактика/хакинг; миссии-хабы; Адам Дженсен; несколько путей."
+    ],
+    "reasons": {
+      "real-time": "Бой, стелс и исследование идут непрерывно.",
+      "fog-of-war": "Хабы открываются по мере исследования.",
+      "line-of-sight": "Стрельба и стелс проверяют прямую видимость.",
+      "leveling": "Опыт повышает уровень внутри партии.",
+      "tech-tree": "Доступ к аугментациям задан графом зависимостей.",
+      "item-gating": "Новые пути открываются после получения аугментаций.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата миссий и врагов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Deus_Ex:_Human_Revolution"
+    ],
+    "confidence": 0.8
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

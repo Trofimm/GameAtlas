@@ -1,1 +1,74 @@
-{"id": "gothic-2", "title": "Gothic II", "year": 2002, "developer": "Piranha Bytes", "platforms": ["PC"], "genres": ["rpg", "adventure"], "modes": ["single"], "description": "Открытая RPG на острове Хоринис: герой вступает в одну из гильдий (ополчение, наёмники, маги огня), исследует мир без подсказок и учится у наставников за очки обучения и золото.", "features": {"tact": 0.5, "strat": 0.4, "decspace": 0.7, "info": 0.3, "history": 0.3, "res": 0.5, "spatial": 0.5, "random": 0.2, "prog": 0.9, "conflict": 0.7, "coop": 0, "social": 0.4, "construct": 0.2, "explore": 0.8, "goals": 0.7, "react": 0.4, "motor": 0.5, "precision": 0.6, "dynamic": 0.5, "variety": 0.7, "continuous": 0.6, "timepressure": 0.1}, "rationale": "Прогрессия высокая (0.9): очки обучения и навыки покупаются у учителей за золото, билд строится постепенно. Исследование высоко (0.8): полуоткрытый мир Хориниса без подсказок, маршруты и расписания NPC. Выбор гильдии и репутация дают социальность 0.4 и необратимость (история 0.3). Ближний бой с таймингом удара/блока — precision 0.6, react 0.4. Конструирования почти нет.", "sources": ["https://en.wikipedia.org/wiki/Gothic_II"], "confidence": 0.8, "activity": {"hours": null, "period": "2025", "source": "no data", "coverage": "—"}}
+{
+  "id": "gothic-2",
+  "title": "Gothic II",
+  "year": 2002,
+  "developer": "Piranha Bytes",
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rpg",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Открытая RPG на острове Хоринис: герой вступает в одну из гильдий (ополчение, наёмники, маги огня), исследует мир без подсказок и учится у наставников за очки обучения и золото.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.4,
+    "decspace": 0.7,
+    "info": 0.3,
+    "history": 0.3,
+    "res": 0.5,
+    "spatial": 0.5,
+    "random": 0.2,
+    "prog": 0.9,
+    "conflict": 0.7,
+    "coop": 0,
+    "social": 0.4,
+    "construct": 0.2,
+    "explore": 0.8,
+    "goals": 0.7,
+    "react": 0.4,
+    "motor": 0.5,
+    "precision": 0.6,
+    "dynamic": 0.5,
+    "variety": 0.7,
+    "continuous": 0.6,
+    "timepressure": 0.1
+  },
+  "rationale": "Прогрессия высокая (0.9): очки обучения и навыки покупаются у учителей за золото, билд строится постепенно. Исследование высоко (0.8): полуоткрытый мир Хориниса без подсказок, маршруты и расписания NPC. Выбор гильдии и репутация дают социальность 0.4 и необратимость (история 0.3). Ближний бой с таймингом удара/блока — precision 0.6, react 0.4. Конструирования почти нет.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Gothic_II"
+  ],
+  "confidence": 0.8,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "resource-conversion", "upgrade-track", "leveling", "asym-factions", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Гильдии; очки обучения у наставников; мир без подсказок; день-ночь и репутация."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта острова открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "resource-conversion": "Золото и очки обучения конверсируются в навыки и крафт.",
+      "upgrade-track": "Улучшение оружия и навыков по шкале даёт бонусы.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "item-gating": "Новые области и гильдии открываются после получения ключевых предметов.",
+      "asym-factions": "Гильдии имеют разные наборы правил и возможностей.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gothic_II"
+    ],
+    "confidence": 0.8
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

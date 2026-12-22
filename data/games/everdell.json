@@ -45,6 +45,27 @@
     "https://en.wikipedia.org/wiki/Everdell"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "worker-placement", "hand-management", "resource-conversion", "engine-building", "card-draw-random", "points-race"],
+    "unique": [
+      "Четыре сезона с картами событий; путешествие в конце партии даёт очки за выполненные условия."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт жителей и построек закрыта от соперников.",
+      "turn-alternating": "Игроки ходят по очереди, размещая работников или разыгрывая карты.",
+      "worker-placement": "Ограниченное число работников ставится на общие локации; занятая локация недоступна другим.",
+      "hand-management": "Ограниченная рука требует решений, какие карты разыграть и когда.",
+      "resource-conversion": "Ягоды, ветки, смола и камни конверсируются в постройки и жителей по фиксированным курсам.",
+      "engine-building": "Построенный город-табло даёт нарастающую отдачу: карты усиливают последующие ходы.",
+      "card-draw-random": "Карты добираются случайно из колоды и с открытого луга.",
+      "points-race": "Победитель определяется подсчётом очков после четырёх сезонов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Everdell"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 12000000,
     "period": "2025",

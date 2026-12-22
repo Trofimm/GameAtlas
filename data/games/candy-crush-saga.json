@@ -44,6 +44,24 @@
     "https://en.wikipedia.org/wiki/Candy_Crush_Saga"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["grid-move", "set-collection", "promotion", "card-draw-random", "points-race"],
+    "unique": [
+      "Три в ряд; препятствия; лимит ходов; спец-конфеты; цели уровней; бонусы."
+    ],
+    "reasons": {
+      "grid-move": "Конфеты меняются местами по клеткам поля.",
+      "promotion": "Совпадения создают более сильные спец-конфеты.",
+      "set-collection": "Прогресс начисляется за собранные конфеты целей.",
+      "card-draw-random": "Новые конфеты падают случайно.",
+      "points-race": "Итог определяется очками."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Candy_Crush_Saga"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 400000000,
     "period": "2025",

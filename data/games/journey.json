@@ -45,6 +45,21 @@
     "https://en.wikipedia.org/wiki/Journey_(video_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "alliance"],
+    "unique": [
+      "Анонимный кооператив; без текста и интерфейса; полёт на шарфе; гора; медитация; тканевые существа."
+    ],
+    "reasons": {
+      "real-time": "Путешествие и полёт идут непрерывно.",
+      "alliance": "Анонимный попутчик даёт механически закреплённую взаимную выгоду (подзарядка шарфа)."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Journey_(video_game)"
+    ],
+    "confidence": 0.7
+  },
   "activity": {
     "hours": 5000000,
     "period": "2025",

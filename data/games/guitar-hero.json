@@ -44,6 +44,21 @@
     "https://en.wikipedia.org/wiki/Guitar_Hero"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "points-race"],
+    "unique": [
+      "Гитарный контроллер; дорожка нот; тайминг и серии; star power; hammer-on; песни."
+    ],
+    "reasons": {
+      "real-time": "Ноты идут непрерывно под музыку.",
+      "points-race": "Итог определяется очками за ноты."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Guitar_Hero"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

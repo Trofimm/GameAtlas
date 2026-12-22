@@ -47,6 +47,28 @@
     "https://en.wikipedia.org/wiki/Fortnite"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "line-of-sight", "resource-conversion", "direct-conflict", "alliance", "card-draw-random", "elimination"],
+    "unique": [
+      "Строительство и редактирование; материалы; шторм; лут; 100 игроков."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта королевской битвы открывается по мере исследования.",
+      "real-time": "Бой, строительство и перемещение идут непрерывно.",
+      "placement": "Постройки выставляются на карту и остаются, определяя укрытия и возможности.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом построек.",
+      "resource-conversion": "Материалы конверсируются в постройки по фиксированным курсам.",
+      "direct-conflict": "Атаки напрямую уничтожают противников.",
+      "alliance": "Отряды — механически закреплённые объединения.",
+      "elimination": "Побеждает последний выживший игрок/отряд.",
+      "card-draw-random": "Лут выпадает случайно из сундуков и зон."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fortnite"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 6000000000,
     "period": "2025",

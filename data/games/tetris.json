@@ -45,6 +45,22 @@
     "https://en.wikipedia.org/wiki/Tetris"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "points-race"],
+    "unique": [
+      "Падающие тетрамино; вращение; очистка линий; растущая скорость и уровни; T-spin."
+    ],
+    "reasons": {
+      "real-time": "Фигуры падают и разрешаются непрерывно, скорость растёт.",
+      "placement": "Фигуры выставляются в стакан и остаются, определяя дальнейшие возможности.",
+      "points-race": "Итог определяется набранными очками за линии."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tetris"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 1000000000,
     "period": "2025",

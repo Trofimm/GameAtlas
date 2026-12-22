@@ -46,6 +46,27 @@
     "https://en.wikipedia.org/wiki/Valheim"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "upgrade-track", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Биомы и боссы; строительство; еда (выносливость/здоровье); плавание; forsaken-силы; кооператив."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта мира открывается по мере исследования.",
+      "real-time": "Добыча, строительство и бой идут непрерывно.",
+      "placement": "Постройки базы выставляются и остаются, определяя возможности.",
+      "resource-conversion": "Ресурсы конверсируются в крафт, еду и снаряжение.",
+      "upgrade-track": "Улучшение снаряжения по шкале даёт бонусы.",
+      "item-gating": "Новые биомы и возможности открываются после победы над боссами и трофеев.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Valheim"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 300000000,
     "period": "2025",

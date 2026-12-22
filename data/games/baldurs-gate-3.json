@@ -46,6 +46,30 @@
     "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "action-points", "initiative-order", "grid-move", "tech-tree", "leveling", "asym-factions", "direct-conflict", "negotiation", "system-opponent", "dice-resolution"],
+    "unique": [
+      "Правила D&D 5e; d20 и преимущество; ячейки заклинаний; лагерь; origin-персонажи; кооператив."
+    ],
+    "reasons": {
+      "turn-alternating": "Бой пошаговый: персонажи и враги ходят по очереди.",
+      "initiative-order": "Очерёдность определяется броском инициативы и меняется каждый раунд.",
+      "action-points": "На ход выдаётся бюджет действия/бонусного действия, тратимый по прейскуранту.",
+      "grid-move": "Персонажи перемещаются по клеткам с правилами проходимости.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "tech-tree": "Доступ к чертам и заклинаниям задан графом зависимостей классов.",
+      "asym-factions": "Классы и расы имеют разные наборы способностей и правил.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "negotiation": "Правила допускают диалоги и договорённости с NPC.",
+      "system-opponent": "Отряд действует против автомата мира и боссов.",
+      "dice-resolution": "Исход действий и боя определяется бросками d20."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 800000000,
     "period": "2025",

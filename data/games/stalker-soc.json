@@ -44,6 +44,26 @@
     "https://en.wikipedia.org/wiki/S.T.A.L.K.E.R.:_Shadow_of_Chernobyl"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "resource-conversion", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Аномалии и артефакты; A-Life; фракции и торговля; выбросы; Зона."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта Зоны открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "resource-conversion": "Артефакты и лут конверсируются в деньги и снаряжение у торговцев.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата Зоны, мутантов и фракций.",
+      "card-draw-random": "Лут и артефакты выпадают случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/S.T.A.L.K.E.R.:_Shadow_of_Chernobyl"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

@@ -45,6 +45,28 @@
     "https://en.wikipedia.org/wiki/Dark_Souls"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "resource-conversion", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Выносливость; костры-чекпойнты; потеря душ при смерти; вторжения и кооператив.",
+      "Связанный мир без маркеров."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Заклинания и искусства оружия после применения недоступны время перезарядки.",
+      "resource-conversion": "Души конверсируются в уровни и улучшения по фиксированным курсам.",
+      "upgrade-track": "Улучшение оружия и брони по упорядоченной шкале даёт ступенчатые бонусы.",
+      "leveling": "Опыт (души) повышает уровень и характеристики внутри партии.",
+      "item-gating": "Новые области открываются после получения ключевых предметов и способностей.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dark_Souls"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

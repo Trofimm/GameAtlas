@@ -3,9 +3,18 @@
   "title": "Dead Cells",
   "year": 2018,
   "developer": "Motion Twin",
-  "platforms": ["PC", "Console", "Mobile"],
-  "genres": ["action", "roguelike"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "action",
+    "roguelike"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Рогалик-экшн с видом сбоку: игрок управляет безымянным пленником, пробивается через процедурно собранные уровни, сражается в реальном времени холодным оружием, луком и магией, собирает мутации и улучшения, а после смерти начинает забег заново, сохраняя лишь часть прогресса.",
   "features": {
     "tact": 0.5,
@@ -37,5 +46,33 @@
     "https://dead-cells.com/"
   ],
   "confidence": 0.75,
-  "activity": { "hours": null, "period": "2024", "source": "no data", "coverage": "—" }
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "engine-building", "unlock-progression", "run-reset", "meta-progression", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Мутации и синергии; процедурные уровни; клетки и чертежи как мета-прогресс."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта уровня открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "run-reset": "Забег начинается с нуля после смерти.",
+      "meta-progression": "Клетки открывают постоянные улучшения между забегами.",
+      "unlock-progression": "Чертежи открывают новое оружие и навыки.",
+      "engine-building": "Мутации и предметы дают нарастающие синергии.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровней.",
+      "card-draw-random": "Оружие и предметы выпадают случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dead_Cells",
+      "https://dead-cells.com/"
+    ],
+    "confidence": 0.9
+  },
+  "activity": {
+    "hours": null,
+    "period": "2024",
+    "source": "no data",
+    "coverage": "—"
+  }
 }

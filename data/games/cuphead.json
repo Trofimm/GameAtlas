@@ -45,6 +45,24 @@
     "https://en.wikipedia.org/wiki/Cuphead"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "run-reset", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Парирование; боссы и паттерны; контракты; Devil; EX-приёмы; мультфильмы 1930-х."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "EX-приёмы и супер после применения расходуют карту.",
+      "run-reset": "Босс проходится попытками; смерть перезапускает бой.",
+      "direct-conflict": "Атаки напрямую уничтожают боссов.",
+      "system-opponent": "Игрок действует против автомата боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cuphead"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

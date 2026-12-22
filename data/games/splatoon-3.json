@@ -46,6 +46,26 @@
     "https://en.wikipedia.org/wiki/Splatoon_3"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "area-control", "line-of-sight", "direct-conflict", "alliance", "points-race", "race-to-goal"],
+    "unique": [
+      "Чернила и закрашивание территории; плавание в чернилах; Salmon Run; башня и rainmaker."
+    ],
+    "reasons": {
+      "real-time": "Бой и закрашивание идут непрерывно.",
+      "line-of-sight": "Стрельба чернилами проверяет прямую видимость.",
+      "area-control": "Контроль территории чернилами даёт преимущество и очки.",
+      "direct-conflict": "Атаки напрямую уничтожают противников.",
+      "alliance": "Команды 4 на 4 — механически закреплённые объединения.",
+      "points-race": "Turf War: побеждает команда, закрасившая больше территории за три минуты.",
+      "race-to-goal": "Режимы выигрываются доставкой башни/rainmaker до цели."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Splatoon_3"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 250000000,
     "period": "2025",

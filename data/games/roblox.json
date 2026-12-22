@@ -48,6 +48,22 @@
     "https://en.wikipedia.org/wiki/Roblox"
   ],
   "confidence": 0.55,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "alliance"],
+    "unique": [
+      "UGC-платформа: тысячи игр игроков; Studio и аватары; экономика Robux; общение; единый мир."
+    ],
+    "reasons": {
+      "real-time": "Опыт и взаимодействие идут непрерывно.",
+      "placement": "Создание и строительство объектов — ядро платформы (Studio).",
+      "alliance": "Группы и общение — механически закреплённые объединения."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Roblox"
+    ],
+    "confidence": 0.6
+  },
   "activity": {
     "hours": null,
     "period": "2025",

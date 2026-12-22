@@ -45,6 +45,24 @@
     "https://en.wikipedia.org/wiki/Resident_Evil_4"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "resource-conversion", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Attaché case; торговец; Las Plagas; Эшли; вид через плечо; suplex; сокровища."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "resource-conversion": "Песеты и сокровища конверсируются в оружие и улучшения у торговца.",
+      "direct-conflict": "Атаки напрямую уничтожают заражённых.",
+      "system-opponent": "Игрок действует против автомата деревни и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Resident_Evil_4"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

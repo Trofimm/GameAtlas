@@ -48,6 +48,24 @@
     "https://store.steampowered.com/app/1173900/Halo_The_Master_Chief_Collection/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Регенерирующие щиты; лимит двух оружий; техника; гранаты и ближний бой; Потоп; кольцо."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата кольца и Потопа."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Halo:_Combat_Evolved",
+      "https://store.steampowered.com/app/1173900/Halo_The_Master_Chief_Collection/"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 200000000,
     "period": "2025",

@@ -3,9 +3,19 @@
   "title": "Dragon Ball FighterZ",
   "year": 2018,
   "developer": "Arc System Works",
-  "platforms": ["PC", "Console"],
-  "genres": ["action"],
-  "modes": ["pvp", "local", "single", "online"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "local",
+    "single",
+    "online"
+  ],
   "description": "Теговый файтинг 3 на 3: команды бойцов меняются местами, управляя шкалой ки и комбо с поддержкой напарника.",
   "features": {
     "tact": 0.8,
@@ -32,7 +42,35 @@
     "timepressure": 0.7
   },
   "rationale": "Теговый файтинг: состав команды и выбор порядка персонажей добавляют стратегический слой (strat 0.4), а смена бойцов и поддержка напарника расширяют тактику в бою. Управление шкалой ки и ресурсом тега — умеренное управление ресурсами (res 0.3). Высокая скорость боя и обилие приёмов дают динамичность 0.9 и реакцию 0.9; состояние полностью видно, прогрессии в матче нет, таймер раунда давит по времени.",
-  "sources": ["https://en.wikipedia.org/wiki/Dragon_Ball_FighterZ"],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Dragon_Ball_FighterZ"
+  ],
   "confidence": 0.85,
-  "activity": { "hours": null, "period": "2025", "source": "no data", "coverage": "—" }
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "real-time", "ability-cooldown", "asym-factions", "direct-conflict", "alliance", "deterministic-combat", "elimination"],
+    "unique": [
+      "Теговый бой 3 на 3; assists; sparking; dragon rush; super dash; шкала ки."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция и состояние бойцов открыты обоим игрокам.",
+      "real-time": "Бой идёт непрерывно.",
+      "ability-cooldown": "Супер-приёмы и sparking расходуют ки и требуют восстановления.",
+      "direct-conflict": "Атаки напрямую уничтожают бойцов.",
+      "deterministic-combat": "Исход ударов вычисляется из состояний без случайного элемента.",
+      "elimination": "Побеждает команда, выбившая всех бойцов соперника.",
+      "asym-factions": "Бойцы имеют разные наборы приёмов, assist и характеристик.",
+      "alliance": "Команда из трёх бойцов — механически закреплённое объединение."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dragon_Ball_FighterZ"
+    ],
+    "confidence": 0.85
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
 }

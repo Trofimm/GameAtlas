@@ -45,6 +45,23 @@
     "https://en.wikipedia.org/wiki/Disco_Elysium"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["deduction", "real-time", "leveling", "dice-resolution"],
+    "unique": [
+      "Кабинет мыслей; внутренние голоса; проверки навыков; политические взгляды; бой заменён диалогами."
+    ],
+    "reasons": {
+      "real-time": "Исследование и диалоги идут непрерывно.",
+      "deduction": "Расследование требует выводить скрытое из улик и проверок навыков.",
+      "leveling": "Опыт повышает уровень и навыки внутри партии.",
+      "dice-resolution": "Исход проверок определяется бросками 2d6."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Disco_Elysium"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

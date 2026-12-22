@@ -44,6 +44,25 @@
     "https://en.wikipedia.org/wiki/Red_Dead_Redemption"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "resource-conversion", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Dead eye; дуэли; охота; честь и слава; лошади и лассо; открытый мир."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта открытого мира открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба и dead eye проверяют прямую видимость.",
+      "resource-conversion": "Добыча и деньги конверсируются в снаряжение и припасы.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Red_Dead_Redemption"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

@@ -45,6 +45,28 @@
     "https://en.wikipedia.org/wiki/Terraforming_Mars_(board_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "action-points", "hand-management", "resource-conversion", "engine-building", "card-draw-random", "points-race"],
+    "unique": [
+      "Глобальные параметры (температура, кислород, океаны) поднимаются коллективно и задают конец партии.",
+      "Награды и milestones за достижения."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт проектов закрыта от соперников.",
+      "turn-alternating": "Игроки ходят по очереди, выполняя одно-два действия за ход.",
+      "action-points": "На ход выдаётся бюджет действий (1–2), тратимый по прейскуранту проектов и стандартных действий.",
+      "hand-management": "Ограниченная рука требует решений, какие проекты оплатить и разыграть.",
+      "resource-conversion": "Ресурсы (мега кредиты, сталь, титан, растения, энергия, тепло) конверсируются в проекты и параметры по фиксированным курсам.",
+      "engine-building": "Разыгранные карты дают производство и эффекты, усиливая последующие ходы.",
+      "card-draw-random": "Карты проектов добираются случайно из колоды.",
+      "points-race": "Партия завершается при достижении всех глобальных параметров; победитель определяется подсчётом очков."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Terraforming_Mars_(board_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

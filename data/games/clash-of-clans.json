@@ -45,6 +45,26 @@
     "https://en.wikipedia.org/wiki/Clash_of_Clans"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "resource-conversion", "engine-building", "upgrade-track", "direct-conflict", "alliance", "race-to-goal"],
+    "unique": [
+      "Строительство и оборона базы; золото и эликсир; улучшение войск; атаки на базы; клановые войны; трофеи."
+    ],
+    "reasons": {
+      "real-time": "Атаки идут непрерывно.",
+      "resource-conversion": "Золото и эликсир конверсируются в постройки и войска.",
+      "engine-building": "Развитая база даёт нарастающую добычу.",
+      "upgrade-track": "Улучшение построек и войск по шкале даёт бонусы.",
+      "alliance": "Кланы — механически закреплённые объединения с общими выгодами.",
+      "direct-conflict": "Атаки напрямую уничтожают базы соперников.",
+      "race-to-goal": "Побеждает атакующий, разрушивший базу (ратушу)."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Clash_of_Clans"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 800000000,
     "period": "2025",

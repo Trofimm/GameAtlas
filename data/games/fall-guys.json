@@ -3,9 +3,17 @@
   "title": "Fall Guys",
   "year": 2020,
   "developer": "Mediatonic",
-  "platforms": ["PC", "Console"],
-  "genres": ["action"],
-  "modes": ["online", "pvp"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "online",
+    "pvp"
+  ],
   "description": "Массовая королевская битва: до 60 игроков проходят случайные полосы препятствий и мини-игры, раунд за раундом выбывая из борьбы, пока не останется победитель.",
   "features": {
     "tact": 0.4,
@@ -32,7 +40,31 @@
     "timepressure": 0.6
   },
   "rationale": "Гонка на выживание с физикой неуклюжего персонажа: моторика и реакция важны, но не предельны (мотор 0.7 против якоря Rocket League 1). Случайный набор трасс и мини-игр даёт вариативность 0.8 и заметную случайность 0.6. Конфликт скорее с толпой и средой, чем прямое противостояние (conflict 0.7); кооперация минимальна, в командных шоу — слабая. Прогрессии внутри раунда нет; время давит умеренно — нужно успеть пройти трассу или выжить.",
-  "sources": ["https://en.wikipedia.org/wiki/Fall_Guys"],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Fall_Guys"
+  ],
   "confidence": 0.85,
-  "activity": { "hours": null, "period": "2025", "source": "no data", "coverage": "—" }
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "card-draw-random", "elimination", "race-to-goal"],
+    "unique": [
+      "До 60 игроков; случайные полосы препятствий; мини-игры; раунды и квалификация; костюмы; хаос."
+    ],
+    "reasons": {
+      "real-time": "Полосы препятствий и мини-игры идут непрерывно.",
+      "race-to-goal": "Побеждает первый достигший финиша/квалификации.",
+      "elimination": "Раунд за раундом игроки выбывают, остаётся победитель.",
+      "card-draw-random": "Раунды и препятствия выбираются случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fall_Guys"
+    ],
+    "confidence": 0.85
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
 }

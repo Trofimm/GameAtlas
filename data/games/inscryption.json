@@ -45,6 +45,28 @@
     "https://en.wikipedia.org/wiki/Inscryption"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "placement", "deck-building", "hand-management", "run-reset", "meta-progression", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Жертвы карт-белок для призыва; сигилы; слом четвёртой стены и мета-знания между актами."
+    ],
+    "reasons": {
+      "turn-alternating": "Игрок ходит по очереди с антагонистом: розыгрыш карты, затем атака.",
+      "deck-building": "Колода пополняется новыми картами-животными по ходу акта.",
+      "hand-management": "Ограниченная рука требует решений, какие карты разыграть и принести в жертву.",
+      "placement": "Карты выставляются на слоты поля и остаются, определяя линии атаки.",
+      "run-reset": "Акт состоит из попыток, каждая начинается с нуля; провал завершает попытку.",
+      "meta-progression": "Между актами сохраняются постоянные элементы и знания, облегчающие следующие.",
+      "direct-conflict": "Атаки карт напрямую наносят урон противнику.",
+      "system-opponent": "Игрок действует против антагониста-системы по правилам игры.",
+      "card-draw-random": "Карты добираются случайно из колоды."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Inscryption"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": null,
     "period": "2025",

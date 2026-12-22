@@ -46,6 +46,26 @@
     "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red_and_Blue"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "initiative-order", "trading", "leveling", "promotion", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Типы и слабости; ловля существ; значки; эволюция; обмен по кабелю."
+    ],
+    "reasons": {
+      "turn-alternating": "Бой пошаговый: покемоны ходят по очереди.",
+      "initiative-order": "Очерёдность определяется скоростью и меняется каждый раунд.",
+      "leveling": "Опыт повышает уровень и характеристики покемона внутри партии.",
+      "promotion": "Покемон при достижении условия заменяется на более сильную эволюцию.",
+      "trading": "Игроки добровольно обмениваются покемонами на согласованных условиях.",
+      "direct-conflict": "Атаки напрямую ослабляют и выбивают покемонов противника.",
+      "system-opponent": "Игрок действует против автомата мира, тренеров и диких покемонов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red_and_Blue"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

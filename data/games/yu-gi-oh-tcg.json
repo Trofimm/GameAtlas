@@ -46,6 +46,27 @@
     "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Trading_Card_Game"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "deck-construction", "hand-management", "direct-conflict", "card-draw-random", "deterministic-combat", "elimination"],
+    "unique": [
+      "Цепные эффекты и очередь реакций; призывы с жертвами; очки жизни 8000."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука и закрытые карты скрыты от соперника.",
+      "turn-alternating": "Игроки ходят по очереди: добор, главная фаза, бой.",
+      "deck-construction": "Состав колоды выбирается вне партии по правилам конструирования и фиксируется на дуэль.",
+      "hand-management": "Ограниченная рука требует решений о порядке и моменте разыгрывания.",
+      "direct-conflict": "Атаки и эффекты напрямую уничтожают существ и очки жизни противника.",
+      "card-draw-random": "Карты добираются случайно из колоды.",
+      "deterministic-combat": "Исход боя вычисляется из ATK/DEF без случайного элемента.",
+      "elimination": "Побеждает игрок, обнуливший очки жизни соперника (или выполнивший особое условие)."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Trading_Card_Game"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 300000000,
     "period": "2025",

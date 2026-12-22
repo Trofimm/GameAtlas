@@ -46,6 +46,24 @@
     "https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "set-collection", "resource-conversion", "upgrade-track"],
+    "unique": [
+      "Реальный календарь; жители; музей и окаменелости; bells; терраформинг; Nook Miles; DIY."
+    ],
+    "reasons": {
+      "real-time": "Жизнь острова идёт непрерывно в реальном календаре.",
+      "placement": "Мебель, декор и постройки выставляются и остаются.",
+      "set-collection": "Прогресс начисляется за собранные коллекции музея и окаменелостей.",
+      "resource-conversion": "Ресурсы конверсируются в крафт, bells и товары.",
+      "upgrade-track": "Улучшение дома по шкале даёт бонусы."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 800000000,
     "period": "2025",

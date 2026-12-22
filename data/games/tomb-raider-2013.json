@@ -46,6 +46,29 @@
     "https://www.tombraider.com/"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "deduction", "real-time", "line-of-sight", "resource-conversion", "upgrade-track", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Salvage и крафт; гробницы-головоломки; лук; инстинкт выживания; Лара; остров."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта острова открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба из лука проверяет прямую видимость.",
+      "deduction": "Гробницы-головоломки требуют выводить решение из наблюдения.",
+      "resource-conversion": "Salvage конверсируется в крафт и улучшения.",
+      "upgrade-track": "Улучшение навыков и снаряжения по шкале даёт бонусы.",
+      "item-gating": "Новые зоны открываются после получения инструментов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата острова и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tomb_Raider_(2013_video_game)",
+      "https://www.tombraider.com/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

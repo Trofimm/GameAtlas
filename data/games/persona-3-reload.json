@@ -44,6 +44,27 @@
     "https://en.wikipedia.org/wiki/Persona_3"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "initiative-order", "resource-conversion", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Социальные связи; слияние персон; One More и Shift; Теургия; календарь и Тартар."
+    ],
+    "reasons": {
+      "turn-alternating": "Бой пошаговый: отряд и тени ходят по очереди.",
+      "initiative-order": "Очерёдность определяется инициативой и меняется каждый раунд (One More/Shift).",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "upgrade-track": "Ранги социальных связей дают ступенчатые бонусы.",
+      "resource-conversion": "Персоны сливаются в новые по фиксированным правилам.",
+      "direct-conflict": "Атаки напрямую уничтожают тени.",
+      "system-opponent": "Отряд действует против автомата Тартара и боссов.",
+      "card-draw-random": "Персоны выпадают случайно в Shuffle Time."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Persona_3"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

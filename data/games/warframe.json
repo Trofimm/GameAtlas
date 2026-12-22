@@ -51,6 +51,30 @@
     "https://www.warframe.com/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "trading", "resource-conversion", "leveling", "asym-factions", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Фреймы и моды; чертежи; звёздная карта; паркур; обмен предметами; синдикаты."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Способности фреймов после применения расходуют энергию и требуют восстановления.",
+      "leveling": "Опыт повышает уровень фреймов и оружия внутри партии.",
+      "asym-factions": "Фреймы имеют разные наборы способностей и правил.",
+      "resource-conversion": "Ресурсы и чертежи конверсируются в крафт фреймов и оружия.",
+      "trading": "Игроки добровольно обмениваются предметами на согласованных условиях.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Отряд действует против автомата миссий и боссов.",
+      "card-draw-random": "Чертежи и моды выпадают случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Warframe",
+      "https://store.steampowered.com/app/236390/Warframe/",
+      "https://www.warframe.com/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 300000000,
     "period": "2025",

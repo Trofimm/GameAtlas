@@ -45,6 +45,33 @@
     "https://en.wikipedia.org/wiki/Total_War:_Warhammer_III"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "turn-alternating", "real-time", "ability-cooldown", "grid-move", "area-control", "resource-conversion", "tech-tree", "leveling", "asym-factions", "direct-conflict", "negotiation", "elimination"],
+    "unique": [
+      "Два слоя: пошаговая кампания и бои в реальном времени; магия и лорды.",
+      "Расы Вархаммера с радикально разными механиками."
+    ],
+    "reasons": {
+      "turn-alternating": "Кампания пошаговая: игроки ходят по очереди на глобальной карте.",
+      "fog-of-war": "Неоткрытая карта кампании скрыта и открывается разведкой.",
+      "real-time": "Сражения разрешаются непрерывно в реальном времени.",
+      "grid-move": "Армии перемещаются по провинциям кампании, отряды — по полю боя.",
+      "area-control": "Контроль провинций даёт доход и возможности.",
+      "resource-conversion": "Золото конверсируется в армии, здания и улучшения.",
+      "tech-tree": "Доступ к зданиям и юнитам задан графом зависимостей.",
+      "leveling": "Лорды и герои получают опыт и уровни внутри кампании.",
+      "asym-factions": "Расы и лорды имеют радикально разные наборы юнитов и правил.",
+      "direct-conflict": "Сражения напрямую уничтожают армии противника.",
+      "ability-cooldown": "Заклинания и способности после применения недоступны время перезарядки.",
+      "negotiation": "Правила допускают дипломатические сделки и договорённости.",
+      "elimination": "Фракция выбывает при потере всех провинций; побеждает доминирующая."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Total_War:_Warhammer_III"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 80000000,
     "period": "2025",

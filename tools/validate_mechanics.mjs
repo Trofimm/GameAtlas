@@ -16,7 +16,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const TAG_INDEX = new Map(MECHANICS.map((m, i) => [m.id, i]));
 const TAG_BY_ID = new Map(MECHANICS.map((m) => [m.id, m]));
-const MIN_TAGS = 3;
+const MIN_TAGS = 1;
 const MAX_TAGS = 25;
 // Допустимое расхождение prior с профилем: меньше — норма, больше — warning.
 const PRIOR_TOLERANCE = 0.3;

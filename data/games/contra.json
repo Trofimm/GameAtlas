@@ -46,6 +46,22 @@
     "https://en.wikipedia.org/wiki/Contra_(video_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Run-and-gun; кооператив; боссы; spread gun; жизни; код Konami."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровней и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Contra_(video_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

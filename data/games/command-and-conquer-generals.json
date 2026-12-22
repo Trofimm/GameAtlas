@@ -45,6 +45,28 @@
     "https://en.wikipedia.org/wiki/Command_%26_Conquer:_Generals"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "ability-cooldown", "placement", "resource-conversion", "tech-tree", "asym-factions", "direct-conflict", "elimination"],
+    "unique": [
+      "Генералы с уникальными силами и супероружием; три стороны (США, Китай, ГЛО)."
+    ],
+    "reasons": {
+      "fog-of-war": "Неоткрытая карта скрыта и открывается разведкой.",
+      "real-time": "Добыча, постройка и бой идут непрерывно.",
+      "placement": "Здания выставляются на карту и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в юнитов и здания.",
+      "tech-tree": "Доступ к юнитам и улучшениям задан графом зависимостей.",
+      "asym-factions": "Три стороны и генералы имеют разные наборы юнитов и сил.",
+      "direct-conflict": "Атаки напрямую уничтожают юниты и здания противника.",
+      "ability-cooldown": "Генеральские силы и супероружие после применения недоступны время перезарядки.",
+      "elimination": "Побеждает игрок, уничтоживший противника."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Command_%26_Conquer:_Generals"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

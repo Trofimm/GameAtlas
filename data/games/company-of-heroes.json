@@ -3,9 +3,19 @@
   "title": "Company of Heroes",
   "year": 2006,
   "developer": "Relic Entertainment",
-  "platforms": ["PC"],
-  "genres": ["rts", "strategy"],
-  "modes": ["single", "pvp", "coop", "online"],
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rts",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "coop",
+    "online"
+  ],
   "description": "Стратегия в реальном времени о Второй мировой войне: игрок управляет отрядами, которые занимают укрытия, отходят и получают ветеранство; ресурсы — рабочая сила, боеприпасы и топливо, а карта делится на точки пополнения.",
   "features": {
     "tact": 0.8,
@@ -37,6 +47,32 @@
     "https://www.companyofheroes.com/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "ability-cooldown", "placement", "area-control", "resource-conversion", "tech-tree", "leveling", "asym-factions", "direct-conflict", "elimination"],
+    "unique": [
+      "Укрытия и отступление; ветеранство отрядов; точки пополнения на карте.",
+      "Ресурсы: рабочая сила, боеприпасы, топливо."
+    ],
+    "reasons": {
+      "fog-of-war": "Неоткрытая карта скрыта и открывается разведкой.",
+      "real-time": "Бой и захват точек идут непрерывно.",
+      "placement": "Здания и укрепления выставляются на карту и остаются.",
+      "area-control": "Контроль точек пополнения большинством даёт ресурсы.",
+      "resource-conversion": "Рабочая сила, боеприпасы и топливо конверсируются в отряды и улучшения.",
+      "tech-tree": "Доступ к улучшениям и юнитам задан графом зависимостей построек.",
+      "leveling": "Отряды получают ветеранство, повышающее характеристики внутри партии.",
+      "asym-factions": "Стороны имеют разные доктрины, юниты и способности.",
+      "direct-conflict": "Атаки напрямую уничтожают отряды противника.",
+      "ability-cooldown": "Способности после применения недоступны время перезарядки.",
+      "elimination": "Побеждает игрок, уничтоживший противника (или удержавший очки победы)."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Company_of_Heroes",
+      "https://www.companyofheroes.com/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 80000000,
     "period": "2025",

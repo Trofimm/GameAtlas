@@ -46,6 +46,24 @@
     "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Открытый мир; три протагониста; миссии; вождение и стрельба; ограбления; GTA Online; акции."
+    ],
+    "reasons": {
+      "real-time": "Вождение, стрельба и миссии идут непрерывно.",
+      "fog-of-war": "Мир открывается по мере исследования.",
+      "line-of-sight": "Стрельба проверяет прямую видимость.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и миссий."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 4000000000,
     "period": "2025",

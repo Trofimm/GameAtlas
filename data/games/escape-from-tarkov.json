@@ -48,6 +48,30 @@
     "https://www.escapefromtarkov.com/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "resource-conversion", "run-reset", "meta-progression", "direct-conflict", "system-opponent", "card-draw-random", "push-your-luck"],
+    "unique": [
+      "Экстракционные рейды; потеря снаряжения при смерти; убежище и торговцы; scav karma; баллистика."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта рейда открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "run-reset": "Рейд — попытка; смерть завершает её и обнуляет вынесенное снаряжение.",
+      "meta-progression": "Убежище, торговцы и схрон сохраняются между рейдами.",
+      "push-your-luck": "Игрок сам решает, эвакуироваться или продолжить рейд, рискуя потерять всё.",
+      "resource-conversion": "Лут и деньги конверсируются в снаряжение и улучшения убежища.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "direct-conflict": "Атаки напрямую уничтожают ЧВК и scav.",
+      "system-opponent": "Игрок действует против автомата scav и боссов.",
+      "card-draw-random": "Лут выпадает случайно из контейнеров и тел."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Escape_from_Tarkov",
+      "https://www.escapefromtarkov.com/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 700000000,
     "period": "2025",

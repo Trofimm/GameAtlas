@@ -45,6 +45,28 @@
     "https://en.wikipedia.org/wiki/Darkest_Dungeon"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "initiative-order", "leveling", "legacy-persistent", "meta-progression", "direct-conflict", "system-opponent", "dice-resolution", "card-draw-random"],
+    "unique": [
+      "Стресс и недуги; черты характера; permadeath героев; свет факела и позиционирование."
+    ],
+    "reasons": {
+      "turn-alternating": "Бой пошаговый: герои и враги ходят по очереди.",
+      "initiative-order": "Очерёдность определяется скоростью и меняется каждый раунд.",
+      "leveling": "Опыт повышает уровень и характеристики героя внутри кампании.",
+      "meta-progression": "Между экспедициями развивается деревня (hamlet), облегчающая следующие.",
+      "legacy-persistent": "Гибель героя необратима; состав ростера меняется навсегда.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Отряд действует против автомата подземелья.",
+      "dice-resolution": "Урон, стресс и эффекты определяются случайными бросками.",
+      "card-draw-random": "Добыча и события курьёзов случайны."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Darkest_Dungeon"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": null,
     "period": "2025",

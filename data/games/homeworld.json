@@ -3,9 +3,18 @@
   "title": "Homeworld",
   "year": 1999,
   "developer": "Relic Entertainment",
-  "platforms": ["PC"],
-  "genres": ["rts", "strategy"],
-  "modes": ["single", "pvp", "online"],
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "rts",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
   "description": "Космическая стратегия в полном трёхмерном пространстве: игрок управляет флотом коллекторных кораблей, добывает ресурсы, прикрывает носитель и выполняет миссии с жёсткими целями — от спасения выживших до уничтожения верфей противника.",
   "features": {
     "tact": 0.7,
@@ -37,6 +46,29 @@
     "https://www.homeworld.com/"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "tech-tree", "asym-factions", "direct-conflict", "elimination"],
+    "unique": [
+      "Полное трёхмерное перемещение флота; носитель сохраняется между миссиями.",
+      "Коллекторы добывают ресурсы."
+    ],
+    "reasons": {
+      "fog-of-war": "Неоткрытое пространство скрыто и открывается разведкой.",
+      "real-time": "Добыча, постройка и бой идут непрерывно в 3D.",
+      "placement": "Корабли строятся и остаются в флоте, определяя возможности.",
+      "resource-conversion": "Ресурсы конверсируются в корабли по фиксированным курсам.",
+      "tech-tree": "Доступ к кораблям задан графом зависимостей исследований.",
+      "asym-factions": "Стороны имеют разные наборы кораблей и способности.",
+      "direct-conflict": "Атаки напрямую уничтожают корабли противника.",
+      "elimination": "Побеждает игрок, уничтоживший носитель/верфи противника."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Homeworld",
+      "https://www.homeworld.com/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

@@ -44,6 +44,26 @@
     "https://en.wikipedia.org/wiki/Oxygen_Not_Included"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "engine-building", "tech-tree", "system-opponent"],
+    "unique": [
+      "Дубликанты; кислород/температура/вода/еда; микробы; стресс; астероид; сложные системы."
+    ],
+    "reasons": {
+      "real-time": "Симуляция колонии идёт непрерывно.",
+      "placement": "Постройки и системы выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в кислород, еду и энергию по рецептам.",
+      "engine-building": "Развитые системы дают нарастающую отдачу.",
+      "tech-tree": "Доступ к технологиям задан графом зависимостей.",
+      "fog-of-war": "Астероид открывается по мере исследования.",
+      "system-opponent": "Игрок действует против автомата среды и катастроф."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Oxygen_Not_Included"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

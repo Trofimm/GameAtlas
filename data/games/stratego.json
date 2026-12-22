@@ -44,6 +44,26 @@
     "https://en.wikipedia.org/wiki/Stratego"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "grid-move", "capture-by-displacement", "direct-conflict", "deterministic-combat", "race-to-goal"],
+    "unique": [
+      "Ранги фигур скрыты до боя; шпион убивает маршала, бомбы неподвижны, сапёр обезвреживает."
+    ],
+    "reasons": {
+      "hidden-hand": "Расстановка и ранги фигур соперника скрыты (закрытые компоненты).",
+      "turn-alternating": "Игроки ходят строго по очереди.",
+      "grid-move": "Фигуры перемещаются по клеткам поля с правилами доступности.",
+      "capture-by-displacement": "Фигура противника снимается, когда своя становится на её место после боя.",
+      "direct-conflict": "Бои напрямую уничтожают фигуры противника.",
+      "deterministic-combat": "Исход боя вычисляется из рангов без случайного элемента.",
+      "race-to-goal": "Побеждает первый, кто захватит флаг соперника."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Stratego"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

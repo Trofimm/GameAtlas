@@ -45,6 +45,21 @@
     "https://en.wikipedia.org/wiki/Life_Is_Strange"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time"],
+    "unique": [
+      "Макс и перемотка времени; выбор и последствия; эффект бабочки; Аркадия-Бэй; школьная драма."
+    ],
+    "reasons": {
+      "fog-of-war": "Локации и сюжет открываются по мере исследования.",
+      "real-time": "Исследование и диалоги идут непрерывно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Life_Is_Strange"
+    ],
+    "confidence": 0.7
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

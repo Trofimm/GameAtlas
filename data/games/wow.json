@@ -45,6 +45,31 @@
     "https://en.wikipedia.org/wiki/World_of_Warcraft"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "resource-conversion", "engine-building", "market-pricing", "tech-tree", "leveling", "asym-factions", "direct-conflict", "alliance", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Классы и расы; рейды и подземелья; аукцион; профессии; фракции Альянс/Орда."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта мира открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "tech-tree": "Доступ к талантам задан графом зависимостей дерева талантов.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "asym-factions": "Классы и расы имеют разные наборы способностей и правил.",
+      "engine-building": "Билд из талантов и снаряжения даёт нарастающую силу.",
+      "resource-conversion": "Ресурсы и золото конверсируются в крафт и улучшения.",
+      "market-pricing": "Цены аукциона меняются в зависимости от спроса и предложения.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов и игроков.",
+      "system-opponent": "Игрок действует против автомата мира, рейдов и подземелий.",
+      "card-draw-random": "Снаряжение выпадает случайно с характеристиками.",
+      "alliance": "Группы, рейды и гильдии — механически закреплённые объединения."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/World_of_Warcraft"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 3000000000,
     "period": "2025",

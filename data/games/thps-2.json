@@ -47,6 +47,22 @@
     "https://en.wikipedia.org/wiki/Tony_Hawk%27s_Pro_Skater_2"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "set-collection", "points-race"],
+    "unique": [
+      "Трюки и связки комбо; лимит времени; буквы SKATE; открытие уровней; create-a-park; Тони Хок."
+    ],
+    "reasons": {
+      "real-time": "Катание и трюки идут непрерывно.",
+      "set-collection": "Прогресс начисляется за собранные предметы и буквы.",
+      "points-race": "Итог определяется очками за комбо."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tony_Hawk%27s_Pro_Skater_2"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

@@ -45,6 +45,26 @@
     "https://en.wikipedia.org/wiki/RimWorld"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "resource-conversion", "engine-building", "leveling", "system-opponent", "card-draw-random"],
+    "unique": [
+      "ИИ-рассказчик; потребности и настроения колонистов; рейды; сезоны; навыки; фракции; permadeath."
+    ],
+    "reasons": {
+      "real-time": "Симуляция колонии идёт непрерывно.",
+      "placement": "Постройки и зоны выставляются и остаются, определяя возможности.",
+      "resource-conversion": "Ресурсы конверсируются в еду, предметы и постройки по рецептам.",
+      "engine-building": "Развитая колония даёт нарастающую отдачу.",
+      "leveling": "Опыт повышает навыки колонистов внутри партии.",
+      "system-opponent": "Игрок действует против автомата мира и рассказчика.",
+      "card-draw-random": "События (рейды, болезни) генерируются случайно рассказчиком."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/RimWorld"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

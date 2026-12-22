@@ -45,6 +45,27 @@
     "https://en.wikipedia.org/wiki/Kingdom_Hearts"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "resource-conversion", "tech-tree", "upgrade-track", "leveling", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Кийблад; колода приказов; отряд (Donald/Goofy); миры Disney; Drive-формы."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Магия и приказы после применения недоступны время перезарядки.",
+      "resource-conversion": "MP и материалы конверсируются в магию и улучшения.",
+      "upgrade-track": "Улучшение кийблада и колец способностей по шкале даёт бонусы.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "tech-tree": "Доступ к способностям задан графом зависимостей колец.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Отряд действует против автомата миров и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kingdom_Hearts"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

@@ -48,6 +48,21 @@
     "https://en.wikipedia.org/wiki/Pong"
   ],
   "confidence": 0.95,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "points-race"],
+    "unique": [
+      "Ракетки и мяч; два игрока или ИИ; счёт; аркада; простая физика."
+    ],
+    "reasons": {
+      "real-time": "Мяч и ракетки движутся непрерывно.",
+      "points-race": "Итог определяется очками."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pong"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

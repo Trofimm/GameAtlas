@@ -46,6 +46,24 @@
     "https://www.rockstargames.com/lanoire"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["deduction", "real-time", "system-opponent", "item-gating"],
+    "unique": [
+      "Лос-Анджелес 1940-х; осмотр мест преступления; допросы по мимике (вопрос/сомнение/обвинение); отделы."
+    ],
+    "reasons": {
+      "real-time": "Расследование, погони и перемещение идут непрерывно.",
+      "deduction": "Преступление раскрывается выводом из улик и показаний.",
+      "item-gating": "Новые дела и отделы открываются после прогресса и улик.",
+      "system-opponent": "Игрок действует против автомата преступников и дел."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/L.A._Noire",
+      "https://www.rockstargames.com/lanoire"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 5000000,
     "period": "2025",

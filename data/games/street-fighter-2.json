@@ -46,6 +46,25 @@
     "https://en.wikipedia.org/wiki/Street_Fighter_II"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "real-time", "asym-factions", "direct-conflict", "deterministic-combat", "elimination"],
+    "unique": [
+      "Спец-вводы (hadouken); комбо; super meter; раунды с таймером; бойцы."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция и состояние бойцов открыты обоим игрокам.",
+      "real-time": "Бой идёт непрерывно.",
+      "direct-conflict": "Атаки напрямую уничтожают бойцов.",
+      "deterministic-combat": "Исход ударов вычисляется из состояний без случайного элемента.",
+      "elimination": "Побеждает игрок, выигравший раунды.",
+      "asym-factions": "Бойцы имеют разные наборы приёмов и характеристик."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Street_Fighter_II"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 80000000,
     "period": "2025",

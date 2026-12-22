@@ -45,6 +45,28 @@
     "https://en.wikipedia.org/wiki/League_of_Legends"
   ],
   "confidence": 0.95,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "tech-tree", "leveling", "asym-factions", "direct-conflict", "alliance", "race-to-goal"],
+    "unique": [
+      "MOBA; чемпионы; выраженные роли линий; предметы; лес; Nexus; короткие сессии."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта скрыта вне обзора команды.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Атаки и способности проверяют прямую видимость.",
+      "leveling": "Опыт повышает уровень чемпиона внутри матча.",
+      "tech-tree": "Доступ к талантам задан графом зависимостей.",
+      "asym-factions": "Чемпионы имеют разные наборы способностей и ролей.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "alliance": "Команды — механически закреплённые объединения с общей целью.",
+      "race-to-goal": "Побеждает команда, разрушившая Nexus."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/League_of_Legends"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 8000000000,
     "period": "2025",

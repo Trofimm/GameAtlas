@@ -46,6 +46,26 @@
     "https://en.wikipedia.org/wiki/Guilty_Gear_Strive"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "real-time", "ability-cooldown", "asym-factions", "direct-conflict", "deterministic-combat", "elimination"],
+    "unique": [
+      "Roman Cancel; шкала Tension; wall break; длинные комбо; gatling; бойцы."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция и состояние бойцов открыты обоим игрокам.",
+      "real-time": "Бой идёт непрерывно.",
+      "ability-cooldown": "Roman Cancel и усиленные приёмы расходуют Tension.",
+      "direct-conflict": "Атаки напрямую уничтожают бойцов.",
+      "deterministic-combat": "Исход ударов вычисляется из состояний без случайного элемента.",
+      "elimination": "Побеждает игрок, обнуливший здоровье соперника.",
+      "asym-factions": "Бойцы имеют разные наборы приёмов и характеристик."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Guilty_Gear_Strive"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 20000000,
     "period": "2025",

@@ -45,6 +45,28 @@
     "https://en.wikipedia.org/wiki/The_Elder_Scrolls_IV:_Oblivion"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "ability-cooldown", "resource-conversion", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "21 навык; создание заклинаний; врата Обливиона; убеждение; radiant-квесты."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта Сиродила открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Заклинания и способности после применения недоступны время перезарядки.",
+      "resource-conversion": "Ингредиенты и золото конверсируются в зелья, зачарования и заклинания.",
+      "upgrade-track": "Улучшение навыков и снаряжения по шкале даёт бонусы.",
+      "leveling": "Опыт (использование навыков) повышает уровень внутри партии.",
+      "item-gating": "Новые области и квесты открываются после получения ключевых предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Elder_Scrolls_IV:_Oblivion"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

@@ -46,6 +46,29 @@
     "https://en.wikipedia.org/wiki/Eve_Online"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "area-control", "trading", "resource-conversion", "engine-building", "market-pricing", "leveling", "direct-conflict", "alliance"],
+    "unique": [
+      "Единая вселенная одной сессии; экономика игроков; альянсы и войны; null-sec суверенитет; корабли; навыки."
+    ],
+    "reasons": {
+      "fog-of-war": "Космос открывается по мере исследования.",
+      "real-time": "Полёты, бой и экономика идут непрерывно.",
+      "leveling": "Навыки повышаются со временем внутри партии.",
+      "resource-conversion": "Ресурсы конверсируются в производство по рецептам.",
+      "engine-building": "Развитая инфраструктура даёт нарастающий доход.",
+      "market-pricing": "Цены меняются по спросу и предложениям игроков.",
+      "trading": "Игроки добровольно обменивают компоненты на условиях.",
+      "alliance": "Альянсы — механически закреплённые объединения с общими выгодами.",
+      "area-control": "Контроль систем (суверенитет) даёт ресурсы и влияние.",
+      "direct-conflict": "Атаки напрямую уничтожают корабли."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Eve_Online"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 300000000,
     "period": "2025",

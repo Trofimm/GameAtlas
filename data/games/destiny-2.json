@@ -48,6 +48,29 @@
     "https://store.steampowered.com/app/1085660/Destiny_2/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "tech-tree", "leveling", "asym-factions", "direct-conflict", "alliance", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Уровень Света; подклассы; рейды и strikes; сезонные активности; крафт и перекалибровка; PvP."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Способности после применения недоступны время перезарядки.",
+      "leveling": "Опыт и уровень Света повышают характеристики внутри партии.",
+      "tech-tree": "Доступ к аспектам и фрагментам подклассов задан графом зависимостей.",
+      "asym-factions": "Классы и подклассы имеют разные наборы способностей и правил.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Отряд действует против автомата мира, рейдов и strikes.",
+      "card-draw-random": "Снаряжение выпадает случайно с характеристиками.",
+      "alliance": "Fireteam и кланы — механически закреплённые объединения."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Destiny_2",
+      "https://store.steampowered.com/app/1085660/Destiny_2/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 800000000,
     "period": "2025",

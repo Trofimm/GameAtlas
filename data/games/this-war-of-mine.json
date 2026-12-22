@@ -46,6 +46,25 @@
     "https://en.wikipedia.org/wiki/This_War_of_Mine"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "resource-conversion", "run-reset", "system-opponent", "push-your-luck"],
+    "unique": [
+      "Антивоенная выживалка; гражданские в осаждённом городе; днём убежище, ночью вылазки; моральный выбор."
+    ],
+    "reasons": {
+      "real-time": "Вылазки и управление убежищем идут непрерывно.",
+      "placement": "Постройки убежища выставляются и остаются.",
+      "resource-conversion": "Припасы конверсируются в еду, тепло и постройки.",
+      "run-reset": "Вылазка — попытка; смерть персонажа необратима.",
+      "push-your-luck": "Игрок рискует, оставаясь ночью дольше ради припасов.",
+      "system-opponent": "Игрок действует против автомата осаждённого города."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/This_War_of_Mine"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

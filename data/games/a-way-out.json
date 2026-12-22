@@ -3,9 +3,20 @@
   "title": "A Way Out",
   "year": 2018,
   "developer": "Hazelight Studios",
-  "platforms": ["PC", "Console"],
-  "modes": ["coop", "local", "online"],
-  "genres": ["action", "adventure", "narrative"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "modes": [
+    "coop",
+    "local",
+    "online"
+  ],
+  "genres": [
+    "action",
+    "adventure",
+    "narrative"
+  ],
   "description": "Сюжетное экшен-приключение, рассчитанное строго на двоих: двое заключённых планируют и совершают побег из тюрьмы, поочерёдно управляя то одним, то другим персонажем в общих сценах.",
   "features": {
     "tact": 0.4,
@@ -37,6 +48,22 @@
     "https://www.ea.com/games/a-way-out"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "system-opponent"],
+    "unique": [
+      "Строго на двоих; сплит-скрин; побег из тюрьмы; Винсент и Лео; согласованные действия."
+    ],
+    "reasons": {
+      "real-time": "Побег и сцены идут непрерывно.",
+      "system-opponent": "Команда действует против автомата тюрьмы и охраны."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/A_Way_Out",
+      "https://www.ea.com/games/a-way-out"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": null,
     "period": "2025",

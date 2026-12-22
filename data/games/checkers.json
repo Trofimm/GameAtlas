@@ -43,6 +43,26 @@
     "https://en.wikipedia.org/wiki/Russian_checkers"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "turn-alternating", "grid-move", "promotion", "direct-conflict", "deterministic-combat", "elimination"],
+    "unique": [
+      "Обязательное взятие; дамка ходит на любое число клеток по диагонали; взятие может продолжаться цепочкой."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция всех шашек открыта обоим игрокам.",
+      "turn-alternating": "Игроки ходят строго по очереди.",
+      "grid-move": "Шашки перемещаются по клеткам доски 8×8 по диагонали.",
+      "promotion": "Шашка, достигшая последнего ряда, заменяется на дамку и остаётся в партии.",
+      "direct-conflict": "Взятия напрямую уничтожают шашки противника.",
+      "deterministic-combat": "Исход взятия вычисляется из позиции без случайного элемента.",
+      "elimination": "Побеждает игрок, уничтоживший или заблокировавший все шашки противника."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Russian_checkers"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

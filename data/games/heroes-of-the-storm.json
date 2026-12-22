@@ -44,6 +44,29 @@
     "https://en.wikipedia.org/wiki/Heroes_of_the_Storm"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "area-control", "line-of-sight", "tech-tree", "leveling", "asym-factions", "direct-conflict", "alliance", "race-to-goal"],
+    "unique": [
+      "MOBA 5 на 5; общий опыт команды; таланты вместо предметов; захват объектов; франшизы Blizzard; маунты."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта скрыта вне обзора команды.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Атаки и способности проверяют прямую видимость.",
+      "leveling": "Общий опыт повышает уровень команды внутри матча.",
+      "tech-tree": "Доступ к талантам задан графом зависимостей.",
+      "area-control": "Захват объектов карты даёт преимущество.",
+      "asym-factions": "Герои имеют разные наборы способностей и ролей.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "alliance": "Команды — механически закреплённые объединения с общей целью.",
+      "race-to-goal": "Побеждает команда, разрушившая цитадель."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Heroes_of_the_Storm"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 80000000,
     "period": "2025",

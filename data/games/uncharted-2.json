@@ -46,6 +46,26 @@
     "https://www.naughtydog.com/games/uncharted2"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["deduction", "real-time", "line-of-sight", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Кинематографичное приключение; бой из укрытий; лазание и верёвки; головоломки; погони; Дрейк; Шамбала."
+    ],
+    "reasons": {
+      "real-time": "Бой, лазание и погони идут непрерывно.",
+      "line-of-sight": "Стрельба из укрытий проверяет прямую видимость.",
+      "item-gating": "Новые зоны открываются после получения предметов.",
+      "deduction": "Головоломки решаются выводом из подсказок окружения.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровней и врагов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Uncharted_2:_Among_Thieves",
+      "https://www.naughtydog.com/games/uncharted2"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

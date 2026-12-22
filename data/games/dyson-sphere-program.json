@@ -3,9 +3,19 @@
   "title": "Dyson Sphere Program",
   "year": 2021,
   "developer": "Youthcat Studio",
-  "platforms": ["PC"],
-  "genres": ["simulation", "management", "sandbox"],
-  "modes": ["single", "coop", "online"],
+  "platforms": [
+    "PC"
+  ],
+  "genres": [
+    "simulation",
+    "management",
+    "sandbox"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
   "description": "Автоматизация производства на нескольких планетах одной звёздной системы: добыча руды, конвейеры, межпланетная логистика и построение гигантской структуры вокруг звезды; развитие идёт по дереву технологий.",
   "features": {
     "tact": 0.3,
@@ -37,6 +47,26 @@
     "https://store.steampowered.com/app/1366540/Dyson_Sphere_Program/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "engine-building", "tech-tree"],
+    "unique": [
+      "Автоматизация на многих планетах; конвейеры; межпланетная логистика; сфера Дайсона; дерево технологий."
+    ],
+    "reasons": {
+      "real-time": "Производство и добыча идут непрерывно.",
+      "placement": "Машины и конвейеры выставляются и остаются.",
+      "resource-conversion": "Руда конверсируется в производственные цепочки по рецептам.",
+      "engine-building": "Построенная фабрика даёт нарастающую отдачу.",
+      "tech-tree": "Доступ к технологиям задан графом зависимостей.",
+      "fog-of-war": "Планеты открываются по мере исследования."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dyson_Sphere_Program",
+      "https://store.steampowered.com/app/1366540/Dyson_Sphere_Program/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

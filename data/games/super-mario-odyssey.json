@@ -44,6 +44,25 @@
     "https://en.wikipedia.org/wiki/Super_Mario_Odyssey"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "set-collection", "promotion", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Кэппи и захват врагов; луны; королевства; корабль Odyssey; костюмы; свадьба Боузера; 2D-секции."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "set-collection": "Прогресс начисляется за собранные луны.",
+      "item-gating": "Новые королевства открываются после сбора лун.",
+      "promotion": "Захват шапочкой заменяет Марио на форму врага с его способностями.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата королевств и Боузера."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Super_Mario_Odyssey"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

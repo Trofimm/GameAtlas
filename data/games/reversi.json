@@ -43,6 +43,25 @@
     "https://en.wikipedia.org/wiki/Reversi"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "turn-alternating", "placement", "capture-by-surround", "area-control", "points-race"],
+    "unique": [
+      "Ход обязан переворачивать хотя бы одну фишку; при отсутствии ходов игрок пропускает."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция всех фишек открыта обоим игрокам.",
+      "turn-alternating": "Игроки ходят строго по очереди.",
+      "placement": "Новые фишки выставляются на поле и остаются там.",
+      "capture-by-surround": "Фишки противника переворачиваются, когда оказываются замкнуты между двумя своими фишками по линии.",
+      "area-control": "Владение клетками определяется большинством фишек своего цвета и даёт итоговый перевес.",
+      "points-race": "Победитель определяется подсчётом фишек после заполнения поля или отсутствия ходов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Reversi"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

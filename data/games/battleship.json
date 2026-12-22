@@ -43,6 +43,22 @@
     "https://en.wikipedia.org/wiki/Battleship_(game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["deduction", "turn-alternating", "elimination"],
+    "unique": [
+      "Корабли разных длин (4,3,3,2,2,2,1,1,1,1 в классическом наборе) расставляются скрытно и не могут касаться."
+    ],
+    "reasons": {
+      "turn-alternating": "Игроки по очереди называют координаты выстрела.",
+      "deduction": "Правила дают обратную связь «попал/ранил/убил»; из следов выстрелов и длин кораблей требуется выводить скрытое расположение флота.",
+      "elimination": "Побеждает игрок, первым потопивший все корабли противника."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Battleship_(game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

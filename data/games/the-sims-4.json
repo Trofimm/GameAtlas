@@ -45,6 +45,23 @@
     "https://en.wikipedia.org/wiki/The_Sims_4"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "resource-conversion", "leveling"],
+    "unique": [
+      "Потребности (голод/общение/гигиена); отношения; строительство; карьеры; эмоции; Create-a-Sim."
+    ],
+    "reasons": {
+      "real-time": "Жизнь симов идёт непрерывно.",
+      "placement": "Дома, мебель и постройки выставляются и остаются.",
+      "resource-conversion": "Деньги и время конверсируются в потребности, навыки и карьеру.",
+      "leveling": "Опыт повышает навыки и карьеру внутри партии."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Sims_4"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 1500000000,
     "period": "2025",

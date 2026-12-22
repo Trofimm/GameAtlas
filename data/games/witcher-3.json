@@ -44,6 +44,30 @@
     "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "deduction", "real-time", "ability-cooldown", "resource-conversion", "tech-tree", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Знаки, масла и зелья; расследования монстров; выборы в диалогах; Гвинт."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта мира открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Знаки после применения недоступны время перезарядки.",
+      "deduction": "Расследования требуют выводить следы и слабости монстров из наблюдаемых улик.",
+      "resource-conversion": "Ингредиенты и материалы конверсируются в зелья, масла и снаряжение.",
+      "upgrade-track": "Улучшение снаряжения по шкале даёт бонусы.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "tech-tree": "Доступ к навыкам задан графом зависимостей веток.",
+      "item-gating": "Новые области и квесты открываются после получения ключевых предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 1000000000,
     "period": "2025",

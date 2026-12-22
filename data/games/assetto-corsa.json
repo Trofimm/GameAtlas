@@ -3,9 +3,19 @@
   "title": "Assetto Corsa",
   "year": 2014,
   "developer": "Kunos Simulazioni",
-  "platforms": ["PC", "Console"],
-  "genres": ["simulation", "sports"],
-  "modes": ["single", "pvp", "online"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "simulation",
+    "sports"
+  ],
+  "modes": [
+    "single",
+    "pvp",
+    "online"
+  ],
   "description": "Симулятор автоспорта: игрок проходит круги по трассам с физикой шин и подвески, настраивает автомобиль по десяткам параметров, управляет расходом топлива и износом покрышек и соперничает с другими пилотами в онлайн-заездах.",
   "features": {
     "tact": 0.4,
@@ -37,6 +47,24 @@
     "https://www.assettocorsa.net/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "resource-conversion", "upgrade-track", "race-to-goal"],
+    "unique": [
+      "Физика шин и подвески; десятки параметров настройки; расход топлива и износ покрышек; онлайн-заезды."
+    ],
+    "reasons": {
+      "real-time": "Гонка идёт непрерывно.",
+      "race-to-goal": "Побеждает первый достигший финиша.",
+      "resource-conversion": "Топливо и покрышки конверсируются в дистанцию и сцепление.",
+      "upgrade-track": "Настройка автомобиля по шкале даёт бонусы."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Assetto_Corsa",
+      "https://www.assettocorsa.net/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

@@ -45,6 +45,28 @@
     "https://en.wikipedia.org/wiki/Elden_Ring"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "ability-cooldown", "resource-conversion", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Открытый мир без маркеров; билды; пепел войны; скакун; кооператив и вторжения."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта открытого мира открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Заклинания и искусства оружия после применения недоступны время перезарядки.",
+      "resource-conversion": "Руны конверсируются в уровни и улучшения.",
+      "upgrade-track": "Улучшение оружия и брони по шкале даёт бонусы.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "item-gating": "Новые области открываются после получения ключевых предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Elden_Ring"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 1200000000,
     "period": "2025",

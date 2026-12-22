@@ -44,6 +44,27 @@
     "https://en.wikipedia.org/wiki/Hollow_Knight"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "ability-cooldown", "resource-conversion", "upgrade-track", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Амулеты; искусства гвоздя; скамьи-чекпойнты; гео; гвоздь снов."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта подземного мира открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Заклинания после применения недоступны время перезарядки.",
+      "resource-conversion": "Гео конверсируется в улучшения и амулеты.",
+      "upgrade-track": "Улучшение гвоздя по шкале даёт ступенчатые бонусы.",
+      "item-gating": "Новые области открываются после получения способностей (рывок, двойной прыжок).",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hollow_Knight"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 150000000,
     "period": "2025",

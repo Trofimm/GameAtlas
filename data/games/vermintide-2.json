@@ -3,9 +3,18 @@
   "title": "Warhammer: Vermintide 2",
   "year": 2018,
   "developer": "Fatshark",
-  "platforms": ["PC", "Console"],
-  "genres": ["action"],
-  "modes": ["coop", "online", "single"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "coop",
+    "online",
+    "single"
+  ],
   "description": "Кооперативный слэшер от первого лица: четвёрка героев с ближним боем и оружием проходит миссии сквозь волны врагов, поднимая уровень снаряжения.",
   "features": {
     "tact": 0.5,
@@ -32,7 +41,35 @@
     "timepressure": 0.5
   },
   "rationale": "Кооператив против ИИ-врагов: синхронные действия команды важны (coop 0.9), прямого противостояния с игроками нет (conflict 0.7 — борьба за выживание). Близкий бой с обилием врагов требует реакции и таймингов (react 0.8), но моторика проще шутеров. Прогрессия заметная: уровни персонажей, добыча и улучшение снаряжения (prog 0.6). Ресурсы умеренные: боеприпасы, зелья, временное здоровье. Случайность средняя: расстановка врагов и лут; давления времени почти нет.",
-  "sources": ["https://en.wikipedia.org/wiki/Warhammer:_Vermintide_2"],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Warhammer:_Vermintide_2"
+  ],
   "confidence": 0.85,
-  "activity": { "hours": null, "period": "2025", "source": "no data", "coverage": "—" }
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "upgrade-track", "leveling", "asym-factions", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Кооперативный слэшер; четвёрка героев; ближний бой и оружие; волны врагов; уровень снаряжения; миссии."
+    ],
+    "reasons": {
+      "fog-of-war": "Уровни открываются по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость.",
+      "leveling": "Опыт повышает уровень внутри партии.",
+      "upgrade-track": "Улучшение снаряжения по шкале даёт бонусы.",
+      "asym-factions": "Герои имеют разные наборы способностей и ролей.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Команда действует против автомата миссий и волн."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Warhammer:_Vermintide_2"
+    ],
+    "confidence": 0.85
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
 }

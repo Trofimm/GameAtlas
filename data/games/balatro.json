@@ -46,6 +46,27 @@
     "https://en.wikipedia.org/wiki/Balatro"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["deck-building", "hand-management", "engine-building", "run-reset", "meta-progression", "system-opponent", "card-draw-random", "points-race"],
+    "unique": [
+      "Джокеры дают множители и эффекты; слепые ставки растут; улучшения карт и таро."
+    ],
+    "reasons": {
+      "hand-management": "Ограниченная рука требует решений, какие карты разыграть и сбросить.",
+      "deck-building": "Колода пополняется и улучшается по ходу забега покупкой карт и джокеров.",
+      "engine-building": "Джокеры и улучшения дают нарастающие множители, усиливая последующие руки.",
+      "run-reset": "Забег состоит из попыток, каждая начинается с нуля; провал завершает попытку.",
+      "meta-progression": "Между забегами сохраняются разблокированные джокеры и колоды, облегчающие следующие.",
+      "system-opponent": "Игрок действует против правил слепых ставок, а не против другого игрока.",
+      "card-draw-random": "Карты добираются случайно из колоды.",
+      "points-race": "Итог определяется набором очков против порога слепой ставки."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Balatro"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 150000000,
     "period": "2025",

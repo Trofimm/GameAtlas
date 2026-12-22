@@ -47,6 +47,24 @@
     "https://store.steampowered.com/app/13240/Unreal_Tournament_GOTY/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "direct-conflict", "points-race"],
+    "unique": [
+      "Режимы DM/CTF/DOM; необычное оружие (Link Gun, Redeemer); многоуровневые арены."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "direct-conflict": "Атаки напрямую уничтожают бойцов.",
+      "points-race": "Побеждает первый набравший фраг-лимит в deathmatch."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Unreal_Tournament",
+      "https://store.steampowered.com/app/13240/Unreal_Tournament_GOTY/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

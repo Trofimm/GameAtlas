@@ -43,6 +43,27 @@
     "https://en.wikipedia.org/wiki/Octopath_Traveler"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "action-points", "initiative-order", "resource-conversion", "tech-tree", "leveling", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Boost/Break; пути восьми путников (уговорить, украсть, призвать); профессии; слабости и щиты."
+    ],
+    "reasons": {
+      "turn-alternating": "Бой пошаговый: отряд и враги ходят по очереди.",
+      "initiative-order": "Очерёдность определяется скоростью и меняется каждый раунд.",
+      "action-points": "Boost-очки выдаются на ход и тратятся на усиление действий.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "tech-tree": "Доступ к навыкам задан графом зависимостей профессий.",
+      "resource-conversion": "BP и MP конверсируются в усиления и заклинания.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Отряд действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Octopath_Traveler"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

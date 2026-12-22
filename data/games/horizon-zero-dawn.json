@@ -45,6 +45,28 @@
     "https://www.guerrilla-games.com/play/horizon"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "line-of-sight", "resource-conversion", "upgrade-track", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Механические существа; охота с луком; компоненты; стелс; перехваты; крафт; Элой; котлы."
+    ],
+    "reasons": {
+      "real-time": "Охота, бой и исследование идут непрерывно.",
+      "fog-of-war": "Мир открывается по мере исследования.",
+      "line-of-sight": "Стрельба из лука проверяет прямую видимость.",
+      "item-gating": "Новые зоны открываются после получения предметов и перехватов.",
+      "resource-conversion": "Компоненты машин конверсируются в крафт и снаряжение.",
+      "upgrade-track": "Улучшение снаряжения по шкале даёт бонусы.",
+      "direct-conflict": "Атаки напрямую уничтожают машин.",
+      "system-opponent": "Игрок действует против автомата мира и машин."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Horizon_Zero_Dawn",
+      "https://www.guerrilla-games.com/play/horizon"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 80000000,
     "period": "2025",

@@ -48,6 +48,28 @@
     "https://nianticlabs.com/pokemongo/"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "set-collection", "trading", "leveling", "promotion", "direct-conflict", "alliance", "system-opponent"],
+    "unique": [
+      "GPS/AR в реальном мире; ловля; рейды; тренажёры; друзья и подарки; GO Battle League."
+    ],
+    "reasons": {
+      "real-time": "Ловля и перемещение в реальном мире идут непрерывно.",
+      "leveling": "Опыт повышает уровень покемона и тренера.",
+      "promotion": "Покемон при достижении условия заменяется на более сильную эволюцию.",
+      "set-collection": "Очки и прогресс начисляются за собранные коллекции типов и видов.",
+      "trading": "Игроки добровольно обмениваются покемонами и подарками.",
+      "direct-conflict": "Атаки напрямую ослабляют покемонов противника в боях.",
+      "system-opponent": "Игрок действует против автомата рейдов и диких покемонов.",
+      "alliance": "Рейды и команды — механически закреплённые объединения."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go",
+      "https://nianticlabs.com/pokemongo/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 2000000000,
     "period": "2025",

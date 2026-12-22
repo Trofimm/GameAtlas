@@ -45,6 +45,28 @@
     "https://en.wikipedia.org/wiki/Loop_Hero"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "tile-placement", "engine-building", "unlock-progression", "run-reset", "meta-progression", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Герой идёт по кольцу автоматически; игрок раскладывает карты местности; связки карт."
+    ],
+    "reasons": {
+      "real-time": "Герой движется по кольцу непрерывно, бой идёт автоматически.",
+      "tile-placement": "Поле собирается из выкладываемых карт местности; стыковка задаёт возможности.",
+      "run-reset": "Забег начинается с нуля после смерти героя.",
+      "meta-progression": "Между забегами развивается лагерь и постоянные улучшения.",
+      "unlock-progression": "Достижения открывают новые карты и классы.",
+      "engine-building": "Связки карт и предметов дают нарастающую силу героя.",
+      "direct-conflict": "Бой напрямую уничтожает врагов.",
+      "system-opponent": "Игрок действует против автомата кольца и врагов.",
+      "card-draw-random": "Карты местности и предметов выпадают случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Loop_Hero"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": null,
     "period": "2025",

@@ -45,6 +45,22 @@
     "https://en.wikipedia.org/wiki/The_Witness"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "deduction", "real-time"],
+    "unique": [
+      "Остров; линейные головоломки; правила без объяснений; подсказки в окружении; лазеры; обелиски."
+    ],
+    "reasons": {
+      "real-time": "Исследование острова идёт непрерывно.",
+      "fog-of-war": "Остров открывается по мере исследования.",
+      "deduction": "Правила головоломок выводятся из наблюдаемых подсказок без объяснений."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Witness"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

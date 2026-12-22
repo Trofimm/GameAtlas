@@ -3,9 +3,20 @@
   "title": "Risk of Rain 2",
   "year": 2019,
   "developer": "Hopoo Games",
-  "platforms": ["PC", "Console"],
-  "genres": ["action", "roguelike", "shooter"],
-  "modes": ["single", "coop", "online"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "roguelike",
+    "shooter"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
   "description": "Трёхмерный рогалик-экшен: отряд персонажей сражается на процедурных планетах, собирает складывающиеся предметы и телепортируется на следующий уровень; с каждой минуой игра сложность врагов растёт, а забег можно пройти вдвоём-вчетвером.",
   "features": {
     "tact": 0.4,
@@ -37,6 +48,30 @@
     "https://www.riskofrain.com/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "engine-building", "leveling", "unlock-progression", "run-reset", "meta-progression", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Складывающиеся предметы; сложность растёт со временем; телепортер; кооператив."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта планеты открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно в 3D.",
+      "leveling": "Опыт повышает уровень персонажа внутри забега.",
+      "run-reset": "Забег начинается с нуля после смерти.",
+      "meta-progression": "Между забегами открываются постоянные улучшения.",
+      "unlock-progression": "Достижения открывают новых персонажей и предметы.",
+      "engine-building": "Складываемые предметы дают нарастающие синергии.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Отряд действует против автомата планеты.",
+      "card-draw-random": "Предметы выпадают случайно из сундуков и врагов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Risk_of_Rain_2",
+      "https://www.riskofrain.com/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

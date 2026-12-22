@@ -44,6 +44,28 @@
     "https://en.wikipedia.org/wiki/Memoir_%2744"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "grid-move", "line-of-sight", "hand-management", "direct-conflict", "dice-resolution", "card-draw-random", "points-race"],
+    "unique": [
+      "Карты приказов активируют юнитов в секторах; сценарии задают цели и расстановку."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт приказов закрыта от соперника.",
+      "turn-alternating": "Игроки ходят по очереди: розыгрыш карты приказов, движение, бой.",
+      "hand-management": "Ограниченная рука приказов требует решений, какой сектор активировать.",
+      "grid-move": "Юниты перемещаются по гексам с правилами проходимости.",
+      "line-of-sight": "Дальний бой проверяет прямую видимость по гексам с учётом препятствий.",
+      "direct-conflict": "Атаки напрямую уничтожают юниты противника.",
+      "dice-resolution": "Исход боя определяется бросками кубиков.",
+      "card-draw-random": "Карты приказов добираются случайно из колоды.",
+      "points-race": "Побеждает первый набравший нужное число медалей (очков) по сценарию."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Memoir_%2744"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 15000000,
     "period": "2025",

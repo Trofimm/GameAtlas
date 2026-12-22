@@ -44,6 +44,28 @@
     "https://en.wikipedia.org/wiki/Twilight_Struggle"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "area-control", "hand-management", "direct-conflict", "dice-resolution", "card-draw-random", "points-race"],
+    "unique": [
+      "DEFCON и гонка вооружений; карты событий эпох Early/Mid/Late War.",
+      "Очки за контроль регионов и поля битв."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт закрыта от соперника.",
+      "turn-alternating": "Игроки ходят по очереди, разыгрывая карты как операции или события.",
+      "hand-management": "Ограниченная рука требует решений, какие карты разыграть и когда.",
+      "area-control": "Влияние в странах определяет контроль регионов и очки.",
+      "direct-conflict": "Перевороты и войны напрямую убирают влияние противника.",
+      "dice-resolution": "Исход переворотов и войн определяется бросками кубиков.",
+      "card-draw-random": "Карты добираются случайно из колоды.",
+      "points-race": "Побеждает первый набравший 20 очков влияния или лидирующий после финального подсчёта."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Twilight_Struggle"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 15000000,
     "period": "2025",

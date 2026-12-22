@@ -44,6 +44,26 @@
     "https://en.wikipedia.org/wiki/Hanabi_(card_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["deduction", "turn-alternating", "hand-management", "system-opponent", "card-draw-random", "points-race"],
+    "unique": [
+      "Свои карты держатся рубашкой к себе: их видят все, кроме владельца.",
+      "Подсказки ограничены жетонами; ошибка сжигает жетон жизни."
+    ],
+    "reasons": {
+      "turn-alternating": "Игроки ходят строго по очереди: подсказка, сброс или розыгрыш.",
+      "hand-management": "Ограниченная рука требует решений, какие карты сбросить, разыграть или сохранить.",
+      "deduction": "Правила подсказок и видимые чужие руки требуют выводить состав своей руки из наблюдаемых следов.",
+      "system-opponent": "Команда действует против правил игры (колода, жетоны, таймер), а не друг против друга.",
+      "card-draw-random": "Карты добираются случайно из колоды.",
+      "points-race": "Итог определяется подсчётом очков фейерверков после исчерпания колоды."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hanabi_(card_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 15000000,
     "period": "2025",

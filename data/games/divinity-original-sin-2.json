@@ -45,6 +45,29 @@
     "https://en.wikipedia.org/wiki/Divinity:_Original_Sin_2"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["turn-alternating", "action-points", "initiative-order", "grid-move", "resource-conversion", "tech-tree", "leveling", "asym-factions", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Поверхности и стихии (огонь, яд, кровь, высота); AP; Source-навыки; кооператив и origin-персонажи."
+    ],
+    "reasons": {
+      "turn-alternating": "Бой пошаговый: персонажи и враги ходят по очереди.",
+      "initiative-order": "Очерёдность определяется инициативой и меняется каждый раунд.",
+      "action-points": "На ход выдаётся бюджет AP, тратимый на действия по прейскуранту.",
+      "grid-move": "Персонажи перемещаются по клеткам с правилами проходимости и высоты.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "tech-tree": "Доступ к навыкам задан графом зависимостей школ.",
+      "asym-factions": "Классы и расы имеют разные наборы способностей и правил.",
+      "resource-conversion": "Ресурсы и крафт конверсируются в снаряжение и зелья.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Отряд действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Divinity:_Original_Sin_2"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

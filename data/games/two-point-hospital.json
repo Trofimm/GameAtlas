@@ -3,9 +3,18 @@
   "title": "Two Point Hospital",
   "year": 2018,
   "developer": "Two Point Studios",
-  "platforms": ["PC", "Console"],
-  "genres": ["simulation", "management", "strategy"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "simulation",
+    "management",
+    "strategy"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Менеджмент-симулятор больницы: игрок строит палаты и коридоры, нанимает персонал, лечит пациентов с выдуманными болезнями и проходит кампанию из больниц с разными ограничениями, развиваясь по дереву исследований.",
   "features": {
     "tact": 0.3,
@@ -37,6 +46,26 @@
     "https://www.twopointstudios.com/games/two-point-hospital"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "resource-conversion", "engine-building", "tech-tree", "system-opponent"],
+    "unique": [
+      "Палаты и коридоры; персонал; выдуманные болезни; кампании; исследования; юмор; потребности пациентов."
+    ],
+    "reasons": {
+      "real-time": "Симуляция больницы идёт непрерывно.",
+      "placement": "Палаты и комнаты выставляются и остаются.",
+      "resource-conversion": "Финансы конверсируются в постройки, персонал и лечение.",
+      "engine-building": "Развитая больница даёт нарастающий доход.",
+      "tech-tree": "Доступ к исследованиям задан графом зависимостей.",
+      "system-opponent": "Игрок действует против автомата болезней и кампаний."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Two_Point_Hospital",
+      "https://www.twopointstudios.com/games/two-point-hospital"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 20000000,
     "period": "2025",

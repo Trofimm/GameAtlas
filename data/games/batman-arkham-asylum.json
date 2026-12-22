@@ -3,9 +3,17 @@
   "title": "Batman: Arkham Asylum",
   "year": 2009,
   "developer": "Rocksteady Studios",
-  "platforms": ["PC", "Console"],
-  "genres": ["action", "adventure"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Бэтмен заперт с армией злодеев в сумасшедшем доме Аркэм: бой с контратаками и свободными комбинациями, стелс-хватки в темноте, перемещение по тросам и дворикам, детективный режим и расследование по отпечаткам и звукам.",
   "features": {
     "tact": 0.6,
@@ -32,7 +40,34 @@
     "timepressure": 0.3
   },
   "rationale": "Бой в Freeflow требует реакции и точности 0.7 — окна контратак и комбо; противостояние 0.8 — схватки идут почти непрерывно. Тактика 0.6 — стелс-хватки, подбор гаджетов (тросомёт, взрывной гель, шокер) под тип противников и комнаты. Информация 0.4 — засады в темноте и неожиданные встречи, но карта видна. Прогрессия 0.5 — улучшения ударов, новые приёмы и гаджеты за опыт. Пространство 0.6 — тросы, вертикальные дворики и пазлы с окружением. Ресурсы 0.3 — ограниченные гаджеты расходуемы, но не критичны. Исследование 0.5 — большая, но линейная структура Аркэма. Давление времени 0.3 — испытания Riddler и заложники. Кооперации нет; PvP-режим Freeflow Multiplayer не основной контент.",
-  "sources": ["https://en.wikipedia.org/wiki/Batman:_Arkham_Asylum"],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Batman:_Arkham_Asylum"
+  ],
   "confidence": 0.85,
-  "activity": { "hours": null, "period": "2025", "source": "no data", "coverage": "—" }
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["deduction", "real-time", "ability-cooldown", "line-of-sight", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Freeflow-бой с контратаками; стелс-хватки; детективный режим; трофеи Риддлера; трос."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Гаджеты после применения недоступны время перезарядки.",
+      "line-of-sight": "Стелс и детективный режим проверяют прямую видимость.",
+      "deduction": "Расследование требует выводить скрытое из отпечатков и звуков.",
+      "item-gating": "Новые зоны открываются после получения гаджетов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата Аркэма и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Batman:_Arkham_Asylum"
+    ],
+    "confidence": 0.85
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
 }

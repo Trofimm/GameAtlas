@@ -46,6 +46,24 @@
     "https://en.wikipedia.org/wiki/Quake_(video_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Rocket jump и strafe jump; руны и ключи; измерения; сетевой deathmatch."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно в 3D.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "item-gating": "Новые зоны открываются после получения ключей и рун.",
+      "direct-conflict": "Атаки напрямую уничтожают монстров.",
+      "system-opponent": "Игрок действует против автомата измерений и монстров."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Quake_(video_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

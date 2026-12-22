@@ -44,6 +44,24 @@
     "https://en.wikipedia.org/wiki/Half-Life_2"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Гравипушка; физические головоломки; Комбайн; City 17; скриптованный нарратив."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "item-gating": "Новые зоны и возможности открываются после получения гравипушки и доступа.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата Комбайна и уровней."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Half-Life_2"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 150000000,
     "period": "2025",

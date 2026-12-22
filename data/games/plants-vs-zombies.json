@@ -43,6 +43,24 @@
     "https://en.wikipedia.org/wiki/Plants_vs._Zombies"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "resource-conversion", "engine-building", "system-opponent"],
+    "unique": [
+      "Tower defense; солнце-экономика; растения; волны зомби; линии газона; открытие растений."
+    ],
+    "reasons": {
+      "real-time": "Волны зомби и бой идут непрерывно.",
+      "placement": "Растения выставляются на грядки и остаются.",
+      "resource-conversion": "Солнце конверсируется в растения по прейскуранту.",
+      "engine-building": "Солнечная экономика даёт нарастающую отдачу.",
+      "system-opponent": "Игрок действует против автомата волн зомби."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Plants_vs._Zombies"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

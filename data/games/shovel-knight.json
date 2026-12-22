@@ -46,6 +46,24 @@
     "https://en.wikipedia.org/wiki/Shovel_Knight"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "upgrade-track", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Лопата-дроп; реликвии; Order of No Quarter; чекпойнты; золото; копание."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "upgrade-track": "Улучшение снаряжения по шкале даёт бонусы.",
+      "item-gating": "Новые возможности открываются после получения реликвий.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровней и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shovel_Knight"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

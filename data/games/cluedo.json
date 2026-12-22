@@ -43,6 +43,25 @@
     "https://en.wikipedia.org/wiki/Cluedo"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "deduction", "turn-alternating", "grid-move", "dice-resolution", "race-to-goal"],
+    "unique": [
+      "Конверт с убийцей, местом и орудием; вопросы и показ карт по кругу; заметки."
+    ],
+    "reasons": {
+      "hidden-hand": "Карты подозреваемых, мест и орудий закрыты от соперников.",
+      "turn-alternating": "Игроки ходят по очереди: бросок, перемещение, вопрос.",
+      "deduction": "Из показанных карт и вопросов требуется выводить содержимое конверта.",
+      "grid-move": "Фишки перемещаются по комнатам и коридорам особняка.",
+      "dice-resolution": "Бросок кубика задаёт число шагов перемещения.",
+      "race-to-goal": "Побеждает первый, кто правильно назовёт убийцу, место и орудие."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cluedo"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

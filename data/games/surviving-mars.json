@@ -3,9 +3,17 @@
   "title": "Surviving Mars",
   "year": 2018,
   "developer": "Haemimont Games",
-  "platforms": ["PC", "Console"],
-  "genres": ["simulation", "management"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "simulation",
+    "management"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Симулятор колонии на Марсе: игрок строит купола и инфраструктуру, обеспечивает колонистов кислородом, едой и энергией, изучает технологии и переживает катастрофы в одиночном режиме.",
   "features": {
     "tact": 0.3,
@@ -37,6 +45,26 @@
     "https://survivingmars.paradoxplaza.com/"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "resource-conversion", "engine-building", "tech-tree", "system-opponent"],
+    "unique": [
+      "Купола на Марсе; колонисты; кислород/еда/энергия; катастрофы; тайны; ракеты; спонсоры."
+    ],
+    "reasons": {
+      "real-time": "Симуляция колонии идёт непрерывно.",
+      "placement": "Купола и постройки выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в кислород, еду и энергию.",
+      "engine-building": "Развитая колония даёт нарастающую отдачу.",
+      "tech-tree": "Доступ к технологиям задан графом зависимостей.",
+      "system-opponent": "Игрок действует против автомата Марса и катастроф."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Surviving_Mars",
+      "https://survivingmars.paradoxplaza.com/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

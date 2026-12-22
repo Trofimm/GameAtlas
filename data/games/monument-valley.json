@@ -44,6 +44,21 @@
     "https://en.wikipedia.org/wiki/Monument_Valley"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["deduction", "grid-move"],
+    "unique": [
+      "Невозможная геометрия Эшера; вращение архитектуры; Ида; вороны; тотем; сакральная геометрия."
+    ],
+    "reasons": {
+      "deduction": "Пространственное решение выводится из невозможной геометрии.",
+      "grid-move": "Персонаж перемещается по узлам конструкций."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Monument_Valley"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 4000000,
     "period": "2025",

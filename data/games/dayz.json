@@ -49,6 +49,27 @@
     "https://store.steampowered.com/app/221100/DayZ/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "resource-conversion", "run-reset", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Голод, жажда, болезни; permadeath и потеря снаряжения; редкий лут; зомби и игроки; Чернарусь."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта острова открывается по мере исследования.",
+      "real-time": "Выживание и бой идут непрерывно.",
+      "run-reset": "Жизнь — попытка; смерть обнуляет снаряжение и начинает заново.",
+      "resource-conversion": "Еда, вода и медикаменты конверсируются в выживание.",
+      "direct-conflict": "Атаки напрямую уничтожают игроков и зомби.",
+      "system-opponent": "Игрок действует против автомата мира и зомби.",
+      "card-draw-random": "Лут выпадает случайно по городам."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/DayZ",
+      "https://store.steampowered.com/app/221100/DayZ/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 300000000,
     "period": "2025",

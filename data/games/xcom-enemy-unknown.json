@@ -44,6 +44,31 @@
     "https://en.wikipedia.org/wiki/XCOM:_Enemy_Unknown"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "turn-alternating", "action-points", "grid-move", "line-of-sight", "tech-tree", "leveling", "unlock-progression", "direct-conflict", "system-opponent", "elimination"],
+    "unique": [
+      "Два действия на солдата; укрытия и overwatch; permadeath солдат.",
+      "Постоянная база и исследования между миссиями."
+    ],
+    "reasons": {
+      "fog-of-war": "Неоткрытая карта миссии скрыта и открывается разведкой.",
+      "turn-alternating": "Игрок и пришельцы ходят по очереди.",
+      "action-points": "На ход солдата выдаётся бюджет из двух действий, тратимый по прейскуранту.",
+      "grid-move": "Солдаты перемещаются по клеткам карты с правилами проходимости.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом укрытий.",
+      "leveling": "Опыт повышает уровень и характеристики солдата внутри кампании.",
+      "unlock-progression": "Исследования открывают новое снаряжение и классы.",
+      "tech-tree": "Доступ к исследованиям задан графом зависимостей.",
+      "direct-conflict": "Атаки напрямую уничтожают пришельцев.",
+      "system-opponent": "Отряд действует против автомата пришельцев по правилам миссии.",
+      "elimination": "Миссия проваливается при потере отряда; кампания — при потере базы."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/XCOM:_Enemy_Unknown"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

@@ -48,6 +48,29 @@
     "https://en.wikipedia.org/wiki/7_Days_to_Die"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "engine-building", "tech-tree", "leveling", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Воксельный мир; орда каждые семь дней (кровавая луна); перки и квесты; защита базы."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта мира открывается по мере исследования.",
+      "real-time": "Добыча, строительство и бой идут непрерывно.",
+      "placement": "Блоки и постройки базы выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в крафт и постройки по рецептам.",
+      "engine-building": "Укреплённая база и фермы дают нарастающую защиту и отдачу.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "tech-tree": "Доступ к перкам задан графом зависимостей.",
+      "direct-conflict": "Атаки напрямую уничтожают зомби.",
+      "system-opponent": "Игрок действует против автомата мира и орды.",
+      "card-draw-random": "Добыча выпадает случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/7_Days_to_Die"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

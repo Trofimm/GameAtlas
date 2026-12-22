@@ -45,6 +45,30 @@
     "https://en.wikipedia.org/wiki/Heroes_of_Might_and_Magic_III"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "turn-alternating", "grid-move", "placement", "resource-conversion", "tech-tree", "leveling", "asym-factions", "direct-conflict", "elimination"],
+    "unique": [
+      "Герои с навыками и артефактами; мораль и удача; тактические бои на гексах.",
+      "Приключение на карте и бои — два слоя."
+    ],
+    "reasons": {
+      "turn-alternating": "Игроки ходят строго по очереди на карте приключения.",
+      "fog-of-war": "Неоткрытая карта скрыта и открывается разведкой героями.",
+      "grid-move": "Герои и юниты перемещаются по клеткам карты и тактической сетки.",
+      "placement": "Здания замка выставляются и остаются, определяя найм и бонусы.",
+      "resource-conversion": "Ресурсы конверсируются в здания и существ по фиксированным курсам.",
+      "tech-tree": "Доступ к постройкам и существам задан графом зависимостей замка.",
+      "leveling": "Опыт повышает уровень героя и его характеристики внутри партии.",
+      "asym-factions": "Города/фракции имеют разные наборы существ, зданий и героев.",
+      "direct-conflict": "Бои напрямую уничтожают армии противника.",
+      "elimination": "Побеждает игрок, захвативший все города и победивший героев противника."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Heroes_of_Might_and_Magic_III"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 60000000,
     "period": "2025",

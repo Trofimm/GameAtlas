@@ -44,6 +44,24 @@
     "https://en.wikipedia.org/wiki/Metro_2033_(video_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "resource-conversion", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Патроны как валюта; фильтры и противогаз; скрытность; мутанты; моральные очки."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "resource-conversion": "Патроны конверсируются в валюту и ресурсы; фильтры расходуются.",
+      "line-of-sight": "Стрельба проверяет прямую видимость с учётом препятствий.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата метро и мутантов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Metro_2033_(video_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

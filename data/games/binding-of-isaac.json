@@ -3,9 +3,19 @@
   "title": "The Binding of Isaac",
   "year": 2011,
   "developer": "Edmund McMillen",
-  "platforms": ["PC", "Console", "Mobile"],
-  "genres": ["roguelike", "action"],
-  "modes": ["single", "coop"],
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "roguelike",
+    "action"
+  ],
+  "modes": [
+    "single",
+    "coop"
+  ],
   "description": "Рогалик с видом сверху: процедурные подземелья из комнат, слёзы вместо оружия и сотни предметов, которые меняют стрельбу и характеристики; после смерти забег начинается заново, а между забегами открываются персонажи и новые предметы в пуле.",
   "features": {
     "tact": 0.4,
@@ -37,6 +47,29 @@
     "https://bindingofisaac.com/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "engine-building", "unlock-progression", "run-reset", "meta-progression", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Слёзы как оружие; синергии сотен предметов; процедурные комнаты и этажи."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта подземелья открывается по мере исследования комнат.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "run-reset": "Забег начинается с нуля после смерти; провал завершает попытку.",
+      "meta-progression": "Между забегами сохраняется постоянный прогресс, облегчающий следующие.",
+      "unlock-progression": "Достижения открывают новых персонажей и предметы в пуле.",
+      "engine-building": "Собранные предметы дают нарастающие синергии, усиливающие забег.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата подземелья.",
+      "card-draw-random": "Предметы выпадают случайно из пула."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Binding_of_Isaac",
+      "https://bindingofisaac.com/"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

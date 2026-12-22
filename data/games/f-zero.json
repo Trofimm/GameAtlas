@@ -43,6 +43,23 @@
     "https://en.wikipedia.org/wiki/F-Zero"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "direct-conflict", "points-race", "race-to-goal"],
+    "unique": [
+      "Антигравитационные машины; Гран-при из четырёх трасс; призрак на время; spin/side-атаки; Captain Falcon."
+    ],
+    "reasons": {
+      "real-time": "Гонка идёт непрерывно на высокой скорости.",
+      "direct-conflict": "Атаки напрямую повреждают машины соперников.",
+      "race-to-goal": "Побеждает первый достигший финиша.",
+      "points-race": "Гран-при определяется очками за места."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/F-Zero"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 3000000,
     "period": "2025",

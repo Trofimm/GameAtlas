@@ -45,6 +45,26 @@
     "https://en.wikipedia.org/wiki/The_Long_Dark"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "resource-conversion", "run-reset", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Холод/голод/жажда/усталость; дикая природа; бураны; permadeath; режим выживания; регионы."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта регионов открывается по мере исследования.",
+      "real-time": "Выживание и перемещение идут непрерывно.",
+      "run-reset": "Смерть завершает попытку выживания.",
+      "resource-conversion": "Еда, топливо и медикаменты конверсируются в выживание и тепло.",
+      "direct-conflict": "Атаки напрямую уничтожают хищников.",
+      "system-opponent": "Игрок действует против автомата глуши и погоды.",
+      "card-draw-random": "Лут выпадает случайно по локациям."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Long_Dark"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

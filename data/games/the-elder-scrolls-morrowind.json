@@ -1,1 +1,75 @@
-{"id": "the-elder-scrolls-morrowind", "title": "The Elder Scrolls III: Morrowind", "year": 2002, "developer": "Bethesda Game Studios", "platforms": ["PC", "Console"], "genres": ["rpg", "adventure"], "modes": ["single"], "description": "Классическая RPG с открытым миром на острове Вварденфелл: свободные квест-маршруты без указателей, прокачка навыков от использования, алхимия, зачарование и создание заклинаний.", "features": {"tact": 0.5, "strat": 0.5, "decspace": 0.8, "info": 0.4, "history": 0.4, "res": 0.5, "spatial": 0.5, "random": 0.3, "prog": 0.9, "conflict": 0.6, "coop": 0, "social": 0.3, "construct": 0.6, "explore": 0.9, "goals": 0.8, "react": 0.3, "motor": 0.4, "precision": 0.5, "dynamic": 0.4, "variety": 0.8, "continuous": 0.5, "timepressure": 0.1}, "rationale": "Исследование — ведущая ось (0.9): мир без маркеров, маршруты и находки полностью на игрока. Прогрессия высокая: навыки растут от применения, билд строится свободно. Конструирование выше обычного для RPG (0.6): алхимия, зачарование, создание заклинаний — системная сборка эффектов. Случайность — лут, генерация мира при старте не считается. Бой тактический умеренно (блок/уклон, магия), исполнение без давления времени.", "sources": ["https://en.wikipedia.org/wiki/The_Elder_Scrolls_III:_Morrowind"], "confidence": 0.85, "activity": {"hours": null, "period": "2025", "source": "no data", "coverage": "—"}}
+{
+  "id": "the-elder-scrolls-morrowind",
+  "title": "The Elder Scrolls III: Morrowind",
+  "year": 2002,
+  "developer": "Bethesda Game Studios",
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "rpg",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
+  "description": "Классическая RPG с открытым миром на острове Вварденфелл: свободные квест-маршруты без указателей, прокачка навыков от использования, алхимия, зачарование и создание заклинаний.",
+  "features": {
+    "tact": 0.5,
+    "strat": 0.5,
+    "decspace": 0.8,
+    "info": 0.4,
+    "history": 0.4,
+    "res": 0.5,
+    "spatial": 0.5,
+    "random": 0.3,
+    "prog": 0.9,
+    "conflict": 0.6,
+    "coop": 0,
+    "social": 0.3,
+    "construct": 0.6,
+    "explore": 0.9,
+    "goals": 0.8,
+    "react": 0.3,
+    "motor": 0.4,
+    "precision": 0.5,
+    "dynamic": 0.4,
+    "variety": 0.8,
+    "continuous": 0.5,
+    "timepressure": 0.1
+  },
+  "rationale": "Исследование — ведущая ось (0.9): мир без маркеров, маршруты и находки полностью на игрока. Прогрессия высокая: навыки растут от применения, билд строится свободно. Конструирование выше обычного для RPG (0.6): алхимия, зачарование, создание заклинаний — системная сборка эффектов. Случайность — лут, генерация мира при старте не считается. Бой тактический умеренно (блок/уклон, магия), исполнение без давления времени.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Elder_Scrolls_III:_Morrowind"
+  ],
+  "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "ability-cooldown", "resource-conversion", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Прокачка навыков от использования; создание заклинаний; алхимия и зачарование; мир без указателей."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта Вварденфелла открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Заклинания и способности после применения недоступны время перезарядки.",
+      "resource-conversion": "Ингредиенты и золото конверсируются в зелья, зачарования и заклинания.",
+      "upgrade-track": "Улучшение навыков и снаряжения по шкале даёт бонусы.",
+      "leveling": "Опыт (использование навыков) повышает уровень внутри партии.",
+      "item-gating": "Новые области и квесты открываются после получения ключевых предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата мира и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Elder_Scrolls_III:_Morrowind"
+    ],
+    "confidence": 0.85
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
+}

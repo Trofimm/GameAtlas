@@ -47,6 +47,28 @@
     "https://en.wikipedia.org/wiki/Command_%26_Conquer:_Red_Alert"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "ability-cooldown", "placement", "resource-conversion", "tech-tree", "asym-factions", "direct-conflict", "elimination"],
+    "unique": [
+      "Супероружие (хроносфера, железный занавес) с перезарядкой; союзники и советы."
+    ],
+    "reasons": {
+      "fog-of-war": "Неоткрытая карта скрыта и открывается разведкой.",
+      "real-time": "Добыча, постройка и бой идут непрерывно.",
+      "placement": "Здания выставляются на карту и остаются.",
+      "resource-conversion": "Руда и деньги конверсируются в юнитов и здания.",
+      "tech-tree": "Доступ к юнитам и зданиям задан графом зависимостей построек.",
+      "asym-factions": "Союзники и Советы имеют разные юниты и супероружие.",
+      "direct-conflict": "Атаки напрямую уничтожают юниты и здания противника.",
+      "ability-cooldown": "Супероружие после применения недоступно время перезарядки.",
+      "elimination": "Побеждает игрок, уничтоживший противника."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Command_%26_Conquer:_Red_Alert"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

@@ -46,6 +46,26 @@
     "https://en.wikipedia.org/wiki/Mass_Effect_3"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "tech-tree", "leveling", "asym-factions", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Шепард; союзники и военные активы; Жнецы; бой из укрытий; выборы; перенос из двух предыдущих игр."
+    ],
+    "reasons": {
+      "real-time": "Бой идёт непрерывно.",
+      "line-of-sight": "Стрельба из укрытий проверяет прямую видимость.",
+      "leveling": "Опыт повышает уровень внутри партии.",
+      "tech-tree": "Доступ к навыкам задан графом зависимостей.",
+      "asym-factions": "Классы имеют разные наборы способностей и ролей.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата миссий и Жнецов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mass_Effect_3"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

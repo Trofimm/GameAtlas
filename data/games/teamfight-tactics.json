@@ -45,6 +45,29 @@
     "https://en.wikipedia.org/wiki/Teamfight_Tactics"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["simultaneous-action", "draft", "set-collection", "engine-building", "leveling", "direct-conflict", "system-opponent", "card-draw-random", "elimination", "shared-market"],
+    "unique": [
+      "Автобой: расстановка фигур до раунда, затем автоматическое сражение; синергии происхождений/классов."
+    ],
+    "reasons": {
+      "simultaneous-action": "Все игроки планируют и расставляют фигуры параллельно в фазе подготовки, не дожидаясь чужого хода.",
+      "draft": "Фигуры выбираются по очереди из общего открытого рынка (карусель).",
+      "shared-market": "Фигуры покупаются из общего открытого ряда по фиксированным ценам; купленная исчезает.",
+      "engine-building": "Собранная композиция и экономика дают нарастающую силу в следующих раундах.",
+      "set-collection": "Синергии начисляются за собранные комбинации происхождений и классов.",
+      "leveling": "Опыт повышает уровень тактика, открывая больше слотов фигур.",
+      "direct-conflict": "Автобой напрямую уничтожает фигуры соперников.",
+      "system-opponent": "Бои разрешаются автоматом по правилам, а не прямым управлением в бою.",
+      "card-draw-random": "Рынок фигур обновляется случайно.",
+      "elimination": "Игрок выбывает при потере всего здоровья; побеждает последний оставшийся."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Teamfight_Tactics"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 2000000000,
     "period": "2025",

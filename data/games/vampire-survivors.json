@@ -45,6 +45,28 @@
     "https://en.wikipedia.org/wiki/Vampire_Survivors"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "engine-building", "leveling", "unlock-progression", "run-reset", "meta-progression", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Автоматическая атака: игрок только перемещается и выбирает улучшения; эволюции оружия."
+    ],
+    "reasons": {
+      "real-time": "Бой и волны врагов идут непрерывно.",
+      "leveling": "Опыт повышает уровень, открывая выбор улучшений внутри забега.",
+      "run-reset": "Забег начинается с нуля после смерти или таймера.",
+      "meta-progression": "Между забегами сохраняется золото и постоянные усиления.",
+      "unlock-progression": "Достижения открывают новых персонажей и оружие.",
+      "engine-building": "Оружие и пассивные предметы дают нарастающие синергии.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата волн врагов.",
+      "card-draw-random": "Улучшения при повышении уровня выбираются случайно из пула."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vampire_Survivors"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 50000000,
     "period": "2025",

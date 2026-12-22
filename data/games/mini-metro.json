@@ -3,9 +3,18 @@
   "title": "Mini Metro",
   "year": 2015,
   "developer": "Dinosaur Polo Club",
-  "platforms": ["PC", "Console", "Mobile"],
-  "genres": ["puzzle", "strategy"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "puzzle",
+    "strategy"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Минималистичный симулятор метро: игрок прокладывает линии между станциями фиксированной формы, добавляет вагоны и пересадки, а спрос растёт бесконечно, пока станция не переполнится.",
   "features": {
     "tact": 0.4,
@@ -37,6 +46,25 @@
     "https://dinosauropoloclub.com/games/mini-metro"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "route-building", "system-opponent", "card-draw-random", "points-race"],
+    "unique": [
+      "Минималистичное метро; станции фиксированной формы; линии и вагоны; пересадки; бесконечный спрос."
+    ],
+    "reasons": {
+      "real-time": "Спрос и движение поездов идут непрерывно.",
+      "route-building": "Линии метро связывают станции, связность даёт перевозки.",
+      "card-draw-random": "Новые станции появляются случайно.",
+      "system-opponent": "Игрок действует против автомата растущего спроса.",
+      "points-race": "Итог определяется числом перевезённых пассажиров."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mini_Metro",
+      "https://dinosauropoloclub.com/games/mini-metro"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

@@ -3,9 +3,20 @@
   "title": "Football Manager",
   "year": 2005,
   "developer": "Sports Interactive",
-  "platforms": ["PC", "Console", "Mobile"],
-  "genres": ["simulation", "sports", "management"],
-  "modes": ["single", "online"],
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "simulation",
+    "sports",
+    "management"
+  ],
+  "modes": [
+    "single",
+    "online"
+  ],
   "description": "Менеджмент-симулятор футбольного клуба: игрок проводит трансферы, ставит тренировки и тактику, управляет контрактами и моралем игроков, а матчи проходят в симулированном виде; карьера длится несколько сезонов в огромной базе реальных игроков.",
   "features": {
     "tact": 0.6,
@@ -37,6 +48,27 @@
     "https://www.footballmanager.com/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["trading", "resource-conversion", "engine-building", "market-pricing", "leveling", "system-opponent", "points-race"],
+    "unique": [
+      "Трансферы; тактика и тренировки; контракты и мораль; симуляция матчей; реальные игроки; сезоны."
+    ],
+    "reasons": {
+      "resource-conversion": "Бюджет конверсируется в игроков, персонал и инфраструктуру.",
+      "engine-building": "Развитой клуб и состав дают нарастающую отдачу.",
+      "leveling": "Тренировки повышают атрибуты игроков внутри карьеры.",
+      "trading": "Трансферы — обмен игроками между клубами по договорённости.",
+      "market-pricing": "Трансферные цены меняются по спросу и ценности.",
+      "system-opponent": "Игрок действует против автомата лиги и ИИ-клубов.",
+      "points-race": "Итог сезона определяется очками в таблице."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Football_Manager",
+      "https://www.footballmanager.com/"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 150000000,
     "period": "2025",

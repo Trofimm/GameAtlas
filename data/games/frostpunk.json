@@ -45,6 +45,25 @@
     "https://en.wikipedia.org/wiki/Frostpunk"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "resource-conversion", "engine-building", "tech-tree", "system-opponent"],
+    "unique": [
+      "Генератор и тепло; надежда и недовольство; законы; детский труд; холод; сценарии; моральный выбор."
+    ],
+    "reasons": {
+      "real-time": "Симуляция города идёт непрерывно.",
+      "placement": "Здания вокруг генератора выставляются и остаются.",
+      "resource-conversion": "Уголь и ресурсы конверсируются в тепло, еду и постройки.",
+      "engine-building": "Развитой город даёт нарастающую отдачу.",
+      "tech-tree": "Доступ к технологиям задан графом зависимостей.",
+      "system-opponent": "Игрок действует против автомата холода и катастроф."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Frostpunk"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

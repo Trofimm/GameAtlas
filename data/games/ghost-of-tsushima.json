@@ -45,6 +45,29 @@
     "https://www.playstation.com/en-us/games/ghost-of-tsushima/"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "area-control", "line-of-sight", "tech-tree", "leveling", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Три стойки и парирования; призрак-приёмы; освобождение форпостов; хайку и лисы; ветер-навигация."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта острова открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стелс и бой проверяют прямую видимость.",
+      "area-control": "Освобождение форпостов даёт контроль территории.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "tech-tree": "Доступ к умениям задан графом зависимостей дерева.",
+      "item-gating": "Новые зоны и возможности открываются после получения предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата острова и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ghost_of_Tsushima",
+      "https://www.playstation.com/en-us/games/ghost-of-tsushima/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 100000000,
     "period": "2025",

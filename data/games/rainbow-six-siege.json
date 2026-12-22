@@ -48,6 +48,29 @@
     "https://store.steampowered.com/app/359550/Tom_Clancys_Rainbow_Six_Siege/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "placement", "line-of-sight", "asym-factions", "direct-conflict", "alliance", "elimination", "race-to-goal"],
+    "unique": [
+      "Разрушаемость; барикады и усиление стен; камеры и дроны; операторы; фаза подготовки."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Спецсредства операторов после применения недоступны время перезарядки.",
+      "placement": "Барикады, усиления и гаджеты выставляются и остаются, определяя возможности.",
+      "line-of-sight": "Стрельба и камеры проверяют прямую видимость с учётом разрушений.",
+      "asym-factions": "Операторы имеют разные наборы гаджетов и ролей.",
+      "direct-conflict": "Атаки напрямую уничтожают противников.",
+      "alliance": "Команды — механически закреплённые объединения.",
+      "elimination": "Раунд выигрывается устранением команды противника.",
+      "race-to-goal": "Режимы выигрываются закладкой бомбы или спасением заложника."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Rainbow_Six_Siege",
+      "https://store.steampowered.com/app/359550/Tom_Clancys_Rainbow_Six_Siege/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 1500000000,
     "period": "2025",

@@ -3,9 +3,18 @@
   "title": "Rayman Legends",
   "year": 2013,
   "developer": "Ubisoft Montpellier",
-  "platforms": ["PC", "Console"],
-  "genres": ["action"],
-  "modes": ["single", "local", "coop"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "single",
+    "local",
+    "coop"
+  ],
   "description": "Двухмерный платформер: команда до четырёх игроков проходит уровни с точными прыжками и сражениями, собирает люмы и секретные комнаты, а часть уровней построена под ритм музыки; есть отдельные аркадные режимы и испытания на скорость.",
   "features": {
     "tact": 0.3,
@@ -37,6 +46,24 @@
     "https://www.ubisoft.com/en-us/game/rayman-legends"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "set-collection", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Люмы и teensies; музыкальные уровни; кооператив до четырёх; Origins-персонажи."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "set-collection": "Прогресс и эффекты начисляются за собранные люмы и teensies.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровней и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rayman_Legends",
+      "https://www.ubisoft.com/en-us/game/rayman-legends"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 20000000,
     "period": "2025",

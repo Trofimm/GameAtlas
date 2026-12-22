@@ -44,6 +44,25 @@
     "https://en.wikipedia.org/wiki/Super_Smash_Bros._Ultimate"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "real-time", "asym-factions", "direct-conflict", "deterministic-combat", "elimination"],
+    "unique": [
+      "Проценты урона и выбивание; stocks; предметы и арены; final smash; recovery; ростер."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция и состояние бойцов открыты всем игрокам.",
+      "real-time": "Бой идёт непрерывно.",
+      "direct-conflict": "Атаки напрямую наносят урон и выбивают соперников.",
+      "deterministic-combat": "Исход ударов вычисляется из состояний без случайного элемента.",
+      "elimination": "Побеждает игрок, выбивший соперников (исчерпавший stocks).",
+      "asym-factions": "Бойцы имеют разные наборы приёмов, вес и характеристик."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Super_Smash_Bros._Ultimate"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 600000000,
     "period": "2025",

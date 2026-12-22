@@ -44,6 +44,32 @@
     "https://en.wikipedia.org/wiki/Total_War:_Shogun_2"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "turn-alternating", "real-time", "grid-move", "area-control", "resource-conversion", "tech-tree", "leveling", "asym-factions", "direct-conflict", "negotiation", "elimination"],
+    "unique": [
+      "Два слоя: пошаговая кампания и бои в реальном времени; кланы и чести.",
+      "Агенты (ниндзя, монахи, мете)."
+    ],
+    "reasons": {
+      "turn-alternating": "Кампания пошаговая: игроки ходят по очереди на карте провинций.",
+      "fog-of-war": "Неоткрытая карта кампании скрыта и открывается разведкой.",
+      "real-time": "Сражения разрешаются непрерывно в реальном времени.",
+      "grid-move": "Армии перемещаются по провинциям, отряды — по полю боя.",
+      "area-control": "Контроль провинций даёт доход и рис.",
+      "resource-conversion": "Рис и золото конверсируются в армии и здания.",
+      "tech-tree": "Доступ к зданиям и юнитам задан графом зависимостей.",
+      "leveling": "Генералы и агенты получают опыт и уровни внутри кампании.",
+      "asym-factions": "Кланы имеют разные бонусы и уникальные юниты.",
+      "direct-conflict": "Сражения напрямую уничтожают армии противника.",
+      "negotiation": "Правила допускают дипломатические сделки и договорённости.",
+      "elimination": "Клан выбывает при потере всех провинций; побеждает доминирующий."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Total_War:_Shogun_2"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

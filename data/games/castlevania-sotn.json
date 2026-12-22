@@ -44,6 +44,28 @@
     "https://en.wikipedia.org/wiki/Castlevania:_Symphony_of_the_Night"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "resource-conversion", "upgrade-track", "leveling", "direct-conflict", "system-opponent", "card-draw-random", "item-gating"],
+    "unique": [
+      "Реликвии и экипировка; фамильяры; перевёрнутый замок; MP и заклинания."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта замка открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "resource-conversion": "Золото и опыт конверсируются в уровни и снаряжение.",
+      "upgrade-track": "Улучшение оружия и брони по шкале даёт бонусы.",
+      "leveling": "Опыт повышает уровень и характеристики внутри партии.",
+      "item-gating": "Новые области открываются после получения реликвий и способностей.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата замка и боссов.",
+      "card-draw-random": "Снаряжение и предметы выпадают случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Castlevania:_Symphony_of_the_Night"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

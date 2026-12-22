@@ -44,6 +44,28 @@
     "https://en.wikipedia.org/wiki/Hades_II"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "engine-building", "unlock-progression", "run-reset", "meta-progression", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Дары богов Олимпа; оружие и заклинания; сюжет продвигается со смертью."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Заклинания и способности после применения недоступны время перезарядки.",
+      "run-reset": "Забег начинается с нуля после смерти; провал завершает попытку.",
+      "meta-progression": "Между забегами сохраняется постоянный прогресс (зеркало, ресурсы).",
+      "unlock-progression": "Достижения открывают новое оружие, аспекты и заклинания.",
+      "engine-building": "Дары и улучшения дают нарастающие синергии в забеге.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата подземного мира.",
+      "card-draw-random": "Дары и награды выбираются случайно из пула."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hades_II"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": null,
     "period": "2025",

@@ -3,9 +3,20 @@
   "title": "Enter the Gungeon",
   "year": 2016,
   "developer": "Dodge Roll",
-  "platforms": ["PC", "Console"],
-  "genres": ["action", "roguelike", "shooter"],
-  "modes": ["single", "coop", "online"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "roguelike",
+    "shooter"
+  ],
+  "modes": [
+    "single",
+    "coop",
+    "online"
+  ],
   "description": "Твин-стик рогалик: процедурно собранный данж проходится этажами с боёв в реальном времени; по пути выпадают сотни предметов и синергий, а между забегами открываются новые персонажи и оружие.",
   "features": {
     "tact": 0.4,
@@ -37,6 +48,29 @@
     "https://www.enterthegungeon.com/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "engine-building", "unlock-progression", "run-reset", "meta-progression", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Бланки (перекаты); синергии оружия; процедурный данж этажами."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта данжа открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "run-reset": "Забег начинается с нуля после смерти.",
+      "meta-progression": "Между забегами сохраняется валюта и постоянные улучшения.",
+      "unlock-progression": "Достижения открывают новых персонажей и оружие.",
+      "engine-building": "Предметы и синергии дают нарастающую силу.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата данжа.",
+      "card-draw-random": "Предметы и оружие выпадают случайно из пула."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Enter_the_Gungeon",
+      "https://www.enterthegungeon.com/"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

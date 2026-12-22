@@ -3,9 +3,19 @@
   "title": "Mortal Kombat 11",
   "year": 2019,
   "developer": "NetherRealm Studios",
-  "platforms": ["PC", "Console"],
-  "genres": ["action"],
-  "modes": ["pvp", "local", "single", "online"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action"
+  ],
+  "modes": [
+    "pvp",
+    "local",
+    "single",
+    "online"
+  ],
   "description": "Файтинг один на один с зацикленной на таймингах боевой системой, связками ударов, экипировкой и добиваниями.",
   "features": {
     "tact": 0.8,
@@ -32,7 +42,33 @@
     "timepressure": 0.7
   },
   "rationale": "Файтинг один на один: чтение соперника и подборы ударов важнее исполнения, чем в шутерах, поэтому реакция и моторика чуть ниже якоря Counter-Strike 2. Пространство арены фиксировано, без перемещений по глубине (spatial 0.6). Снаряжение и способности персонажей дают умеренную внеигровую прогрессию (prog 0.2), но в матче возможности не накапливаются. Шкалы супер-ударов — временный ресурс; таймер раунда давит по времени.",
-  "sources": ["https://en.wikipedia.org/wiki/Mortal_Kombat_11"],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Mortal_Kombat_11"
+  ],
   "confidence": 0.9,
-  "activity": { "hours": null, "period": "2025", "source": "no data", "coverage": "—" }
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "real-time", "asym-factions", "direct-conflict", "deterministic-combat", "elimination"],
+    "unique": [
+      "Fatal blows; krushing blows; кастомные вариации; фаталити; тайминги; экипировка."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция и состояние бойцов открыты обоим игрокам.",
+      "real-time": "Бой идёт непрерывно.",
+      "direct-conflict": "Атаки напрямую уничтожают бойцов.",
+      "deterministic-combat": "Исход ударов вычисляется из состояний без случайного элемента.",
+      "elimination": "Побеждает игрок, выигравший раунды.",
+      "asym-factions": "Бойцы и вариации имеют разные наборы приёмов и характеристик."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mortal_Kombat_11"
+    ],
+    "confidence": 0.85
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
 }

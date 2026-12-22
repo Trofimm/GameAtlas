@@ -3,9 +3,20 @@
   "title": "Transport Tycoon",
   "year": 1994,
   "developer": "Chris Sawyer",
-  "platforms": ["PC", "Console", "Mobile"],
-  "genres": ["simulation", "management", "strategy"],
-  "modes": ["single", "pvp"],
+  "platforms": [
+    "PC",
+    "Console",
+    "Mobile"
+  ],
+  "genres": [
+    "simulation",
+    "management",
+    "strategy"
+  ],
+  "modes": [
+    "single",
+    "pvp"
+  ],
   "description": "Экономический симулятор транспортной компании: игрок прокладывает маршруты по дороге, железной дороге, морю и воздуху, строит станции и депо, возит пассажиров и грузы между городами и промышленными объектами, конкурируя с компьютерными компаниями на дистанции в столетие.",
   "features": {
     "tact": 0.3,
@@ -37,6 +48,26 @@
     "https://www.tt-dev.co.uk/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "route-building", "resource-conversion", "engine-building", "system-opponent"],
+    "unique": [
+      "Маршруты по дороге/железной дороге/морю/воздуху; станции; грузы и пассажиры; ИИ-конкуренты; столетие."
+    ],
+    "reasons": {
+      "real-time": "Симуляция транспорта идёт непрерывно.",
+      "placement": "Станции и депо выставляются и остаются.",
+      "route-building": "Маршруты связывают города, связность даёт доход.",
+      "resource-conversion": "Перевозки конверсируются в доход по тарифам.",
+      "engine-building": "Развитая сеть даёт нарастающий доход.",
+      "system-opponent": "Игрок действует против автомата экономики и ИИ-компаний."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Transport_Tycoon",
+      "https://www.tt-dev.co.uk/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 10000000,
     "period": "2025",

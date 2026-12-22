@@ -3,9 +3,19 @@
   "title": "Payday 2",
   "year": 2013,
   "developer": "Overkill Software",
-  "platforms": ["PC", "Console"],
-  "genres": ["shooter", "action"],
-  "modes": ["coop", "online", "single"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "shooter",
+    "action"
+  ],
+  "modes": [
+    "coop",
+    "online",
+    "single"
+  ],
   "description": "Кооперативные ограбления: до четырёх грабителей пробираются в банк или объект, вскрывают сейфы и удерживают позицию под волнами полиции, в скрытности или в открытую.",
   "features": {
     "tact": 0.5,
@@ -32,7 +42,34 @@
     "timepressure": 0.5
   },
   "rationale": "Кооператив — ядро игры (coop 0.9): ограбление требует ролей и синхронных действий. Планирование скрытного или громкого прохода и распределение очков навыков — умеренная стратегия. Прогрессия высокая: большое дерево навыков, моды оружия и репутация (prog 0.7) — явный накопительный рост возможностей. Ресурсы значимы: патроны, аптечки, деньги, лом. Случайность средняя: случайные лут-пакеты, патрули и генерация заложников. Давление времени умеренное: паника и волны полиции, но жёстких таймеров мало.",
-  "sources": ["https://en.wikipedia.org/wiki/Payday_2"],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Payday_2"
+  ],
   "confidence": 0.85,
-  "activity": { "hours": null, "period": "2025", "source": "no data", "coverage": "—" }
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "line-of-sight", "tech-tree", "leveling", "direct-conflict", "system-opponent", "card-draw-random"],
+    "unique": [
+      "Скрытность или открытая; дрели и сейфы; маски; деревья навыков; ограбления; волны полиции."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "line-of-sight": "Стрельба и скрытность проверяют прямую видимость.",
+      "leveling": "Опыт повышает уровень и открывает навыки внутри партии.",
+      "tech-tree": "Доступ к навыкам задан графом зависимостей деревьев.",
+      "direct-conflict": "Атаки напрямую уничтожают полицию.",
+      "system-opponent": "Отряд действует против автомата полиции и волн.",
+      "card-draw-random": "Добыча и карты выпадают случайно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Payday_2"
+    ],
+    "confidence": 0.8
+  },
+  "activity": {
+    "hours": null,
+    "period": "2025",
+    "source": "no data",
+    "coverage": "—"
+  }
 }

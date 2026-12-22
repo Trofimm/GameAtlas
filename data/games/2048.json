@@ -43,6 +43,22 @@
     "https://en.wikipedia.org/wiki/2048_(video_game)"
   ],
   "confidence": 0.95,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["grid-move", "promotion", "card-draw-random"],
+    "unique": [
+      "Поле 4×4; свайпы; слияние плиток вдвое; цель 2048; бесконечная игра."
+    ],
+    "reasons": {
+      "grid-move": "Плитки сдвигаются по клеткам поля по правилам доступности.",
+      "promotion": "Одинаковые плитки при слиянии заменяются на более сильную (удвоенную).",
+      "card-draw-random": "Новые плитки появляются случайно после каждого хода."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/2048_(video_game)"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": null,
     "period": "2025",

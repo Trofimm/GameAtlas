@@ -44,6 +44,24 @@
     "https://en.wikipedia.org/wiki/Hive_(game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "turn-alternating", "grid-move", "placement", "checkmate-win"],
+    "unique": [
+      "Правило единого улья: фигуры не могут разрывать связность; жук залезает сверху, кузнечик прыгает."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция всех фигур открыта обоим игрокам.",
+      "turn-alternating": "Игроки ходят строго по очереди: выставление или перемещение фигуры.",
+      "placement": "Новые фигуры выставляются в улей и остаются там.",
+      "grid-move": "Фигуры перемещаются по гексам по своим правилам доступности.",
+      "checkmate-win": "Партия завершается достижением неустранимого окружения королевы противника."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hive_(game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

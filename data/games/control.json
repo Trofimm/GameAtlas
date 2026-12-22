@@ -45,6 +45,26 @@
     "https://www.remedygames.com/games/control/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "ability-cooldown", "line-of-sight", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Служебное оружие (шесть форм); телекинез и левитация; перехват; Oldest House; Altered Items."
+    ],
+    "reasons": {
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Способности после применения недоступны время перезарядки.",
+      "line-of-sight": "Стрельба и телекинез проверяют прямую видимость.",
+      "item-gating": "Новые секторы открываются после получения способностей.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата Бюро и Hiss."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Control_(video_game)",
+      "https://www.remedygames.com/games/control/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 30000000,
     "period": "2025",

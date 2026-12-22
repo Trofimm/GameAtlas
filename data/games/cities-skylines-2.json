@@ -44,6 +44,25 @@
     "https://en.wikipedia.org/wiki/Cities:_Skylines_II"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "route-building", "resource-conversion", "engine-building", "system-opponent"],
+    "unique": [
+      "Зонирование; транспорт и трафик; услуги; рост населения; районы; бюджет."
+    ],
+    "reasons": {
+      "real-time": "Симуляция города идёт непрерывно.",
+      "placement": "Зоны и здания выставляются и остаются.",
+      "route-building": "Дороги и транспортные сети строятся, связность даёт доступ.",
+      "resource-conversion": "Бюджет и ресурсы конверсируются в услуги и инфраструктуру.",
+      "engine-building": "Развитой город даёт нарастающий доход и население.",
+      "system-opponent": "Игрок действует против автомата трафика, спроса и бюджета."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cities:_Skylines_II"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

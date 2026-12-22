@@ -3,9 +3,17 @@
   "title": "Planet Coaster",
   "year": 2016,
   "developer": "Frontier Developments",
-  "platforms": ["PC", "Console"],
-  "genres": ["simulation", "sandbox"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "simulation",
+    "sandbox"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Симулятор и песочница о постройке парков развлечений: игрок проектирует аттракционы, строит парковые зоны, следит за финансами и настроениями посетителей; есть сценарии с целями и свободный режим.",
   "features": {
     "tact": 0.2,
@@ -37,6 +45,25 @@
     "https://www.planetcoaster.com/"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "placement", "resource-conversion", "engine-building", "system-opponent"],
+    "unique": [
+      "Проектирование аттракционов; парковые зоны; настроения посетителей; финансы; сценарии; песочница."
+    ],
+    "reasons": {
+      "real-time": "Симуляция парка идёт непрерывно.",
+      "placement": "Аттракционы и зоны выставляются и остаются.",
+      "resource-conversion": "Финансы конверсируются в постройки и аттракционы.",
+      "engine-building": "Развитой парк даёт нарастающий доход.",
+      "system-opponent": "Игрок действует против автомата посетителей и финансов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Planet_Coaster",
+      "https://www.planetcoaster.com/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

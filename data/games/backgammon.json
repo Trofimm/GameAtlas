@@ -43,6 +43,25 @@
     "https://en.wikipedia.org/wiki/Backgammon"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["perfect-information", "turn-alternating", "grid-move", "dice-resolution", "race-to-goal"],
+    "unique": [
+      "Удвоение куба: предложение повысить ставку партии, отказ отдаёт текущую ставку.",
+      "Выбитая шашка возвращается на бар и должна войти заново."
+    ],
+    "reasons": {
+      "perfect-information": "Позиция всех шашек открыта обоим игрокам; случайны только будущие броски.",
+      "turn-alternating": "Игроки ходят строго по очереди.",
+      "grid-move": "Шашки перемещаются по дискретным пунктам доски на выпавшие значения.",
+      "dice-resolution": "Бросок двух кубиков задаёт доступные перемещения; дубль даёт четыре хода.",
+      "race-to-goal": "Побеждает первый, кто вывел все свои шашки с доски."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Backgammon"
+    ],
+    "confidence": 0.9
+  },
   "activity": {
     "hours": 500000000,
     "period": "2025",

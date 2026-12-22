@@ -45,6 +45,28 @@
     "https://en.wikipedia.org/wiki/Wingspan_(board_game)"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["hidden-hand", "turn-alternating", "hand-management", "set-collection", "resource-conversion", "engine-building", "dice-resolution", "card-draw-random", "points-race"],
+    "unique": [
+      "Кормление птиц через кубики-кормушку; бонусные карты и цели раундов."
+    ],
+    "reasons": {
+      "hidden-hand": "Рука карт птиц закрыта от соперников.",
+      "turn-alternating": "Игроки ходят строго по очереди, выполняя одно действие за ход.",
+      "hand-management": "Ограниченная рука требует решений, каких птиц разыграть и когда.",
+      "set-collection": "Очки начисляются за собранные комбинации: цели раундов, бонусные карты, наборы птиц в средах.",
+      "resource-conversion": "Корм и яйца конверсируются в разыгрывание птиц по фиксированным курсам.",
+      "engine-building": "Разыгранные птицы активируют эффекты друг друга, создавая нарастающую отдачу.",
+      "dice-resolution": "Бросок кубиков-кормушки определяет доступный корм.",
+      "card-draw-random": "Карты птиц добираются случайно из колоды.",
+      "points-race": "Победитель определяется подсчётом очков после четырёх раундов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wingspan_(board_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 40000000,
     "period": "2025",

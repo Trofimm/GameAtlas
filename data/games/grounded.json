@@ -47,6 +47,27 @@
     "https://en.wikipedia.org/wiki/Grounded_(video_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "upgrade-track", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Уменьшенные дети; насекомые; строительство из травинок; лаборатории; броня из жуков; SCA B."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта сада открывается по мере исследования.",
+      "real-time": "Добыча, строительство и бой идут непрерывно.",
+      "placement": "Постройки базы выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в крафт, броню и постройки.",
+      "upgrade-track": "Улучшение снаряжения по шкале даёт бонусы.",
+      "item-gating": "Новые зоны и лаборатории открываются после получения предметов.",
+      "direct-conflict": "Атаки напрямую уничтожают насекомых.",
+      "system-opponent": "Игрок действует против автомата сада и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Grounded_(video_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

@@ -44,6 +44,21 @@
     "https://en.wikipedia.org/wiki/Detroit:_Become_Human"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["deduction", "real-time"],
+    "unique": [
+      "Андроиды обретают сознание; разветвлённый сюжет; QTE; Коннор/Кара/Маркус; выборы с последствиями."
+    ],
+    "reasons": {
+      "deduction": "Расследования Коннора требуют вывода событий из улик.",
+      "real-time": "Исследование и QTE-сцены идут непрерывно."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Detroit:_Become_Human"
+    ],
+    "confidence": 0.75
+  },
   "activity": {
     "hours": 60000000,
     "period": "2025",

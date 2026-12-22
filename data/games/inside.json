@@ -46,6 +46,23 @@
     "https://www.playdead.com/games/inside/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "run-reset", "system-opponent"],
+    "unique": [
+      "Дистопия 2.5D; мальчик; лаборатория и ферма; управление чужими телами; без текста и интерфейса."
+    ],
+    "reasons": {
+      "real-time": "Перемещение и физические головоломки идут непрерывно.",
+      "run-reset": "Участок проходится попытками; смерть перезапускает его.",
+      "system-opponent": "Игрок действует против автомата мира и преследователей."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Inside_(video_game)",
+      "https://www.playdead.com/games/inside/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 15000000,
     "period": "2025",

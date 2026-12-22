@@ -3,9 +3,17 @@
   "title": "Ori and the Will of the Wisps",
   "year": 2020,
   "developer": "Moon Studios",
-  "platforms": ["PC", "Console"],
-  "genres": ["action", "adventure"],
-  "modes": ["single"],
+  "platforms": [
+    "PC",
+    "Console"
+  ],
+  "genres": [
+    "action",
+    "adventure"
+  ],
+  "modes": [
+    "single"
+  ],
   "description": "Метроидвания с платформингом: Ори исследует разрушенный лес Нивен, собирает способности и фрагменты энергии, проходит точные платформенные испытания и сражается с боссами.",
   "features": {
     "tact": 0.3,
@@ -37,6 +45,28 @@
     "https://www.orithegame.com/ori-and-the-will-of-the-wisps/"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "ability-cooldown", "resource-conversion", "upgrade-track", "direct-conflict", "system-opponent", "item-gating"],
+    "unique": [
+      "Осколки и оружие; bash и burrow; light burst; Нивен; боссы; точные испытания."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта Нивена открывается по мере исследования.",
+      "real-time": "Бой и перемещение идут непрерывно.",
+      "ability-cooldown": "Заклинания после применения недоступны время перезарядки.",
+      "resource-conversion": "Энергия и осколки конверсируются в улучшения и способности.",
+      "upgrade-track": "Улучшение способностей по шкале даёт бонусы.",
+      "item-gating": "Новые зоны открываются после получения способностей.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата леса и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ori_and_the_Will_of_the_Wisps",
+      "https://www.orithegame.com/ori-and-the-will-of-the-wisps/"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

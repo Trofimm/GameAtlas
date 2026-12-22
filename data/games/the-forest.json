@@ -47,6 +47,25 @@
     "https://en.wikipedia.org/wiki/The_Forest_(video_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["fog-of-war", "real-time", "placement", "resource-conversion", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Каннибалы и мутанты; пещеры; строительство; рассудок; спасение сына; effigies; кооператив."
+    ],
+    "reasons": {
+      "fog-of-war": "Карта острова открывается по мере исследования.",
+      "real-time": "Добыча, строительство и бой идут непрерывно.",
+      "placement": "Постройки базы выставляются и остаются.",
+      "resource-conversion": "Ресурсы конверсируются в крафт, еду и постройки.",
+      "direct-conflict": "Атаки напрямую уничтожают каннибалов и мутантов.",
+      "system-opponent": "Игрок действует против автомата острова и пещер."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Forest_(video_game)"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": null,
     "period": "2025",

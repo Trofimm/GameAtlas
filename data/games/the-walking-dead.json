@@ -45,6 +45,21 @@
     "https://en.wikipedia.org/wiki/The_Walking_Dead_(video_game)"
   ],
   "confidence": 0.85,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "system-opponent"],
+    "unique": [
+      "Эпизодическое приключение; Ли и Клементина; моральные решения под таймером; «Клементина запомнит это»."
+    ],
+    "reasons": {
+      "real-time": "Исследование, QTE и диалоги идут непрерывно.",
+      "system-opponent": "Игрок действует против автомата мира и зомби."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Walking_Dead_(video_game)"
+    ],
+    "confidence": 0.8
+  },
   "activity": {
     "hours": 60000000,
     "period": "2025",

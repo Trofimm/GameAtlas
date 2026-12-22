@@ -45,6 +45,22 @@
     "https://en.wikipedia.org/wiki/Star_Fox_64"
   ],
   "confidence": 0.9,
+  "mechanics": {
+    "version": "mech-1.1.0",
+    "tags": ["real-time", "direct-conflict", "system-opponent"],
+    "unique": [
+      "Рельсовый шутер; Арвинг; ветки маршрута; боссы; медали."
+    ],
+    "reasons": {
+      "real-time": "Бой и полёт идут непрерывно.",
+      "direct-conflict": "Атаки напрямую уничтожают врагов.",
+      "system-opponent": "Игрок действует против автомата уровня и боссов."
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Star_Fox_64"
+    ],
+    "confidence": 0.85
+  },
   "activity": {
     "hours": 20000000,
     "period": "2025",
