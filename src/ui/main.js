@@ -4,13 +4,14 @@
  */
 
 import { buildModel, createState, visibleIndices } from "./state.js";
-import { MECHANICS } from "../core/mechanics.js";
 import { renderMap, pickPoint, pickLabel, pickCluster, makeTransform, computeMarkers, spaceFill } from "./map.js";
 import { renderGameCard, renderClusterCard, renderHypothesisCard } from "./inspector.js";
 import { renderLab, refreshLabResults } from "./lab.js";
-import { openPromptSettings } from "./promptSettings.js";
 import { isMobile, mobileMQ } from "./mobile.js";
 import { escapeHtml } from "./dom.js";
+import { renderSidebar } from "./sidebar.js";
+import { renderLegend, renderHelpScreen, showInfo } from "./help.js";
+import { createPromptActions } from "./promptActions.js";
 import {
   mutate,
   mutateMechanics,
@@ -20,11 +21,9 @@ import {
   describeHypothesis,
   suggestStrengths,
   detectTensions,
-  buildTensionModel,
   tensionScore,
-  buildDesignPrompt,
 } from "../core/hypotheses.js";
-import { decodeSpec, hash32, randomSeed } from "../core/lexicon.js";
+import { randomSeed } from "../core/lexicon.js";
 import { makeRandom } from "../core/metrics.js";
 import { placeAmongAnchors, seedSpace } from "../core/projection.js";
 import { novelty } from "../core/density.js";
@@ -39,6 +38,7 @@ let hypotheses = [];
 // массивы seedSpace + контур и уровни яркости. null, если посева нет.
 let spacePoints = null;
 let needsRender = true;
+let promptActions = null;
 
 async function boot() {
   app.innerHTML = `
@@ -81,6 +81,11 @@ async function boot() {
 
   const model = buildModel(raw.games, savedProjection);
   state = createState(model);
+  promptActions = createPromptActions(state, {
+    renderInspector,
+    requestRender,
+    getSpacePoints: () => spacePoints,
+  });
   // Сенсорный экран: крупнее зона захвата точек и раньше появляются подписи.
   state.isTouch = window.matchMedia("(pointer: coarse)").matches;
   // Узкий экран: старт с отдаления, чтобы точки слились в читаемые кластеры;
@@ -165,7 +170,7 @@ function layout() {
   ctx = canvas.getContext("2d");
 
   document.body.dataset.tab = "map";
-  renderSidebar();
+  renderSidebar(state, { requestRender, focusOn, renderInspector });
   renderLegend();
   renderHelpScreen();
   syncTabbar();
@@ -195,278 +200,6 @@ function syncTabbar() {
     if (on) btn.setAttribute("aria-current", "page");
     else btn.removeAttribute("aria-current");
   });
-}
-
-/** Боковая панель: поиск, фильтры, слои, время, проекция. */
-function renderSidebar() {
-  const sidebar = document.getElementById("sidebar");
-  const { model } = state;
-
-  sidebar.innerHTML = `
-    <div class="panel">
-      <div class="panel-title">Поиск</div>
-      <input type="text" id="search" placeholder="Название игры…" value="${escapeHtml(state.search)}" />
-      <div class="search-results" id="search-results"></div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-title">Временной фильтр</div>
-      <div class="field">
-        <div class="field-label"><span>Год</span><b id="year-label">${state.yearFrom} — ${state.yearTo}</b></div>
-        <div class="row">
-          <input type="range" id="year-from" min="${model.yearRange[0]}" max="${model.yearRange[1]}" value="${state.yearFrom}" />
-          <input type="range" id="year-to" min="${model.yearRange[0]}" max="${model.yearRange[1]}" value="${state.yearTo}" />
-        </div>
-      </div>
-      <div class="chips" id="era-chips"></div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-title">Платформы</div>
-      <div class="chips" id="platform-chips"></div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-title">Жанровые обозначения</div>
-      <div class="chips" id="genre-chips"></div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-title">Механики</div>
-      <div id="mechanic-chips"></div>
-      <div class="callout" style="margin-top:0.625rem">
-        Механики описывают устройство правил (как игра сделана) — отдельный слой,
-        не входящий в 22-мерный профиль. Размечена часть датасета.
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="panel-title">Визуальные слои</div>
-      <div id="layers"></div>
-      <div class="callout" style="margin-top:0.625rem">
-        Карта — только визуализация. Расстояния, сходство и новизна считаются
-        в исходном 22-мерном пространстве. Размер точек и числа в кластерах —
-        человеко-часы активности.
-      </div>
-    </div>
-  `;
-
-  bindSidebar();
-  renderSearchResults();
-  renderChips();
-  renderLayers();
-}
-
-function bindSidebar() {
-  const search = document.getElementById("search");
-  search.addEventListener("input", (event) => {
-    state.search = event.target.value;
-    renderSearchResults();
-    requestRender();
-  });
-
-  const yearFrom = document.getElementById("year-from");
-  const yearTo = document.getElementById("year-to");
-  const yearLabel = document.getElementById("year-label");
-
-  const updateYears = () => {
-    let from = Number(yearFrom.value);
-    let to = Number(yearTo.value);
-    if (from > to) [from, to] = [to, from];
-    state.yearFrom = from;
-    state.yearTo = to;
-    yearLabel.textContent = `${from} — ${to}`;
-    requestRender();
-  };
-  yearFrom.addEventListener("input", updateYears);
-  yearTo.addEventListener("input", updateYears);
-
-  // Быстрые пресеты эпох.
-  const eras = [
-    { label: "до 1990", from: -500, to: 1989 },
-    { label: "1990–2009", from: 1990, to: 2009 },
-    { label: "2010–2019", from: 2010, to: 2019 },
-    { label: "2020–", from: 2020, to: 2100 },
-  ];
-  const eraChips = document.getElementById("era-chips");
-  for (const era of eras) {
-    const chip = document.createElement("span");
-    chip.className = "chip";
-    chip.textContent = era.label;
-    chip.addEventListener("click", () => {
-      state.yearFrom = era.from;
-      state.yearTo = era.to;
-      yearFrom.value = era.from;
-      yearTo.value = Math.min(era.to, state.model.yearRange[1]);
-      yearLabel.textContent = `${state.yearFrom} — ${state.yearTo}`;
-      requestRender();
-    });
-    eraChips.appendChild(chip);
-  }
-}
-
-function renderChips() {
-  const { model } = state;
-
-  const genreChips = document.getElementById("genre-chips");
-  genreChips.innerHTML = "";
-  for (const genre of model.genres) {
-    const chip = document.createElement("span");
-    chip.className = `chip ${state.genres.has(genre) ? "on" : ""}`;
-    chip.textContent = genre;
-    chip.addEventListener("click", () => {
-      if (state.genres.has(genre)) state.genres.delete(genre);
-      else state.genres.add(genre);
-      chip.classList.toggle("on");
-      requestRender();
-    });
-    genreChips.appendChild(chip);
-  }
-
-  const platformChips = document.getElementById("platform-chips");
-  platformChips.innerHTML = "";
-  for (const platform of model.platforms) {
-    const chip = document.createElement("span");
-    chip.className = `chip ${state.platforms.has(platform) ? "on" : ""}`;
-    chip.textContent = platform;
-    chip.addEventListener("click", () => {
-      if (state.platforms.has(platform)) state.platforms.delete(platform);
-      else state.platforms.add(platform);
-      chip.classList.toggle("on");
-      requestRender();
-    });
-    platformChips.appendChild(chip);
-  }
-
-  renderMechanicChips();
-}
-
-/** Чипы фильтра механик: только теги, встретившиеся в размеченных играх, по семействам. */
-function renderMechanicChips() {
-  const container = document.getElementById("mechanic-chips");
-  if (!container) return;
-  container.innerHTML = "";
-
-  const { model } = state;
-  const used = new Map();
-  for (const game of model.games) {
-    if (!Array.isArray(game.mechanics)) continue;
-    for (const mechanic of game.mechanics) used.set(mechanic.id, (used.get(mechanic.id) ?? 0) + 1);
-  }
-
-  const families = new Map();
-  for (const mechanic of MECHANICS) {
-    if (!used.has(mechanic.id)) continue;
-    if (!families.has(mechanic.family)) families.set(mechanic.family, []);
-    families.get(mechanic.family).push(mechanic);
-  }
-
-  if (!families.size) {
-    const empty = document.createElement("div");
-    empty.className = "desc";
-    empty.textContent = "В датасете пока нет размеченных механик.";
-    container.appendChild(empty);
-    return;
-  }
-
-  for (const [family, list] of families) {
-    const group = document.createElement("div");
-    group.className = "mech-family";
-    const title = document.createElement("div");
-    title.className = "mech-family-title";
-    title.textContent = family;
-    group.appendChild(title);
-
-    const chips = document.createElement("div");
-    chips.className = "chips";
-    for (const mechanic of list) {
-      const chip = document.createElement("span");
-      chip.className = `chip ${state.mechanics.has(mechanic.id) ? "on" : ""}`;
-      chip.textContent = mechanic.label;
-      chip.title = mechanic.desc;
-      chip.addEventListener("click", () => {
-        if (state.mechanics.has(mechanic.id)) state.mechanics.delete(mechanic.id);
-        else state.mechanics.add(mechanic.id);
-        chip.classList.toggle("on");
-        requestRender();
-      });
-      chips.appendChild(chip);
-    }
-    group.appendChild(chips);
-    container.appendChild(group);
-  }
-}
-
-function renderLayers() {
-  const layers = document.getElementById("layers");
-  const defs = [
-    { key: "clusters", label: "Слияние при отдалении", hint: "сумма часов" },
-    { key: "genreLabels", label: "Жанры (ориентиры)" },
-    { key: "hypotheses", label: "Гипотезы" },
-  ];
-
-  layers.innerHTML = "";
-  for (const def of defs) {
-    const row = document.createElement("label");
-    row.className = "layer-row switch";
-    row.innerHTML = `
-      <input type="checkbox" ${state.layers[def.key] ? "checked" : ""} />
-      <span class="track"></span>
-      <span>${escapeHtml(def.label)}</span>
-      ${def.hint ? `<span class="hint">${escapeHtml(def.hint)}</span>` : ""}
-    `;
-    row.querySelector("input").addEventListener("change", (event) => {
-      state.layers[def.key] = event.target.checked;
-      requestRender();
-    });
-    layers.appendChild(row);
-  }
-}
-
-function renderSearchResults() {
-  const container = document.getElementById("search-results");
-  if (!container) return;
-  container.innerHTML = "";
-
-  const query = state.search.trim().toLowerCase();
-  if (!query) return;
-
-  const matches = state.model.games
-    .filter((game) => `${game.title} ${game.developer}`.toLowerCase().includes(query))
-    .slice(0, 12);
-
-  for (const game of matches) {
-    const item = document.createElement("div");
-    item.className = "search-item";
-    item.innerHTML = `
-      <span>${escapeHtml(game.title)}</span>
-      <span class="year">${game.year > 0 ? game.year : `−${Math.abs(game.year)}`}</span>
-    `;
-    item.addEventListener("click", () => {
-      state.selection = { type: "game", index: game.index };
-      focusOn(game.index);
-      renderInspector();
-      requestRender();
-    });
-    container.appendChild(item);
-  }
-}
-
-function renderLegend() {
-  document.getElementById("legend").innerHTML = legendHtml();
-}
-
-function legendHtml() {
-  return `
-    <div class="legend-row"><span class="legend-swatch" style="background:#7dd3fc;border-radius:50%"></span> игровая система</div>
-    <div class="legend-row"><span class="legend-swatch" style="background:#4a5f82;border-radius:50%"></span> нет данных об активности</div>
-    <div class="legend-row"><span class="legend-swatch" style="background:#f9a8d4;border-radius:50%"></span> гипотеза</div>
-    <div class="legend-row"><span class="legend-swatch" style="background:#86efac;border-radius:50%"></span> точка посева пространства</div>
-    <div class="legend-row"><span class="legend-swatch" style="background:linear-gradient(90deg,#86efac,#fde047,#f87171);border-radius:50%"></span> цвет посева — противоречия правил</div>
-    <div class="legend-row"><span class="legend-swatch" style="background:rgba(110,231,249,.25);border:1px solid rgba(110,231,249,.55);border-radius:50%"></span> слитая группа</div>
-    <div class="legend-row" style="color:var(--muted-2)">размер и число внутри — человеко-часы за год</div>
-    <div class="legend-row" style="color:var(--muted-2)">(оценки; площадь круга ∝ часам)</div>
-  `;
 }
 
 /** Центрирование карты на игре. */
@@ -706,15 +439,15 @@ function renderInspector() {
   inspector.innerHTML = "";
 
   if (selection.type === "game") {
-    renderGameCard(inspector, state, selection.index, renderInspector, gameActions(selection.index));
+    renderGameCard(inspector, state, selection.index, renderInspector, promptActions.gameActions(selection.index));
   } else if (selection.type === "cluster") {
     renderClusterCard(inspector, state, selection.cluster, renderInspector);
   } else if (selection.type === "hypothesis") {
     const hypothesis = hypotheses.find((h) => h.index === selection.index);
-    if (hypothesis) renderHypothesisCard(inspector, state, hypothesis, renderInspector, hypothesisActions(hypothesis));
+    if (hypothesis) renderHypothesisCard(inspector, state, hypothesis, renderInspector, promptActions.hypothesisActions(hypothesis));
   } else if (selection.type === "space") {
     const point = spacePointCard(selection.index);
-    if (point) renderHypothesisCard(inspector, state, point, renderInspector, hypothesisActions(point));
+    if (point) renderHypothesisCard(inspector, state, point, renderInspector, promptActions.hypothesisActions(point));
   }
 
   // Выбор мог измениться из самой карточки (клик по соседу, происхождению,
@@ -817,170 +550,6 @@ function closeLab() {
   labHost = null;
 }
 
-/* ---------- Промпт гипотезы и правка профиля ---------- */
-
-// Модель противоречий зависит только от датасета — строим один раз за сессию.
-let tensionModelCache = null;
-
-function getTensionModel() {
-  if (!tensionModelCache) tensionModelCache = buildTensionModel(state.model.vectors);
-  return tensionModelCache;
-}
-
-/**
- * Промпт по вектору и seed с текущими настройками трактовки.
- * settings (необязательно) — контекстный набор жанров/платформ (для игры);
- * без него берутся общие настройки сессии (для гипотез).
- */
-function buildPromptFor(vector, seed, settings = null) {
-  const { model, promptSettings, lexicon } = state;
-  const spec = lexicon ? decodeSpec(vector, lexicon, seed, promptSettings) : null;
-  const genres = settings?.genres ?? promptSettings.genres;
-  const platforms = settings?.platforms ?? promptSettings.platforms;
-  const mechanicIds = settings?.mechanics ?? promptSettings.mechanics;
-  const mechanics = mechanicIds
-    .map((id) => MECHANICS.find((m) => m.id === id))
-    .filter(Boolean);
-  return buildDesignPrompt(vector, model.games, model.vectors, 3, {
-    spec,
-    // Сырой вектор всегда в промпте (includeRaw по умолчанию true).
-    includeNeighbors: promptSettings.includeNeighbors,
-    genres,
-    platforms,
-    mechanics,
-    genreFreedom: !genres.length && !platforms.length,
-  });
-}
-
-/** Промпт гипотезы с её унаследованными жанрами, платформами и механиками. */
-function buildHypothesisPrompt(hypothesis) {
-  return buildPromptFor(hypothesis.vector, hypothesis.seed, {
-    genres: hypothesis.genres ?? [],
-    platforms: hypothesis.platforms ?? [],
-    mechanics: hypothesis.mechanics ?? [],
-  });
-}
-
-// Черновики промптов от существующих игр: правки в окне настроек не меняют
-// саму игру в базе — игру можно взять за основу как есть.
-const gameDrafts = new Map();
-
-/** Колбэки карточки игры: окно настроек и копирование промпта от игры. */
-function gameActions(index) {
-  const game = state.model.games[index];
-  let draft = gameDrafts.get(game.id);
-  if (!draft) {
-    draft = {
-      title: game.title,
-      vector: game.vector.slice(),
-      originalVector: game.vector.slice(),
-      // Стабильная трактовка игры: одинаковый seed при каждом открытии.
-      seed: hash32(game.id),
-      baseGame: true,
-      // Контекстные выборы для промпта на основе игры: её жанры, платформы
-      // и механики. Массивы общие со state.promptSettings во время окна.
-      settings: {
-        genres: game.genres.slice(),
-        platforms: game.platforms.slice(),
-        mechanics: (game.mechanics ?? []).map((m) => m.id),
-      },
-    };
-    gameDrafts.set(game.id, draft);
-  }
-  return {
-    seed: draft.seed,
-    buildPrompt: () => buildPromptFor(draft.vector, draft.seed, draft.settings),
-    onConfigure: () => {
-      // Прокидываем выборы игры в окно настроек: жанры, платформы, механики.
-      // Прежние ссылки (контекст гипотез) восстанавливаем при закрытии окна.
-      const ps = state.promptSettings;
-      const prev = { genres: ps.genres, platforms: ps.platforms, mechanics: ps.mechanics };
-      ps.genres = draft.settings.genres;
-      ps.platforms = draft.settings.platforms;
-      ps.mechanics = draft.settings.mechanics;
-      openPromptSettings(state, draft, {
-        buildPrompt: () => buildPromptFor(draft.vector, draft.seed, draft.settings),
-        onVectorChange: (vector) => {
-          draft.vector = vector.slice();
-        },
-        refresh: () => {},
-        onClose: () => {
-          ps.genres = prev.genres;
-          ps.platforms = prev.platforms;
-          ps.mechanics = prev.mechanics;
-        },
-      });
-    },
-  };
-}
-
-/** Колбэки карточки гипотезы: окно настроек и копирование настроенного промпта. */
-function hypothesisActions(hypothesis) {
-  return {
-    buildPrompt: () => buildHypothesisPrompt(hypothesis),
-    onConfigure: () => {
-      // Жанры, платформы и механики гипотезы наследуются от исходных систем
-      // и прокидываются в окно настроек. Правки сохраняются в гипотезу.
-      const ps = state.promptSettings;
-      const prev = { genres: ps.genres, platforms: ps.platforms, mechanics: ps.mechanics };
-      ps.genres = hypothesis.genres ? [...hypothesis.genres] : [];
-      ps.platforms = hypothesis.platforms ? [...hypothesis.platforms] : [];
-      ps.mechanics = hypothesis.mechanics ? [...hypothesis.mechanics] : [];
-      openPromptSettings(state, hypothesis, {
-        buildPrompt: () => buildPromptFor(hypothesis.vector, hypothesis.seed),
-        onVectorChange: (vector) => applyVectorEdit(hypothesis, vector),
-        refresh: () => {
-          renderInspector();
-          requestRender();
-        },
-        onClose: () => {
-          hypothesis.genres = ps.genres.slice();
-          hypothesis.platforms = ps.platforms.slice();
-          hypothesis.mechanics = ps.mechanics.slice();
-          ps.genres = prev.genres;
-          ps.platforms = prev.platforms;
-          ps.mechanics = prev.mechanics;
-        },
-      });
-    },
-  };
-}
-
-/**
- * Правка профиля гипотезы (ползунки окна настроек): точка едет по карте,
- * карточка пересчитывает дельты, новизну, противоречия и сильные стороны.
- * У точки посева также двигается её позиция в облаке; цвет остаётся
- * как при посеве (он кодирует противоречия исходного случайного профиля).
- */
-function applyVectorEdit(hypothesis, vector) {
-  const { model } = state;
-  hypothesis.vector = vector.slice();
-
-  const originVector = model.vectors[hypothesis.origins[0]];
-  hypothesis.deltas = vector.map((v, i) => v - originVector[i]);
-  hypothesis.changed = hypothesis.deltas
-    .map((d, i) => (Math.abs(d) > 1e-6 ? i : -1))
-    .filter((i) => i >= 0);
-
-  hypothesis.coords = placeAmongAnchors(vector, model.anchors);
-  hypothesis.novelty = describeHypothesis(vector, model.games, model.vectors, hypothesis.origins);
-
-  const tensionModel = getTensionModel();
-  hypothesis.tensions = detectTensions(vector, model.vectors, tensionModel);
-  const tension = tensionScore(vector, tensionModel);
-  hypothesis.tensionSum = tension.sum;
-  hypothesis.tensionCount = tension.count;
-  hypothesis.strengths = suggestStrengths(vector);
-
-  if (hypothesis.fromSpace && spacePoints) {
-    spacePoints.coords[hypothesis.index * 2] = hypothesis.coords[0];
-    spacePoints.coords[hypothesis.index * 2 + 1] = hypothesis.coords[1];
-  }
-
-  renderInspector();
-  requestRender();
-}
-
 /** Генерация гипотез в исходном 22-мерном пространстве и размещение на карте. */
 function generateHypotheses() {
   if (state.lab.mode === "space") {
@@ -1060,7 +629,7 @@ function generateHypotheses() {
   }
 
   const batch = Date.now();
-  const tensionModel = getTensionModel();
+  const tensionModel = promptActions.getTensionModel();
 
   const all = results.map((result, i) => {
     const noveltyInfo = describeHypothesis(result.vector, model.games, model.vectors, result.origins);
@@ -1265,7 +834,7 @@ function spacePointCard(index) {
       nearestGame: model.games[near.nearest]?.title ?? null,
       activeAxes: vector.filter((v) => v >= 0.5).length,
     },
-    tensions: detectTensions(vector, model.vectors, getTensionModel()),
+    tensions: detectTensions(vector, model.vectors, promptActions.getTensionModel()),
     tensionSum: sp.tensionSum[index],
     tensionCount: sp.tensionCount[index],
     strengths: suggestStrengths(vector),
@@ -1273,126 +842,6 @@ function spacePointCard(index) {
 
   sp.cards.set(index, card);
   return card;
-}
-
-/** Содержимое справки: общее для модального окна и мобильной вкладки. */
-function helpContentHtml() {
-  return `
-      <h2>Game Atlas — справка</h2>
-      <p>Это атлас игровых систем: игры расположены здесь не по жанрам, а по сходству
-      их правил. Каждая игра описана 22 характеристиками (тактическая глубина, случайность,
-      кооперация и т.д.) от 0 до 1, а игры со схожими характеристиками стоят на карте ближе друг к другу.</p>
-
-      <h3>Зачем это нужно</h3>
-      <ul>
-        <li>Находить игры со схожими правилами, даже если у них разные жанры, и видеть
-        степень родства между играми.</li>
-        <li>Смотреть «ландшафт» игр: какие системы между собой близки, а какие далёки.
-        Почти любая игра — небольшая мутация уже известных, и на карте это видно.</li>
-        <li>Находить «свободные территории» — сочетания характеристик, которых ещё не
-        занимала ни одна игра, — и придумывать из них новую игру.</li>
-      </ul>
-
-      <h3>Как пользоваться</h3>
-      <ul>
-        <li><b>Нижняя панель (телефон).</b> Кнопки «Фильтры», «Карта», «Лаборатория»,
-        «Справка» переключают панели: каждая занимает весь экран.</li>
-        <li><b>Карта.</b> Каждая точка — игра: чем ближе точки, тем сходнее правила.
-        Колесо мыши или щипок двумя пальцами — масштаб, перетаскивание — панорама,
-        клик или тап по точке — карточка игры.
-        Размер точки — активность игры (человеко-часы за год).</li>
-        <li><b>Фильтры.</b> Слева на компьютере, вкладка «Фильтры» внизу на телефоне.
-        Поиск по названию и фильтры: год выхода, жанр, платформа.
-        Ниже — визуальные слои: кластеры, жанровые ориентиры, гипотезы.</li>
-        <li><b>Карточка игры.</b> Открывается кликом или тапом по точке: профиль из 22
-        характеристик, ближайшие системы по правилам, обоснование и источники.
-        Закрывается крестиком в заголовке карточки.</li>
-        <li><b>Кнопка «Лаборатория гипотез».</b> Мутация существующих игр
-        (ползунки «Мутация правил» и «Мутация механик»), их комбинация, поиск редких сочетаний или случайный посев всего пространства
-        возможных систем (тысячи точек, равномерных в 22D и спроецированных на карту;
-        клик по точке — её профиль, цвет — противоречия правил от зелёного к красному,
-        яркость — дальность от известных игр, пунктир — граница облака карты).
-        Каждый запуск даёт профиль — набор характеристик, «отойдя» в сторону от всех
-        известных игр. Чекбокс «Убрать противоречивые» скрывает идеи с силой противоречий
-        выше порога: сила — сумма напряжений пар характеристик, редко встречающихся вместе
-        в существующих играх.</li>
-        <li><b>Кнопка «Скопировать промпт»</b> (в карточке игры или гипотезы). Готовый
-        промпт вставляется в любой ИИ-чат — он попытается придумать правила новой игры
-        по этому профилю. Сам сайт правила не придумывает: он даёт только
-        «свободные» характеристики. Любую существующую игру можно взять за основу как есть.</li>
-        <li><b>Кнопка «Настроить промпт»</b> (над «Скопировать промпт»). Открывает окно
-        настроек: 22 ползунка профиля по цветам групп (в карточке гипотезы правка сразу
-        меняет гипотезу на карте; в карточке игры — только черновик промпта), трактовки
-        характеристик — случайные жанрово-нейтральные способы обеспечить профиль
-        («Другая трактовка» меняет только их, не профиль), параметры промпта и живое
-        превью. Для промпта на основе существующей игры жанры, платформы и механики
-        подставляются из неё; у гипотез они не выбраны. Копирование отдаёт настроенный
-        промпт.</li>
-      </ul>
-
-      <h3>Что характеристики значат — и не значат</h3>
-      <p>Характеристики описывают только правила как систему: без графики, атмосферы,
-      сюжета и субъективного впечатления игрока. Две игры с одинаковым профилем могут
-      воплотиться в разные по ощущению и смыслу игры. Сгенерированные сочетания
-      ничего не гарантируют — они лишь говорят: «такого набора характеристик ещё не было».
-      Это отправная точка и каркас, а не рецепт игры.</p>
-
-      <h3>Как это устроено</h3>
-      <p>Карта — лишь двумерная проекция для просмотра. Расстояния, поиск соседей,
-      кластеры и новизна считаются в исходном 22-мерном пространстве.</p>
-      <table>
-        <tr><th>Задача</th><th>Метод</th></tr>
-        <tr><td>Проекция</td><td>совместный t-SNE игр и посева одной картой (соседство честно по всем 22 осям), зафиксирована; новые точки — интерполяцией по якорям той же карты</td></tr>
-        <tr><td>Кластеры</td><td>иерархический Уорд в 22-мерном пространстве, слияние при отдалении</td></tr>
-        <tr><td>Гипотезы</td><td>мутация от всех игр, комбинация, поиск редких сочетаний, случайный посев пространства</td></tr>
-      </table>
-
-      <h3>О данных</h3>
-      <p>Демонстрационный набор (около 100 игр, в основном самые известные). Профили
-      характеристик составлены вручную по открытым описаниям правил; активности —
-      приблизительные оценки человеко-часов за год (порядок величины, не точная
-      статистика, и отражают то, во что играют сейчас). Пока игр мало, пространство
-      игровых правил разрежено: сгенерированные мутации могут попадать в места,
-      которые на карте выглядят свободными, но на деле заняты играми, просто не
-      занесёнными в базу. По мере роста базы пространство будет уплотняться, и новые
-      идеи будут всё чаще вытесняться в действительно неизведанные участки.</p>
-
-      <p>Исходники, датасет и протокол для ИИ-агентов — в репозитории на
-      <a href="https://github.com/Trofimm/GameAtlas" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">GitHub</a>
-      (для агентов: <code>llms.txt</code> → <code>Docs/agents.md</code>).</p>
-
-  `;
-}
-
-/** Вкладка «Справка» на мобильных: легенда карты + полный текст справки. */
-function renderHelpScreen() {
-  const screen = document.getElementById("help-screen");
-  screen.innerHTML = `
-    <div class="panel">
-      <div class="panel-title">Легенда карты</div>
-      <div class="legend-rows">${legendHtml()}</div>
-    </div>
-    <div class="panel help-panel">${helpContentHtml()}</div>
-  `;
-}
-
-/** Справка для пользователя сайта: что это, зачем и как пользоваться. */
-function showInfo() {
-  const backdrop = document.createElement("div");
-  backdrop.className = "modal-backdrop";
-  backdrop.innerHTML = `
-    <div class="modal">
-      ${helpContentHtml()}
-      <div style="margin-top:1.125rem;text-align:right">
-        <button class="btn primary" data-close>Закрыть</button>
-      </div>
-    </div>
-  `;
-  backdrop.querySelector("[data-close]").addEventListener("click", () => backdrop.remove());
-  backdrop.addEventListener("click", (event) => {
-    if (event.target === backdrop) backdrop.remove();
-  });
-  document.body.appendChild(backdrop);
 }
 
 boot();
