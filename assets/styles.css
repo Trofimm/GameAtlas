@@ -1062,7 +1062,7 @@ input[type="checkbox"] {
   left: 50%;
   transform: translateX(-50%);
   bottom: 0.875rem;
-  width: min(42.5rem, calc(100% - 2.5rem));
+  width: min(56rem, calc(100% - 2.5rem));
   /* Панель не должна выходить за пределы карты на низких экранах. */
   max-height: calc(100% - 1.75rem);
   display: flex;
@@ -1092,10 +1092,17 @@ input[type="checkbox"] {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
   background: linear-gradient(92deg, var(--accent), var(--accent-3));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Названия режимов не переносятся внутри чипа: вся шапка должна
+   помещаться в одну строку. */
+.lab-head .chip {
+  white-space: nowrap;
 }
 
 .lab-body {

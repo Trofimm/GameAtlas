@@ -95,36 +95,40 @@ function renderBody(body, state, callbacks) {
       "Клик по любой точке открывает её профиль.";
     left.appendChild(note);
   } else {
-    // Ползунок мутации — общий для остальных режимов.
-    const mutationField = document.createElement("div");
-    mutationField.className = "field";
-    mutationField.innerHTML = `
-      <div class="field-label">
-        <span>Мутация</span>
-        <b>${(lab.mutation * 100).toFixed(0)}%</b>
-      </div>
-      <input type="range" id="lab-mutation" min="0" max="100" value="${lab.mutation * 100}" />
-      <div class="desc" style="margin-top:0.25rem">
-        ${lab.mutation < 0.33 ? "Близкие варианты знакомых систем" : lab.mutation < 0.66 ? "Заметные отклонения" : "Радикальные конфигурации"}
-      </div>
-    `;
-    left.appendChild(mutationField);
-    left.appendChild(buildConflictFilter(state, callbacks));
+    if (lab.mode === "mutate") {
+      // Ползунок мутации — только для режима мутации. Минимум 1%: 0% дал бы
+      // исходную систему без изменений, что не является гипотезой.
+      const mutationField = document.createElement("div");
+      mutationField.className = "field";
+      mutationField.innerHTML = `
+        <div class="field-label">
+          <span>Мутация</span>
+          <b>${(lab.mutation * 100).toFixed(0)}%</b>
+        </div>
+        <input type="range" id="lab-mutation" min="1" max="100" value="${lab.mutation * 100}" />
+        <div class="desc" style="margin-top:0.25rem">
+          ${lab.mutation < 0.33 ? "Близкие варианты знакомых систем" : lab.mutation < 0.66 ? "Заметные отклонения" : "Радикальные конфигурации"}
+        </div>
+      `;
+      left.appendChild(mutationField);
 
-    const slider = mutationField.querySelector("#lab-mutation");
-    slider.addEventListener("input", (event) => {
-      lab.mutation = Number(event.target.value) / 100;
-      const label = mutationField.querySelector("b");
-      label.textContent = `${(lab.mutation * 100).toFixed(0)}%`;
-      const hint = mutationField.querySelector(".desc");
-      hint.textContent =
-        lab.mutation < 0.33
-          ? "Близкие варианты знакомых систем"
-          : lab.mutation < 0.66
-            ? "Заметные отклонения"
-            : "Радикальные конфигурации";
-      callbacks.onMutationChange();
-    });
+      const slider = mutationField.querySelector("#lab-mutation");
+      slider.addEventListener("input", (event) => {
+        lab.mutation = Math.max(0.01, Number(event.target.value) / 100);
+        const label = mutationField.querySelector("b");
+        label.textContent = `${(lab.mutation * 100).toFixed(0)}%`;
+        const hint = mutationField.querySelector(".desc");
+        hint.textContent =
+          lab.mutation < 0.33
+            ? "Близкие варианты знакомых систем"
+            : lab.mutation < 0.66
+              ? "Заметные отклонения"
+              : "Радикальные конфигурации";
+        callbacks.onMutationChange();
+      });
+    }
+
+    left.appendChild(buildConflictFilter(state, callbacks));
 
     if (lab.mode === "mutate") {
       const note = document.createElement("div");
@@ -134,6 +138,11 @@ function renderBody(body, state, callbacks) {
         "«новые территории» по всему пространству правил. Сила отклонения задаётся ползунком.";
       left.appendChild(note);
     } else if (lab.mode === "combine") {
+      const note = document.createElement("div");
+      note.className = "callout";
+      note.textContent =
+        "Комбинация систем: характеристики родителей плавно смешиваются между собой. Мутации не применяются.";
+      left.appendChild(note);
       left.appendChild(buildParentPicker(state, callbacks));
     } else {
       const note = document.createElement("div");

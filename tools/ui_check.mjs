@@ -167,7 +167,6 @@ for (const c of unusual.slice(0, 3)) {
 
 const combo = combine(
   [model.vectors[baseIndex], model.vectors[model.games.findIndex((g) => g.id === "chess")]],
-  0.5,
   random,
 );
 console.log(`  Комбинация Factorio + Шахматы: изменено ${combo.changed.length} осей`);

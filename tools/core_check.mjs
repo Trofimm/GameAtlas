@@ -122,7 +122,7 @@ const mutated = mutate(vectors[baseIndex], 0.5, random);
 console.log(`  Мутация ${games[baseIndex].title} (сила 0.5): изменено ${mutated.changed.length} характеристик`);
 console.log(`    Новизна: ${novelty(mutated.vector, vectors).nearestDistance.toFixed(3)}`);
 
-const combo = combine([vectors[baseIndex], vectors[games.findIndex((g) => g.id === "dnd")]], 0.4, random);
+const combo = combine([vectors[baseIndex], vectors[games.findIndex((g) => g.id === "dnd")]], random);
 console.log(`  Комбинация Factorio + D&D: изменено ${combo.changed.length} характеристик`);
 
 const unusual = findUnusualCombinations(vectors, { count: 5, random: makeRandom(9) });

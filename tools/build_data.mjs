@@ -239,7 +239,7 @@ for (let i = 0; i < COMBINATIONS_COUNT; i += 1) {
   const picked = new Set();
   while (picked.size < count) picked.add(Math.floor(random() * games.length));
   const idx = [...picked];
-  const c = combine(idx.map((k) => vectors[k]), 0.3 + random() * 0.5, random);
+  const c = combine(idx.map((k) => vectors[k]), random);
   pushIdea(
     { id: `comb-${i}`, kind: "combination", origins: idx.map((k) => games[k].id) },
     c.vector,

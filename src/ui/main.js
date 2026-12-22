@@ -917,7 +917,7 @@ function generateHypotheses() {
   } else if (state.lab.mode === "combine") {
     const parents = state.lab.parents.length ? state.lab.parents : [0, 1];
     for (let i = 0; i < 12; i += 1) {
-      const result = combine(parents.map((p) => model.vectors[p]), state.lab.mutation, random);
+      const result = combine(parents.map((p) => model.vectors[p]), random);
       results.push({
         vector: result.vector,
         changed: result.changed,

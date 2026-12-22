@@ -65,35 +65,30 @@ export function mutate(vector, mutationStrength, random, options = {}) {
 /**
  * B. Комбинация: вектор, собранный из нескольких систем.
  *
- * Для каждой характеристики берётся взвешенная выборка среди родителей:
- * либо значение одного из них (дискретный перенос), либо среднее (смешивание).
+ * Каждая характеристика — плавное смешивание значений родителей (взвешенное
+ * среднее со случайными весами). Мутации не применяются: комбинация только
+ * блендит параметры родителей.
  *
  * @param {number[][]} parents векторы родительских систем
- * @param {number} mutationStrength влияет на долю плавного смешивания
  * @param {function} random ГПСЧ
  */
-export function combine(parents, mutationStrength, random) {
+export function combine(parents, random) {
   if (parents.length === 0) throw new Error("Для комбинации нужна хотя бы одна система");
-  if (parents.length === 1) return mutate(parents[0], mutationStrength, random);
 
-  // Доля «переноса» против «смешивания»: при высокой мутации — больше смешивания.
-  const blendBias = 0.3 + mutationStrength * 0.5;
+  const dim = parents[0].length;
+  const deltas = new Array(dim).fill(0);
+  if (parents.length === 1) {
+    return { vector: parents[0].slice(), changed: [], deltas };
+  }
 
-  const vector = new Array(parents[0].length);
+  const vector = new Array(dim);
   const changed = [];
-  const deltas = new Array(parents[0].length).fill(0);
 
-  for (let i = 0; i < parents[0].length; i += 1) {
-    if (random() < blendBias) {
-      // Плавное смешивание: случайные веса.
-      const weights = parents.map(() => random() + 0.05);
-      const sum = weights.reduce((a, b) => a + b, 0);
-      vector[i] = clamp01(parents.reduce((acc, p, k) => acc + (p[i] * weights[k]) / sum, 0));
-    } else {
-      // Дискретный перенос значения от одного из родителей.
-      const pick = Math.min(parents.length - 1, Math.floor(random() * parents.length));
-      vector[i] = parents[pick][i];
-    }
+  for (let i = 0; i < dim; i += 1) {
+    // Плавное смешивание характеристик родителей: случайные веса.
+    const weights = parents.map(() => random() + 0.05);
+    const sum = weights.reduce((a, b) => a + b, 0);
+    vector[i] = clamp01(parents.reduce((acc, p, k) => acc + (p[i] * weights[k]) / sum, 0));
     deltas[i] = vector[i] - parents[0][i];
     if (Math.abs(deltas[i]) > 1e-6) changed.push(i);
   }

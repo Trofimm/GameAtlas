@@ -53,7 +53,7 @@ if (kind === "mutation") {
   const picked = new Set();
   while (picked.size < count) picked.add(Math.floor(random() * games.length));
   const idx = [...picked];
-  vector = combine(idx.map((i) => vectors[i]), 0.3 + random() * 0.5, random).vector;
+  vector = combine(idx.map((i) => vectors[i]), random).vector;
   origins = idx.map((i) => games[i].id);
 } else {
   const [u] = findUnusualCombinations(vectors, { count: 1, random });
