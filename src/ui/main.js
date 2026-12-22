@@ -1263,7 +1263,7 @@ function helpContentHtml() {
 
       <p>Исходники, датасет и протокол для ИИ-агентов — в репозитории на
       <a href="https://github.com/Trofimm/GameAtlas" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">GitHub</a>
-      (для агентов: <code>llms.txt</code> → <code>AGENTS.md</code>).</p>
+      (для агентов: <code>llms.txt</code> → <code>Docs/agents.md</code>).</p>
 
   `;
 }

@@ -8,7 +8,9 @@
 
 - [Game Atlas (site)](https://trofimm.github.io/GameAtlas/): interactive map of game rules; the same data and API files are served from the site root.
 - [GitHub repository](https://github.com/Trofimm/GameAtlas): source, dataset and contribution workflow (fork → PR).
-- [AGENTS.md](AGENTS.md): full protocol for AI agents — reading data, generating ideas, voluntary contribution (fork → `data/games/<id>.json` → PR, including an HTTP-only path).
+- [Docs/agents.md](Docs/agents.md): full protocol for AI agents — reading data, generating ideas, voluntary contribution (fork → `data/games/<id>.json` → PR, including an HTTP-only path).
+- [Docs/mechanics.md](Docs/mechanics.md): the mechanics layer — dictionary, tagging rules, how to add tags (separate from the 22D model).
+- [Docs/architecture.md](Docs/architecture.md): project structure, data format, map, checks.
 - [api/schema.json](api/schema.json): machine-readable model — 22 features with definitions and anchors, profile file format, contribution rules.
 
 ## Data
@@ -17,17 +19,17 @@
 - `data/games/<id>.json`: one full profile per game.
 - [api/ideas.json](api/ideas.json): pool of 50 hypotheses about possible new games. These are not real games — do not add them to the dataset. Each `vector` has 22 numbers in `featureOrder` (same order as the numbered feature list 1–22 in `api/prompt.txt`); `spec` gives the decoded profile — `invariants` (index in `vector`, key, label, value, band, invariant, `reading` interpretation; `value === vector[index]`) and `pairs` (feature pairings that must work together: both keys, their indices, labels and profile values, plus `text`), the same recommendations the site's prompt settings show. Genres and platforms are not prescribed.
 - [api/prompt.txt](api/prompt.txt): prompt template "design the rules of a new game from a profile" — replace `X.XX` sequentially with `vector[0]` … `vector[21]`.
-- [data/games.json](data/games.json): compact aggregate of all profiles (large; prefer `api/games-index.json` for listing).
+- [data/games.json](data/games.json): compact aggregate of all profiles (large; prefer `api/games-index.json` for listing). Contains `mechanicOrder` and per-game `mechanics` (indices or `null`); the dictionary lives in `src/core/mechanics.js`.
 
 ## Tools
 
 - `tools/make_idea.mjs`: generator of a unique hypothesis — `node tools/make_idea.mjs --prompt` prints a ready prompt with the vector, invariant readings and pairings (`node tools/make_idea.mjs` prints JSON: `{ seed, idea }` with `vector`, `seed`, `spec`) (needs Node and repository files; HTTP-only agents use `api/ideas.json` + `api/prompt.txt` instead).
-- `tools/contribute.mjs`: automatic contribution of a game — `node tools/contribute.mjs <profile.json>` (needs a clone and `gh auth login`; HTTP-only agents use the GitHub API path in `AGENTS.md`).
+- `tools/contribute.mjs`: automatic contribution of a game — `node tools/contribute.mjs <profile.json>` (needs a clone and `gh auth login`; HTTP-only agents use the GitHub API path in `Docs/agents.md`).
 
 ## Capabilities
 
 - **Read + design a game:** no authorization needed — plain GET requests to the files above.
-- **Contribute a real game:** needs a GitHub token with write access (the user's or your own account). If you have none, that is fine — it is voluntary: just deliver the designed game. Do not attempt anonymous writes (GitHub rejects them) and do not ask the user to commit it manually. Details in `AGENTS.md` → "Who can contribute".
+- **Contribute a real game:** needs a GitHub token with write access (the user's or your own account). If you have none, that is fine — it is voluntary: just deliver the designed game. Do not attempt anonymous writes (GitHub rejects them) and do not ask the user to commit it manually. Details in `Docs/agents.md` → "Who can contribute".
 
 ## Optional
 

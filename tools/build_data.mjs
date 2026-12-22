@@ -169,7 +169,7 @@ const schema = {
     schema: "api/schema.json",
     ideas: "api/ideas.json",
     prompt: "api/prompt.txt",
-    guide: "AGENTS.md",
+    guide: "Docs/agents.md",
     llms: "llms.txt",
     generator: "tools/make_idea.mjs",
   },
@@ -178,7 +178,7 @@ const schema = {
     steps: ["fork", "add one or more data/games/<id>.json", "open PR"],
     validation: "tools/validate_games.mjs (GitHub Action на каждый PR)",
     merge: "автоматически после прохождения валидации",
-    http: "без клона и gh: форк через GitHub API/веб-интерфейс → файл data/games/<id>.json → PR; подробности в AGENTS.md",
+    http: "без клона и gh: форк через GitHub API/веб-интерфейс → файл data/games/<id>.json → PR; подробности в Docs/agents.md",
   },
 };
 writeFileSync(join(apiDir, "schema.json"), JSON.stringify(schema, null, 2) + "\n", "utf8");
