@@ -383,6 +383,105 @@ export function placeAmongAnchors(vector, anchors, k = 4) {
 }
 
 /**
+ * Размещение новой точки на карте и оценка её новизны одним проходом по
+ * якорям. Первые gameCount якорей — игры датасета (см. resolveProjection:
+ * anchors.vectors = [...vectors, ...seedVectors]), поэтому новизна считается
+ * в том же проходе без отдельного перебора игр.
+ *
+ * Результат бит-в-бит совпадает с парой placeAmongAnchors(vector, anchors)
+ * и novelty(vector, gameVectors): тот же порядок суммирования d² и
+ * расстояний, строгое < для ближайшей игры, стабильный тай-брейк по
+ * индексу для топ-k.
+ *
+ * @param {number[]} vector вектор новой точки (22D)
+ * @param {{vectors:number[][], coords:number[][]}} anchors якоря карты
+ * @param {number} gameCount число первых якорей, являющихся играми
+ * @param {number} k число опорных соседей
+ * @returns {{coords:number[], nearest:number, nearestDistance:number, meanDistance:number}}
+ */
+export function placeAmongAnchorsWithNovelty(vector, anchors, gameCount, k = 4) {
+  const { vectors, coords } = anchors;
+  const n = vectors.length;
+  const dim = vector.length;
+
+  // Индексы растут, поэтому при равных d2 меньший индекс остаётся
+  // впереди — тай-брейк как в сортировке по (d2, индекс).
+  const kk = Math.min(k, n);
+  const topIdx = new Int32Array(kk);
+  const topD2 = new Float64Array(kk);
+  let filled = 0;
+
+  const games = Math.min(gameCount, n);
+  let nearest = 0;
+  let nearestDistance = Infinity;
+  let sumDistances = 0;
+
+  for (let i = 0; i < n; i += 1) {
+    const row = vectors[i];
+    let sum = 0;
+    for (let d = 0; d < dim; d += 1) {
+      const diff = vector[d] - row[d];
+      sum += diff * diff;
+    }
+
+    // Новизна по первым gameCount якорям (игры): порядок как в novelty.
+    if (i < games) {
+      const dist = Math.sqrt(sum);
+      sumDistances += dist;
+      if (dist < nearestDistance) {
+        nearestDistance = dist;
+        nearest = i;
+      }
+    }
+
+    if (filled < kk) {
+      let t = filled;
+      while (t > 0 && topD2[t - 1] > sum) {
+        topD2[t] = topD2[t - 1];
+        topIdx[t] = topIdx[t - 1];
+        t -= 1;
+      }
+      topD2[t] = sum;
+      topIdx[t] = i;
+      filled += 1;
+    } else if (sum < topD2[kk - 1]) {
+      let t = kk - 1;
+      while (t > 0 && topD2[t - 1] > sum) {
+        topD2[t] = topD2[t - 1];
+        topIdx[t] = topIdx[t - 1];
+        t -= 1;
+      }
+      topD2[t] = sum;
+      topIdx[t] = i;
+    }
+  }
+
+  // Среднее расстояние по играм — сумма sqrt в порядке индексов, как в novelty.
+  const meanDistance = games > 0 ? sumDistances / games : 0;
+
+  let placed;
+  if (n === 0) {
+    placed = [0, 0];
+  } else if (topD2[0] < 1e-12) {
+    placed = [coords[topIdx[0]][0], coords[topIdx[0]][1]];
+  } else {
+    let wx = 0;
+    let wy = 0;
+    let wSum = 0;
+    for (let t = 0; t < kk; t += 1) {
+      const i = topIdx[t];
+      const w = 1 / (Math.sqrt(topD2[t]) + 1e-6);
+      wx += coords[i][0] * w;
+      wy += coords[i][1] * w;
+      wSum += w;
+    }
+    placed = [wx / wSum, wy / wSum];
+  }
+
+  return { coords: placed, nearest, nearestDistance, meanDistance };
+}
+
+/**
  * Выпуклая оболочка точек (монотонная цепь Эндрю).
  * Возвращает вершины оболочки без повторов (порядок обхода согласован).
  */

@@ -91,7 +91,8 @@ export function mutate(vector, mutationStrength, random, options = {}) {
 
   const next = vector.slice();
   const changed = [];
-  const deltas = vector.slice();
+  // Дельта незатронутой оси — ноль, а не исходное значение характеристики.
+  const deltas = new Array(vector.length).fill(0);
 
   for (const i of indices) {
     // Приблизительно нормальное распределение через сумму равномерных.
@@ -276,8 +277,10 @@ export function findUnusualCombinations(vectors, options = {}) {
  * Оценка «необычности» готового вектора относительно датасета.
  * Используется для карточки гипотезы.
  */
-export function describeHypothesis(vector, games, vectors, originIndexes) {
-  const near = novelty(vector, vectors);
+export function describeHypothesis(vector, games, vectors, originIndexes, precomputed = null) {
+  // precomputed (необязательно) — уже посчитанная новизна из объединённого
+  // прохода placeAmongAnchorsWithNovelty: { nearest, nearestDistance, meanDistance }.
+  const near = precomputed ?? novelty(vector, vectors);
 
   const neighbors = originIndexes
     .map((i) => ({ index: i, game: games[i] }))
@@ -383,6 +386,31 @@ export function detectTensions(vector, vectors, prebuiltModel = null) {
 
   tensions.sort((a, b) => b.tension - a.tension);
   return tensions.slice(0, 4);
+}
+
+/**
+ * Сводка противоречий и топ-4 пар за один проход по tensionPairs:
+ * заменяет пару tensionScore + detectTensions для одного и того же вектора.
+ * Результат бит-в-бит совпадает с ними (тот же порядок суммирования и
+ * стабильная сортировка по tension).
+ *
+ * @param {number[]|Float32Array} vector профиль
+ * @param {object} tensionModel результат buildTensionModel
+ * @param {number} threshold порог напряжения пары
+ * @returns {{sum:number, count:number, max:number, tensions:{a:string,b:string,tension:number}[]}}
+ */
+export function tensionReport(vector, tensionModel, threshold = TENSION_PAIR_MIN) {
+  const pairs = tensionPairs(vector, tensionModel, threshold);
+  let sum = 0;
+  let max = 0;
+  const tensions = [];
+  for (const { i, j, tension } of pairs) {
+    sum += tension;
+    if (tension > max) max = tension;
+    tensions.push({ a: FEATURES[i].label, b: FEATURES[j].label, tension });
+  }
+  tensions.sort((a, b) => b.tension - a.tension);
+  return { sum, count: pairs.length, max, tensions: tensions.slice(0, 4) };
 }
 
 /**

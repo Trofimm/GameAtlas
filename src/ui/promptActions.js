@@ -9,12 +9,11 @@ import { decodeSpec, hash32 } from "../core/lexicon.js";
 import {
   buildDesignPrompt,
   describeHypothesis,
-  detectTensions,
-  tensionScore,
+  tensionReport,
   buildTensionModel,
   suggestStrengths,
 } from "../core/hypotheses.js";
-import { placeAmongAnchors } from "../core/projection.js";
+import { placeAmongAnchorsWithNovelty } from "../core/projection.js";
 import { openPromptSettings } from "./promptSettings.js";
 
 /**
@@ -167,12 +166,19 @@ export function createPromptActions(state, hooks) {
       .map((d, i) => (Math.abs(d) > 1e-6 ? i : -1))
       .filter((i) => i >= 0);
 
-    hypothesis.coords = placeAmongAnchors(vector, model.anchors);
-    hypothesis.novelty = describeHypothesis(vector, model.games, model.vectors, hypothesis.origins);
+    // Размещение на карте и новизна — одним проходом по якорям.
+    const placed = placeAmongAnchorsWithNovelty(vector, model.anchors, model.vectors.length);
+    hypothesis.coords = placed.coords;
+    hypothesis.novelty = describeHypothesis(vector, model.games, model.vectors, hypothesis.origins, {
+      nearest: placed.nearest,
+      nearestDistance: placed.nearestDistance,
+      meanDistance: placed.meanDistance,
+    });
 
+    // Сводка противоречий и топ-4 пар — одним проходом.
     const tensionModel = getTensionModel();
-    hypothesis.tensions = detectTensions(vector, model.vectors, tensionModel);
-    const tension = tensionScore(vector, tensionModel);
+    const tension = tensionReport(vector, tensionModel);
+    hypothesis.tensions = tension.tensions;
     hypothesis.tensionSum = tension.sum;
     hypothesis.tensionCount = tension.count;
     hypothesis.strengths = suggestStrengths(vector);

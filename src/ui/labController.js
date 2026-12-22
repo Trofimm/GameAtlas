@@ -16,11 +16,11 @@ import {
   describeHypothesis,
   suggestStrengths,
   detectTensions,
-  tensionScore,
+  tensionReport,
 } from "../core/hypotheses.js";
 import { randomSeed } from "../core/lexicon.js";
 import { makeRandom } from "../core/metrics.js";
-import { placeAmongAnchors, seedSpace } from "../core/projection.js";
+import { placeAmongAnchorsWithNovelty, seedSpace } from "../core/projection.js";
 import { novelty } from "../core/density.js";
 
 /**
@@ -212,8 +212,15 @@ export function createLabController(state, hooks) {
     const tensionModel = promptActions.getTensionModel();
 
     const all = results.map((result, i) => {
-      const noveltyInfo = describeHypothesis(result.vector, model.games, model.vectors, result.origins);
-      const tension = tensionScore(result.vector, tensionModel);
+      // Размещение на карте и новизна — одним проходом по якорям.
+      const placed = placeAmongAnchorsWithNovelty(result.vector, model.anchors, model.vectors.length);
+      const noveltyInfo = describeHypothesis(result.vector, model.games, model.vectors, result.origins, {
+        nearest: placed.nearest,
+        nearestDistance: placed.nearestDistance,
+        meanDistance: placed.meanDistance,
+      });
+      // Сводка противоречий и топ-4 пар — одним проходом.
+      const tension = tensionReport(result.vector, tensionModel);
       return {
         // Устойчивый идентификатор гипотезы в пределах сессии.
         id: `h-${batch}-${state.lab.mode}-${i}`,
@@ -233,9 +240,9 @@ export function createLabController(state, hooks) {
         platforms: result.platforms ?? [],
         // Размещение на ФИКСИРОВАННОЙ совместной карте интерполяцией по
         // якорям: карта не пересчитывается и не «уезжает» при генерации.
-        coords: placeAmongAnchors(result.vector, model.anchors),
+        coords: placed.coords,
         novelty: noveltyInfo,
-        tensions: detectTensions(result.vector, model.vectors, tensionModel),
+        tensions: tension.tensions,
         tensionSum: tension.sum,
         tensionCount: tension.count,
         strengths: suggestStrengths(result.vector),
