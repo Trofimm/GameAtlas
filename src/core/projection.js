@@ -222,6 +222,100 @@ function std(values) {
   return Math.sqrt(values.reduce((acc, v) => acc + (v - m) ** 2, 0) / n);
 }
 
+/** Центр и полуразмер облака координат — для нормировки в квадрат. */
+function fitBounds(coords) {
+  const xs = coords.map((c) => c[0]);
+  const ys = coords.map((c) => c[1]);
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const minY = Math.min(...ys);
+  const maxY = Math.max(...ys);
+  return {
+    cx: (minX + maxX) / 2,
+    cy: (minY + maxY) / 2,
+    half: Math.max(maxX - minX, maxY - minY) / 2 || 1,
+  };
+}
+
+/**
+ * Координаты карты и якоря для датасета.
+ *
+ * savedProjection — зафиксированная совместная проекция (data/projection.json):
+ * t-SNE игр и посевных якорей одной картой. Если она покрывает все игры и
+ * ничего не удалено, координаты берутся из неё: карта не перестраивается
+ * при пополнении базы. Новые игры размещаются интерполяцией по якорям
+ * той же карты. Полная пересборка — только явной командой
+ * tools/build_projection.mjs (совместный t-SNE дорог для браузера).
+ *
+ * @param {{id:string}[]} games игры датасета (в порядке агрегата)
+ * @param {number[][]} vectors векторы игр в том же порядке
+ * @param {object|null} savedProjection содержимое data/projection.json
+ * @returns {{coords:number[][], anchors:object, info:{version:number|null, frozen:boolean, extended:number}}}
+ */
+export function resolveProjection(games, vectors, savedProjection = null) {
+  let coords;
+  let info;
+  let anchors;
+
+  const savedSeeds =
+    savedProjection &&
+    savedProjection.seeds &&
+    Array.isArray(savedProjection.seeds.vectors) &&
+    Array.isArray(savedProjection.seeds.coords)
+      ? savedProjection.seeds
+      : null;
+  const savedById =
+    savedProjection && Array.isArray(savedProjection.ids) && Array.isArray(savedProjection.coords) && savedSeeds
+      ? new Map(savedProjection.ids.map((id, i) => [id, savedProjection.coords[i]]))
+      : null;
+  const idSet = new Set(games.map((g) => g.id));
+  const noRemovals = savedById && savedProjection.ids.every((id) => idSet.has(id));
+  const placeK = savedProjection?.algorithm?.placeK ?? 4;
+
+  if (savedById && noRemovals && games.every((g) => savedById.has(g.id))) {
+    // Все игры есть в зафиксированной проекции — используем её как есть.
+    coords = games.map((g) => savedById.get(g.id));
+    info = { version: savedProjection.version ?? null, frozen: true, extended: 0 };
+  } else if (savedById && noRemovals) {
+    // База пополнена: старые точки неподвижны, новые — интерполяцией по якорям.
+    const knownIdx = games.map((g, i) => (savedById.has(g.id) ? i : -1)).filter((i) => i >= 0);
+    const knownAnchors = {
+      vectors: [...knownIdx.map((i) => vectors[i]), ...savedSeeds.vectors],
+      coords: [...knownIdx.map((i) => savedById.get(games[i].id)), ...savedSeeds.coords],
+      k: placeK,
+    };
+    coords = games.map((g, i) =>
+      savedById.has(g.id) ? savedById.get(g.id) : placeAmongAnchors(vectors[i], knownAnchors),
+    );
+    info = { version: savedProjection.version ?? null, frozen: true, extended: games.length - knownIdx.length };
+  } else {
+    // Нет зафиксированной проекции или игры удалялись — полный пересчёт.
+    // Совместный t-SNE дорог для браузера: fallback обучает t-SNE по играм,
+    // а посевные якоря ставит интерполяцией — карта самосогласована.
+    const projection = projectTo2D(vectors, { perplexity: 20, nIter: 900, seed: 42 });
+    const bounds = fitBounds(projection.coords);
+    const norm = (c) => [((c[0] - bounds.cx) / bounds.half) * 0.92, ((c[1] - bounds.cy) / bounds.half) * 0.92];
+    coords = projection.coords.map(norm);
+    const rnd = makeRandom(11);
+    const seedVectors = Array.from({ length: 1000 }, () =>
+      Array.from({ length: vectors[0].length }, () => rnd()),
+    );
+    const seedCoords = seedVectors.map((v) => norm(placeAmongAnchors(v, { vectors, coords })));
+    anchors = { vectors: [...vectors, ...seedVectors], coords: [...coords, ...seedCoords], k: 4 };
+    info = { version: null, frozen: false, extended: 0 };
+  }
+
+  if (!anchors) {
+    anchors = {
+      vectors: [...vectors, ...savedSeeds.vectors],
+      coords: [...coords, ...savedSeeds.coords],
+      k: placeK,
+    };
+  }
+
+  return { coords, anchors, info };
+}
+
 /**
  * Размещение НОВОЙ точки на уже построенной совместной карте без её
  * пересчёта: взвешенное среднее координат k ближайших ЯКОРЕЙ (игры и

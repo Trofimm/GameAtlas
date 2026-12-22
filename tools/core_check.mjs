@@ -11,7 +11,7 @@ import { readFileSync } from "node:fs";
 
 import { FEATURES, toVector } from "../src/core/features.js";
 import { pairwiseDistances, knnIndices, trustworthiness } from "../src/core/metrics.js";
-import { projectTo2D } from "../src/core/projection.js";
+import { projectTo2D, resolveProjection } from "../src/core/projection.js";
 import { buildWardTree, sliceAtHeight, heightForClusterCount } from "../src/core/clustering.js";
 import { knnDensity, novelty } from "../src/core/density.js";
 import { mutate, combine, findUnusualCombinations, detectTensions } from "../src/core/hypotheses.js";
@@ -133,5 +133,74 @@ for (const candidate of unusual.slice(0, 3)) {
 
 const tensions = detectTensions(combo.vector, vectors);
 console.log(`  Противоречий в комбинации: ${tensions.length}`);
+
+// ---- Разрешение проекции (resolveProjection) ----
+// Три ветки: фиксация файла, пополнение интерполяцией, пересчёт при удалении.
+console.log("\nРазрешение проекции (resolveProjection):");
+const savedProjection = JSON.parse(readFileSync(new URL("../data/projection.json", import.meta.url), "utf8"));
+const savedById = new Map(savedProjection.ids.map((id, i) => [id, savedProjection.coords[i]]));
+
+// Несоответствие печатаем и копим признак ошибки: отчёт должен дочитаться до конца.
+let failed = false;
+const check = (ok, message) => {
+  if (!ok) {
+    console.error(`  ОШИБКА: ${message}`);
+    failed = true;
+  }
+  return ok;
+};
+const sameCoord = (a, b) => Array.isArray(a) && Array.isArray(b) && a[0] === b[0] && a[1] === b[1];
+
+// 1. Зафиксированная проекция: все игры есть в файле → координаты из файла.
+const frozen = resolveProjection(games, vectors, savedProjection);
+const frozenCoords = games.every((g, i) => sameCoord(frozen.coords[i], savedById.get(g.id)));
+check(frozenCoords, "координаты зафиксированной проекции не совпадают с файлом");
+check(frozen.info.frozen === true, `ожидалось frozen: true, получено ${frozen.info.frozen}`);
+check(frozen.info.extended === 0, `ожидалось extended: 0, получено ${frozen.info.extended}`);
+check(frozen.info.version === savedProjection.version, `version ${frozen.info.version} ≠ ${savedProjection.version}`);
+const expectK = savedProjection.algorithm?.placeK ?? 4;
+check(frozen.anchors.k === expectK, `anchors.k ${frozen.anchors.k} ≠ ${expectK}`);
+const expectAnchors = vectors.length + savedProjection.seeds.vectors.length;
+check(frozen.anchors.vectors.length === expectAnchors, `якорей ${frozen.anchors.vectors.length}, ожидалось ${expectAnchors}`);
+console.log(
+  `  зафиксированная проекция: координаты из файла: ${frozenCoords} | frozen: ${frozen.info.frozen} | extended: ${frozen.info.extended}`,
+);
+
+// 2. Расширение базы: 5 последних игр отсутствуют в файле → интерполяция по якорям.
+const subset = {
+  ...savedProjection,
+  ids: savedProjection.ids.slice(0, -5),
+  coords: savedProjection.coords.slice(0, -5),
+};
+const extended = resolveProjection(games, vectors, subset);
+const kept = games.length - 5;
+const keptCoords = extended.coords.slice(0, kept).every((c, i) => sameCoord(c, savedProjection.coords[i]));
+const newCoords = extended.coords.slice(kept);
+const newCoordsValid =
+  newCoords.length === 5 && newCoords.every((c) => c.length === 2 && Number.isFinite(c[0]) && Number.isFinite(c[1]));
+check(keptCoords, "координаты известных игр изменились при расширении");
+check(newCoordsValid, "координаты новых игр некорректны");
+check(extended.info.frozen === true, `при расширении ожидалось frozen: true, получено ${extended.info.frozen}`);
+check(extended.info.extended === 5, `при расширении ожидалось extended: 5, получено ${extended.info.extended}`);
+console.log(`  расширение базы: новых игр 5, frozen: ${extended.info.frozen}, extended: ${extended.info.extended}`);
+
+// 3. Удаление: в файле есть id, которого нет в games → полный пересчёт.
+const withRemoved = {
+  ...savedProjection,
+  ids: [...savedProjection.ids, "nonexistent-game-xyz"],
+  coords: [...savedProjection.coords, [0, 0]],
+};
+const rebuilt = resolveProjection(games, vectors, withRemoved);
+check(rebuilt.info.frozen === false, `при удалении ожидалось frozen: false, получено ${rebuilt.info.frozen}`);
+check(rebuilt.info.version === null, `при удалении ожидалось version: null, получено ${rebuilt.info.version}`);
+check(rebuilt.info.extended === 0, `при удалении ожидалось extended: 0, получено ${rebuilt.info.extended}`);
+check(
+  rebuilt.anchors.vectors.length === vectors.length + 1000,
+  `якорей ${rebuilt.anchors.vectors.length}, ожидалось ${vectors.length + 1000}`,
+);
+check(rebuilt.coords.length === games.length, `координат ${rebuilt.coords.length}, ожидалось ${games.length}`);
+console.log(`  удаление игр → пересчёт: frozen: ${rebuilt.info.frozen} | якорей: ${rebuilt.anchors.vectors.length}`);
+
+if (failed) process.exitCode = 1;
 
 console.log("\nВсе проверки выполнены.");

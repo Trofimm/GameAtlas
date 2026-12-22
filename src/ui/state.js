@@ -8,8 +8,8 @@
 
 import { FEATURES, FEATURE_KEYS, toVector, MODEL_VERSION } from "../core/features.js";
 import { MECHANICS } from "../core/mechanics.js";
-import { pairwiseDistances, knnIndices, makeRandom } from "../core/metrics.js";
-import { projectTo2D, placeAmongAnchors } from "../core/projection.js";
+import { pairwiseDistances, knnIndices } from "../core/metrics.js";
+import { resolveProjection } from "../core/projection.js";
 import { buildWardTree } from "../core/clustering.js";
 
 /**
@@ -57,65 +57,7 @@ export function buildModel(rawGames, savedProjection = null) {
   const dist = pairwiseDistances(vectors);
   const neighbors = knnIndices(dist, games.length, 8);
 
-  let coords;
-  let projectionInfo;
-  let anchors;
-
-  const savedSeeds =
-    savedProjection &&
-    savedProjection.seeds &&
-    Array.isArray(savedProjection.seeds.vectors) &&
-    Array.isArray(savedProjection.seeds.coords)
-      ? savedProjection.seeds
-      : null;
-  const savedById =
-    savedProjection && Array.isArray(savedProjection.ids) && Array.isArray(savedProjection.coords) && savedSeeds
-      ? new Map(savedProjection.ids.map((id, i) => [id, savedProjection.coords[i]]))
-      : null;
-  const idSet = new Set(games.map((g) => g.id));
-  const noRemovals = savedById && savedProjection.ids.every((id) => idSet.has(id));
-  const placeK = savedProjection?.algorithm?.placeK ?? 4;
-
-  if (savedById && noRemovals && games.every((g) => savedById.has(g.id))) {
-    // Все игры есть в зафиксированной проекции — используем её как есть.
-    coords = games.map((g) => savedById.get(g.id));
-    projectionInfo = { version: savedProjection.version ?? null, frozen: true, extended: 0 };
-  } else if (savedById && noRemovals) {
-    // База пополнена: старые точки неподвижны, новые — интерполяцией по якорям.
-    const knownIdx = games.map((g, i) => (savedById.has(g.id) ? i : -1)).filter((i) => i >= 0);
-    const knownAnchors = {
-      vectors: [...knownIdx.map((i) => vectors[i]), ...savedSeeds.vectors],
-      coords: [...knownIdx.map((i) => savedById.get(games[i].id)), ...savedSeeds.coords],
-      k: placeK,
-    };
-    coords = games.map((g, i) =>
-      savedById.has(g.id) ? savedById.get(g.id) : placeAmongAnchors(vectors[i], knownAnchors),
-    );
-    projectionInfo = { version: savedProjection.version ?? null, frozen: true, extended: games.length - knownIdx.length };
-  } else {
-    // Нет зафиксированной проекции или игры удалялись — полный пересчёт.
-    // Совместный t-SNE дорог для браузера: fallback обучает t-SNE по играм,
-    // а посевные якоря ставит интерполяцией — карта самосогласована.
-    const projection = projectTo2D(vectors, { perplexity: 20, nIter: 900, seed: 42 });
-    const bounds = fitBounds(projection.coords);
-    const norm = (c) => [((c[0] - bounds.cx) / bounds.half) * 0.92, ((c[1] - bounds.cy) / bounds.half) * 0.92];
-    coords = projection.coords.map(norm);
-    const rnd = makeRandom(11);
-    const seedVectors = Array.from({ length: 1000 }, () =>
-      Array.from({ length: vectors[0].length }, () => rnd()),
-    );
-    const seedCoords = seedVectors.map((v) => norm(placeAmongAnchors(v, { vectors, coords })));
-    anchors = { vectors: [...vectors, ...seedVectors], coords: [...coords, ...seedCoords], k: 4 };
-    projectionInfo = { version: null, frozen: false, extended: 0 };
-  }
-
-  if (!anchors) {
-    anchors = {
-      vectors: [...vectors, ...savedSeeds.vectors],
-      coords: [...coords, ...savedSeeds.coords],
-      k: placeK,
-    };
-  }
+  const { coords, anchors, info: projectionInfo } = resolveProjection(games, vectors, savedProjection);
 
   const tree = buildWardTree(vectors);
 
@@ -299,20 +241,6 @@ export function genreCenters(state) {
     out.push({ genre, x: state.coords[anchor][0], y: state.coords[anchor][1], count: list.length });
   }
   return out;
-}
-
-function fitBounds(coords) {
-  const xs = coords.map((c) => c[0]);
-  const ys = coords.map((c) => c[1]);
-  const minX = Math.min(...xs);
-  const maxX = Math.max(...xs);
-  const minY = Math.min(...ys);
-  const maxY = Math.max(...ys);
-  return {
-    cx: (minX + maxX) / 2,
-    cy: (minY + maxY) / 2,
-    half: Math.max(maxX - minX, maxY - minY) / 2 || 1,
-  };
 }
 
 export { FEATURES, FEATURE_KEYS };
