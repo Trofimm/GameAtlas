@@ -122,6 +122,10 @@ export function computeMarkers(state, width, height) {
   const markers = [];
   const points = [];
 
+  // Дерево Уорда построено в 22D и в пространстве механик неприменимо:
+  // там все видимые игры показываются отдельными точками.
+  if (state.mapMode === "mechanics") return { markers, points: visible };
+
   if (!state.layers.clusters) return { markers, points: visible };
 
   const visibleSet = new Set(visible);
@@ -176,7 +180,8 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
   ctx.clearRect(0, 0, width, height);
 
   // Посев пространства — фоновая «пыль» под всеми слоями карты.
-  if (spacePoints) drawSpacePoints(ctx, state, t, width, height, spacePoints);
+  // В пространстве механик посев и гипотезы (22D) скрыты.
+  if (spacePoints && state.mapMode === "rules") drawSpacePoints(ctx, state, t, width, height, spacePoints);
 
   const { markers, points } = computeMarkers(state, width, height);
 
@@ -226,7 +231,7 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
   if (selected !== null) drawSelectedGame(ctx, state, t, selected);
 
   // Гипотетические системы — визуально отличимы от существующих игр.
-  if (state.layers.hypotheses && hypotheses.length) {
+  if (state.mapMode === "rules" && state.layers.hypotheses && hypotheses.length) {
     for (const hyp of hypotheses) {
       if (!hyp.coords) continue;
       const [sx, sy] = t.toScreen(hyp.coords);
@@ -240,6 +245,12 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
       ctx.lineWidth = 1;
       ctx.stroke();
     }
+
+    // Выбранная гипотеза — вторым кольцом, как выбранная игра.
+    if (state.selection?.type === "hypothesis") {
+      const selectedHyp = hypotheses.find((hyp) => hyp.index === state.selection.index && hyp.coords);
+      if (selectedHyp) drawSelectedHypothesis(ctx, t, selectedHyp);
+    }
   }
 
   // Подписи: при приближении — все отдельные точки, иначе только выбранная.
@@ -252,6 +263,16 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
   }
 
   return { markers, points };
+}
+
+/** Выбранная гипотеза: розовая точка с внешним кольцом выделения. */
+function drawSelectedHypothesis(ctx, t, hypothesis) {
+  const [sx, sy] = t.toScreen(hypothesis.coords);
+  ctx.beginPath();
+  ctx.arc(sx, sy, 4.5 + 6, 0, Math.PI * 2);
+  ctx.strokeStyle = PALETTE.pointSelected;
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
 }
 
 /** Выбранная игра: жёлтая точка с кольцом поверх всех слоёв карты. */
@@ -536,19 +557,21 @@ export function pickPoint(state, sx, sy, width, height, hypotheses = [], spacePo
     }
   }
 
-  // Гипотезы имеют приоритет при совпадении.
-  for (const hyp of hypotheses) {
-    if (!hyp.coords) continue;
-    const [px, py] = t.toScreen(hyp.coords);
-    const d = Math.hypot(px - sx, py - sy);
-    if (d < (state.isTouch ? 18 : 12) && d < bestDist) {
-      bestDist = d;
-      best = { type: "hypothesis", index: hyp.index };
+  // Гипотезы имеют приоритет при совпадении (только в пространстве правил).
+  if (state.mapMode === "rules") {
+    for (const hyp of hypotheses) {
+      if (!hyp.coords) continue;
+      const [px, py] = t.toScreen(hyp.coords);
+      const d = Math.hypot(px - sx, py - sy);
+      if (d < (state.isTouch ? 18 : 12) && d < bestDist) {
+        bestDist = d;
+        best = { type: "hypothesis", index: hyp.index };
+      }
     }
   }
 
-  // Точки посева — только если не попали в игру или гипотезу.
-  if (spacePoints && !best) {
+  // Точки посева — только если не попали в игру или гипотезу (и только в правилах).
+  if (state.mapMode === "rules" && spacePoints && !best) {
     for (let i = 0; i < spacePoints.count; i += 1) {
       if (spacePointHidden(state, spacePoints, i)) continue;
       const [px, py] = t.toScreen([spacePoints.coords[i * 2], spacePoints.coords[i * 2 + 1]]);

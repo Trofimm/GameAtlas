@@ -173,25 +173,29 @@ export function createLabController(state, hooks) {
         });
       }
     } else if (state.lab.mode === "combine") {
-      const parents = state.lab.parents.length ? state.lab.parents : [0, 1];
-      const parentMechanics = parents.map((p) => gameMechanicIds(model.games[p]));
-      // Комбинация без мутаций: механики родителей объединяются как есть.
-      const mechanics = parentMechanics.some((ids) => ids !== null)
-        ? combineMechanics(parentMechanics)
-        : null;
-      const genres = unionSorted(parents.map((p) => gameGenres(model.games[p])));
-      const platforms = unionSorted(parents.map((p) => gamePlatforms(model.games[p])));
-      for (let i = 0; i < 12; i += 1) {
-        const result = combine(parents.map((p) => model.vectors[p]), random);
-        results.push({
-          vector: result.vector,
-          changed: result.changed,
-          deltas: result.deltas,
-          origins: parents,
-          mechanics,
-          genres,
-          platforms,
-        });
+      // Комбинация требует минимум двух родителей; иначе список пуст,
+      // а в правом столбце показывается подсказка.
+      if (state.lab.parents.length >= 2) {
+        const parents = state.lab.parents;
+        const parentMechanics = parents.map((p) => gameMechanicIds(model.games[p]));
+        // Комбинация без мутаций: механики родителей объединяются как есть.
+        const mechanics = parentMechanics.some((ids) => ids !== null)
+          ? combineMechanics(parentMechanics)
+          : null;
+        const genres = unionSorted(parents.map((p) => gameGenres(model.games[p])));
+        const platforms = unionSorted(parents.map((p) => gamePlatforms(model.games[p])));
+        for (let i = 0; i < 12; i += 1) {
+          const result = combine(parents.map((p) => model.vectors[p]), random);
+          results.push({
+            vector: result.vector,
+            changed: result.changed,
+            deltas: result.deltas,
+            origins: parents,
+            mechanics,
+            genres,
+            platforms,
+          });
+        }
       }
     } else {
       const candidates = findUnusualCombinations(model.vectors, { count: 12, random });

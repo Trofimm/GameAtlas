@@ -9,7 +9,7 @@ import { bindCanvasInput } from "./canvasInput.js";
 import { renderGameCard, renderClusterCard, renderHypothesisCard } from "./inspector.js";
 import { isMobile, mobileMQ } from "./mobile.js";
 import { escapeHtml } from "./dom.js";
-import { renderSidebar } from "./sidebar.js";
+import { renderSidebar, setMapMode } from "./sidebar.js";
 import { renderLegend, renderHelpScreen, showInfo } from "./help.js";
 import { createPromptActions } from "./promptActions.js";
 import { createLabController } from "./labController.js";
@@ -172,6 +172,7 @@ function setTab(tab) {
   // поэтому переключение вкладок их не сбрасывает.
   if (tab === "lab" && !labController.isOpen()) {
     state.lab.open = true;
+    switchToRulesMap();
     labController.openLab();
   }
   requestRender();
@@ -185,6 +186,11 @@ function syncTabbar() {
     if (on) btn.setAttribute("aria-current", "page");
     else btn.removeAttribute("aria-current");
   });
+}
+
+/** Переключение карты на пространство правил (22D) перед открытием лаборатории. */
+function switchToRulesMap() {
+  setMapMode(state, "rules", { requestRender, focusOn, renderInspector });
 }
 
 /** Центрирование карты на игре. */
@@ -205,8 +211,11 @@ function bindEvents() {
       return;
     }
     state.lab.open = !state.lab.open;
-    if (state.lab.open) labController.openLab();
-    else labController.closeLab();
+    if (state.lab.open) {
+      // Лаборатория работает в 22D — карта переключается на пространство правил.
+      switchToRulesMap();
+      labController.openLab();
+    } else labController.closeLab();
     requestRender();
   });
 

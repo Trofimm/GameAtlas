@@ -19,6 +19,18 @@ export function renderSidebar(state, callbacks) {
 
   sidebar.innerHTML = `
     <div class="panel">
+      <div class="panel-title">Режим карты</div>
+      <div class="chips" id="map-mode-chips"></div>
+      <div class="callout" style="margin-top:0.625rem">
+        ${
+          state.mapMode === "mechanics"
+            ? "Точки расположены по сходству набора механик. Игры без тегов механик скрыты; кластеры и гипотезы недоступны."
+            : "Точки расположены по сходству правил игры."
+        }
+      </div>
+    </div>
+
+    <div class="panel">
       <div class="panel-title">Поиск</div>
       <input type="text" id="search" placeholder="Название игры…" value="${escapeHtml(state.search)}" />
       <div class="search-results" id="search-results"></div>
@@ -59,17 +71,54 @@ export function renderSidebar(state, callbacks) {
       <div class="panel-title">Визуальные слои</div>
       <div id="layers"></div>
       <div class="callout" style="margin-top:0.625rem">
-        Карта — только визуализация. Расстояния, сходство и новизна считаются
-        в исходном 22-мерном пространстве. Размер точек и числа в кластерах —
-        человеко-часы активности.
+        ${
+          state.mapMode === "mechanics"
+            ? "В пространстве механик точки расположены по сходству набора механик. Размер точек — человеко-часы активности."
+            : "Карта — только визуализация. Размер точек и числа в кластерах — человеко-часы активности."
+        }
       </div>
     </div>
   `;
 
   bindSidebar(state, callbacks);
   renderSearchResults(state, callbacks);
+  renderMapModeChips(state, callbacks);
   renderChips(state, callbacks);
   renderLayers(state, callbacks);
+}
+
+/**
+ * Переключение режима карты: пространство правил (22D) ↔ пространство механик.
+ * Возвращает true, если режим действительно изменился.
+ */
+export function setMapMode(state, mode, callbacks) {
+  if (state.mapMode === mode) return false;
+  state.mapMode = mode;
+  state.coords = mode === "mechanics" ? state.model.mechanicsCoords : state.model.coords;
+  state.selection = null;
+  state.view = { x: 0, y: 0, scale: 1 };
+  renderSidebar(state, callbacks);
+  callbacks.renderInspector?.();
+  callbacks.requestRender?.();
+  return true;
+}
+
+/** Чипы переключения режима карты: пространство правил ↔ пространство механик. */
+function renderMapModeChips(state, callbacks) {
+  const container = document.getElementById("map-mode-chips");
+  if (!container) return;
+  container.innerHTML = "";
+  const modes = [
+    { mode: "rules", label: "Правила" },
+    { mode: "mechanics", label: "Механики" },
+  ];
+  for (const def of modes) {
+    const chip = document.createElement("span");
+    chip.className = `chip ${state.mapMode === def.mode ? "on" : ""}`;
+    chip.textContent = def.label;
+    chip.addEventListener("click", () => setMapMode(state, def.mode, callbacks));
+    container.appendChild(chip);
+  }
 }
 
 function bindSidebar(state, callbacks) {
@@ -228,11 +277,14 @@ function renderLayers(state, callbacks) {
   for (const def of defs) {
     const row = document.createElement("label");
     row.className = "layer-row switch";
+    // Кластеры и гипотезы привязаны к 22D — в пространстве механик недоступны.
+    const rulesOnly = state.mapMode === "mechanics" && (def.key === "clusters" || def.key === "hypotheses");
     row.innerHTML = `
-      <input type="checkbox" ${state.layers[def.key] ? "checked" : ""} />
+      <input type="checkbox" ${state.layers[def.key] ? "checked" : ""} ${rulesOnly ? "disabled" : ""} />
       <span class="track"></span>
       <span>${escapeHtml(def.label)}</span>
       ${def.hint ? `<span class="hint">${escapeHtml(def.hint)}</span>` : ""}
+      ${rulesOnly ? `<span class="hint">только в пространстве правил</span>` : ""}
     `;
     row.querySelector("input").addEventListener("change", (event) => {
       state.layers[def.key] = event.target.checked;

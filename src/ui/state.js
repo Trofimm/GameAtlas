@@ -10,6 +10,8 @@ import { FEATURES, FEATURE_KEYS, toVector, MODEL_VERSION } from "../core/feature
 import { MECHANICS } from "../core/mechanics.js";
 import { pairwiseDistances, knnIndices } from "../core/metrics.js";
 import { resolveProjection } from "../core/projection.js";
+import { projectMechanics } from "../core/mechanicsSpace.js";
+import { buildMechanicWeights, weightedJaccard } from "../core/overlap.js";
 import { buildWardTree } from "../core/clustering.js";
 import { matchesSearch } from "./search.js";
 
@@ -60,6 +62,14 @@ export function buildModel(rawGames, savedProjection = null) {
 
   const { coords, anchors, info: projectionInfo } = resolveProjection(games, vectors, savedProjection);
 
+  // Слой механик: отдельная раскладка по тегам (взвешенный Жаккар → MDS).
+  // Не смешивается с 22D-проекцией и считается по своим наборам id тегов.
+  const tagLists = games.map((game) =>
+    Array.isArray(game.mechanics) ? game.mechanics.map((m) => m.id).filter(Boolean) : [],
+  );
+  const mechanicsCoords = projectMechanics(tagLists);
+  const mechanicsWeights = buildMechanicWeights(tagLists);
+
   const tree = buildWardTree(vectors);
 
   const years = games.map((game) => game.year).filter((y) => Number.isFinite(y));
@@ -76,6 +86,8 @@ export function buildModel(rawGames, savedProjection = null) {
     neighbors,
     projection: projectionInfo,
     coords,
+    mechanicsCoords,
+    mechanicsWeights,
     anchors,
     tree,
     yearRange: years.length ? [Math.min(...years), Math.max(...years)] : [0, 0],
@@ -115,7 +127,11 @@ export function createState(model) {
       mechanics: [],
     },
 
-    // Координаты точек на карте (единственная проекция, фиксирована).
+    // Режим карты: "rules" — пространство правил (22D t-SNE),
+    // "mechanics" — пространство механик (взвешенный Жаккар → MDS).
+    mapMode: "rules",
+
+    // Координаты точек на карте (активная проекция режима).
     coords: model.coords,
 
     // Что выбрано.
@@ -170,6 +186,8 @@ export function visibleIndices(state) {
 
   const out = [];
   for (const game of model.games) {
+    // В пространстве механик игры без тегов не имеют координат и скрыты.
+    if (state.mapMode === "mechanics" && !(Array.isArray(game.mechanics) && game.mechanics.length)) continue;
     if (game.year < state.yearFrom || game.year > state.yearTo) continue;
     if (state.genres.size && !game.genres.some((g) => state.genres.has(g))) continue;
     if (state.platforms.size && !game.platforms.some((p) => state.platforms.has(p))) continue;
@@ -183,9 +201,28 @@ export function visibleIndices(state) {
   return out;
 }
 
-/** Ближайшие соседи выбранной игры в ИСХОДНОМ 22-мерном пространстве. */
+/**
+ * Ближайшие соседи выбранной игры: в режиме правил — в ИСХОДНОМ 22-мерном
+ * пространстве, в режиме механик — по взвешенному Жаккару (1 - перекрытие).
+ */
 export function neighborsOf(state, index, k = 6) {
   const { model } = state;
+  if (state.mapMode === "mechanics") {
+    const tagsOf = (game) =>
+      Array.isArray(game.mechanics) ? game.mechanics.map((m) => m.id).filter(Boolean) : [];
+    const own = tagsOf(model.games[index]);
+    if (!own.length) return [];
+    const out = [];
+    for (const other of model.games) {
+      if (other.index === index) continue;
+      const tags = tagsOf(other);
+      if (!tags.length) continue;
+      const overlap = weightedJaccard(own, tags, model.mechanicsWeights);
+      out.push({ index: other.index, game: other, distance: 1 - overlap });
+    }
+    out.sort((a, b) => a.distance - b.distance || a.index - b.index);
+    return out.slice(0, k);
+  }
   const n = model.games.length;
   return model.neighbors[index].slice(0, k).map((i) => ({
     index: i,

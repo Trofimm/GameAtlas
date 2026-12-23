@@ -351,4 +351,70 @@ const blankEmpty = searchGames(model.games, "   ", 12).length === 0;
 console.log("  пробельный запрос: пусто:", blankEmpty);
 if (!blankEmpty) throw new Error("Пробельный запрос должен возвращать пустой список");
 
+// Пространство механик: отдельная раскладка (Жаккар → MDS) и переключение режимов.
+console.log("\nПространство механик:");
+if (model.mechanicsCoords.length !== model.games.length) {
+  throw new Error("mechanicsCoords: длина не совпадает с числом игр");
+}
+let taggedGames = 0;
+for (let i = 0; i < model.games.length; i += 1) {
+  const game = model.games[i];
+  const coord = model.mechanicsCoords[i];
+  if (Array.isArray(game.mechanics) && game.mechanics.length) {
+    taggedGames += 1;
+    if (
+      !coord ||
+      !Number.isFinite(coord[0]) ||
+      !Number.isFinite(coord[1]) ||
+      Math.abs(coord[0]) > 1 ||
+      Math.abs(coord[1]) > 1
+    ) {
+      throw new Error(`mechanicsCoords: недопустимые координаты у игры ${game.id}`);
+    }
+  }
+}
+console.log(`  размечено игр: ${taggedGames} из ${model.games.length}`);
+
+const mechanicsDeterministic = model2.mechanicsCoords.every((coord, i) => {
+  const other = model.mechanicsCoords[i];
+  if (coord === null || other === null) return coord === other;
+  return Math.abs(coord[0] - other[0]) < 1e-9 && Math.abs(coord[1] - other[1]) < 1e-9;
+});
+console.log("  повторное построение даёт ту же раскладку механик:", mechanicsDeterministic);
+if (!mechanicsDeterministic) throw new Error("Раскладка механик не детерминирована");
+
+state.mapMode = "mechanics";
+state.coords = model.mechanicsCoords;
+const visibleMechanics = visibleIndices(state);
+console.log(`  видимых игр в пространстве механик: ${visibleMechanics.length}`);
+if (visibleMechanics.length !== taggedGames) {
+  throw new Error("В пространстве механик должны быть видны только игры с тегами");
+}
+const mechanicsMarkers = computeMarkers(state, 1200, 800);
+console.log(
+  `  маркеров: ${mechanicsMarkers.markers.length}, точек: ${mechanicsMarkers.points.length}`,
+);
+if (mechanicsMarkers.markers.length !== 0 || mechanicsMarkers.points.length !== visibleMechanics.length) {
+  throw new Error("В пространстве механик кластеры недоступны, все видимые игры — точки");
+}
+const chessIndex = model.games.findIndex((g) => g.id === "chess");
+const mechanicsNeighbors = neighborsOf(state, chessIndex, 4);
+if (mechanicsNeighbors.length !== 4) throw new Error("Соседи по механикам: ожидалось 4 соседа");
+let prevDistance = -Infinity;
+for (const neighbor of mechanicsNeighbors) {
+  if (!(neighbor.distance >= 0 && neighbor.distance <= 1)) {
+    throw new Error(`Сосед по механикам: расстояние вне [0,1] (${neighbor.distance})`);
+  }
+  if (neighbor.distance < prevDistance) {
+    throw new Error("Соседи по механикам не отсортированы по возрастанию расстояния");
+  }
+  prevDistance = neighbor.distance;
+}
+console.log(
+  "  соседи шахмат по механикам:",
+  mechanicsNeighbors.map((n) => `${n.game.title} (${n.distance.toFixed(3)})`).join(", "),
+);
+state.mapMode = "rules";
+state.coords = model.coords;
+
 console.log("\nВсе проверки пройдены.");

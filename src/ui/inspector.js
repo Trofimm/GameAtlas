@@ -147,11 +147,13 @@ export function renderGameCard(root, state, index, onSelect, actions = {}) {
     root.appendChild(act);
   }
 
-  // Ближайшие соседи — расстояние считается в 22-мерном пространстве.
+  // Ближайшие соседи — в пространстве правил (22D) или в пространстве механик.
   const neighbors = neighborsOf(state, index, 6);
   const neighborSection = document.createElement("div");
   neighborSection.className = "section";
-  neighborSection.innerHTML = `<div class="section-title">Ближайшие системы по правилам</div>`;
+  const neighborTitle =
+    state.mapMode === "mechanics" ? "Ближайшие системы по механикам" : "Ближайшие системы по правилам";
+  neighborSection.innerHTML = `<div class="section-title">${neighborTitle}</div>`;
 
   for (const [rank, neighbor] of neighbors.entries()) {
     const row = document.createElement("div");
