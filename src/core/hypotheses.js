@@ -17,6 +17,8 @@ import { MECHANICS } from "./mechanics.js";
 import { makeRandom, distance, nearestVectors } from "./metrics.js";
 import { novelty } from "./density.js";
 import { formatSpecBlock } from "./lexicon.js";
+import { platformPromptFragments } from "./platformRules.js";
+
 
 /** Порядок механик в словаре — для сортировки наборов по словарю. */
 const MECHANIC_ORDER = new Map(MECHANICS.map((m, i) => [m.id, i]));
@@ -419,7 +421,7 @@ export function tensionReport(vector, tensionModel, threshold = TENSION_PAIR_MIN
  * значения и ближайших существующих соседей как ориентир. Человек копирует
  * его и вставляет в любой ИИ-чат.
  *
- * options (необязательно): { spec, includeRaw, includeNeighbors, genreFreedom, genres, platforms, mechanics }
+ * options (необязательно): { spec, includeRaw, includeNeighbors, genreFreedom, genres, platforms, mechanics, platformAdjustments }
  *   spec — спецификация трактовок из decodeSpec (src/core/lexicon.js);
  *   includeRaw — показывать ли сырой вектор в блоке профиля;
  *   includeNeighbors — включать ли блок ближайших существующих игр;
@@ -427,6 +429,8 @@ export function tensionReport(vector, tensionModel, threshold = TENSION_PAIR_MIN
  *   platforms — заданные пользователем носители (массив);
  *   mechanics — заданные пользователем механики (массив {label, desc} или строк);
  *     если пусто — механики ИИ придумывает сам;
+ *   platformAdjustments — корректировки профиля под настольный формат
+ *     (массив {label, from, to} из clampVectorForPlatform);
  *   genreFreedom — свобода жанра/сеттинга/носителя + 2–3 ядра механики
  *     (только если genres и platforms пусты).
  * Без options вывод совпадает с базовым промптом (обратная совместимость).
@@ -444,7 +448,8 @@ export function buildDesignPromptTemplate() {
 }
 
 function designPromptText(vector, fmt, games = null, vectors = null, k = 3, options = {}) {
-  const { spec = null, includeRaw = true, includeNeighbors = true, genreFreedom = false, genres = [], platforms = [], mechanics = [] } = options;
+  const { spec = null, includeRaw = true, includeNeighbors = true, genreFreedom = false, genres = [], platforms = [], mechanics = [], platformAdjustments = [] } = options;
+  const frag = platformPromptFragments(platforms, platformAdjustments);
   const lines = FEATURES.map(
     (f, i) => `${i + 1}. ${f.label} — ${fmt(i)}. ${f.desc}`,
   );
@@ -477,11 +482,15 @@ ${neighborLines.join("\n")}`;
   // Самостоятельные блоки заданных пользователем параметров (как профиль).
   let platformsBlock = "";
   if (platforms.length) {
+    let tail = "";
+    if (frag.boardBlock) tail += `\n\n${frag.boardBlock}`;
+    if (frag.adjustmentsBlock) tail += `\n\n${frag.adjustmentsBlock}`;
+    if (frag.platformNote) tail += `\n${frag.platformNote}`;
     platformsBlock = `
 
 НОСИТЕЛИ (ЗАДАНЫ ПОЛЬЗОВАТЕЛЕМ)
 ${platforms.map((p) => `«${p}»`).join(", ")}.
-Правила новой игры должны быть реализуемы на этих носителях.`;
+Правила новой игры должны быть реализуемы на этих носителях.${tail}`;
   }
   let genresBlock = "";
   if (genres.length) {
@@ -515,6 +524,7 @@ ${list}
   }
   if (platforms.length || genres.length || mechanics.length) {
     extras.push("Учитывай заданные пользователем носители, жанры и механики (блоки выше): они обязательны наравне с профилем.");
+    if (frag.extra) extras.push(frag.extra);
   }
   if (!genres.length && !platforms.length && genreFreedom) {
     extras.push("Жанр, сеттинг и носитель (настольная/цифровая/гибрид) свободны: сначала предложи 2–3 принципиально разных ядра механики, затем разверни лучшее по формату ниже.");
@@ -551,5 +561,5 @@ ${taskRules}
 - Название и краткий питч (2–3 предложения).
 - Правила игры: достаточно подробно, чтобы по ним можно было сыграть.
 - Разбор по характеристикам: как профиль реализован в правилах.
-- Возможные противоречия и слабые места замысла.`;
+- Возможные противоречия и слабые места замысла.${frag.formatLine ? `\n${frag.formatLine}` : ""}`;
 }

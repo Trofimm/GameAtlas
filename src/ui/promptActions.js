@@ -38,9 +38,10 @@ export function createPromptActions(state, hooks) {
    */
   function buildPromptFor(vector, seed, settings = null) {
     const { model, promptSettings, lexicon } = state;
-    const spec = lexicon ? decodeSpec(vector, lexicon, seed, promptSettings) : null;
     const genres = settings?.genres ?? promptSettings.genres;
     const platforms = settings?.platforms ?? promptSettings.platforms;
+    const platformAdjustments = settings?.platformAdjustments ?? [];
+    const spec = lexicon ? decodeSpec(vector, lexicon, seed, { ...promptSettings, platforms }) : null;
     const mechanicIds = settings?.mechanics ?? promptSettings.mechanics;
     const mechanics = mechanicIds
       .map((id) => MECHANICS.find((m) => m.id === id))
@@ -52,6 +53,7 @@ export function createPromptActions(state, hooks) {
       genres,
       platforms,
       mechanics,
+      platformAdjustments,
       genreFreedom: !genres.length && !platforms.length,
     });
   }
@@ -62,6 +64,7 @@ export function createPromptActions(state, hooks) {
       genres: hypothesis.genres ?? [],
       platforms: hypothesis.platforms ?? [],
       mechanics: hypothesis.mechanics ?? [],
+      platformAdjustments: hypothesis.platformAdjustments ?? [],
     });
   }
 
@@ -93,7 +96,11 @@ export function createPromptActions(state, hooks) {
     }
     return {
       seed: draft.seed,
-      buildPrompt: () => buildPromptFor(draft.vector, draft.seed, draft.settings),
+      buildPrompt: () =>
+        buildPromptFor(draft.vector, draft.seed, {
+          ...draft.settings,
+          platformAdjustments: draft.platformAdjustments ?? [],
+        }),
       onConfigure: () => {
         // Прокидываем выборы игры в окно настроек: жанры, платформы, механики.
         // Прежние ссылки (контекст гипотез) восстанавливаем при закрытии окна.
@@ -103,7 +110,11 @@ export function createPromptActions(state, hooks) {
         ps.platforms = draft.settings.platforms;
         ps.mechanics = draft.settings.mechanics;
         openPromptSettings(state, draft, {
-          buildPrompt: () => buildPromptFor(draft.vector, draft.seed, draft.settings),
+          buildPrompt: () =>
+            buildPromptFor(draft.vector, draft.seed, {
+              ...draft.settings,
+              platformAdjustments: draft.platformAdjustments ?? [],
+            }),
           onVectorChange: (vector) => {
             draft.vector = vector.slice();
           },
@@ -131,7 +142,13 @@ export function createPromptActions(state, hooks) {
         ps.platforms = hypothesis.platforms ? [...hypothesis.platforms] : [];
         ps.mechanics = hypothesis.mechanics ? [...hypothesis.mechanics] : [];
         openPromptSettings(state, hypothesis, {
-          buildPrompt: () => buildPromptFor(hypothesis.vector, hypothesis.seed),
+          buildPrompt: () =>
+            buildPromptFor(hypothesis.vector, hypothesis.seed, {
+              genres: ps.genres,
+              platforms: ps.platforms,
+              mechanics: ps.mechanics,
+              platformAdjustments: hypothesis.platformAdjustments ?? [],
+            }),
           onVectorChange: (vector) => applyVectorEdit(hypothesis, vector),
           refresh: () => {
             renderInspector();

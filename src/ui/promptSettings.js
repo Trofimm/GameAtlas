@@ -11,6 +11,7 @@
 import { FEATURES, GROUP_HUES } from "../core/features.js";
 import { MECHANICS } from "../core/mechanics.js";
 import { decodeSpec, randomSeed } from "../core/lexicon.js";
+import { PLATFORM_RULES, clampVectorForPlatform, isBoardOnly } from "../core/platformRules.js";
 import { nearestVectors } from "../core/metrics.js";
 import { copyText } from "./inspector.js";
 import { escapeHtml } from "./dom.js";
@@ -34,6 +35,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
   let undoVector = null;
   let undoMechanics = null;
   let undoGenres = null;
+  let undoPlatforms = null;
   let toastTimer = null;
 
   const backdrop = document.createElement("div");
@@ -217,6 +219,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
                 <span class="ps-fname" title="${escapeHtml(f.label)}: ${escapeHtml(f.desc)}">${escapeHtml(f.short)}</span>
                 <input type="range" min="0" max="1" step="0.01" data-i="${i}" style="--h:${hue}" aria-label="${escapeHtml(f.label)}" />
                 <span class="ps-fval" data-fv="${i}"></span>
+                <span class="ps-fcap" data-fcap="${i}" hidden></span>
               </div>`,
           )
           .join("");
@@ -247,6 +250,54 @@ export function openPromptSettings(state, hypothesis, callbacks) {
       input.value = hypothesis.vector[i];
       q(`[data-fv="${i}"]`).textContent = hypothesis.vector[i].toFixed(2);
     });
+  }
+
+  /**
+   * Ограничения ползунков по носителям: в режиме A ограниченные оси получают
+   * max = cap и бейдж, остальные оси — max = 1 без бейджа.
+   */
+  function applyPlatformSliderCaps() {
+    const caps = isBoardOnly(promptSettings.platforms) ? PLATFORM_RULES["настольная"].caps : null;
+    backdrop.querySelectorAll(".ps-groups input[type=range]").forEach((input) => {
+      const i = Number(input.dataset.i);
+      const cap = caps ? caps[FEATURES[i].key] : undefined;
+      const badge = q(`[data-fcap="${i}"]`);
+      if (cap != null) {
+        input.max = String(cap);
+        if (badge) {
+          badge.textContent = `настольная: ≤ ${cap.toFixed(2)}`;
+          badge.hidden = false;
+        }
+      } else {
+        input.max = "1";
+        if (badge) {
+          badge.textContent = "";
+          badge.hidden = true;
+        }
+      }
+    });
+  }
+
+  /**
+   * Платформенные ограничения профиля: в режиме A (только «настольная»)
+   * заклампить профиль в безопасную зону, показать тост с отменой;
+   * при выходе из режима A снять ограничения и очистить корректировки.
+   */
+  function enforcePlatformCaps(prevPlatforms = null) {
+    applyPlatformSliderCaps();
+    const result = clampVectorForPlatform(hypothesis.vector, promptSettings.platforms);
+    if (!isBoardOnly(promptSettings.platforms)) {
+      hypothesis.platformAdjustments = [];
+      return;
+    }
+    if (!result.adjustments.length) return;
+    undoVector = hypothesis.vector.slice();
+    undoPlatforms = (prevPlatforms ?? promptSettings.platforms).slice();
+    // Работает и для гипотезы, и для черновика игры (draft передаётся как hypothesis).
+    hypothesis.platformAdjustments = result.adjustments;
+    callbacks.onVectorChange(result.vector);
+    syncProfile();
+    showToast(`Профиль подстроен под настольную: снижено ${result.adjustments.length} характеристик`, true);
   }
 
   /* ---------- карточка трактовки ---------- */
@@ -366,6 +417,17 @@ export function openPromptSettings(state, hypothesis, callbacks) {
         undoGenres = null;
         syncTagChips(genreTags);
       }
+      if (undoPlatforms) {
+        promptSettings.platforms.splice(0, promptSettings.platforms.length, ...undoPlatforms);
+        undoPlatforms = null;
+        syncTagChips(platformTags);
+        // Отмена платформенного заклампа: не заклампиваем повторно; при
+        // выходе из режима A корректировки больше не актуальны.
+        if (!isBoardOnly(promptSettings.platforms)) hypothesis.platformAdjustments = [];
+        applyPlatformSliderCaps();
+        // Значения ползунков могли быть обрезаны прежним max — синхронизируем заново.
+        syncProfile();
+      }
       refreshAll(false);
     }
     toast.classList.remove("show");
@@ -413,11 +475,13 @@ export function openPromptSettings(state, hypothesis, callbacks) {
       const btn = event.target.closest(".chip");
       if (!btn) return;
       const list = promptSettings[key];
+      const prevPlatforms = key === "platforms" ? list.slice() : null;
       const at = list.indexOf(btn.dataset.value);
       if (at >= 0) list.splice(at, 1);
       else list.push(btn.dataset.value);
       btn.classList.toggle("on", at < 0);
       btn.setAttribute("aria-pressed", String(at < 0));
+      if (key === "platforms") enforcePlatformCaps(prevPlatforms);
       refreshAll(false);
     });
   }
@@ -481,17 +545,23 @@ export function openPromptSettings(state, hypothesis, callbacks) {
   });
 
   q("[data-reset]").addEventListener("click", () => {
-    undoVector = hypothesis.vector.slice();
+    const before = hypothesis.vector.slice();
     callbacks.onVectorChange((hypothesis.originalVector ?? hypothesis.vector).slice());
     syncProfile();
+    enforcePlatformCaps();
+    // Откат — к состоянию до сброса; платформы не трогаем.
+    undoVector = before;
+    undoPlatforms = null;
     refreshAll(false);
     showToast("Профиль сброшен к исходному", true);
   });
 
   q("[data-random]").addEventListener("click", () => {
-    undoVector = hypothesis.vector.slice();
+    const before = hypothesis.vector.slice();
+    undoVector = before;
     undoMechanics = promptSettings.mechanics.slice();
     undoGenres = promptSettings.genres.slice();
+    undoPlatforms = null;
     // Крайние значения чаще середины: профиль выразительнее для трактовок.
     const vector = FEATURES.map(() => {
       const r = Math.random();
@@ -511,6 +581,10 @@ export function openPromptSettings(state, hypothesis, callbacks) {
     const genreCount = 1 + Math.floor(Math.random() * 3);
     promptSettings.genres.splice(0, promptSettings.genres.length, ...shuffledGenres.slice(0, genreCount));
     syncTagChips(genreTags);
+    enforcePlatformCaps();
+    syncProfile();
+    undoVector = before;
+    undoPlatforms = null;
     refreshAll(false);
     showToast("Сгенерирован случайный профиль", true);
   });
@@ -559,6 +633,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
   /* ---------- инициализация ---------- */
 
   buildProfile();
+  enforcePlatformCaps();
   renderCard(false);
   renderNeighbors();
   updatePreview();

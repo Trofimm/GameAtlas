@@ -7,8 +7,19 @@
  */
 
 import { FEATURES } from "./features.js";
+import { isBoardOnly } from "./platformRules.js";
 
-export const LEXICON_VERSION = "lexicon-1.0.0";
+export const LEXICON_VERSION = "lexicon-1.1.0";
+
+/**
+ * Нормализация чтения: строка или объект { text, notPlatforms }.
+ * Строки дают то же поведение, что раньше (обратная совместимость).
+ */
+function normalizeReading(reading) {
+  if (typeof reading === "string") return { text: reading, notPlatforms: [] };
+  return { text: reading?.text ?? "", notPlatforms: Array.isArray(reading?.notPlatforms) ? reading.notPlatforms : [] };
+}
+
 
 /** FNV-1a: строковый ключ → 32-битное число для примешивания к seed. */
 export function hash32(str) {
@@ -52,7 +63,7 @@ export function bandFor(value, threshold) {
  * @param {number[]} vector профиль (порядок FEATURES)
  * @param {object} lexicon матрица из data/lexicon.json
  * @param {number} seed seed трактовки
- * @param {object} opts { maxFeatures = 7, maxPairs = 3, threshold = 0.30 }
+ * @param {object} opts { maxFeatures = 7, maxPairs = 3, threshold = 0.30, platforms = [] }
  * @returns {{seed:number, invariants:object[], pairs:object[]}}
  */
 export function decodeSpec(vector, lexicon, seed, opts) {
@@ -60,6 +71,8 @@ export function decodeSpec(vector, lexicon, seed, opts) {
   const maxFeatures = o.maxFeatures == null ? 7 : o.maxFeatures;
   const maxPairs = o.maxPairs == null ? 3 : o.maxPairs;
   const threshold = o.threshold == null ? 0.3 : o.threshold;
+  // Режим A (только настольная): чтения, несовместимые с настолом, отбрасываются.
+  const boardOnly = isBoardOnly(o.platforms);
 
   const keyIndex = {};
   FEATURES.forEach((f, i) => {
@@ -79,7 +92,13 @@ export function decodeSpec(vector, lexicon, seed, opts) {
     const band = bandFor(vector[i], threshold);
     if (!cell || !band || !cell[band]) continue;
     const rng = mulberry32((seed ^ hash32(f.key)) >>> 0);
-    const readings = cell[band].readings;
+    const allowed = cell[band].readings.map(normalizeReading).filter(
+      (r) => !boardOnly || !r.notPlatforms.includes("настольная"),
+    );
+    // Пустым список быть не должен (данные проверяются tools/validate_lexicon.mjs);
+    // страховка — fallback на первое нормализованное чтение.
+    const candidates = allowed.length ? allowed : cell[band].readings.map(normalizeReading);
+    const idx = Math.floor(rng() * candidates.length);
     invariants.push({
       key: f.key,
       label: f.label,
@@ -87,7 +106,7 @@ export function decodeSpec(vector, lexicon, seed, opts) {
       value: vector[i],
       band,
       invariant: cell[band].invariant,
-      reading: readings[Math.floor(rng() * readings.length)],
+      reading: candidates[idx].text,
     });
   }
 
@@ -124,7 +143,7 @@ export function decodeSpec(vector, lexicon, seed, opts) {
  * @param {number[]} vector профиль (порядок FEATURES)
  * @param {object} lexicon матрица из data/lexicon.json
  * @param {number} seed seed трактовки
- * @param {object} opts { maxFeatures, maxPairs, threshold }
+ * @param {object} opts { maxFeatures, maxPairs, threshold, platforms }
  * @returns {{invariants:object[], pairs:object[]}}
  */
 export function buildIdeaSpec(vector, lexicon, seed, opts) {

@@ -1432,6 +1432,17 @@ input[type="checkbox"] {
   text-align: right;
 }
 
+.ps-fcap {
+  grid-column: 1 / -1;
+  font-size: 0.625rem;
+  color: var(--muted);
+  margin-top: -0.125rem;
+}
+
+.ps-fcap[hidden] {
+  display: none;
+}
+
 /* карточка трактовки */
 
 .ps-chips {

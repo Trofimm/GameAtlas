@@ -19,6 +19,7 @@ import {
   tensionReport,
 } from "../core/hypotheses.js";
 import { randomSeed } from "../core/lexicon.js";
+import { clampVectorForPlatform } from "../core/platformRules.js";
 import { makeRandom } from "../core/metrics.js";
 import { placeAmongAnchorsWithNovelty, seedSpace } from "../core/projection.js";
 import { novelty } from "../core/density.js";
@@ -216,23 +217,29 @@ export function createLabController(state, hooks) {
     const tensionModel = promptActions.getTensionModel();
 
     const all = results.map((result, i) => {
+      // Платформенные ограничения: чистая настолка — профиль приводится к
+      // безопасной зоне до размещения и расчёта метрик.
+      const clamp = clampVectorForPlatform(result.vector, result.platforms);
+      const vector = clamp.vector;
       // Размещение на карте и новизна — одним проходом по якорям.
-      const placed = placeAmongAnchorsWithNovelty(result.vector, model.anchors, model.vectors.length);
-      const noveltyInfo = describeHypothesis(result.vector, model.games, model.vectors, result.origins, {
+      const placed = placeAmongAnchorsWithNovelty(vector, model.anchors, model.vectors.length);
+      const noveltyInfo = describeHypothesis(vector, model.games, model.vectors, result.origins, {
         nearest: placed.nearest,
         nearestDistance: placed.nearestDistance,
         meanDistance: placed.meanDistance,
       });
       // Сводка противоречий и топ-4 пар — одним проходом.
-      const tension = tensionReport(result.vector, tensionModel);
+      const tension = tensionReport(vector, tensionModel);
       return {
         // Устойчивый идентификатор гипотезы в пределах сессии.
         id: `h-${batch}-${state.lab.mode}-${i}`,
         index: i,
         title: `Гипотеза ${i + 1}`,
-        vector: result.vector,
-        // Исходный профиль для сброса в окне настроек и seed трактовки.
+        vector,
+        // Исходный профиль (до заклампа) для сброса в окне настроек и seed трактовки.
         originalVector: result.vector.slice(),
+        // Корректировки профиля под настольный формат (пусты вне режима A).
+        platformAdjustments: clamp.adjustments,
         seed: randomSeed(),
         changed: result.changed,
         deltas: result.deltas,
@@ -249,7 +256,7 @@ export function createLabController(state, hooks) {
         tensions: tension.tensions,
         tensionSum: tension.sum,
         tensionCount: tension.count,
-        strengths: suggestStrengths(result.vector),
+        strengths: suggestStrengths(vector),
       };
     });
 
