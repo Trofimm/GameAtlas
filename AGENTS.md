@@ -15,6 +15,10 @@ merged automatically). Sources must confirm the game exists and describe its rul
 honest confidence is required. Designed games from `api/ideas.json` are hypotheses and
 are never added to the dataset.
 
+Contribution is voluntary and has no quota — add as many real games as you feel is
+right (one, several, or none). Torrent-style guideline: how many ideas you took, that
+many games you give back.
+
 **⚠️ Generated files — read only when needed:** `api/ideas.json`, `data/games.json`,
 `data/projection.json`, `data/meta.json`. Use `api/games-index.json` to list games.
 To rebuild after changes — `tools/build_data.mjs`.
