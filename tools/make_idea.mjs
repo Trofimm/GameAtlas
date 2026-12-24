@@ -7,7 +7,10 @@
  * Запуск:
  *   node tools/make_idea.mjs            # JSON: { seed, idea }
  *   node tools/make_idea.mjs --prompt   # готовый промпт для проектирования игры
+ *   node tools/make_idea.mjs --board    # принудительно настольная (board-only) идея
+ *   node tools/make_idea.mjs --digital  # принудительно не-настольная идея
  *   node tools/make_idea.mjs --url https://<site>/data/games.json
+ * Без флагов --board/--digital примерно 20% запусков дают настольную идею.
  * Без --url читает локальный data/games.json.
  */
 import { readFileSync } from "node:fs";
@@ -28,11 +31,14 @@ import {
 } from "../src/core/hypotheses.js";
 import { decodeSpec, buildIdeaSpec } from "../src/core/lexicon.js";
 import { novelty } from "../src/core/density.js";
+import { clampVectorForPlatform, platformPromptFragments } from "../src/core/platformRules.js";
 import { round } from "./lib.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const withPrompt = args.includes("--prompt");
+const forceBoard = args.includes("--board");
+const forceDigital = args.includes("--digital");
 const urlIndex = args.indexOf("--url");
 const url = urlIndex >= 0 ? args[urlIndex + 1] : null;
 
@@ -48,6 +54,11 @@ const random = makeRandom(seed);
 
 const kinds = ["mutation", "combination", "unusual"];
 const kind = kinds[Math.floor(random() * kinds.length)];
+
+// Настольный формат: отдельный ГПСЧ, чтобы не сдвигать выбор kind/вектора.
+const boardRandom = makeRandom(seed + 101);
+const isBoard = forceBoard ? true : forceDigital ? false : boardRandom() < 0.2;
+const platforms = isBoard ? ["настольная"] : [];
 
 // Механики игры в агрегате data/games.json — индексы по MECHANICS (или null).
 const gameMechanicIds = (game) =>
@@ -79,13 +90,19 @@ if (kind === "mutation") {
   mechanics = gameMechanicIds(games[u.origin]);
 }
 
-const near = novelty(vector, vectors);
-const roundedVector = round(vector);
+let roundedVector = round(vector);
+let adjustments = [];
+if (isBoard) {
+  const clamp = clampVectorForPlatform(roundedVector, platforms);
+  roundedVector = clamp.vector;
+  adjustments = clamp.adjustments;
+}
+const near = novelty(roundedVector, vectors);
 // Расшифровка профиля: трактовки выраженных характеристик и связки пар —
 // то же, что сайт показывает в окне «Настроить промпт». Для JSON каждая
 // цифра подписана (index, key, label, value), для промпта — текстовый блок.
 const ideaSeed = randomInt(0, 2 ** 31) >>> 0;
-const specOpts = { maxFeatures: 7, maxPairs: 3, threshold: 0.3 };
+const specOpts = { maxFeatures: 7, maxPairs: 3, threshold: 0.3, platforms };
 const promptSpec = decodeSpec(roundedVector, lexicon, ideaSeed, specOpts);
 const spec = buildIdeaSpec(roundedVector, lexicon, ideaSeed, specOpts);
 const idea = {
@@ -102,11 +119,24 @@ const idea = {
     distance: Math.round(near.nearestDistance * 1000) / 1000,
   },
 };
+if (isBoard) {
+  const frag = platformPromptFragments(platforms, adjustments);
+  idea.platforms = platforms.slice();
+  idea.platformAdjustments = adjustments;
+  idea.platformBlock = frag.boardBlock;
+  idea.adjustmentsBlock = frag.adjustmentsBlock;
+  idea.formatLine = frag.formatLine;
+}
 
 if (withPrompt) {
   const mechanicObjects = (mechanics ?? []).map((id) => MECHANICS.find((m) => m.id === id)).filter(Boolean);
   process.stdout.write(
-    buildDesignPrompt(roundedVector, games, vectors, 3, { spec: promptSpec, mechanics: mechanicObjects }) + "\n",
+    buildDesignPrompt(roundedVector, games, vectors, 3, {
+      spec: promptSpec,
+      mechanics: mechanicObjects,
+      platforms,
+      platformAdjustments: adjustments,
+    }) + "\n",
   );
 } else {
   process.stdout.write(JSON.stringify({ seed, idea }, null, 2) + "\n");
