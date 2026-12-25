@@ -16,7 +16,7 @@ ES-модули работают напрямую из браузера). Пуб
 ```
 core/                      # общий движок, без доменных слов
   math/                    # metrics.js, pca.js, sobol.js, projection.js, clustering.js, density.js
-  mechanics/               # overlap.js, mechanicsSpace.js (generic-алгоритмы слоя тегов)
+  tags/                    # overlap.js, tagSpace.js (generic-алгоритмы слоя тегов)
   state/                   # buildModel/createState ядро (без доменных полей — через adapters домена)
   ui/                      # map, canvasInput, inspector-shell, sidebar-shell, lab-shell,
                            # promptSettings-shell, search, dom, format, mobile, session, seedWorker, help-shell
@@ -38,7 +38,6 @@ domains/
                            # validate_lexicon.mjs, validate_mechanics.mjs,
                            # build_projection.mjs, build_data-games.mjs
     docs/                  # agents.md, mechanics.md, architecture.md, llms.txt (или в Docs/)
-    index.template.html    # шаблон страницы домена (или генерируется из texts.json)
 data/
   games/                   # данные домена games (остаются на месте)
   games.json               # агрегат (generated)
@@ -78,7 +77,7 @@ assets/styles.css          # общие стили (остаётся на мес
   "title": "Game Atlas",                 // бренд/заголовок
   "subtitle": "карта игровых систем по сходству правил",
   "description": "…",                    // meta description
-  "verbs": { "played": "играл", "want": "хочу" }, // действия пользователя (для UI/будущего)
+  "verbs": { "done": "играл", "want": "хочу" },   // действия пользователя (для UI/будущего)
   "axes": {
     "file": "domains/games/rubric.json", // рубрика (см. §3)
     "count": 22                          // сверяется с rubric.axes.length
@@ -102,7 +101,7 @@ assets/styles.css          # общие стили (остаётся на мес
     "detailFields": ["description", "rationale", "sources"],
     "tags": ["genres"],                  // чипы-фильтры/подписи
     "facets": ["platforms"],             // дополнительные фасеты фильтра
-    "metric": "activity.hours"           // размер точки (colorBy/sizeBy)
+    "idPattern": "^[a-z0-9][a-z0-9-]*$"  // regex стабильного id (для новых доменов допускает QID)
   },
   "links": {
     "repo": "https://github.com/Trofimm/GameAtlas",
@@ -110,8 +109,12 @@ assets/styles.css          # общие стили (остаётся на мес
     "docs": ["Docs/agents.md", "Docs/mechanics.md", "Docs/architecture.md"]
   },
   "colorBy": {
-    "field": "activity.hours",           // метрика размера/цвета
-    "emptyColor": "…",                   // если нет данных
+    "groups": "genres",                  // группировка/цвет по полю (или null)
+    "theme": "domains/games/theme.json"  // палитра/тема (GROUP_HUES и акценты)
+  },
+  "sizeBy": {
+    "field": "activity.hours",           // метрика размера точки (или null — без масштаба)
+    "emptyColor": "…",                   // цвет, если данных нет
     "scale": "sqrt"                      // площадь ∝ значению
   },
   "plugins": {
@@ -119,7 +122,6 @@ assets/styles.css          # общие стили (остаётся на мес
     "promptBridge": "domains/games/promptBridge.js" // слот генератора промптов/лаборатории
   },
   "texts": "domains/games/texts.json",
-  "theme": "domains/games/theme.json",
   "filters": {
     "year": { "field": "year", "eras": [/* … */] },
     "chips": ["genres", "platforms"],
@@ -134,6 +136,25 @@ assets/styles.css          # общие стили (остаётся на мес
 - отсутствие плагина/секции — валидный случай (движок использует generic-поведение);
 - `manifest.js` валидирует обязательные поля (`id`, `axes.file`, `data.items`) и
   возвращает нормализованный объект.
+
+### Канон путей для новых доменов
+
+Для любого **нового** домена (`movies`, `books`, …) пути фиксированы:
+
+```
+data/<domain>/
+  items/<id>.json      # исходники (одна запись = один файл)
+  items.json           # агрегат (generated)
+  projection.json      # зафиксированная проекция
+  meta.json            # метаданные/порядок
+api/<domain>/          # сгенерированное API домена
+domains/<domain>/      # манифест, рубрика, лексикон, тексты, плагины, инструменты
+```
+
+**`games` — легаси-исключение:** его данные остаются на текущих URL
+(`data/games/<id>.json`, `data/games.json`, `data/projection.json`,
+`data/meta.json`, `api/*`), чтобы не ломать деплой, внешние ссылки и протокол
+для ИИ-агентов. В манифесте `games` пути задаются явно и указывают на легаси-места.
 
 ---
 
@@ -187,9 +208,10 @@ assets/styles.css          # общие стили (остаётся на мес
 
 Текущий формат **подходит** — фиксируем как есть, не переделываем.
 
-### 4.1. Исходный объект (`data/<domain>/<id>.json`)
+### 4.1. Исходный объект (`data/<domain>/items/<id>.json`; для games — `data/games/<id>.json`)
 Стабильный `id` (slug; для будущих доменов допускается Wikidata QID, например
-`Q12345`, если он проходит regex домена). Поля games:
+`Q12345`). Regex id задаётся в манифесте (`item.idPattern`): для games —
+`^[a-z0-9][a-z0-9-]*$`, для movies — `^Q[0-9]+$`. Поля games:
 `id, title, year, developer, platforms, genres, modes?, mode?, parent?,
 description, features{axisId: number}, rationale, sources[], confidence,
 activity?{hours, period, source, coverage}, mechanics?{version, tags[], unique[],
@@ -219,7 +241,8 @@ seeds{vectors[][], coords[][]} }`.
 ### 4.4. Соседи
 - режим осей: kNN по исходным векторам (евклидово расстояние);
 - режим тегов (механики): взвешенный Жаккар (`overlap.js`);
-- формат результата: `{ index, game, distance }` — без изменений.
+- формат результата: `{ index, item, distance }` (доменно-нейтрально; в games
+  `item` — объект игры).
 
 ### 4.5. API домена
 `api/<name>.json|txt` — производные от данных: `schema`, `ideas`, `prompt`,
@@ -234,12 +257,12 @@ seeds{vectors[][], coords[][]} }`.
 | `src/core/features.js` (рубрика) | `domains/games/rubric.json` (+ `groups`/`theme.json`) | config домена |
 | `src/core/features.js` (`toVector`, generic) | `core/state/vector.js` (читает рубрику) | core |
 | `src/core/lexicon.js` (декодер) | `core/lexicon.js` | core |
-| `data/lexicon.json` | `domains/games/lexicon.json` (URL `data/lexicon.json` — алиас/копия или сохранить путь) | данные/конфиг домена |
+| `data/lexicon.json` | источник — `domains/games/lexicon.json`; `data/lexicon.json` — **генерируемая копия** из домена (URL сохраняется) | данные/конфиг домена |
 | `src/core/platformRules.js` | `domains/games/platformRules.js` + тексты в `texts.json` | config + шаблон |
 | `src/core/hypotheses.js` (алгоритмы) | `core/hypotheses.js` | core |
 | `src/core/hypotheses.js` (тексты промпта, `STRENGTH_NAMES`) | `domains/games/promptBridge.js` + `texts.json` | плагин/шаблон |
 | `src/core/mechanics.js` | `domains/games/mechanics.json` (+ загрузчик в core) | config/данные домена |
-| `src/core/mechanicsSpace.js`, `overlap.js` | `core/mechanics/` | core |
+| `src/core/mechanicsSpace.js` → `tagSpace.js`, `overlap.js` | `core/tags/` | core |
 | `src/core/metrics.js`, `pca.js`, `sobol.js`, `projection.js`, `clustering.js`, `density.js` | `core/math/` (нейтрализовать комментарии) | core |
 | `src/ui/state.js` (каркас) | `core/state/model.js`, `core/state/state.js` | core |
 | `src/ui/state.js` (поля/фильтры/жанры/activity) | `domains/games/manifest.json` + `domains/games/adapters.js` | config домена |
@@ -254,7 +277,8 @@ seeds{vectors[][], coords[][]} }`.
 | `src/ui/search.js` | `core/ui/search.js` (поля из manifest) | core + config |
 | `src/ui/format.js` | `core/ui/format.js` | core |
 | `src/ui/canvasInput.js`, `mobile.js`, `dom.js`, `session.js`, `seedWorker.js` | `core/ui/…` | core |
-| `index.html` | остаётся в корне; доменные тексты — из `domains/games/texts.json`/`index.template.html` | шаблон |
+| `index.html` | остаётся в корне; **единственный источник правды** для разметки/текстов входа (не генерируется из манифеста; зафиксировать в `contract.md`) | шаблон |
+| `run.bat` | остаётся в корне; абсолютный путь `cd /d D:\GitRepo\GameAtlas` → `cd /d "%~dp0"` | инфраструктура |
 | `assets/styles.css` | остаётся | общий ассет |
 | `llms.txt`, `README.md`, `Docs/agents.md`, `Docs/mechanics.md`, `Docs/architecture.md`, `Docs/AGENTS.md` | `domains/games/docs/` + обновление `Docs/`/README (совместимые пути сохранить) | документация домена |
 | `data/games/*.json`, `data/games.json`, `data/meta.json`, `data/projection.json` | остаются на месте | данные домена |
@@ -281,27 +305,27 @@ seeds{vectors[][], coords[][]} }`.
   "title": "Movie Atlas",
   "subtitle": "карта фильмов по сходству устройства",
   "description": "Интерактивный атлас фильмов…",
-  "verbs": { "played": "смотрел", "want": "хочу" },
+  "verbs": { "done": "смотрел", "want": "хочу" },
   "axes": { "file": "domains/movies/rubric.json", "count": 12 },
   "data": {
-    "items": "data/movies.json",
-    "itemFile": "data/movies/{id}.json",
-    "projection": "data/projection.movies.json",
+    "items": "data/movies/items.json",
+    "itemFile": "data/movies/items/{id}.json",
+    "projection": "data/movies/projection.json",
     "lexicon": "domains/movies/lexicon.json",
-    "meta": "data/movies-meta.json",
+    "meta": "data/movies/meta.json",
     "apiDir": "api/movies/",
-    "order": "data/movies-meta.json#order"
+    "order": "data/movies/meta.json#order"
   },
   "item": {
     "id": "id",                     // для фильмов — Wikidata QID (напр. Q47703)
+    "idPattern": "^Q[0-9]+$",
     "title": "title",
     "year": "year",
     "by": "director",
     "searchFields": ["title", "director", "genres"],
     "detailFields": ["description", "rationale", "sources"],
     "tags": ["genres"],
-    "facets": ["countries"],
-    "metric": "activity.hours"
+    "facets": ["countries"]
   },
   "links": {
     "repo": "https://github.com/Trofimm/GameAtlas",
@@ -311,13 +335,13 @@ seeds{vectors[][], coords[][]} }`.
       "wikipedia": "https://ru.wikipedia.org/wiki/{wikiTitle}"
     }
   },
-  "colorBy": { "field": "activity.hours", "scale": "sqrt" },
+  "colorBy": { "groups": "genres", "theme": "domains/movies/theme.json" },
+  "sizeBy": null,
   "plugins": {
     "card": "domains/movies/card.js",
     "promptBridge": "domains/movies/promptBridge.js"
   },
   "texts": "domains/movies/texts.json",
-  "theme": "domains/movies/theme.json",
   "filters": {
     "year": { "field": "year", "eras": [] },
     "chips": ["genres", "countries"],
@@ -357,15 +381,11 @@ seeds{vectors[][], coords[][]} }`.
   - `nsKey(domainId, key)`;
   - `read(domainId, key, fallback)`;
   - `write(domainId, key, value)`;
-  - `migrateLegacy(domainId, legacyMap)` — для каждого `oldKey → newKey`:
-    если старый ключ есть, а новый пуст — переносит значение, затем удаляет
-    старый (идемпотентно, с try/catch на приватный режим/квоту).
-- Для games `legacyMap` пуст сейчас, но механизм и тест готовы: в тесте создаётся
-  синтетический «старый профиль» с ключами (например, `promptSettings`, `lab`,
-  `view`) → после загрузки значения оказываются в `atlas:games:*`, старые ключи
-  удалены, повторный запуск ничего не ломает.
-- При ошибках хранилища (disabled/quota) — тихий fallback в память, без падения
-  сайта.
+  - при ошибках хранилища (disabled/quota) — тихий fallback в память, без падения
+    сайта.
+- Миграция legacy-ключей не делается: `migrateLegacy` и синтетический тест не
+  вводятся (старых ключей в коде нет). Контракт ограничен namespace и
+  `storage.js`.
 
 ---
 
@@ -374,24 +394,30 @@ seeds{vectors[][], coords[][]} }`.
 Проверка: в `core/**` и `build/**` (кроме тестов/фикстур домена) не должно быть
 доменных слов. Регистронезависимо, с учётом кириллицы.
 
-Список слов/основ (games + будущие домены):
-- RU: `игр` (игра, игры, игр, игрок, игровой, игровая, игровые, поиграть),
-  `фильм`, `кино`, `сериал`, `книг`, `роман`, `настольн`, `жанр`, `механик`,
-  `платформ`, `разработчик`, `геймдизайн`, `партия`, `матч`.
-- EN: `game`, `games`, `gamer`, `gameplay`, `movie`, `movies`, `film`, `films`,
-  `book`, `books`, `board`, `genre`, `genres`, `mechanic`, `mechanics`,
-  `platform`, `platforms`, `developer`, `designer`.
+Список слов/основ (games + будущие домены) и allow-лист хранятся **отдельными
+файлами вне проверки**: `build/checks/domain_words.json` и
+`build/checks/domain_words.allow.json` (сами эти файлы не сканируются).
 
-Исключения (разрешённые вхождения):
-- `core/math/metrics.js`, `projection.js` и др. — только если слово встречается
-  в идентификаторе/контракте, который нельзя переименовать без ломки API
-  (список ведётся в `build/checks/domain_words.json` → `allow` с указанием
-  файла и строки/причины);
+Правила матчинга:
+- **RU — по основам** (подстрока): `игр`, `фильм`, `кино`, `сериал`, `книг`,
+  `роман`, `настольн`, `жанр`, `механик`, `платформ`, `разработчик`,
+  `геймдизайн`, `партия`, `матч`.
+- **EN — whole-word** (границы слова, с учётом snake_case/camelCase не как
+  подстрока): `game`, `games`, `gamer`, `gameplay`, `movie`, `movies`, `film`,
+  `films`, `book`, `books`, `board`, `genre`, `genres`, `mechanic`, `mechanics`,
+  `platform`, `platforms`, `developer`, `designer`.
+- Ложные срабатывания вроде `выигрыш` (содержит `игр`), `keyboard` (содержит
+  `board`), `navigator.platform` — закрываются allow-листом.
+
+Исключения (allow-лист):
+- запись вида `{ "file": "core/…/file.js", "word": "…", "reason": "…" }` —
+  **файл + слово + причина, без номеров строк** (номера строк нестабильны);
 - `data`, `api`, `Docs`, `domains` — не проверяются;
 - тесты/golden домена (`domains/games/tests/**`) — не проверяются;
 - слова, совпадающие с общими терминами (например, `platform` в смысле
   «программная платформа»), в core запрещены — переименовывать в `adapter`,
-  `runtime`, `target` и т.п.
+  `runtime`, `target` и т.п.; allow-лист — только для неизбежных вхождений
+  (внешние API/идентификаторы).
 
 Инвариант запускается в CI (`node build/checks/grep_invariant.mjs`).
 
@@ -399,9 +425,18 @@ seeds{vectors[][], coords[][]} }`.
 
 ## 9. Разбивка на шаги (фаза 2) с критериями проверки
 
-Каждый шаг — отдельный коммит; после каждого шага сайт собирается и работает,
-поведение не меняется. Перед началом — `docs/refactor/contract.md` (заготовка)
-и фиксация baseline golden-снимков.
+**Ветка:** вся фаза 2 ведётся в ветке `refactor/multidomain`. В `main` ничего не
+попадает до шага 10; после шага 10 — **атомарный мерж** ветки в `main` (один
+squash/merge-коммит, чтобы `main` не оказывался в промежуточном состоянии).
+
+**Проверка «сайт работает» — локально:** после каждого шага поднимаем локальный
+сервер (`run.bat` или `python -m http.server 8000`) и проверяем сайт в браузере
+вручную + прогоняем проверки. CI-проверки (grep-инвариант, golden) добавляются в
+workflow, но деплой не трогаем до мержа.
+
+Каждый шаг — отдельный коммит в ветке; после каждого шага сайт собирается и
+работает локально, поведение не меняется. Перед началом — `Docs/refactor/contract.md`
+(заготовка) и фиксация baseline golden-снимков.
 
 **Шаг 0. Baseline golden.**
 Снять эталоны текущего состояния: `data/games.json`, `data/projection.json`,
@@ -420,26 +455,27 @@ seeds{vectors[][], coords[][]} }`.
 (старые файлы ещё в allow-листе).
 
 **Шаг 2. Перенос generic-математики.**
-`src/core/{metrics,pca,sobol,projection,clustering,density,overlap,mechanicsSpace}.js`
-→ `core/math/`, `core/mechanics/`; комментарии с доменными словами
-нейтрализованы; импорты обновлены. Критерий: golden-проекция и `core_check`
-совпадают; grep по `core/math`/`core/mechanics` чистый.
+`src/core/{metrics,pca,sobol,projection,clustering,density}.js` → `core/math/`,
+`overlap.js`, `mechanicsSpace.js` → `core/tags/` (`tagSpace.js`); комментарии с
+доменными словами нейтрализованы; импорты обновлены. Критерий: golden-проекция и
+`core_check` совпадают; grep по `core/math`/`core/tags` чистый.
 
 **Шаг 3. Конфиг/данные games.**
 `platformRules.js`, `mechanics.js` → `domains/games/` (`platformRules.js`,
-`mechanics.json`); `data/lexicon.json` → `domains/games/lexicon.json`
-(совместимый путь `data/lexicon.json` сохранить или настроить загрузчик по
-манифесту). `build_data`/`validate_*` читают рубрику и словарь из домена.
+`mechanics.json`); источник лексикона — `domains/games/lexicon.json`, а
+`data/lexicon.json` становится **генерируемой копией** из домена (URL
+сохраняется). `build_data`/`validate_*` читают рубрику и словарь из домена.
 Критерий: `validate_games`, `validate_lexicon`, `validate_mechanics`,
-`build_data` дают побайтово те же `data/games.json`, `api/*` (кроме seed-зависимых
-— сверка с baseline).
+`build_data` дают побайтово те же `data/games.json`, `data/lexicon.json`,
+`api/*` (кроме seed-зависимых — сверка с baseline).
 
 **Шаг 4. UI-ядро и шаблоны.**
 Перенести `src/ui/*` в `core/ui/*`; каркас отделён от доменных текстов/полей:
 `domains/games/texts.json` (бренд, справка, легенда, подписи, noscript),
-`domains/games/manifest.json` (поля/фильтры/группы), `index.html` остаётся
-рабочим (тексты можно оставить в разметке до шага 5). Критерий: визуально и
-функционально идентично (ручная проверка + `ui_check` зелёный).
+`domains/games/manifest.json` (поля/фильтры/группы). `index.html` остаётся в
+корне **единственным источником правды** для разметки/текстов входа (не
+генерируется из манифеста; зафиксировано в `contract.md`). Критерий: визуально и
+функционально идентично (локальная ручная проверка + `ui_check` зелёный).
 
 **Шаг 5. Слот `card`.**
 `renderGameCard` и игровые тексты карточки → `domains/games/card.js`; core
@@ -454,8 +490,9 @@ baseline; промпт из карточки/гипотезы совпадает
 работает (мутация/комбинация/необычные/посев); `ui_check` зелёный.
 
 **Шаг 7. localStorage namespace.**
-`core/storage.js` + `migrateLegacy`; тест на синтетическом старом профиле.
-Критерий: тест миграции зелёный; сайт работает при отключённом хранилище.
+`core/storage.js` с `nsKey`/`read`/`write` и fallback в память (без
+`migrateLegacy` и без синтетического теста миграции). Критерий: ключи пишутся
+как `atlas:<domain>:<key>`; сайт работает при отключённом хранилище.
 
 **Шаг 8. Сборка/инструменты/CI.**
 `build/build_data.mjs` (generic-раннер), `domains/games/tools/*`, совместимые
@@ -465,25 +502,39 @@ game-only PR), `build/checks/grep_invariant.mjs`, golden-тесты.
 workflow-условия на месте; grep-инвариант и golden зелёные.
 
 **Шаг 9. Документация и контракт.**
-`Docs/refactor/contract.md`, чеклист «как добавить новый домен» в `README.md` и
-`Docs/AGENTS.md`; `llms.txt`/`Docs/*` обновлены с сохранением публичных путей.
-Критерий: чеклист проверяется на черновике `movies` (валидация манифеста без
-реализации); все проверки зелёные.
+`Docs/refactor/contract.md` (в т.ч. фиксация: `index.html` — единственный
+источник правды для входа, канон путей новых доменов, `games` — легаси-исключение),
+чеклист «как добавить новый домен» в `README.md` и `Docs/AGENTS.md`;
+`llms.txt`/`Docs/*` обновлены с сохранением публичных путей. Критерий: чеклист
+проверяется на черновике `movies` (валидация манифеста без реализации); все
+проверки зелёные.
 
-**Шаг 10. Финальная приёмка.**
+**Шаг 10. Финальная приёмка и атомарный мерж.**
 Прогон: `validate_*`, `build_data`, `imports_check`, `core_check`, `ui_check`,
-grep-инвариант, golden; ручная сверка сайта «глазами»; проверка работы в
-подпапке (`/GameAtlas/`). Критерий: критерии приёмки из ТЗ выполнены.
+grep-инвариант, golden; локальная ручная сверка сайта «глазами»; проверка работы
+в подпапке (`/GameAtlas/`). После зелёных проверок — **атомарный мерж
+`refactor/multidomain` → `main`** (один merge/squash-коммит). Критерий: критерии
+приёмки из ТЗ выполнены; в `main` попадает только финальное состояние.
 
 ---
 
 ## 10. Что проверить на ревью
 
-1. Согласна ли структура (`core/`, `domains/games/`, `build/`, `Docs/`) и
-   сохранение корневых URL (`data/`, `api/`, `index.html`).
-2. Достаточен ли набор полей манифеста (§2) и рубрики (§3) для games и movies.
-3. Устраивает ли контракт `items` (§4) без изменения текущего формата.
-4. Список доменных слов и политика исключений (§8).
-5. Порядок шагов (§9) и объём каждого шага.
+1. Структура (`core/`, `domains/games/`, `build/`, `Docs/`), `core/tags/` и
+   `tagSpace.js`; сохранение корневых URL (`data/`, `api/`, `index.html`) и
+   канон путей новых доменов (`data/<domain>/…`, `games` — легаси-исключение).
+2. Манифест (§2): `verbs` (`done`/`want`), разделение `colorBy` (группы/тема) и
+   `sizeBy` (метрика|null), `item.idPattern` (regex id, QID для movies).
+3. Контракт `items` (§4): формат соседей `{ index, item, distance }`, проекция,
+   `data/lexicon.json` как генерируемая копия из домена.
+4. Черновик `movies` (§6): `sizeBy: null`, пути `data/movies/…`, QID.
+5. §7: только namespace-контракт и `storage.js` (`nsKey`/`read`/`write`,
+   fallback в память), без `migrateLegacy` и синтетического теста.
+6. §8: RU-основы + allow-list (`выигрыш`, `keyboard`, `navigator.platform`),
+   EN whole-word; словарь и allow-лист вне проверки; allow-записи
+   файл+слово+причина без номеров строк.
+7. §9: вся фаза 2 в ветке `refactor/multidomain`, атомарный мерж после шага 10,
+   проверка «сайт работает» — локально; `run.bat` → `%~dp0`; `index.html` —
+   единственный источник правды (фиксируется в `contract.md`).
 
 После подтверждения — начать с шага 0 (baseline) и шага 1.
