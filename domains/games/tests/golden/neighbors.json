@@ -1,0 +1,149 @@
+{
+  "note": "Эталонные соседи контрольных объектов: kNN по исходным 22-мерным векторам (евклидово расстояние).",
+  "metric": "euclidean-22d",
+  "count": 5,
+  "control": [
+    "factorio",
+    "chess",
+    "dota-2",
+    "doom",
+    "dark-souls"
+  ],
+  "neighbors": {
+    "factorio": [
+      {
+        "id": "satisfactory",
+        "title": "Satisfactory",
+        "distance": 0.26457513110645914
+      },
+      {
+        "id": "cities-skylines-2",
+        "title": "Cities: Skylines II",
+        "distance": 0.4898979485566357
+      },
+      {
+        "id": "dyson-sphere-program",
+        "title": "Dyson Sphere Program",
+        "distance": 0.5
+      },
+      {
+        "id": "anno-1800",
+        "title": "Anno 1800",
+        "distance": 0.574456264653803
+      },
+      {
+        "id": "oxygen-not-included",
+        "title": "Oxygen Not Included",
+        "distance": 0.574456264653803
+      }
+    ],
+    "chess": [
+      {
+        "id": "go",
+        "title": "Го",
+        "distance": 0.22360679774997894
+      },
+      {
+        "id": "reversi",
+        "title": "Реверси (Отелло)",
+        "distance": 0.4242640687119286
+      },
+      {
+        "id": "checkers",
+        "title": "Шашки (русские)",
+        "distance": 0.4358898943540675
+      },
+      {
+        "id": "connect-four",
+        "title": "Connect Four",
+        "distance": 0.6324555320336759
+      },
+      {
+        "id": "hive",
+        "title": "Hive",
+        "distance": 0.6324555320336759
+      }
+    ],
+    "dota-2": [
+      {
+        "id": "league-of-legends",
+        "title": "League of Legends",
+        "distance": 0.31622776601683805
+      },
+      {
+        "id": "monster-hunter-world",
+        "title": "Monster Hunter: World",
+        "distance": 0.806225774829855
+      },
+      {
+        "id": "escape-from-tarkov",
+        "title": "Escape from Tarkov",
+        "distance": 0.8246211251235323
+      },
+      {
+        "id": "warcraft-3",
+        "title": "Warcraft III: Reign of Chaos",
+        "distance": 0.8660254037844387
+      },
+      {
+        "id": "rainbow-six-siege",
+        "title": "Tom Clancy's Rainbow Six Siege",
+        "distance": 0.9433981132056605
+      }
+    ],
+    "doom": [
+      {
+        "id": "wolfenstein-3d",
+        "title": "Wolfenstein 3D",
+        "distance": 0.38729833462074165
+      },
+      {
+        "id": "duke-nukem-3d",
+        "title": "Duke Nukem 3D",
+        "distance": 0.3872983346207417
+      },
+      {
+        "id": "quake",
+        "title": "Quake",
+        "distance": 0.3872983346207417
+      },
+      {
+        "id": "half-life",
+        "title": "Half-Life",
+        "distance": 0.44721359549995787
+      },
+      {
+        "id": "halo-combat-evolved",
+        "title": "Halo: Combat Evolved",
+        "distance": 0.49999999999999994
+      }
+    ],
+    "dark-souls": [
+      {
+        "id": "dark-souls-3",
+        "title": "Dark Souls III",
+        "distance": 0.10000000000000009
+      },
+      {
+        "id": "demon-souls",
+        "title": "Demon's Souls",
+        "distance": 0.17320508075688776
+      },
+      {
+        "id": "elden-ring",
+        "title": "Elden Ring",
+        "distance": 0.40000000000000013
+      },
+      {
+        "id": "sekiro",
+        "title": "Sekiro: Shadows Die Twice",
+        "distance": 0.4582575694955841
+      },
+      {
+        "id": "nioh",
+        "title": "Nioh",
+        "distance": 0.5196152422706632
+      }
+    ]
+  }
+}
