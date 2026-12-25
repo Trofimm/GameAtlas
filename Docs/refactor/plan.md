@@ -84,7 +84,8 @@ assets/styles.css          # общие стили (остаётся на мес
   },
   "data": {
     "items": "data/games.json",          // агрегат для сайта
-    "itemFile": "data/games/{id}.json",  // исходник объекта (догрузка деталей)
+    "itemsKey": "games",                 // ключ массива в агрегате (default "items"; games — "games")
+    "itemFile": "data/games/{id}.json",  // шаблон пути исходника (догрузка деталей)
     "projection": "data/projection.json",
     "lexicon": "domains/games/lexicon.json",
     "meta": "data/meta.json",
@@ -144,15 +145,17 @@ assets/styles.css          # общие стили (остаётся на мес
 ```
 data/<domain>/
   items/<id>.json      # исходники (одна запись = один файл)
-  items.json           # агрегат (generated)
+  items.json           # агрегат (generated): массив items[]
   projection.json      # зафиксированная проекция
   meta.json            # метаданные/порядок
 api/<domain>/          # сгенерированное API домена
 domains/<domain>/      # манифест, рубрика, лексикон, тексты, плагины, инструменты
 ```
 
-**`games` — легаси-исключение:** его данные остаются на текущих URL
-(`data/games/<id>.json`, `data/games.json`, `data/projection.json`,
+Агрегат нового домена хранит массив **`items[]`**; core читает имя ключа через
+`data.itemsKey` (по умолчанию `"items"`). **`games` — легаси-исключение:** его
+данные остаются на текущих URL (`data/games/<id>.json`, `data/games.json` с
+массивом `games[]` через `data.itemsKey: "games"`, `data/projection.json`,
 `data/meta.json`, `api/*`), чтобы не ломать деплой, внешние ссылки и протокол
 для ИИ-агентов. В манифесте `games` пути задаются явно и указывают на легаси-места.
 
@@ -217,16 +220,20 @@ description, features{axisId: number}, rationale, sources[], confidence,
 activity?{hours, period, source, coverage}, mechanics?{version, tags[], unique[],
 reasons{}, sources[], confidence}`.
 
-### 4.2. Агрегат (`data/games.json`)
+### 4.2. Агрегат (`data/<domain>/items.json`; для games — `data/games.json`)
 ```
 { schema, methodology, modelVersion, featureOrder, mechanicsVersion,
-  mechanicOrder, note, games: [ compactItem… ] }
+  mechanicOrder, note, <itemsKey>: [ compactItem… ] }
 ```
+Имя массива задаёт `data.itemsKey` из манифеста: по умолчанию `"items"`, для
+games — `"games"` (легаси-формат сохраняется).
 `compactItem`: `id, title, year, developer, platforms, genres, modes?, mode?,
 parent?, confidence, activity?, features: number[] (в порядке featureOrder),
 mechanics: number[]|null`.
 Тяжёлые тексты (`description`, `rationale`, `sources`) в агрегат не входят и
-догружаются из `data/<domain>/<id>.json` по требованию.
+догружаются по шаблону `data.itemFile` из манифеста (канон для новых доменов —
+`data/<domain>/items/<id>.json`; для games — легаси `data/games/<id>.json`) по
+требованию.
 
 ### 4.3. Проекция (`data/projection.json`)
 `{ schema, version, modelVersion, algorithm{method, perplexity, nIter, seed,
@@ -309,6 +316,7 @@ seeds{vectors[][], coords[][]} }`.
   "axes": { "file": "domains/movies/rubric.json", "count": 12 },
   "data": {
     "items": "data/movies/items.json",
+    "itemsKey": "items",
     "itemFile": "data/movies/items/{id}.json",
     "projection": "data/movies/projection.json",
     "lexicon": "domains/movies/lexicon.json",
@@ -370,7 +378,7 @@ seeds{vectors[][], coords[][]} }`.
 
 ---
 
-## 7. Миграция localStorage в namespace `atlas:<domain>:*`
+## 7. localStorage namespace `atlas:<domain>:*` (миграции нет)
 
 Текущих ключей нет (см. аудит §2.6), поэтому вводим контракт заранее:
 
@@ -402,9 +410,11 @@ seeds{vectors[][], coords[][]} }`.
 - **RU — по основам** (подстрока): `игр`, `фильм`, `кино`, `сериал`, `книг`,
   `роман`, `настольн`, `жанр`, `механик`, `платформ`, `разработчик`,
   `геймдизайн`, `партия`, `матч`.
-- **EN — whole-word** (границы слова, с учётом snake_case/camelCase не как
-  подстрока): `game`, `games`, `gamer`, `gameplay`, `movie`, `movies`, `film`,
-  `films`, `book`, `books`, `board`, `genre`, `genres`, `mechanic`, `mechanics`,
+- **EN — whole-word после токенизации:** текст сначала делится на токены по
+  camelCase (`gameCard` → `game`, `Card`) и snake_case/kebab-case (`movie_id` →
+  `movie`, `id`), затем токен сравнивается целиком (не подстрока) со списком:
+  `game`, `games`, `gamer`, `gameplay`, `movie`, `movies`, `film`, `films`,
+  `book`, `books`, `board`, `genre`, `genres`, `mechanic`, `mechanics`,
   `platform`, `platforms`, `developer`, `designer`.
 - Ложные срабатывания вроде `выигрыш` (содержит `игр`), `keyboard` (содержит
   `board`), `navigator.platform` — закрываются allow-листом.
@@ -509,12 +519,20 @@ workflow-условия на месте; grep-инвариант и golden зе�
 проверяется на черновике `movies` (валидация манифеста без реализации); все
 проверки зелёные.
 
-**Шаг 10. Финальная приёмка и атомарный мерж.**
-Прогон: `validate_*`, `build_data`, `imports_check`, `core_check`, `ui_check`,
-grep-инвариант, golden; локальная ручная сверка сайта «глазами»; проверка работы
-в подпапке (`/GameAtlas/`). После зелёных проверок — **атомарный мерж
-`refactor/multidomain` → `main`** (один merge/squash-коммит). Критерий: критерии
-приёмки из ТЗ выполнены; в `main` попадает только финальное состояние.
+**Шаг 10. Финальная приёмка, синхронизация и атомарный мерж.**
+1. **Синхронизация `main` → `refactor/multidomain`** (в `main` продолжают
+   работать автомерж игровых PR и `rotate-ideas`, поэтому он мог уйти вперёд):
+   влить/перебазировать актуальный `main` в ветку, выполнить `build_data`.
+2. Если данные `main` изменились (новые игры, ротация идей) — **обновить
+   baseline golden от текущего `main` и перезафиксировать эталоны** (снимки
+   проекции/API/контрольных соседей), не подгоняя их под ветку.
+3. Повторный прогон всех проверок: `validate_*`, `build_data`, `imports_check`,
+   `core_check`, `ui_check`, grep-инвариант, golden; локальная ручная сверка
+   сайта «глазами»; проверка работы в подпапке (`/GameAtlas/`).
+4. Только после зелёных проверок — **атомарный мерж `refactor/multidomain` →
+   `main`** (один merge/squash-коммит).
+Критерий: критерии приёмки из ТЗ выполнены; в `main` попадает только финальное
+состояние, синхронизированное с актуальным `main`.
 
 ---
 
@@ -523,18 +541,24 @@ grep-инвариант, golden; локальная ручная сверка с
 1. Структура (`core/`, `domains/games/`, `build/`, `Docs/`), `core/tags/` и
    `tagSpace.js`; сохранение корневых URL (`data/`, `api/`, `index.html`) и
    канон путей новых доменов (`data/<domain>/…`, `games` — легаси-исключение).
-2. Манифест (§2): `verbs` (`done`/`want`), разделение `colorBy` (группы/тема) и
+2. Манифест (§2): `verbs` (`done`/`want`), `data.itemsKey` (default `"items"`,
+   games — `"games"`), `data.itemFile`, разделение `colorBy` (группы/тема) и
    `sizeBy` (метрика|null), `item.idPattern` (regex id, QID для movies).
-3. Контракт `items` (§4): формат соседей `{ index, item, distance }`, проекция,
-   `data/lexicon.json` как генерируемая копия из домена.
-4. Черновик `movies` (§6): `sizeBy: null`, пути `data/movies/…`, QID.
-5. §7: только namespace-контракт и `storage.js` (`nsKey`/`read`/`write`,
-   fallback в память), без `migrateLegacy` и синтетического теста.
+3. Контракт `items` (§4): агрегат новых доменов — массив `items[]`; догрузка
+   деталей по `data.itemFile`; формат соседей `{ index, item, distance }`,
+   проекция; `data/lexicon.json` как генерируемая копия из домена.
+4. Черновик `movies` (§6): `sizeBy: null`, `itemsKey: "items"`, пути
+   `data/movies/…`, QID.
+5. §7: заголовок «localStorage namespace» (миграции нет), только контракт и
+   `storage.js` (`nsKey`/`read`/`write`, fallback в память), без `migrateLegacy`
+   и синтетического теста.
 6. §8: RU-основы + allow-list (`выигрыш`, `keyboard`, `navigator.platform`),
-   EN whole-word; словарь и allow-лист вне проверки; allow-записи
-   файл+слово+причина без номеров строк.
-7. §9: вся фаза 2 в ветке `refactor/multidomain`, атомарный мерж после шага 10,
-   проверка «сайт работает» — локально; `run.bat` → `%~dp0`; `index.html` —
+   EN — токенизация camelCase/snake_case/kebab-case → whole-word; словарь и
+   allow-лист вне проверки; allow-записи файл+слово+причина без номеров строк.
+7. §9: вся фаза 2 в ветке `refactor/multidomain`, проверка «сайт работает» —
+   локально; шаг 10: синхронизация `main` → ветка, `build_data`, при изменении
+   данных `main` — обновление baseline golden от текущего `main`, повторный
+   прогон проверок, затем атомарный мерж; `run.bat` → `%~dp0`; `index.html` —
    единственный источник правды (фиксируется в `contract.md`).
 
 После подтверждения — начать с шага 0 (baseline) и шага 1.
