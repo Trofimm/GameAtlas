@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 
 import { FEATURES, FEATURE_KEYS, MODEL_VERSION, toVector } from "../src/core/features.js";
 import { MECHANICS, MECHANICS_VERSION } from "../src/core/mechanics.js";
-import { makeRandom } from "../src/core/metrics.js";
+import { makeRandom } from "../core/math/metrics.js";
 import {
   mutate,
   mutateMechanics,
@@ -26,7 +26,7 @@ import {
   buildDesignPromptTemplate,
 } from "../src/core/hypotheses.js";
 import { buildIdeaSpec } from "../src/core/lexicon.js";
-import { novelty } from "../src/core/density.js";
+import { novelty } from "../core/math/density.js";
 import { clampVectorForPlatform, platformPromptFragments } from "../src/core/platformRules.js";
 import { loadAndValidate } from "./validate_games.mjs";
 import { round } from "./lib.mjs";

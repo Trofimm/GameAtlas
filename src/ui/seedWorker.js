@@ -5,8 +5,8 @@
  * результата отправляются transferable — без копирования.
  */
 
-import { seedSpace } from "../core/projection.js";
-import { makeRandom } from "../core/metrics.js";
+import { seedSpace } from "../../core/math/projection.js";
+import { makeRandom } from "../../core/math/metrics.js";
 
 self.onmessage = (event) => {
   const { gameVectors, anchors, count, seed } = event.data;

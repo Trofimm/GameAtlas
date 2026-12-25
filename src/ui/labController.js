@@ -20,9 +20,9 @@ import {
 } from "../core/hypotheses.js";
 import { randomSeed } from "../core/lexicon.js";
 import { clampVectorForPlatform } from "../core/platformRules.js";
-import { makeRandom } from "../core/metrics.js";
-import { placeAmongAnchorsWithNovelty, seedSpace } from "../core/projection.js";
-import { novelty } from "../core/density.js";
+import { makeRandom } from "../../core/math/metrics.js";
+import { placeAmongAnchorsWithNovelty, seedSpace } from "../../core/math/projection.js";
+import { novelty } from "../../core/math/density.js";
 
 /**
  * @param {object} state состояние приложения

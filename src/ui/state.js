@@ -8,11 +8,11 @@
 
 import { FEATURES, FEATURE_KEYS, toVector, MODEL_VERSION } from "../core/features.js";
 import { MECHANICS } from "../core/mechanics.js";
-import { pairwiseDistances, knnIndices } from "../core/metrics.js";
-import { resolveProjection } from "../core/projection.js";
-import { projectMechanics } from "../core/mechanicsSpace.js";
-import { buildMechanicWeights, weightedJaccard } from "../core/overlap.js";
-import { buildWardTree } from "../core/clustering.js";
+import { pairwiseDistances, knnIndices } from "../../core/math/metrics.js";
+import { resolveProjection } from "../../core/math/projection.js";
+import { projectTags } from "../../core/tags/tagSpace.js";
+import { buildTagWeights, weightedJaccard } from "../../core/tags/overlap.js";
+import { buildWardTree } from "../../core/math/clustering.js";
 import { matchesSearch } from "./search.js";
 
 /**
@@ -67,8 +67,8 @@ export function buildModel(rawGames, savedProjection = null) {
   const tagLists = games.map((game) =>
     Array.isArray(game.mechanics) ? game.mechanics.map((m) => m.id).filter(Boolean) : [],
   );
-  const mechanicsCoords = projectMechanics(tagLists);
-  const mechanicsWeights = buildMechanicWeights(tagLists);
+  const mechanicsCoords = projectTags(tagLists);
+  const mechanicsWeights = buildTagWeights(tagLists);
 
   const tree = buildWardTree(vectors);
 

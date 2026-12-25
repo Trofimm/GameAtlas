@@ -13,7 +13,7 @@ import {
   buildTensionModel,
   suggestStrengths,
 } from "../core/hypotheses.js";
-import { placeAmongAnchorsWithNovelty } from "../core/projection.js";
+import { placeAmongAnchorsWithNovelty } from "../../core/math/projection.js";
 import { openPromptSettings } from "./promptSettings.js";
 
 /**

@@ -10,12 +10,12 @@
 import { readFileSync } from "node:fs";
 
 import { FEATURES, toVector } from "../src/core/features.js";
-import { pairwiseDistances, knnIndices, trustworthiness } from "../src/core/metrics.js";
-import { projectTo2D, resolveProjection } from "../src/core/projection.js";
-import { buildWardTree, sliceAtHeight, heightForClusterCount } from "../src/core/clustering.js";
-import { knnDensity, novelty } from "../src/core/density.js";
+import { pairwiseDistances, knnIndices, trustworthiness } from "../core/math/metrics.js";
+import { projectTo2D, resolveProjection } from "../core/math/projection.js";
+import { buildWardTree, sliceAtHeight, heightForClusterCount } from "../core/math/clustering.js";
+import { knnDensity, novelty } from "../core/math/density.js";
 import { mutate, combine, findUnusualCombinations, detectTensions } from "../src/core/hypotheses.js";
-import { makeRandom } from "../src/core/metrics.js";
+import { makeRandom } from "../core/math/metrics.js";
 
 const raw = JSON.parse(readFileSync(new URL("../data/games.json", import.meta.url), "utf8"));
 

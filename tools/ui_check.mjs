@@ -5,9 +5,9 @@
 import { readFileSync } from "node:fs";
 import { buildModel, createState, visibleIndices, neighborsOf, genreCenters } from "../src/ui/state.js";
 import { computeMarkers, pointRadius, hoursOf, drawLabels, pickLabel, makeTransform } from "../src/ui/map.js";
-import { placeAmongAnchors, convexHull, seedSpace } from "../src/core/projection.js";
-import { sobolPoints } from "../src/core/sobol.js";
-import { makeRandom } from "../src/core/metrics.js";
+import { placeAmongAnchors, convexHull, seedSpace } from "../core/math/projection.js";
+import { sobolPoints } from "../core/math/sobol.js";
+import { makeRandom } from "../core/math/metrics.js";
 import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildTensionModel, tensionScore, buildDesignPrompt, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
 import { decodeSpec } from "../src/core/lexicon.js";
 import { matchesSearch, searchGames } from "../src/ui/search.js";

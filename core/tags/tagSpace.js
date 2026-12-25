@@ -1,17 +1,17 @@
 /**
- * Пространство механик: отдельная от 22D раскладка по тегам механик.
+ * Пространство тегов: отдельная от основной раскладка по тегам.
  *
- * Сходство игр — взвешенный Жаккар (src/core/overlap.js), расстояние
+ * Сходство объектов — взвешенный Жаккар (core/tags/overlap.js), расстояние
  * d = 1 - Жаккар. Раскладка в 2D — классическое MDS (PCoA): двойное
  * центрирование квадратов расстояний и две старшие собственные пары
- * степенным методом. 22D-модель здесь не используется и не меняется.
+ * степенным методом. Основная модель здесь не используется и не меняется.
  *
  * Результат детерминирован: фиксированный seed инициализации и
  * детерминированный знак собственных векторов.
  */
 
-import { buildMechanicWeights, weightedJaccard } from "./overlap.js";
-import { makeRandom } from "./metrics.js";
+import { buildTagWeights, weightedJaccard } from "./overlap.js";
+import { makeRandom } from "../math/metrics.js";
 
 const SEED = 7;
 const POWER_ITER = 300;
@@ -87,12 +87,12 @@ function topEigenpair(matrix, m, random) {
 }
 
 /**
- * Координаты игр в пространстве механик.
+ * Координаты объектов в пространстве тегов.
  *
- * @param {string[][]} tagLists массив наборов id тегов, по одному на игру
- * @returns {(number[]|null)[]} координаты [x, y]; null — у игры нет тегов
+ * @param {string[][]} tagLists массив наборов id тегов, по одному на объект
+ * @returns {(number[]|null)[]} координаты [x, y]; null — у объекта нет тегов
  */
-export function projectMechanics(tagLists) {
+export function projectTags(tagLists) {
   const out = new Array(tagLists.length).fill(null);
 
   const tagged = [];
@@ -107,7 +107,7 @@ export function projectMechanics(tagLists) {
     return out;
   }
 
-  const weights = buildMechanicWeights(tagLists);
+  const weights = buildTagWeights(tagLists);
   const m = tagged.length;
 
   // Матрица расстояний d = 1 - взвешенный Жаккар, диагональ 0.
@@ -168,7 +168,7 @@ export function projectMechanics(tagLists) {
     coords[i] = [first.vector[i] * sign1 * scale1, second.vector[i] * sign2 * scale2];
   }
 
-  // Нормировка в квадрат [-0.92, 0.92] по максимуму размаха (как в projection.js).
+  // Нормировка в квадрат [-0.92, 0.92] по максимуму размаха (как в core/math/projection.js).
   let minX = Infinity;
   let maxX = -Infinity;
   let minY = Infinity;

@@ -12,7 +12,7 @@ import { FEATURES, GROUP_HUES } from "../core/features.js";
 import { MECHANICS } from "../core/mechanics.js";
 import { decodeSpec, randomSeed } from "../core/lexicon.js";
 import { PLATFORM_RULES, clampVectorForPlatform, isBoardOnly } from "../core/platformRules.js";
-import { nearestVectors } from "../core/metrics.js";
+import { nearestVectors } from "../../core/math/metrics.js";
 import { copyText } from "./inspector.js";
 import { escapeHtml } from "./dom.js";
 

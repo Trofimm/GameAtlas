@@ -1,25 +1,26 @@
 /**
- * Единая нелинейная проекция 22-мерного пространства в 2D: совместный
- * t-SNE игр и посева пространства.
+ * Единая нелинейная проекция многомерного пространства в 2D: совместный
+ * t-SNE объектов и посева пространства.
  *
- * Одно правило для всех точек: игры и посевные якоря обучаются ОДНИМ
- * t-SNE, поэтому соседство на карте честно по всем 22 осям (локальная
+ * Одно правило для всех точек: объекты и посевные якоря обучаются ОДНИМ
+ * t-SNE, поэтому соседство на карте честно по всем осям (локальная
  * близость сохраняется, в отличие от линейных проекций). Новые точки
- * (новые игры, гипотезы, интерактивный посев) размещаются интерполяцией
+ * (новые объекты, гипотезы, интерактивный посев) размещаются интерполяцией
  * по якорям той же карты — карта при этом не пересчитывается.
  *
  * Реализован точный t-SNE (O(n²) на итерацию) с PCA-инициализацией.
- * Совместная пересборка (игры + тысячи якорей) выполняется офлайн
- * командой tools/build_projection.mjs; браузер карту не перестраивает.
+ * Совместная пересборка (объекты + тысячи якорей) выполняется офлайн
+ * скриптом сборки проекции; браузер карту не перестраивает.
  *
  * ВАЖНО: проекция — это только визуализация. Все расчёты сходства,
- * расстояний, новизны и мутаций выполняются в src/core/metrics.js
- * по исходным 22-мерным векторам.
+ * расстояний, новизны и мутаций выполняются в core/math/metrics.js
+ * по исходным многомерным векторам.
  */
 
 import { makeRandom, pairwiseDistances, sqDistance } from "./metrics.js";
 import { project as pcaProject } from "./pca.js";
-import { buildTensionModel, tensionScore } from "./hypotheses.js";
+// Временно: алгоритмы гипотез ещё не перенесены в core (отдельный шаг).
+import { buildTensionModel, tensionScore } from "../../src/core/hypotheses.js";
 import { sobolPoints } from "./sobol.js";
 
 /**
@@ -189,7 +190,7 @@ export function tsne(dist, init, options = {}) {
  *
  * Детерминирована при фиксированном seed — одно и то же множество точек
  * даёт одно и то же расположение, что критично для стабильности карты.
- * Для совместной карты игр и посева вызывается офлайн (build_projection).
+ * Для совместной карты объектов и посева вызывается офлайн.
  */
 export function projectTo2D(vectors, options = {}) {
   const {
@@ -241,19 +242,19 @@ function fitBounds(coords) {
 /**
  * Координаты карты и якоря для датасета.
  *
- * savedProjection — зафиксированная совместная проекция (data/projection.json):
- * t-SNE игр и посевных якорей одной картой. Если она покрывает все игры и
- * ничего не удалено, координаты берутся из неё: карта не перестраивается
- * при пополнении базы. Новые игры размещаются интерполяцией по якорям
- * той же карты. Полная пересборка — только явной командой
- * tools/build_projection.mjs (совместный t-SNE дорог для браузера).
+ * savedProjection — зафиксированная совместная проекция:
+ * t-SNE объектов и посевных якорей одной картой. Если она покрывает все
+ * объекты и ничего не удалено, координаты берутся из неё: карта не
+ * перестраивается при пополнении базы. Новые объекты размещаются
+ * интерполяцией по якорям той же карты. Полная пересборка — только явной
+ * командой (совместный t-SNE дорог для браузера).
  *
- * @param {{id:string}[]} games игры датасета (в порядке агрегата)
- * @param {number[][]} vectors векторы игр в том же порядке
- * @param {object|null} savedProjection содержимое data/projection.json
+ * @param {{id:string}[]} items объекты датасета (в порядке агрегата)
+ * @param {number[][]} vectors векторы объектов в том же порядке
+ * @param {object|null} savedProjection содержимое файла проекции
  * @returns {{coords:number[][], anchors:object, info:{version:number|null, frozen:boolean, extended:number}}}
  */
-export function resolveProjection(games, vectors, savedProjection = null) {
+export function resolveProjection(items, vectors, savedProjection = null) {
   let coords;
   let info;
   let anchors;
@@ -269,29 +270,29 @@ export function resolveProjection(games, vectors, savedProjection = null) {
     savedProjection && Array.isArray(savedProjection.ids) && Array.isArray(savedProjection.coords) && savedSeeds
       ? new Map(savedProjection.ids.map((id, i) => [id, savedProjection.coords[i]]))
       : null;
-  const idSet = new Set(games.map((g) => g.id));
+  const idSet = new Set(items.map((g) => g.id));
   const noRemovals = savedById && savedProjection.ids.every((id) => idSet.has(id));
   const placeK = savedProjection?.algorithm?.placeK ?? 4;
 
-  if (savedById && noRemovals && games.every((g) => savedById.has(g.id))) {
-    // Все игры есть в зафиксированной проекции — используем её как есть.
-    coords = games.map((g) => savedById.get(g.id));
+  if (savedById && noRemovals && items.every((g) => savedById.has(g.id))) {
+    // Все объекты есть в зафиксированной проекции — используем её как есть.
+    coords = items.map((g) => savedById.get(g.id));
     info = { version: savedProjection.version ?? null, frozen: true, extended: 0 };
   } else if (savedById && noRemovals) {
     // База пополнена: старые точки неподвижны, новые — интерполяцией по якорям.
-    const knownIdx = games.map((g, i) => (savedById.has(g.id) ? i : -1)).filter((i) => i >= 0);
+    const knownIdx = items.map((g, i) => (savedById.has(g.id) ? i : -1)).filter((i) => i >= 0);
     const knownAnchors = {
       vectors: [...knownIdx.map((i) => vectors[i]), ...savedSeeds.vectors],
-      coords: [...knownIdx.map((i) => savedById.get(games[i].id)), ...savedSeeds.coords],
+      coords: [...knownIdx.map((i) => savedById.get(items[i].id)), ...savedSeeds.coords],
       k: placeK,
     };
-    coords = games.map((g, i) =>
+    coords = items.map((g, i) =>
       savedById.has(g.id) ? savedById.get(g.id) : placeAmongAnchors(vectors[i], knownAnchors),
     );
-    info = { version: savedProjection.version ?? null, frozen: true, extended: games.length - knownIdx.length };
+    info = { version: savedProjection.version ?? null, frozen: true, extended: items.length - knownIdx.length };
   } else {
-    // Нет зафиксированной проекции или игры удалялись — полный пересчёт.
-    // Совместный t-SNE дорог для браузера: fallback обучает t-SNE по играм,
+    // Нет зафиксированной проекции или объекты удалялись — полный пересчёт.
+    // Совместный t-SNE дорог для браузера: fallback обучает t-SNE по объектам,
     // а посевные якоря ставит интерполяцией — карта самосогласована.
     const projection = projectTo2D(vectors, { perplexity: 20, nIter: 900, seed: 42 });
     const bounds = fitBounds(projection.coords);
@@ -319,16 +320,16 @@ export function resolveProjection(games, vectors, savedProjection = null) {
 
 /**
  * Размещение НОВОЙ точки на уже построенной совместной карте без её
- * пересчёта: взвешенное среднее координат k ближайших ЯКОРЕЙ (игры и
- * посевные точки), где близость и веса считаются в ИСХОДНОМ 22-мерном
+ * пересчёта: взвешенное среднее координат k ближайших ЯКОРЕЙ (объекты и
+ * посевные точки), где близость и веса считаются в ИСХОДНОМ многомерном
  * пространстве. Посевные якоря покрывают всё пространство, поэтому
  * далёкие точки не «улетают в бесконечность», как в out-of-sample t-SNE
- * по одним играм: результат всегда внутри оболочки якорей.
+ * по одним объектам: результат всегда внутри оболочки якорей.
  *
  * Ближайшие k якорей выбираются вставкой в топ-k за один проход, без
  * полной сортировки всех якорей (тот же приём, что в батч-проходе seedSpace).
  *
- * @param {number[]} vector вектор новой точки (22D)
+ * @param {number[]} vector вектор новой точки
  * @param {{vectors:number[][], coords:number[][]}} anchors якоря карты
  * @param {number} k число опорных соседей
  */
@@ -384,22 +385,22 @@ export function placeAmongAnchors(vector, anchors, k = 4) {
 
 /**
  * Размещение новой точки на карте и оценка её новизны одним проходом по
- * якорям. Первые gameCount якорей — игры датасета (см. resolveProjection:
+ * якорям. Первые itemCount якорей — объекты датасета (см. resolveProjection:
  * anchors.vectors = [...vectors, ...seedVectors]), поэтому новизна считается
- * в том же проходе без отдельного перебора игр.
+ * в том же проходе без отдельного перебора объектов.
  *
  * Результат бит-в-бит совпадает с парой placeAmongAnchors(vector, anchors)
- * и novelty(vector, gameVectors): тот же порядок суммирования d² и
- * расстояний, строгое < для ближайшей игры, стабильный тай-брейк по
+ * и novelty(vector, itemVectors): тот же порядок суммирования d² и
+ * расстояний, строгое < для ближайшего объекта, стабильный тай-брейк по
  * индексу для топ-k.
  *
- * @param {number[]} vector вектор новой точки (22D)
+ * @param {number[]} vector вектор новой точки
  * @param {{vectors:number[][], coords:number[][]}} anchors якоря карты
- * @param {number} gameCount число первых якорей, являющихся играми
+ * @param {number} itemCount число первых якорей, являющихся объектами датасета
  * @param {number} k число опорных соседей
  * @returns {{coords:number[], nearest:number, nearestDistance:number, meanDistance:number}}
  */
-export function placeAmongAnchorsWithNovelty(vector, anchors, gameCount, k = 4) {
+export function placeAmongAnchorsWithNovelty(vector, anchors, itemCount, k = 4) {
   const { vectors, coords } = anchors;
   const n = vectors.length;
   const dim = vector.length;
@@ -411,7 +412,7 @@ export function placeAmongAnchorsWithNovelty(vector, anchors, gameCount, k = 4) 
   const topD2 = new Float64Array(kk);
   let filled = 0;
 
-  const games = Math.min(gameCount, n);
+  const items = Math.min(itemCount, n);
   let nearest = 0;
   let nearestDistance = Infinity;
   let sumDistances = 0;
@@ -424,8 +425,8 @@ export function placeAmongAnchorsWithNovelty(vector, anchors, gameCount, k = 4) 
       sum += diff * diff;
     }
 
-    // Новизна по первым gameCount якорям (игры): порядок как в novelty.
-    if (i < games) {
+    // Новизна по первым itemCount якорям (объекты датасета): порядок как в novelty.
+    if (i < items) {
       const dist = Math.sqrt(sum);
       sumDistances += dist;
       if (dist < nearestDistance) {
@@ -456,8 +457,8 @@ export function placeAmongAnchorsWithNovelty(vector, anchors, gameCount, k = 4) 
     }
   }
 
-  // Среднее расстояние по играм — сумма sqrt в порядке индексов, как в novelty.
-  const meanDistance = games > 0 ? sumDistances / games : 0;
+  // Среднее расстояние по объектам — сумма sqrt в порядке индексов, как в novelty.
+  const meanDistance = items > 0 ? sumDistances / items : 0;
 
   let placed;
   if (n === 0) {
@@ -508,19 +509,19 @@ export function convexHull(points) {
 }
 
 /**
- * Посев всего пространства возможных систем.
+ * Посев всего пространства возможных объектов.
  *
  * Точки — последовательность Соболя (QMC) в гиперкубе [0,1]^dim со
  * случайным цифровым сдвигом: покрытие равномернее чистого рандома,
  * без комков и пустот, при этом каждый запуск даёт новое облако.
  * На карту точки ставятся интерполяцией по якорям совместной карты
- * (игры + посевные якоря) — тем же правилом, что и новые игры и гипотезы.
+ * (объекты + посевные якоря) — тем же правилом, что и новые объекты и гипотезы.
  * Интерполяция — приближение: у равномерного посева нет многообразия,
  * и усреднение соседей слегка сжимает облако к середине. Контур —
- * выпуклая оболочка того, что реально показано: игр и посеянных точек вместе.
+ * выпуклая оболочка того, что реально показано: объектов и посеянных точек вместе.
  *
- * Новизна точки — расстояние до ближайшей известной ИГРЫ в ИСХОДНОМ
- * 22-мерном пространстве: она считается по настоящему вектору точки.
+ * Новизна точки — расстояние до ближайшего известного ОБЪЕКТА в ИСХОДНОМ
+ * многомерном пространстве: она считается по настоящему вектору точки.
  * Противоречия точки — сумма напряжений редких пар характеристик её
  * профиля (по статистике датасета, см. buildTensionModel / tensionScore).
  *
@@ -529,21 +530,21 @@ export function convexHull(points) {
  *
  * Размещение и новизна считаются одним проходом по плоскому массиву
  * якорей с выбором топ-k вставкой (без полной сортировки на каждую точку):
- * результат бит-в-бит совпадает с placeAmongAnchors + полным перебором игр.
+ * результат бит-в-бит совпадает с placeAmongAnchors + полным перебором объектов.
  *
- * @param {number[][]} gameVectors векторы известных игр (для новизны и противоречий)
+ * @param {number[][]} itemVectors векторы известных объектов (для новизны и противоречий)
  * @param {{vectors:number[][], coords:number[][]}} anchors якоря совместной карты
  * @param {number} count число посеянных точек
  * @param {function} random ГПСЧ (цифровой сдвиг Соболя)
  * @param {function|null} onProgress колбэк прогресса (обработано точек)
  * @returns {{vectors:Float32Array, coords:Float32Array, nearest:Uint16Array, nearestDist:Float32Array, tensionSum:Float32Array, tensionCount:Uint8Array, count:number, dim:number, outline:number[][]}}
  */
-export function seedSpace(gameVectors, anchors, count, random, onProgress = null) {
-  const n = gameVectors.length;
-  const dim = gameVectors[0].length;
+export function seedSpace(itemVectors, anchors, count, random, onProgress = null) {
+  const n = itemVectors.length;
+  const dim = itemVectors[0].length;
   const k = anchors.k ?? 4;
 
-  const tensionModel = buildTensionModel(gameVectors);
+  const tensionModel = buildTensionModel(itemVectors);
 
   // Якоря — в плоский Float64Array: один последовательный проход по памяти
   // вместо массива массивов с аллокациями на каждую точку.
@@ -576,8 +577,8 @@ export function seedSpace(gameVectors, anchors, count, random, onProgress = null
     for (let d = 0; d < dim; d += 1) outVectors[off + d] = points[off + d];
 
     let filled = 0;
-    let bestGame = 0;
-    let bestGameD2 = Infinity;
+    let bestItem = 0;
+    let bestItemD2 = Infinity;
 
     for (let i = 0; i < anchorCount; i += 1) {
       const aoff = i * dim;
@@ -587,10 +588,10 @@ export function seedSpace(gameVectors, anchors, count, random, onProgress = null
         sum += diff * diff;
       }
 
-      // Игры — первые n якорей: новизна считается в том же проходе.
-      if (i < n && sum < bestGameD2) {
-        bestGameD2 = sum;
-        bestGame = i;
+      // Объекты датасета — первые n якорей: новизна считается в том же проходе.
+      if (i < n && sum < bestItemD2) {
+        bestItemD2 = sum;
+        bestItem = i;
       }
 
       if (filled < k) {
@@ -641,8 +642,8 @@ export function seedSpace(gameVectors, anchors, count, random, onProgress = null
     outCoords[p * 2] = x;
     outCoords[p * 2 + 1] = y;
 
-    nearest[p] = bestGame;
-    nearestDist[p] = Math.sqrt(bestGameD2);
+    nearest[p] = bestItem;
+    nearestDist[p] = Math.sqrt(bestItemD2);
 
     // Противоречия: сумма напряжений редких пар характеристик профиля.
     const tension = tensionScore(outVectors.subarray(off, off + dim), tensionModel);

@@ -14,8 +14,8 @@
 
 import { FEATURES } from "./features.js";
 import { MECHANICS } from "./mechanics.js";
-import { makeRandom, distance, nearestVectors } from "./metrics.js";
-import { novelty } from "./density.js";
+import { makeRandom, distance, nearestVectors } from "../../core/math/metrics.js";
+import { novelty } from "../../core/math/density.js";
 import { formatSpecBlock } from "./lexicon.js";
 import { platformPromptFragments } from "./platformRules.js";
 

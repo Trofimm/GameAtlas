@@ -1,14 +1,14 @@
 /**
- * Метрика перекрытия механик — отдельно от 22D-метрик (metrics.js).
+ * Метрика перекрытия наборов тегов — отдельно от метрик размерности (core/math/metrics.js).
  *
  * Работает только с множествами id тегов словаря. Взвешенный коэффициент
- * Жаккара: вес тега w = log(N / (1 + df)), где N — число размеченных игр
- * (с непустым набором тегов), df — число таких игр, где тег встречается.
+ * Жаккара: вес тега w = log(N / (1 + df)), где N — число размеченных объектов
+ * (с непустым набором тегов), df — число таких объектов, где тег встречается.
  * Редкие теги весят больше, частые — меньше.
  */
 
-/** Число размеченных игр и частота каждого тега по массиву наборов тегов. */
-export function mechanicFrequencies(tagLists) {
+/** Число размеченных объектов и частота каждого тега по массиву наборов тегов. */
+export function tagFrequencies(tagLists) {
   const df = new Map();
   let n = 0;
   for (const list of tagLists) {
@@ -25,8 +25,8 @@ export function mechanicFrequencies(tagLists) {
  * Веса тегов: Map id → w. Теги с df = 0 (не встретились) получают
  * максимальный вес log(N), но в объединение двух наборов они не попадают.
  */
-export function buildMechanicWeights(tagLists) {
-  const { n, df } = mechanicFrequencies(tagLists);
+export function buildTagWeights(tagLists) {
+  const { n, df } = tagFrequencies(tagLists);
   const weights = new Map();
   for (const [tag, count] of df) {
     weights.set(tag, Math.log(n / (1 + count)));
@@ -54,11 +54,11 @@ export function weightedJaccard(a, b, weights) {
 }
 
 /** Перекрытие по набору записей { id, tags } с весами, посчитанными по этому же набору. */
-export function overlapForPair(games, idA, idB) {
-  const byId = new Map(games.map((g) => [g.id, g]));
+export function overlapForPair(records, idA, idB) {
+  const byId = new Map(records.map((g) => [g.id, g]));
   const a = byId.get(idA);
   const b = byId.get(idB);
   if (!a || !b) return null;
-  const weights = buildMechanicWeights(games.map((g) => g.tags ?? []));
+  const weights = buildTagWeights(records.map((g) => g.tags ?? []));
   return weightedJaccard(a.tags ?? [], b.tags ?? [], weights);
 }

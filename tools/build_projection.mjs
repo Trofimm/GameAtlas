@@ -15,8 +15,8 @@ import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { toVector, MODEL_VERSION } from "../src/core/features.js";
-import { projectTo2D, placeAmongAnchors, convexHull } from "../src/core/projection.js";
-import { pairwiseDistances, trustworthiness, makeRandom } from "../src/core/metrics.js";
+import { projectTo2D, placeAmongAnchors, convexHull } from "../core/math/projection.js";
+import { pairwiseDistances, trustworthiness, makeRandom } from "../core/math/metrics.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outPath = join(root, "data", "projection.json");
