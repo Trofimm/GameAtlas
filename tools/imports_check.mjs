@@ -19,7 +19,7 @@ function collectJs(dir, acc = []) {
   return acc;
 }
 
-const files = collectJs(join(root, "src"));
+const files = [...collectJs(join(root, "src")), ...collectJs(join(root, "core"))];
 
 // Собираем экспорты каждого модуля статически.
 const exportsOf = new Map();
@@ -53,6 +53,8 @@ for (const file of files) {
     const source = match[2];
 
     if (!source.startsWith(".")) continue;
+    // JSON-модули (import attributes) — не JS-модули с экспортами.
+    if (source.endsWith(".json")) continue;
 
     const target = resolve(dirname(file), source);
     if (!exportsOf.has(target)) {
