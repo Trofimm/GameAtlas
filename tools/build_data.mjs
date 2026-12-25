@@ -15,7 +15,7 @@ import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { FEATURES, FEATURE_KEYS, MODEL_VERSION, toVector } from "../src/core/features.js";
-import { MECHANICS, MECHANICS_VERSION } from "../src/core/mechanics.js";
+import { MECHANICS, MECHANICS_VERSION } from "../domains/games/mechanics.js";
 import { makeRandom } from "../core/math/metrics.js";
 import {
   mutate,
@@ -27,7 +27,7 @@ import {
 } from "../src/core/hypotheses.js";
 import { buildIdeaSpec } from "../src/core/lexicon.js";
 import { novelty } from "../core/math/density.js";
-import { clampVectorForPlatform, platformPromptFragments } from "../src/core/platformRules.js";
+import { clampVectorForPlatform, platformPromptFragments } from "../domains/games/platformRules.js";
 import { loadAndValidate } from "./validate_games.mjs";
 import { round } from "./lib.mjs";
 
@@ -42,7 +42,10 @@ if (problems.length) {
   process.exit(1);
 }
 const meta = JSON.parse(readFileSync(join(root, "data", "meta.json"), "utf8"));
-const lexicon = JSON.parse(readFileSync(join(root, "data", "lexicon.json"), "utf8"));
+// Лексикон — источник в домене; data/lexicon.json генерируется копией ниже
+// (публичный URL сохранён).
+const lexiconText = readFileSync(join(root, "domains", "games", "lexicon.json"), "utf8");
+const lexicon = JSON.parse(lexiconText);
 
 // Стабильный порядок строк: порядок из meta.order, новые игры — в конец.
 // t-SNE чувствителен к порядку строк (плавающая арифметика), поэтому
@@ -98,6 +101,8 @@ const json =
   lines.join(",\n") +
   "\n  ]\n}\n";
 writeFileSync(join(root, "data", "games.json"), json, "utf8");
+// Генерируемая копия лексикона домена (публичный URL data/lexicon.json).
+writeFileSync(join(root, "data", "lexicon.json"), lexiconText, "utf8");
 
 // Машинная схема модели и формат вклада.
 mkdirSync(apiDir, { recursive: true });

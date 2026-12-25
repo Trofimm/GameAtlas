@@ -19,7 +19,11 @@ function collectJs(dir, acc = []) {
   return acc;
 }
 
-const files = [...collectJs(join(root, "src")), ...collectJs(join(root, "core"))];
+const files = [
+  ...collectJs(join(root, "src")),
+  ...collectJs(join(root, "core")),
+  ...collectJs(join(root, "domains")),
+];
 
 // Собираем экспорты каждого модуля статически.
 const exportsOf = new Map();

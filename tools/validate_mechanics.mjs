@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MECHANICS, MECHANICS_VERSION } from "../src/core/mechanics.js";
+import { MECHANICS, MECHANICS_VERSION } from "../domains/games/mechanics.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 

@@ -4,7 +4,7 @@
  * трактовки (state.promptSettings, state.lexicon) и датасета.
  */
 
-import { MECHANICS } from "../core/mechanics.js";
+import { MECHANICS } from "../../domains/games/mechanics.js";
 import { decodeSpec, hash32 } from "../core/lexicon.js";
 import {
   buildDesignPrompt,

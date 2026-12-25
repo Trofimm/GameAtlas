@@ -7,7 +7,7 @@
  */
 
 import { FEATURES } from "./features.js";
-import { isBoardOnly } from "./platformRules.js";
+import { isBoardOnly } from "../../domains/games/platformRules.js";
 
 export const LEXICON_VERSION = "lexicon-1.1.0";
 

@@ -13,11 +13,11 @@
  */
 
 import { FEATURES } from "./features.js";
-import { MECHANICS } from "./mechanics.js";
+import { MECHANICS } from "../../domains/games/mechanics.js";
 import { makeRandom, distance, nearestVectors } from "../../core/math/metrics.js";
 import { novelty } from "../../core/math/density.js";
 import { formatSpecBlock } from "./lexicon.js";
-import { platformPromptFragments } from "./platformRules.js";
+import { platformPromptFragments } from "../../domains/games/platformRules.js";
 
 
 /** Порядок механик в словаре — для сортировки наборов по словарю. */

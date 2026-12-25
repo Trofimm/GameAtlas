@@ -11,7 +11,7 @@
  * Ловкостные настолки (Jenga и т.п.) сознательно вне охвата v1.
  */
 
-import { FEATURES } from "./features.js";
+import { FEATURES } from "../../src/core/features.js";
 
 export const PLATFORM_RULES = {
   "настольная": {

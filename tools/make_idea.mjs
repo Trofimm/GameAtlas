@@ -19,7 +19,7 @@ import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { toVector } from "../src/core/features.js";
-import { MECHANICS } from "../src/core/mechanics.js";
+import { MECHANICS } from "../domains/games/mechanics.js";
 import { makeRandom } from "../core/math/metrics.js";
 import {
   mutate,
@@ -31,7 +31,7 @@ import {
 } from "../src/core/hypotheses.js";
 import { decodeSpec, buildIdeaSpec } from "../src/core/lexicon.js";
 import { novelty } from "../core/math/density.js";
-import { clampVectorForPlatform, platformPromptFragments } from "../src/core/platformRules.js";
+import { clampVectorForPlatform, platformPromptFragments } from "../domains/games/platformRules.js";
 import { round } from "./lib.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");

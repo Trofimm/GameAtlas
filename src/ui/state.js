@@ -7,7 +7,7 @@
  */
 
 import { FEATURES, FEATURE_KEYS, toVector, MODEL_VERSION } from "../core/features.js";
-import { MECHANICS } from "../core/mechanics.js";
+import { MECHANICS } from "../../domains/games/mechanics.js";
 import { pairwiseDistances, knnIndices } from "../../core/math/metrics.js";
 import { resolveProjection } from "../../core/math/projection.js";
 import { projectTags } from "../../core/tags/tagSpace.js";

@@ -19,7 +19,7 @@ import {
   tensionReport,
 } from "../core/hypotheses.js";
 import { randomSeed } from "../core/lexicon.js";
-import { clampVectorForPlatform } from "../core/platformRules.js";
+import { clampVectorForPlatform } from "../../domains/games/platformRules.js";
 import { makeRandom } from "../../core/math/metrics.js";
 import { placeAmongAnchorsWithNovelty, seedSpace } from "../../core/math/projection.js";
 import { novelty } from "../../core/math/density.js";

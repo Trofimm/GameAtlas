@@ -4,7 +4,7 @@
  * просит перерисовать карту/инспектор или центрироваться на игре.
  */
 
-import { MECHANICS } from "../core/mechanics.js";
+import { MECHANICS } from "../../domains/games/mechanics.js";
 import { escapeHtml } from "./dom.js";
 import { searchGames } from "./search.js";
 

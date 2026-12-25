@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * Валидация data/lexicon.json: покрытие 22 характеристик, 3–5 трактовок
+ * Валидация лексикона домена (domains/games/lexicon.json): покрытие 22 характеристик, 3–5 трактовок
  * на клетку, жанровая нейтральность формулировок, корректность связок,
  * платформенные пометки notPlatforms и соответствие версий.
  */
 import { readFileSync } from "node:fs";
 import { FEATURES, MODEL_VERSION } from "../src/core/features.js";
 import { LEXICON_VERSION } from "../src/core/lexicon.js";
-import { PLATFORM_RULES } from "../src/core/platformRules.js";
+import { PLATFORM_RULES } from "../domains/games/platformRules.js";
 
 const errors = [];
-const lex = JSON.parse(readFileSync(new URL("../data/lexicon.json", import.meta.url), "utf8"));
+const lex = JSON.parse(readFileSync(new URL("../domains/games/lexicon.json", import.meta.url), "utf8"));
 const keys = new Set(FEATURES.map((f) => f.key));
 const banned = /\b(шутер|рогалик|колод[аы]|кубик|лут|фишк[аи]|пасьянс|платформер|стрелялк)\b/i;
 // Закрытый список платформ (Docs/agents.md).

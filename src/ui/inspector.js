@@ -8,7 +8,7 @@
  */
 
 import { FEATURES, GROUP_HUES } from "../core/features.js";
-import { MECHANICS } from "../core/mechanics.js";
+import { MECHANICS } from "../../domains/games/mechanics.js";
 import { buildDesignPrompt } from "../core/hypotheses.js";
 import { decodeSpec, hash32 } from "../core/lexicon.js";
 import { neighborsOf } from "./state.js";
