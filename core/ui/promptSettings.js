@@ -487,8 +487,8 @@ export function openPromptSettings(state, hypothesis, callbacks) {
   }
   const genreTags = q("[data-genre-tags]");
   const platformTags = q("[data-platform-tags]");
-  wireTags(genreTags, model.genres, "genres");
-  wireTags(platformTags, model.platforms, "platforms");
+  wireTags(genreTags, model.facets.genres ?? [], "genres");
+  wireTags(platformTags, model.facets.platforms ?? [], "platforms");
 
   // Механики — по семействам, множественный выбор; повторный клик снимает.
   const mechanicTags = q("[data-mechanic-tags]");
@@ -577,7 +577,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
     promptSettings.mechanics.splice(0, promptSettings.mechanics.length, ...shuffled.slice(0, count));
     syncMechanicChips();
     // Случайный набор жанров: 1–3 из базы; платформы не трогаем.
-    const shuffledGenres = model.genres.slice().sort(() => Math.random() - 0.5);
+    const shuffledGenres = (model.facets.genres ?? []).slice().sort(() => Math.random() - 0.5);
     const genreCount = 1 + Math.floor(Math.random() * 3);
     promptSettings.genres.splice(0, promptSettings.genres.length, ...shuffledGenres.slice(0, genreCount));
     syncTagChips(genreTags);

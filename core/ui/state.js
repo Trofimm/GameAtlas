@@ -220,12 +220,12 @@ export function visibleIndices(state) {
   const searchFields = state.domain?.manifest?.item?.searchFields ?? [];
 
   const out = [];
-  for (const game of model.games) {
+  gameLoop: for (const game of model.games) {
     // В пространстве тегов объекты без тегов не имеют координат и скрыты.
     if (state.mapMode === "mechanics" && !(Array.isArray(game.mechanics) && game.mechanics.length)) continue;
     if (game.year < state.yearFrom || game.year > state.yearTo) continue;
     for (const [field, selected] of Object.entries(state.filters)) {
-      if (selected.size && !(game[field] ?? []).some((value) => selected.has(value))) continue;
+      if (selected.size && !(game[field] ?? []).some((value) => selected.has(value))) continue gameLoop;
     }
     if (state.mechanics.size && !(game.mechanics ?? []).some((m) => state.mechanics.has(m.id))) continue;
     if (state.onlyHighConfidence && (game.confidence ?? 1) < 0.85) continue;
