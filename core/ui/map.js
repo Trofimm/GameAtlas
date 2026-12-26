@@ -2,18 +2,18 @@
  * Отрисовка карты на canvas.
  *
  * Слои рисуются в фиксированном порядке: посев пространства (фон) →
- * жанровые центры → точки → маркеры кластеров → гипотезы → подписи.
+ * ориентиры групп → точки → маркеры кластеров → гипотезы → подписи.
  *
- * Масштаб точки и маркера отражает человеко-часы активности («города»
- * и «деревни»), положение — только сходство правил. При отдалении
- * компактные группы сливаются в один маркер с суммой часов внутри,
- * при приближении постепенно распадаются на группы и отдельные точки.
+ * Масштаб точки и маркера отражает метрику размера домена, положение —
+ * только сходство профилей. При отдалении компактные группы сливаются
+ * в один маркер с суммой значений внутри, при приближении постепенно
+ * распадаются на группы и отдельные точки.
  */
 
-import { visibleIndices, genreCenters } from "./state.js";
+import { visibleIndices, groupCenters } from "./state.js";
 import { formatHoursCompact } from "./format.js";
 
-/** Палитра: научный атлас, а не игровая витрина. */
+/** Палитра: научный атлас, а не витрина развлечений. */
 export const PALETTE = {
   point: "#7dd3fc",
   pointNoData: "#4a5f82",
@@ -21,9 +21,9 @@ export const PALETTE = {
   markerStroke: "rgba(110, 231, 249, 0.55)",
   hypothesis: "#f9a8d4",
   hypothesisStroke: "#c084fc",
-  genreLabel: "rgba(196, 181, 253, 0.9)",
+  groupLabel: "rgba(196, 181, 253, 0.9)",
   label: "rgba(220, 228, 245, 0.92)",
-  // Посев пространства: зелёный — отдельный от игр и гипотез.
+  // Посев пространства: зелёный — отдельный от объектов и гипотез.
   space: "#86efac",
   spaceSelected: "#bbf7d0",
   spaceOutline: "rgba(134, 239, 172, 0.35)",
@@ -36,7 +36,7 @@ export const PALETTE = {
     [251, 146, 60], // оранжевый
     [248, 113, 113], // красный
   ],
-  // Четыре уровня яркости: точка тем дальше от известных систем,
+  // Четыре уровня яркости: точка тем дальше от известных объектов,
   // тем ярче — «новые земли». Уровни фиксированы, чтобы за кадр
   // менялся только fillStyle, а не на каждую точку.
   spaceAlpha: [0.15, 0.32, 0.52, 0.80],
@@ -44,7 +44,7 @@ export const PALETTE = {
 
 /**
  * Заливка точки посева: цвет — уровень противоречий, альфа — уровень
- * новизны (дальности от известных систем).
+ * новизны (дальности от известных объектов).
  */
 export function spaceFill(tensionLevel, noveltyLevel) {
   const c = PALETTE.spaceTension[tensionLevel];
@@ -52,9 +52,11 @@ export function spaceFill(tensionLevel, noveltyLevel) {
   return `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
 }
 
-/** Человеко-часы игры (0, если данных нет). */
-export function hoursOf(game) {
-  return game.activity?.hours ?? 0;
+/** Метрика размера объекта из манифеста (0, если данных нет). */
+export function sizeOf(item, state) {
+  const field = state?.model?.sizeField;
+  if (!field) return 0;
+  return field.split(".").reduce((acc, key) => (acc == null ? undefined : acc[key]), item) ?? 0;
 }
 
 /** Порог масштаба, при котором подписываются все точки: на touch-экранах раньше. */
@@ -62,32 +64,32 @@ function labelZoom(state) {
   return state.isTouch ? 1.15 : 1.6;
 }
 
-/** Кегль жанровых ориентиров: на узких экранах и при отдалении — мельче. */
-function genreFontSize(t) {
+/** Кегль ориентиров групп: на узких экранах и при отдалении — мельче. */
+function groupFontSize(t) {
   return Math.round(Math.max(11, Math.min(16, t.scale / 12)));
 }
 
 /**
  * Доля часов относительно максимума в шкале площадей (0..1).
  *
- * Радиус ∝ √часов, то есть ПЛОЩАДЬ круга пропорциональна часам:
- * двукратная разница в часах даёт ~1.4× радиуса — заметно даже среди
- * крупных «городов». Минимальный радиус сохраняет видимость малых игр.
- * Лог-шкала давала слишком слабое различие верхушки (2× часов ≈ 8% радиуса).
+ * Радиус ∝ √значения, то есть ПЛОЩАДЬ круга пропорциональна значению:
+ * двукратная разница даёт ~1.4× радиуса — заметно даже среди крупных
+ * «городов». Минимальный радиус сохраняет видимость малых объектов.
+ * Лог-шкала давала слишком слабое различие верхушки (2× ≈ 8% радиуса).
  */
 export function hoursScale(hours, maxHours) {
   const hi = maxHours > 0 ? maxHours : 14_000_000_000;
   return Math.min(1, Math.sqrt(hours / hi));
 }
 
-/** Радиус отдельной точки по человеко-часам (площадь ∝ часам). */
+/** Радиус отдельной точки по метрике размера (площадь ∝ значению). */
 export function pointRadius(hours, extent) {
   if (!hours) return 3.5;
   const maxHours = extent && extent[1] > 0 ? extent[1] : 14_000_000_000;
   return 3 + 19 * hoursScale(hours, maxHours);
 }
 
-/** Радиус маркера кластера: площадь ∝ суммарным часам относительно всех часов датасета. */
+/** Радиус маркера кластера: площадь ∝ суммарному значению относительно всех значений датасета. */
 function markerRadius(totalHours, hoursTotal) {
   if (!totalHours) return 13;
   const total = hoursTotal > 0 ? hoursTotal : totalHours;
@@ -122,8 +124,8 @@ export function computeMarkers(state, width, height) {
   const markers = [];
   const points = [];
 
-  // Дерево Уорда построено в 22D и в пространстве механик неприменимо:
-  // там все видимые игры показываются отдельными точками.
+  // Дерево Уорда построено в исходном пространстве и в пространстве тегов
+  // неприменимо: там все видимые объекты показываются отдельными точками.
   if (state.mapMode === "mechanics") return { markers, points: visible };
 
   if (!state.layers.clusters) return { markers, points: visible };
@@ -150,7 +152,7 @@ export function computeMarkers(state, width, height) {
     let spread = 0;
     for (const [px, py] of pts) spread = Math.max(spread, Math.hypot(px - cx, py - cy));
 
-    const totalHours = members.reduce((acc, i) => acc + hoursOf(model.games[i]), 0);
+    const totalHours = members.reduce((acc, i) => acc + sizeOf(model.games[i], state), 0);
     const radius = markerRadius(totalHours, model.hoursTotal);
 
     if (!node || spread + 6 <= Math.max(radius, 30)) {
@@ -180,27 +182,27 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
   ctx.clearRect(0, 0, width, height);
 
   // Посев пространства — фоновая «пыль» под всеми слоями карты.
-  // В пространстве механик посев и гипотезы (22D) скрыты.
+  // В пространстве тегов посев и гипотезы (исходное пространство) скрыты.
   if (spacePoints && state.mapMode === "rules") drawSpacePoints(ctx, state, t, width, height, spacePoints);
 
   const { markers, points } = computeMarkers(state, width, height);
 
-  // Жанровые подписи-ориентиры — фон, поверх них точки и подписи игр.
-  // Прямоугольники жанровых плашек запоминаются: подписи игр обходят их.
-  const genreRects = genreLabelRects(ctx, state, t);
-  drawGenreLabels(ctx, state, t, genreRects);
+  // Подписи ориентиров групп — фон, поверх них точки и подписи объектов.
+  // Прямоугольники плашек запоминаются: подписи объектов обходят их.
+  const groupRects = groupLabelRects(ctx, state, t);
+  drawGroupLabels(ctx, state, t, groupRects);
 
   const selected = state.selection?.type === "game" ? state.selection.index : null;
 
-  // Отдельные точки: размер — по человеко-часам. Все игры всегда голубые,
-  // выбранная — выделена цветом и кольцом (ближайшие не подсвечиваем и
-  // не приглушаем остальные: так карта остаётся читаемой).
+  // Отдельные точки: размер — по метрике размера. Все объекты всегда
+  // голубые, выбранный — выделен цветом и кольцом (ближайшие не
+  // подсвечиваем и не приглушаем остальные: так карта остаётся читаемой).
   for (const index of points) {
     if (index === selected) continue;
     const [sx, sy] = t.toScreen(state.coords[index]);
     if (sx < -60 || sy < -60 || sx > width + 60 || sy > height + 60) continue;
 
-    const hours = hoursOf(model.games[index]);
+    const hours = sizeOf(model.games[index], state);
     const color = hours ? PALETTE.point : PALETTE.pointNoData;
     const radius = pointRadius(hours, model.hoursExtent);
 
@@ -210,7 +212,7 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
     ctx.fill();
   }
 
-  // Маркеры слитых групп: внутри — суммарные человеко-часы.
+  // Маркеры слитых групп: внутри — суммарное значение метрики.
   // Числа не должны налепать друг на друга в плотных группах: подпись
   // оставляем крупнейшим маркерам, остальным — только круг.
   const withText = new Set();
@@ -226,11 +228,11 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
   }
   for (const marker of markers) drawMarker(ctx, marker, withText.has(marker));
 
-  // Выбранная игра — поверх маркеров: при отдалении она может попасть
+  // Выбранный объект — поверх маркеров: при отдалении он может попасть
   // внутрь слитой группы, но выделение должно быть видно всегда.
   if (selected !== null) drawSelectedGame(ctx, state, t, selected);
 
-  // Гипотетические системы — визуально отличимы от существующих игр.
+  // Гипотетические объекты — визуально отличимы от существующих.
   if (state.mapMode === "rules" && state.layers.hypotheses && hypotheses.length) {
     for (const hyp of hypotheses) {
       if (!hyp.coords) continue;
@@ -246,7 +248,7 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
       ctx.stroke();
     }
 
-    // Выбранная гипотеза — вторым кольцом, как выбранная игра.
+    // Выбранная гипотеза — вторым кольцом, как выбранный объект.
     if (state.selection?.type === "hypothesis") {
       const selectedHyp = hypotheses.find((hyp) => hyp.index === state.selection.index && hyp.coords);
       if (selectedHyp) drawSelectedHypothesis(ctx, t, selectedHyp);
@@ -257,7 +259,7 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
   // На сенсорных экранах подписи появляются раньше: точки мельче относительно
   // пальца, и без названий карту не прочитать.
   if (state.view.scale > labelZoom(state) || selected !== null) {
-    drawLabels(ctx, state, t, points, selected, genreRects);
+    drawLabels(ctx, state, t, points, selected, groupRects);
   } else {
     labelHits.length = 0;
   }
@@ -275,11 +277,11 @@ function drawSelectedHypothesis(ctx, t, hypothesis) {
   ctx.stroke();
 }
 
-/** Выбранная игра: жёлтая точка с кольцом поверх всех слоёв карты. */
+/** Выбранный объект: жёлтая точка с кольцом поверх всех слоёв карты. */
 function drawSelectedGame(ctx, state, t, index) {
   const { model } = state;
   const [sx, sy] = t.toScreen(state.coords[index]);
-  const radius = pointRadius(hoursOf(model.games[index]), model.hoursExtent) + 3;
+  const radius = pointRadius(sizeOf(model.games[index], state), model.hoursExtent) + 3;
 
   ctx.beginPath();
   ctx.arc(sx, sy, radius, 0, Math.PI * 2);
@@ -296,12 +298,12 @@ function drawSelectedGame(ctx, state, t, index) {
 /**
  * Посев пространства: контур всего пространства и облако посеянных точек.
  *
- * Контур — выпуклая оболочка того, что показано: игр и посеянных точек
- * вместе. Профили посева собираются плотнее к середине облака,
+ * Контур — выпуклая оболочка того, что показано: объектов и посеянных
+ * точек вместе. Профили посева собираются плотнее к середине облака,
  * края разрежены.
  *
- * Яркость точки задаётся новизной (расстоянием до ближайшей системы
- * в 22-мерном пространстве): чем дальше от известных игр, тем ярче.
+ * Яркость точки задаётся новизной (расстоянием до ближайшего объекта
+ * в исходном пространстве): чем дальше от известных объектов, тем ярче.
  */
 function drawSpacePoints(ctx, state, t, width, height, sp) {
   // Контур всего пространства.
@@ -364,7 +366,7 @@ function spacePointHidden(state, sp, index) {
   return Boolean(lab?.excludeConflicted) && sp.tensionSum[index] > lab.conflictThreshold;
 }
 
-/** Маркер слитой группы: мягкая заливка, размер и число — по часам. */
+/** Маркер слитой группы: мягкая заливка, размер и число — по метрике. */
 function drawMarker(ctx, marker, showText = true) {
   const { x, y, radius, hours, members } = marker;
 
@@ -388,7 +390,7 @@ function drawMarker(ctx, marker, showText = true) {
       ctx.fillStyle = "rgba(220, 228, 245, 0.95)";
       ctx.fillText(formatHoursCompact(hours), x, y);
     } else {
-      // Данных об активности нет — показываем число систем.
+      // Значения метрики нет — показываем число объектов.
       ctx.font = "10px ui-monospace, monospace";
       ctx.fillStyle = "rgba(128, 144, 176, 0.9)";
       ctx.fillText(String(members.length), x, y);
@@ -398,13 +400,13 @@ function drawMarker(ctx, marker, showText = true) {
 }
 
 /**
- * Жанры — просто ориентиры: крупная подпись над якорной игрой жанра,
- * без кругов и границ. Жанры не ограничивают расположение игр.
+ * Группы — просто ориентиры: крупная подпись над якорным объектом группы,
+ * без кругов и границ. Группы не ограничивают расположение объектов.
  */
-function drawGenreLabels(ctx, state, t, rects) {
+function drawGroupLabels(ctx, state, t, rects) {
   if (!rects) return;
 
-  ctx.font = `600 ${genreFontSize(t)}px system-ui, sans-serif`;
+  ctx.font = `600 ${groupFontSize(t)}px system-ui, sans-serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 
@@ -412,34 +414,34 @@ function drawGenreLabels(ctx, state, t, rects) {
     ctx.fillStyle = "rgba(7, 11, 20, 0.55)";
     ctx.fillRect(r.x0, r.y0, r.x1 - r.x0, r.y1 - r.y0);
 
-    ctx.fillStyle = PALETTE.genreLabel;
-    ctx.fillText(r.genre, r.sx, r.ly);
+    ctx.fillStyle = PALETTE.groupLabel;
+    ctx.fillText(r.group, r.sx, r.ly);
   }
 
   ctx.textBaseline = "alphabetic";
 }
 
 /**
- * Прямоугольники жанровых плашек (пусто, если слой выключен).
- * Общие для отрисовки жанров и для обхода их подписями игр:
- * иначе название игры, нарисованное поверх, перекрывает жанр.
+ * Прямоугольники плашек групп (пусто, если слой выключен).
+ * Общие для отрисовки групп и для обхода их подписями объектов:
+ * иначе подпись объекта, нарисованная поверх, перекрывает ориентир.
  */
-function genreLabelRects(ctx, state, t) {
-  if (!state.layers.genreLabels) return [];
-  const centers = genreCenters(state);
+function groupLabelRects(ctx, state, t) {
+  if (!state.layers.groupLabels) return [];
+  const centers = groupCenters(state);
 
-  ctx.font = `600 ${genreFontSize(t)}px system-ui, sans-serif`;
+  ctx.font = `600 ${groupFontSize(t)}px system-ui, sans-serif`;
 
   const out = [];
   for (const center of centers) {
     const [sx, sy] = t.toScreen([center.x, center.y]);
     const ly = sy - 18;
-    const w = ctx.measureText(center.genre).width;
-    out.push({ genre: center.genre, count: center.count, sx, ly, x0: sx - w / 2 - 6, y0: ly - 11, x1: sx + w / 2 + 6, y1: ly + 11 });
+    const w = ctx.measureText(center.group).width;
+    out.push({ group: center.group, count: center.count, sx, ly, x0: sx - w / 2 - 6, y0: ly - 11, x1: sx + w / 2 + 6, y1: ly + 11 });
   }
 
-  // Подписи жанров не должны налепать друг на друга: оставляем крупнейшие
-  // жанры, пересекающиеся с уже оставленными пропускаем.
+  // Подписи ориентиров не должны налепать друг на друга: оставляем
+  // крупнейшие, пересекающиеся с уже оставленными пропускаем.
   out.sort((a, b) => b.count - a.count);
   const kept = [];
   for (const r of out) {
@@ -450,18 +452,18 @@ function genreLabelRects(ctx, state, t) {
 }
 
 /**
- * Подписи игр: на тёмной подложке рядом с точкой — иначе белый текст
+ * Подписи объектов: на тёмной подложке рядом с точкой — иначе белый текст
  * сливается с голубыми кружками. При приближении подписываются все
  * отдельно стоящие точки.
  *
- * Плашки не должны накрывать друг друга и жанровые ориентиры: у каждой
+ * Плашки не должны накрывать друг друга и ориентиры групп: у каждой
  * подписи четыре позиции-кандидата (выше, ниже, правее, левее точки),
- * берётся первая свободная. Приоритет — выбранная игра, затем крупнейшие по
- * часам: у совпадающих точек (Warcraft I/II) метки разъезжаются по
+ * берётся первая свободная. Приоритет — выбранный объект, затем
+ * крупнейшие по метрике: у совпадающих точек метки разъезжаются по
  * разные стороны. Если свободного места нет, подпись пропускается
- * (кроме выбранной игры — она видна всегда).
+ * (кроме выбранного объекта — он виден всегда).
  */
-export function drawLabels(ctx, state, t, points, selected, genreRects = []) {
+export function drawLabels(ctx, state, t, points, selected, groupRects = []) {
   const { model } = state;
   ctx.font = "12px system-ui, sans-serif";
   ctx.textAlign = "center";
@@ -476,10 +478,10 @@ export function drawLabels(ctx, state, t, points, selected, genreRects = []) {
   labeled.sort((a, b) => {
     if (a === selected) return -1;
     if (b === selected) return 1;
-    return hoursOf(model.games[b]) - hoursOf(model.games[a]) || a - b;
+    return sizeOf(model.games[b], state) - sizeOf(model.games[a], state) || a - b;
   });
 
-  const placed = [...genreRects];
+  const placed = [...groupRects];
   const hits = (r) => placed.some((k) => r.x0 < k.x1 && r.x1 > k.x0 && r.y0 < k.y1 && r.y1 > k.y0);
 
   for (const index of labeled) {
@@ -490,7 +492,7 @@ export function drawLabels(ctx, state, t, points, selected, genreRects = []) {
     const h = 17;
     const hw = w / 2 + padX;
 
-    const radius = pointRadius(hoursOf(model.games[index]), model.hoursExtent) + (index === selected ? 3 : 0);
+    const radius = pointRadius(sizeOf(model.games[index], state), model.hoursExtent) + (index === selected ? 3 : 0);
     const candidates = [
       [sx, sy - radius - h / 2 - 4],
       [sx, sy + radius + h / 2 + 4],
@@ -525,11 +527,11 @@ export function drawLabels(ctx, state, t, points, selected, genreRects = []) {
   return labelHits;
 }
 
-// Плашки подписей последнего кадра: клик по имени выделяет ту же игру,
+// Плашки подписей последнего кадра: клик по имени выделяет тот же объект,
 // что и клик по кружку (у совпадающих точек кружок один, а имён два).
 let labelHits = [];
 
-/** Выбор игры кликом по плашке её подписи; иначе null. */
+/** Выбор объекта кликом по плашке его подписи; иначе null. */
 export function pickLabel(sx, sy) {
   for (let i = labelHits.length - 1; i >= 0; i -= 1) {
     const r = labelHits[i];
@@ -549,7 +551,7 @@ export function pickPoint(state, sx, sy, width, height, hypotheses = [], spacePo
 
   for (const index of points) {
     const [px, py] = t.toScreen(state.coords[index]);
-    const capture = pointRadius(hoursOf(model.games[index]), model.hoursExtent) + (state.isTouch ? 12 : 6);
+    const capture = pointRadius(sizeOf(model.games[index], state), model.hoursExtent) + (state.isTouch ? 12 : 6);
     const d = Math.hypot(px - sx, py - sy);
     if (d < capture && d < bestDist) {
       bestDist = d;
@@ -557,7 +559,7 @@ export function pickPoint(state, sx, sy, width, height, hypotheses = [], spacePo
     }
   }
 
-  // Гипотезы имеют приоритет при совпадении (только в пространстве правил).
+  // Гипотезы имеют приоритет при совпадении (только в пространстве профилей).
   if (state.mapMode === "rules") {
     for (const hyp of hypotheses) {
       if (!hyp.coords) continue;
@@ -570,7 +572,7 @@ export function pickPoint(state, sx, sy, width, height, hypotheses = [], spacePo
     }
   }
 
-  // Точки посева — только если не попали в игру или гипотезу (и только в правилах).
+  // Точки посева — только если не попали в объект или гипотезу (и только в профилях).
   if (state.mapMode === "rules" && spacePoints && !best) {
     for (let i = 0; i < spacePoints.count; i += 1) {
       if (spacePointHidden(state, spacePoints, i)) continue;

@@ -2159,7 +2159,7 @@ input[type="checkbox"] {
 }
 
 /* Мобильная раскладка: узкие окна + сенсорные экраны планшетов (включая
-   ландшафт). Условие совпадает с MOBILE_QUERY в src/ui/mobile.js. */
+   ландшафт). Условие совпадает с MOBILE_QUERY в core/ui/mobile.js. */
 @media (max-width: 760px) {
   .ps-inv-list {
     grid-template-columns: 1fr;

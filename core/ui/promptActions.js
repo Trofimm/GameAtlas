@@ -5,14 +5,14 @@
  */
 
 import { MECHANICS } from "../../domains/games/mechanics.js";
-import { decodeSpec, hash32 } from "../core/lexicon.js";
+import { decodeSpec, hash32 } from "../../src/core/lexicon.js";
 import {
   buildDesignPrompt,
   describeHypothesis,
   tensionReport,
   buildTensionModel,
   suggestStrengths,
-} from "../core/hypotheses.js";
+} from "../../src/core/hypotheses.js";
 import { placeAmongAnchorsWithNovelty } from "../../core/math/projection.js";
 import { openPromptSettings } from "./promptSettings.js";
 

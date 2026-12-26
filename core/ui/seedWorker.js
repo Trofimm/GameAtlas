@@ -9,8 +9,8 @@ import { seedSpace } from "../../core/math/projection.js";
 import { makeRandom } from "../../core/math/metrics.js";
 
 self.onmessage = (event) => {
-  const { gameVectors, anchors, count, seed } = event.data;
-  const seeded = seedSpace(gameVectors, anchors, count, makeRandom(seed), (done) => {
+  const { itemVectors, anchors, count, seed } = event.data;
+  const seeded = seedSpace(itemVectors, anchors, count, makeRandom(seed), (done) => {
     self.postMessage({ type: "progress", done, count });
   });
   self.postMessage(

@@ -1,6 +1,9 @@
 /**
- * Точка входа приложения: загрузка данных, сборка интерфейса,
- * обработка ввода и цикл отрисовки.
+ * Точка входа приложения: загрузка конфигурации домена, данных, сборка
+ * интерфейса, обработка ввода и цикл отрисовки.
+ *
+ * Домен выбирается атрибутом data-domain у #app; core читает манифест и
+ * тексты домена и не содержит доменных слов.
  */
 
 import { buildModel, createState, visibleIndices } from "./state.js";
@@ -14,8 +17,10 @@ import { renderLegend, renderHelpScreen, showInfo } from "./help.js";
 import { createPromptActions } from "./promptActions.js";
 import { createLabController } from "./labController.js";
 import { session } from "./session.js";
+import { loadDomain } from "./domain.js";
 
 const app = document.getElementById("app");
+const DOMAIN_ID = app.dataset.domain;
 
 let state = null;
 let canvas = null;
@@ -28,7 +33,26 @@ async function boot() {
   app.innerHTML = `
     <div class="loading">
       <div class="spinner"></div>
-      <div class="title">Загрузка атласа…</div>
+      <div class="title"></div>
+    </div>
+  `;
+
+  // Конфигурация домена: манифест, тексты и адаптеры.
+  let domain;
+  try {
+    domain = await loadDomain(DOMAIN_ID);
+  } catch (error) {
+    app.innerHTML = `<div class="loading"><div class="error-box"><b>Ошибка загрузки домена</b><br /><br />${escapeHtml(
+      error.message,
+    )}</div></div>`;
+    return;
+  }
+  const { manifest, texts } = domain;
+
+  app.innerHTML = `
+    <div class="loading">
+      <div class="spinner"></div>
+      <div class="title">${escapeHtml(texts.loading ?? "")}</div>
     </div>
   `;
 
@@ -36,17 +60,16 @@ async function boot() {
   try {
     // no-cache: браузер каждый раз сверяет файл с сервером (304, если не
     // менялся), иначе после обновления данных видна старая закэшированная версия.
-    const response = await fetch("data/games.json", { cache: "no-cache" });
+    const response = await fetch(manifest.data.items, { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     raw = await response.json();
   } catch (error) {
     app.innerHTML = `
       <div class="loading">
         <div class="error-box">
-          <b>Не удалось загрузить данные.</b><br /><br />
+          <b>${escapeHtml(texts.error?.title ?? "")}</b><br /><br />
           ${escapeHtml(error.message)}<br /><br />
-          Откройте сайт через локальный сервер (например <code>python -m http.server</code>),
-          а не напрямую как файл — браузер блокирует fetch по протоколу file://.
+          ${texts.error?.hint ?? ""}
         </div>
       </div>
     `;
@@ -57,14 +80,21 @@ async function boot() {
   // при пополнении базы. Отсутствие файла — полный пересчёт (fallback).
   let savedProjection = null;
   try {
-    const projResponse = await fetch("data/projection.json", { cache: "no-cache" });
+    const projResponse = await fetch(manifest.data.projection, { cache: "no-cache" });
     if (projResponse.ok) savedProjection = await projResponse.json();
   } catch {
     savedProjection = null;
   }
 
-  const model = buildModel(raw.games, savedProjection);
-  state = createState(model);
+  const tagLayerAdapter = await resolveTagLayerFrom(manifest, texts);
+
+  const model = buildModel(
+    raw[manifest.data.itemsKey] ?? [],
+    savedProjection,
+    manifest,
+    tagLayerAdapter?.dictionary ?? null,
+  );
+  state = createState(model, { ...domain, tagLayer: tagLayerAdapter });
   promptActions = createPromptActions(state, {
     renderInspector,
     requestRender,
@@ -74,16 +104,16 @@ async function boot() {
   // Сенсорный экран: крупнее зона захвата точек и раньше появляются подписи.
   state.isTouch = window.matchMedia("(pointer: coarse)").matches;
   // Узкий экран: старт с отдаления, чтобы точки слились в читаемые кластеры;
-  // жанровые ориентиры по умолчанию выключены (20 подписей не помещаются).
+  // ориентиры групп по умолчанию выключены (20 подписей не помещаются).
   if (isMobile()) {
     state.view.scale = 0.35;
-    state.layers.genreLabels = false;
+    state.layers.groupLabels = false;
   }
 
   // Матрица трактовок для окна «Настроить промпт». Без неё промпт
   // собирается в базовом виде (без блока инвариантов).
   try {
-    const lexResponse = await fetch("data/lexicon.json", { cache: "no-cache" });
+    const lexResponse = await fetch(manifest.data.lexicon, { cache: "no-cache" });
     if (lexResponse.ok) state.lexicon = await lexResponse.json();
   } catch {
     state.lexicon = null;
@@ -94,19 +124,39 @@ async function boot() {
   requestAnimationFrame(loop);
 }
 
+/**
+ * Дескриптор слоя тегов: подгружается из адаптеров домена, если манифест
+ * их указывает (manifest.adapters). Core не импортирует домен статически.
+ */
+async function resolveTagLayerFrom(manifest, texts) {
+  if (!manifest.adapters) return null;
+  try {
+    const module = await import(`../../${manifest.adapters}`);
+    return module.resolveTagLayer(texts);
+  } catch {
+    return null;
+  }
+}
+
 /** Разметка основного экрана. */
 function layout() {
+  const texts = state.domain.texts ?? {};
+  const header = texts.header ?? {};
+  const map = texts.map ?? {};
+  const tabs = texts.tabs ?? {};
+  const brand = texts.brand ?? {};
+
   app.innerHTML = `
     <header class="header">
       <div class="brand">
-        <span class="brand-title">GAME ATLAS</span>
-        <span class="brand-sub">карта игровых систем по сходству правил</span>
+        <span class="brand-title">${escapeHtml(brand.title ?? "")}</span>
+        <span class="brand-sub">${escapeHtml(brand.subtitle ?? "")}</span>
       </div>
       <div class="header-spacer"></div>
       <span class="header-stat" id="stat-count"></span>
-      <a class="btn ghost gh-btn" href="https://github.com/Trofimm/GameAtlas" target="_blank" rel="noopener noreferrer" title="Исходники и датасет на GitHub"><svg class="gh-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="gh-label">GitHub</span></a>
-      <button class="btn" id="btn-lab" title="Лаборатория гипотез: мутация, комбинация и поиск новых игровых систем">Лаборатория гипотез</button>
-      <button class="btn ghost info-btn" id="btn-info" title="Справка">?</button>
+      <a class="btn ghost gh-btn" href="${escapeHtml(state.domain.manifest.links?.repo ?? "#")}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(header.repoTitle ?? "")}"><svg class="gh-icon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="gh-label">${escapeHtml(header.repoLabel ?? "")}</span></a>
+      <button class="btn" id="btn-lab" title="${escapeHtml(header.labTitle ?? "")}">${escapeHtml(header.labLabel ?? "")}</button>
+      <button class="btn ghost info-btn" id="btn-info" title="${escapeHtml(header.infoTitle ?? "")}">?</button>
     </header>
 
     <aside class="sidebar" id="sidebar"></aside>
@@ -114,39 +164,37 @@ function layout() {
     <main class="map" id="map">
       <canvas id="canvas"></canvas>
       <div class="map-overlay map-tools">
-        <button class="btn" id="zoom-in" title="Приблизить">+</button>
-        <button class="btn" id="zoom-out" title="Отдалить">−</button>
-        <button class="btn" id="zoom-reset" title="Сбросить вид">⌂</button>
+        <button class="btn" id="zoom-in" title="${escapeHtml(map.zoomIn ?? "")}">+</button>
+        <button class="btn" id="zoom-out" title="${escapeHtml(map.zoomOut ?? "")}">−</button>
+        <button class="btn" id="zoom-reset" title="${escapeHtml(map.zoomReset ?? "")}">⌂</button>
       </div>
       <div class="map-overlay map-legend" id="legend"></div>
       <div class="map-overlay map-status" id="status"></div>
-      <div class="map-overlay map-hint">Колесо — масштаб · перетаскивание — панорама · клик — карточка</div>
+      <div class="map-overlay map-hint">${escapeHtml(map.hint ?? "")}</div>
     </main>
 
     <aside class="inspector" id="inspector">
-      <div class="inspector-empty">
-        Выберите точку на карте,<br />кластер или сгенерируйте гипотезу.
-      </div>
+      <div class="inspector-empty">${state.domain.texts.inspector?.empty ?? ""}</div>
     </aside>
 
-    <section class="help-screen" id="help-screen" aria-label="Справка"></section>
+    <section class="help-screen" id="help-screen" aria-label="${escapeHtml(tabs.help ?? "")}"></section>
 
-    <nav class="tabbar" id="tabbar" aria-label="Панели">
+    <nav class="tabbar" id="tabbar" aria-label="${escapeHtml(tabs.label ?? "")}">
       <button class="tab" data-tab="filters">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
-        <span>Фильтры</span>
+        <span>${escapeHtml(tabs.filters ?? "")}</span>
       </button>
       <button class="tab" data-tab="map">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-        <span>Карта</span>
+        <span>${escapeHtml(tabs.map ?? "")}</span>
       </button>
       <button class="tab" data-tab="lab">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7l-5.5 10a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V2"/><path d="M8.5 2h7"/><path d="M7 15h10"/></svg>
-        <span>Лаборатория</span>
+        <span>${escapeHtml(tabs.lab ?? "")}</span>
       </button>
       <button class="tab" data-tab="help">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.5 1-1.5 1.9v.2"/><path d="M11.6 17h.01"/></svg>
-        <span>Справка</span>
+        <span>${escapeHtml(tabs.help ?? "")}</span>
       </button>
     </nav>
   `;
@@ -156,8 +204,8 @@ function layout() {
 
   document.body.dataset.tab = "map";
   renderSidebar(state, { requestRender, focusOn, renderInspector });
-  renderLegend();
-  renderHelpScreen();
+  renderLegend(state);
+  renderHelpScreen(state);
   syncTabbar();
   resizeCanvas();
 }
@@ -188,12 +236,12 @@ function syncTabbar() {
   });
 }
 
-/** Переключение карты на пространство правил (22D) перед открытием лаборатории. */
+/** Переключение карты на пространство профилей перед открытием лаборатории. */
 function switchToRulesMap() {
   setMapMode(state, "rules", { requestRender, focusOn, renderInspector });
 }
 
-/** Центрирование карты на игре. */
+/** Центрирование карты на объекте. */
 function focusOn(index) {
   const [x, y] = state.coords[index];
   const t = makeTransform(state, canvas.clientWidth, canvas.clientHeight);
@@ -212,7 +260,8 @@ function bindEvents() {
     }
     state.lab.open = !state.lab.open;
     if (state.lab.open) {
-      // Лаборатория работает в 22D — карта переключается на пространство правил.
+      // Лаборатория работает в исходном пространстве — карта переключается
+      // на пространство профилей.
       switchToRulesMap();
       labController.openLab();
     } else labController.closeLab();
@@ -221,7 +270,7 @@ function bindEvents() {
 
   document.getElementById("btn-info").addEventListener("click", () => {
     if (isMobile()) setTab("help");
-    else showInfo();
+    else showInfo(state);
   });
 
   // Нижняя панель вкладок (мобильные): переключение панелей экрана.
@@ -255,6 +304,7 @@ function resizeCanvas() {
 function renderInspector() {
   const inspector = document.getElementById("inspector");
   const selection = state.selection;
+  const texts = state.domain.texts ?? {};
 
   // Мобильные: карточка — полноэкранный лист поверх карты; выбор из любой
   // панели (поиск, список лаборатории) переводит на вкладку «Карта».
@@ -264,7 +314,7 @@ function renderInspector() {
   }
 
   if (!selection) {
-    inspector.innerHTML = `<div class="inspector-empty">Выберите точку на карте,<br />кластер или сгенерируйте гипотезу.</div>`;
+    inspector.innerHTML = `<div class="inspector-empty">${texts.inspector?.empty ?? ""}</div>`;
     return;
   }
 
@@ -290,10 +340,20 @@ function renderInspector() {
 function updateStatus() {
   const visible = visibleIndices(state);
   const { markers, points } = computeMarkers(state, canvas.clientWidth, canvas.clientHeight);
-  document.getElementById("stat-count").textContent = `${visible.length} / ${state.model.games.length} систем`;
+  const texts = state.domain.texts ?? {};
+  const status = texts.status ?? {};
+  const fill = (template, values) =>
+    String(template ?? "").replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""));
+  document.getElementById("stat-count").textContent = fill(status.count, {
+    visible: visible.length,
+    total: state.model.games.length,
+  });
   document.getElementById("status").textContent =
-    `масштаб ${state.view.scale.toFixed(2)}× · групп ${markers.length} · точек ${points.length}` +
-    (session.spacePoints ? ` · посев ${session.spacePoints.count}` : "");
+    fill(status.line, {
+      scale: state.view.scale.toFixed(2),
+      groups: markers.length,
+      points: points.length,
+    }) + (session.spacePoints ? fill(status.seed, { count: session.spacePoints.count }) : "");
 }
 
 function requestRender() {

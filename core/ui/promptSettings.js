@@ -8,9 +8,9 @@
  * живьём; копирование отдаёт текущий настроенный вариант.
  */
 
-import { FEATURES, GROUP_HUES } from "../core/features.js";
+import { FEATURES, GROUP_HUES } from "../../src/core/features.js";
 import { MECHANICS } from "../../domains/games/mechanics.js";
-import { decodeSpec, randomSeed } from "../core/lexicon.js";
+import { decodeSpec, randomSeed } from "../../src/core/lexicon.js";
 import { PLATFORM_RULES, clampVectorForPlatform, isBoardOnly } from "../../domains/games/platformRules.js";
 import { nearestVectors } from "../../core/math/metrics.js";
 import { copyText } from "./inspector.js";

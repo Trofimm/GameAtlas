@@ -3,14 +3,15 @@
  * Имитирует то, что делает браузер, но без canvas.
  */
 import { readFileSync } from "node:fs";
-import { buildModel, createState, visibleIndices, neighborsOf, genreCenters } from "../src/ui/state.js";
-import { computeMarkers, pointRadius, hoursOf, drawLabels, pickLabel, makeTransform } from "../src/ui/map.js";
+import { buildModel, createState, visibleIndices, neighborsOf, groupCenters } from "../core/ui/state.js";
+import { computeMarkers, pointRadius, sizeOf, drawLabels, pickLabel, makeTransform } from "../core/ui/map.js";
 import { placeAmongAnchors, convexHull, seedSpace } from "../core/math/projection.js";
 import { sobolPoints } from "../core/math/sobol.js";
 import { makeRandom } from "../core/math/metrics.js";
 import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildTensionModel, tensionScore, buildDesignPrompt, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
 import { decodeSpec } from "../src/core/lexicon.js";
-import { matchesSearch, searchGames } from "../src/ui/search.js";
+import { matchesSearch, searchGames } from "../core/ui/search.js";
+import { MECHANICS } from "../domains/games/mechanics.js";
 
 /** Точка внутри выпуклого многоугольника (вершины по порядку обхода). */
 function pointInConvex(poly, [x, y]) {
@@ -31,11 +32,12 @@ const raw = JSON.parse(readFileSync(new URL("../data/games.json", import.meta.ur
 
 console.log("Построение модели (совместная t-SNE-карта + дерево Уорда)...");
 const t0 = Date.now();
-const model = buildModel(raw.games);
+const manifest = JSON.parse(readFileSync(new URL("../domains/games/manifest.json", import.meta.url), "utf8"));
+const model = buildModel(raw.games, null, manifest, MECHANICS);
 console.log(`  заняло ${Date.now() - t0} мс`);
-console.log(`  игр: ${model.games.length}, жанров: ${model.genres.length}, узлов дерева: ${model.tree.nodes.length}`);
+console.log(`  игр: ${model.games.length}, жанров: ${model.facets.genres.length}, узлов дерева: ${model.tree.nodes.length}`);
 
-const state = createState(model);
+const state = createState(model, { manifest, texts: JSON.parse(readFileSync(new URL("../domains/games/texts.json", import.meta.url), "utf8")) });
 
 // Видимость по фильтрам.
 console.log("\nФильтры:");
@@ -47,9 +49,9 @@ console.log("  с 2010 года:", visibleIndices(state).length);
 
 state.yearFrom = model.yearRange[0];
 state.yearTo = model.yearRange[1];
-state.genres.add("puzzle");
+state.filters.genres.add("puzzle");
 console.log("  жанр puzzle:", visibleIndices(state).length);
-state.genres.clear();
+state.filters.genres.clear();
 
 // Слияние точек в маркеры на разных масштабах (окно 1200×800).
 console.log("\nАдаптивное слияние по масштабу:");
@@ -108,7 +110,7 @@ console.log("\nРазмер точек по активности:");
 console.log(`  диапазон часов: ${model.hoursExtent[0]} .. ${model.hoursExtent[1]}`);
 for (const id of ["minecraft", "chess", "counter-strike-2", "outer-wilds", "journey"]) {
   const game = model.games.find((g) => g.id === id);
-  console.log(`  ${game.title}: ${hoursOf(game)} ч → радиус ${pointRadius(hoursOf(game), model.hoursExtent).toFixed(1)} px`);
+  console.log(`  ${game.title}: ${sizeOf(game, state)} ч → радиус ${pointRadius(sizeOf(game, state), model.hoursExtent).toFixed(1)} px`);
 }
 
 // Соседи.
@@ -119,9 +121,9 @@ for (const n of neighborsOf(state, dotaIndex, 4)) {
 }
 
 // Жанровые центры.
-const centers = genreCenters(state);
+const centers = groupCenters(state);
 console.log(`\nЖанровых центров: ${centers.length}`);
-console.log("  крупнейшие:", centers.sort((a, b) => b.count - a.count).slice(0, 5).map((c) => `${c.genre}(${c.count})`).join(", "));
+console.log("  крупнейшие:", centers.sort((a, b) => b.count - a.count).slice(0, 5).map((c) => `${c.group}(${c.count})`).join(", "));
 
 // Размещение гипотез на фиксированной совместной карте интерполяцией по якорям.
 console.log("\nРазмещение гипотез на фиксированной карте:");
@@ -175,7 +177,7 @@ console.log(`  Комбинация Factorio + Шахматы: изменено 
 
 // Проверка стабильности: тот же seed должен давать тот же результат.
 console.log("\nДетерминизм:");
-const model2 = buildModel(raw.games);
+const model2 = buildModel(raw.games, null, manifest, MECHANICS);
 const same = model2.coords.every(
   (c, i) => Math.abs(c[0] - model.coords[i][0]) < 1e-9 && Math.abs(c[1] - model.coords[i][1]) < 1e-9,
 );
@@ -318,7 +320,8 @@ console.log("  шаблон api/prompt.txt неизменен: OK");
 
 // Поиск: «war» больше не находит студии «... Software» и BioWare.
 console.log("\nПоиск игр:");
-const searchWar = searchGames(model.games, "war", 12);
+const searchFields = manifest.item.searchFields;
+const searchWar = searchGames(model.games, "war", 12, searchFields);
 const warIds = searchWar.map((g) => g.id);
 const warExcluded = ["doom", "dark-souls", "sekiro", "factorio"];
 const warIncluded = ["total-war-wh3", "warcraft-3"];
@@ -327,27 +330,27 @@ const warOk =
 console.log("  «war»: без DOOM/Dark Souls/Sekiro/Factorio, есть Total War и Warcraft:", warOk);
 if (!warOk) throw new Error(`Поиск «war» вернул неверный набор: ${warIds.join(", ")}`);
 
-const searchW = searchGames(model.games, "w", 12).map((g) => g.id);
+const searchW = searchGames(model.games, "w", 12, searchFields).map((g) => g.id);
 const wOk = !searchW.includes("doom") && !searchW.includes("dark-souls");
 console.log("  «w»: без DOOM и Dark Souls:", wOk);
 if (!wOk) throw new Error(`Поиск «w» вернул лишнее: ${searchW.join(", ")}`);
 
 const doom = model.games.find((g) => g.id === "doom");
-const doomWar = matchesSearch(doom, "war");
-const doomW = matchesSearch(doom, "w");
-const doomDoom = matchesSearch(doom, "doom");
+const doomWar = matchesSearch(doom, "war", searchFields);
+const doomW = matchesSearch(doom, "w", searchFields);
+const doomDoom = matchesSearch(doom, "doom", searchFields);
 console.log(`  matchesSearch(DOOM, 'war'/'w'/'doom'): ${doomWar}/${doomW}/${doomDoom}`);
 if (doomWar !== false || doomW !== false || doomDoom !== true) throw new Error("matchesSearch неверно обрабатывает DOOM");
 
-const darkSoulsFirst = searchGames(model.games, "dark souls", 12)[0]?.id === "dark-souls";
+const darkSoulsFirst = searchGames(model.games, "dark souls", 12, searchFields)[0]?.id === "dark-souls";
 console.log("  «dark souls»: первым Dark Souls:", darkSoulsFirst);
 if (!darkSoulsFirst) throw new Error("Ранжирование поиска: Dark Souls не первый");
 
-const fromHasDarkSouls = searchGames(model.games, "from", 12).some((g) => g.id === "dark-souls");
+const fromHasDarkSouls = searchGames(model.games, "from", 12, searchFields).some((g) => g.id === "dark-souls");
 console.log("  «from»: находит Dark Souls по разработчику:", fromHasDarkSouls);
 if (!fromHasDarkSouls) throw new Error("Поиск «from» не находит Dark Souls");
 
-const blankEmpty = searchGames(model.games, "   ", 12).length === 0;
+const blankEmpty = searchGames(model.games, "   ", 12, searchFields).length === 0;
 console.log("  пробельный запрос: пусто:", blankEmpty);
 if (!blankEmpty) throw new Error("Пробельный запрос должен возвращать пустой список");
 

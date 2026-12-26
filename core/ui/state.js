@@ -4,10 +4,13 @@
  * Здесь живёт единственный источник правды о том, что видно на карте:
  * фильтры, выбранные объекты, активные слои, режим генерации.
  * Рендер читает состояние, элементы управления его меняют.
+ *
+ * Поля объекта, группировки и метрика размера берутся из манифеста домена
+ * (filters.chips / filters.groups / sizeBy.field); доменные имена полей
+ * в этом модуле не зашиты.
  */
 
-import { FEATURES, FEATURE_KEYS, toVector, MODEL_VERSION } from "../core/features.js";
-import { MECHANICS } from "../../domains/games/mechanics.js";
+import { FEATURES, FEATURE_KEYS, toVector, MODEL_VERSION } from "../../src/core/features.js";
 import { pairwiseDistances, knnIndices } from "../../core/math/metrics.js";
 import { resolveProjection } from "../../core/math/projection.js";
 import { projectTags } from "../../core/tags/tagSpace.js";
@@ -18,14 +21,19 @@ import { matchesSearch } from "./search.js";
 /**
  * Приводит сырой JSON датасета к внутренней модели.
  *
- * savedProjection — зафиксированная совместная проекция (data/projection.json):
- * t-SNE игр и посевных якорей одной картой. Если она покрывает все игры и
- * ничего не удалено, координаты берутся из неё: карта не перестраивается
- * при пополнении базы. Новые игры размещаются интерполяцией по якорям
- * той же карты. Полная пересборка — только явной командой
- * tools/build_projection.mjs (совместный t-SNE дорог для браузера).
+ * savedProjection — зафиксированная совместная проекция: t-SNE объектов
+ * и посевных якорей одной картой. Если она покрывает все объекты и ничего
+ * не удалено, координаты берутся из неё: карта не перестраивается при
+ * пополнении базы. Новые объекты размещаются интерполяцией по якорям той же
+ * карты. Полная пересборка — только явной командой tools/build_projection.mjs
+ * (совместный t-SNE дорог для браузера).
+ *
+ * manifest — манифест домена: facetFields (фильтры-чипы), groupField
+ * (группировка ориентиров), sizeField (метрика размера).
+ * tagDictionary — словарь тегов домена (массив объектов с id); null, если
+ * слоя тегов нет.
  */
-export function buildModel(rawGames, savedProjection = null) {
+export function buildModel(rawGames, savedProjection = null, manifest = null, tagDictionary = null) {
   const games = rawGames.map((game, index) => ({
     index,
     id: game.id,
@@ -40,17 +48,18 @@ export function buildModel(rawGames, savedProjection = null) {
     description: game.description ?? "",
     rationale: game.rationale ?? "",
     sources: game.sources ?? [],
-    // В агрегате текстовые поля опущены — карточка догружает их из data/games/<id>.json.
+    // В агрегате текстовые поля опущены — карточка догружает их из
+    // исходного профиля (data.itemFile из манифеста).
     detailsLoaded: Boolean(game.description || game.rationale || game.sources?.length),
     confidence: game.confidence ?? null,
     activity: game.activity ?? null,
     features: game.features,
     vector: toVector(game.features),
-    // Слой механик: в агрегате — индексы по mechanicOrder (порядок MECHANICS)
+    // Слой тегов: в агрегате — индексы по порядку словаря домена
     // или null, если запись не размечена. Разворачиваем в описания тегов.
     mechanics:
       Array.isArray(game.mechanics)
-        ? game.mechanics.map((i) => MECHANICS[i]).filter(Boolean)
+        ? game.mechanics.map((i) => tagDictionary?.[i] ?? null).filter(Boolean)
         : game.mechanics === undefined
           ? null
           : game.mechanics,
@@ -62,8 +71,8 @@ export function buildModel(rawGames, savedProjection = null) {
 
   const { coords, anchors, info: projectionInfo } = resolveProjection(games, vectors, savedProjection);
 
-  // Слой механик: отдельная раскладка по тегам (взвешенный Жаккар → MDS).
-  // Не смешивается с 22D-проекцией и считается по своим наборам id тегов.
+  // Слой тегов: отдельная раскладка по тегам (взвешенный Жаккар → MDS).
+  // Не смешивается с проекцией осей и считается по своим наборам id тегов.
   const tagLists = games.map((game) =>
     Array.isArray(game.mechanics) ? game.mechanics.map((m) => m.id).filter(Boolean) : [],
   );
@@ -74,9 +83,19 @@ export function buildModel(rawGames, savedProjection = null) {
 
   const years = games.map((game) => game.year).filter((y) => Number.isFinite(y));
 
-  // Диапазон и сумма известных человеко-часов — шкала площадей точек и маркеров.
-  const knownHours = games.map((game) => game.activity?.hours ?? 0).filter((h) => h > 0);
-  const hoursTotal = knownHours.reduce((acc, h) => acc + h, 0);
+  // Фильтры-чипы: набор значений каждого поля домена (sorted unique).
+  const facetFields = manifest?.filters?.chips ?? [];
+  const facets = {};
+  for (const field of facetFields) {
+    facets[field] = uniqueSorted(games.flatMap((game) => game[field] ?? []));
+  }
+
+  // Диапазон и сумма значений метрики размера — шкала площадей точек.
+  const sizeField = manifest?.sizeBy?.field ?? null;
+  const knownSizes = sizeField
+    ? games.map((game) => fieldOf(game, sizeField) ?? 0).filter((h) => h > 0)
+    : [];
+  const hoursTotal = knownSizes.reduce((acc, h) => acc + h, 0);
 
   return {
     modelVersion: MODEL_VERSION,
@@ -90,12 +109,21 @@ export function buildModel(rawGames, savedProjection = null) {
     mechanicsWeights,
     anchors,
     tree,
+    facetFields,
+    facets,
+    groupField: manifest?.filters?.groups ?? null,
+    sizeField,
     yearRange: years.length ? [Math.min(...years), Math.max(...years)] : [0, 0],
-    hoursExtent: knownHours.length ? [Math.min(...knownHours), Math.max(...knownHours)] : null,
+    hoursExtent: knownSizes.length ? [Math.min(...knownSizes), Math.max(...knownSizes)] : null,
     hoursTotal,
-    genres: uniqueSorted(games.flatMap((game) => game.genres)),
-    platforms: uniqueSorted(games.flatMap((game) => game.platforms)),
   };
+}
+
+/** Значение поля по пути с точками ("activity.hours"). */
+function fieldOf(item, path) {
+  return path
+    .split(".")
+    .reduce((acc, key) => (acc == null ? undefined : acc[key]), item);
 }
 
 function uniqueSorted(values) {
@@ -103,11 +131,18 @@ function uniqueSorted(values) {
 }
 
 /** Начальное состояние приложения. */
-export function createState(model) {
+export function createState(model, domain = null) {
+  // Фильтры-чипы: множество выбранных значений на каждое поле домена.
+  const filters = {};
+  for (const field of model.facetFields ?? []) filters[field] = new Set();
+
   return {
     model,
 
-    // Матрица трактовок (data/lexicon.json); null, если не загрузилась.
+    // Конфигурация домена: манифест и тексты (null — без домена).
+    domain,
+
+    // Матрица трактовок; null, если не загрузилась.
     lexicon: null,
 
     // Настройки промпта окна «Настроить промпт» (общие для сессии).
@@ -119,16 +154,16 @@ export function createState(model) {
       maxPairs: 5,
       includeNeighbors: true,
       // Пустые массивы — жанр и носитель свободны (свобода + 2–3 ядра);
-      // иначе выбранные тегами жанры/платформы из model.genres/model.platforms.
+      // иначе выбранные тегами значения из model.facets.
       genres: [],
       platforms: [],
-      // Выбранные механики (id из MECHANICS). Для промпта на основе игры
-      // заполняются её механиками, для гипотез остаются пустыми.
+      // Выбранные теги слоя (id из словаря домена). Для промпта на основе
+      // объекта заполняются его тегами, для гипотез остаются пустыми.
       mechanics: [],
     },
 
-    // Режим карты: "rules" — пространство правил (22D t-SNE),
-    // "mechanics" — пространство механик (взвешенный Жаккар → MDS).
+    // Режим карты: "rules" — пространство осей (t-SNE),
+    // "mechanics" — пространство тегов (взвешенный Жаккар → MDS).
     mapMode: "rules",
 
     // Координаты точек на карте (активная проекция режима).
@@ -142,16 +177,15 @@ export function createState(model) {
     search: "",
     yearFrom: model.yearRange[0],
     yearTo: model.yearRange[1],
-    genres: new Set(),
-    platforms: new Set(),
+    filters,
     mechanics: new Set(),
     onlyHighConfidence: false,
 
     // Слои. Точки — база карты, не отключаются.
-    // Размер точек всегда отражает человеко-часы активности.
+    // Размер точек всегда отражает метрику размера домена.
     layers: {
       clusters: true,
-      genreLabels: true,
+      groupLabels: true,
       hypotheses: true,
     },
 
@@ -162,9 +196,9 @@ export function createState(model) {
     lab: {
       open: false,
       mode: "mutate",
-      // Мутация правил — отклонение 22-мерного профиля характеристик.
+      // Мутация профиля — отклонение N-мерного профиля характеристик.
       mutation: 0.35,
-      // Мутация механик — изменение набора тегов механик.
+      // Мутация тегов — изменение набора тегов.
       mechanicMutation: 0.35,
       parents: [],
       results: [],
@@ -179,22 +213,24 @@ export function createState(model) {
   };
 }
 
-/** Индексы игр, проходящих текущие фильтры. */
+/** Индексы объектов, проходящих текущие фильтры. */
 export function visibleIndices(state) {
   const { model } = state;
   const query = state.search.trim().toLowerCase();
+  const searchFields = state.domain?.manifest?.item?.searchFields ?? [];
 
   const out = [];
   for (const game of model.games) {
-    // В пространстве механик игры без тегов не имеют координат и скрыты.
+    // В пространстве тегов объекты без тегов не имеют координат и скрыты.
     if (state.mapMode === "mechanics" && !(Array.isArray(game.mechanics) && game.mechanics.length)) continue;
     if (game.year < state.yearFrom || game.year > state.yearTo) continue;
-    if (state.genres.size && !game.genres.some((g) => state.genres.has(g))) continue;
-    if (state.platforms.size && !game.platforms.some((p) => state.platforms.has(p))) continue;
+    for (const [field, selected] of Object.entries(state.filters)) {
+      if (selected.size && !(game[field] ?? []).some((value) => selected.has(value))) continue;
+    }
     if (state.mechanics.size && !(game.mechanics ?? []).some((m) => state.mechanics.has(m.id))) continue;
     if (state.onlyHighConfidence && (game.confidence ?? 1) < 0.85) continue;
 
-    if (query && !matchesSearch(game, query)) continue;
+    if (query && !matchesSearch(game, query, searchFields)) continue;
 
     out.push(game.index);
   }
@@ -232,26 +268,30 @@ export function neighborsOf(state, index, k = 6) {
 }
 
 /**
- * Жанровые ориентиры: подпись ставится на реальную игру жанра,
- * ближайшую к центроиду его видимых игр. Чистый центроид разбросанного
- * жанра попадает в пустоту между кластерами — ориентир «не совпадал»
- * с играми; привязка к якорной игре это исправляет.
+ * Ориентиры групп: подпись ставится на реальный объект группы, ближайший
+ * к центроиду его видимых объектов. Чистый центроид разбросанной группы
+ * попадает в пустоту между кластерами — ориентир «не совпадал» с объектами;
+ * привязка к якорному объекту это исправляет.
+ *
+ * Поле группировки — model.groupField (из манифеста домена).
  */
-export function genreCenters(state) {
+export function groupCenters(state) {
   const { model } = state;
+  const field = model.groupField;
+  if (!field) return [];
   const visible = visibleIndices(state);
   const members = new Map();
 
   for (const index of visible) {
-    for (const genre of model.games[index].genres) {
-      const list = members.get(genre) ?? [];
+    for (const value of model.games[index][field] ?? []) {
+      const list = members.get(value) ?? [];
       list.push(index);
-      members.set(genre, list);
+      members.set(value, list);
     }
   }
 
   const out = [];
-  for (const [genre, list] of members) {
+  for (const [value, list] of members) {
     if (list.length < 2) continue;
 
     let cx = 0;
@@ -273,7 +313,7 @@ export function genreCenters(state) {
       }
     }
 
-    out.push({ genre, x: state.coords[anchor][0], y: state.coords[anchor][1], count: list.length });
+    out.push({ group: value, x: state.coords[anchor][0], y: state.coords[anchor][1], count: list.length });
   }
   return out;
 }

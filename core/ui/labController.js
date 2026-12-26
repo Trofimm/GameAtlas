@@ -17,8 +17,8 @@ import {
   suggestStrengths,
   detectTensions,
   tensionReport,
-} from "../core/hypotheses.js";
-import { randomSeed } from "../core/lexicon.js";
+} from "../../src/core/hypotheses.js";
+import { randomSeed } from "../../src/core/lexicon.js";
 import { clampVectorForPlatform } from "../../domains/games/platformRules.js";
 import { makeRandom } from "../../core/math/metrics.js";
 import { placeAmongAnchorsWithNovelty, seedSpace } from "../../core/math/projection.js";
@@ -342,7 +342,7 @@ export function createLabController(state, hooks) {
       setSeedProgress(null);
       finalizeSeeding(seedSpace(model.vectors, model.anchors, count, makeRandom(seed)));
     };
-    worker.postMessage({ gameVectors: model.vectors, anchors: model.anchors, count, seed });
+    worker.postMessage({ itemVectors: model.vectors, anchors: model.anchors, count, seed });
   }
 
   /** Результат посева: цветовые группы, порядок отрисовки, список «новых земель». */

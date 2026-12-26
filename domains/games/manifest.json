@@ -46,6 +46,7 @@
     "card": "domains/games/card.js",
     "promptBridge": "domains/games/promptBridge.js"
   },
+  "adapters": "domains/games/adapters.js",
   "texts": "domains/games/texts.json",
   "filters": {
     "year": {

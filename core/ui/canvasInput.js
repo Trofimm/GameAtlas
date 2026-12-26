@@ -58,7 +58,7 @@ export function bindCanvasInput(canvas, state, callbacks) {
     const mx = event.clientX - rect.left;
     const my = event.clientY - rect.top;
 
-    // Клик по имени выделяет игру даже если кружок перекрыт соседней
+    // Клик по имени выделяет объект даже если кружок перекрыт соседней
     // плашкой: читаем то, по чему кликнули.
     const labelHit = pickLabel(mx, my);
     if (labelHit) {
