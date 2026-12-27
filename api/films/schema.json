@@ -1,0 +1,301 @@
+{
+  "schema": "films-profile-1.0.0",
+  "modelVersion": "profile-films-0.1.0",
+  "featureCount": 25,
+  "featureOrder": [
+    "time_linearity",
+    "storyline_count",
+    "reality_layers",
+    "narrator_reliability",
+    "causality_drive",
+    "closure",
+    "mystery_centrality",
+    "dramatic_irony",
+    "twist_reliance",
+    "world_rules_load",
+    "ontological_determinacy",
+    "external_conflict",
+    "internal_conflict",
+    "stakes_scale",
+    "protagonist_agency",
+    "moral_grayness",
+    "comedy",
+    "tension",
+    "meta_irony",
+    "pacing",
+    "spectacle",
+    "stylization",
+    "serialization",
+    "anthology",
+    "arc_finiteness"
+  ],
+  "scale": {
+    "range": [
+      0,
+      1
+    ],
+    "step": 0.1,
+    "anchors": {
+      "0.0": "отсутствует",
+      "0.3": "приправа",
+      "0.6": "заметный элемент",
+      "1.0": "двигатель"
+    }
+  },
+  "features": [
+    {
+      "key": "time_linearity",
+      "label": "Линейность времени",
+      "short": "Время",
+      "group": "structure",
+      "definition": "Хронология повествования: 1 — строгая последовательность событий, 0 — фрагментированная анахрония."
+    },
+    {
+      "key": "storyline_count",
+      "label": "Число сюжетных линий",
+      "short": "Линии",
+      "group": "structure",
+      "definition": "0 — одна линия, 1 — множество переплетённых линий."
+    },
+    {
+      "key": "reality_layers",
+      "label": "Слои реальности",
+      "short": "Слои",
+      "group": "structure",
+      "definition": "0 — одна реальность, 1 — несколько вложенных слоёв (сны, симуляции, миры)."
+    },
+    {
+      "key": "narrator_reliability",
+      "label": "Надёжность рассказчика",
+      "short": "Рассказчик",
+      "group": "structure",
+      "definition": "1 — рассказчику можно верить, 0 — рассказчик фундаментально ненадёжен."
+    },
+    {
+      "key": "causality_drive",
+      "label": "Причинность как двигатель",
+      "short": "Причинность",
+      "group": "structure",
+      "definition": "1 — события движимы строгой причинно-следственной связью, 0 — ассоциативная, сновидческая логика."
+    },
+    {
+      "key": "closure",
+      "label": "Завершённость",
+      "short": "Финал",
+      "group": "structure",
+      "definition": "1 — все линии закрыты, 0 — радикально открытый финал."
+    },
+    {
+      "key": "mystery_centrality",
+      "label": "Центральность загадки",
+      "short": "Загадка",
+      "group": "information",
+      "definition": "1 — история построена вокруг центральной загадки, 0 — загадки нет."
+    },
+    {
+      "key": "dramatic_irony",
+      "label": "Драматическая ирония",
+      "short": "Ирония знания",
+      "group": "information",
+      "definition": "1 — зритель знает больше героев, 0 — зритель знает столько же, сколько герой."
+    },
+    {
+      "key": "twist_reliance",
+      "label": "Опора на твист",
+      "short": "Твист",
+      "group": "information",
+      "definition": "1 — история держится на твисте, переосмысляющем всё, 0 — твистов нет."
+    },
+    {
+      "key": "world_rules_load",
+      "label": "Нагрузка правил мира",
+      "short": "Правила мира",
+      "group": "information",
+      "definition": "1 — зритель обязан усвоить сложные правила мира, 0 — бытовой мир без объяснений."
+    },
+    {
+      "key": "ontological_determinacy",
+      "label": "Определённость истины",
+      "short": "Истина",
+      "group": "information",
+      "definition": "1 — существует каноническая правда о событиях, 0 — правда принципиально неразрешима."
+    },
+    {
+      "key": "external_conflict",
+      "label": "Внешний конфликт",
+      "short": "Внешний",
+      "group": "conflict",
+      "definition": "1 — противостояние внешним силам как двигатель, 0 — внешнего противостояния нет."
+    },
+    {
+      "key": "internal_conflict",
+      "label": "Внутренний конфликт",
+      "short": "Внутренний",
+      "group": "conflict",
+      "definition": "1 — внутренняя борьба героя как двигатель, 0 — внутренней борьбы нет."
+    },
+    {
+      "key": "stakes_scale",
+      "label": "Масштаб ставок",
+      "short": "Ставки",
+      "group": "conflict",
+      "definition": "0 — камерные личные ставки, 1 — судьба мира/вселенной."
+    },
+    {
+      "key": "protagonist_agency",
+      "label": "Агентность героя",
+      "short": "Агентность",
+      "group": "conflict",
+      "definition": "1 — герой активно управляет событиями, 0 — героя несёт обстоятельствами."
+    },
+    {
+      "key": "moral_grayness",
+      "label": "Серость морали",
+      "short": "Мораль",
+      "group": "conflict",
+      "definition": "1 — нет ясных добра и зла, 0 — ясные моральные полюса."
+    },
+    {
+      "key": "comedy",
+      "label": "Комедия",
+      "short": "Комедия",
+      "group": "tone",
+      "definition": "Дозировка комического: 0 — нет, 1 — комедия как двигатель."
+    },
+    {
+      "key": "tension",
+      "label": "Напряжение",
+      "short": "Напряжение",
+      "group": "tone",
+      "definition": "1 — саспенс как двигатель, 0 — напряжения нет."
+    },
+    {
+      "key": "meta_irony",
+      "label": "Мета-ирония",
+      "short": "Мета",
+      "group": "tone",
+      "definition": "1 — произведение играет с собственной формой и конвенциями, 0 — прямое повествование."
+    },
+    {
+      "key": "pacing",
+      "label": "Темп повествования",
+      "short": "Темп",
+      "group": "tone",
+      "definition": "Скорость повествования (не монтажа): 1 — высокая плотность событий, 0 — медленное созерцательное кино."
+    },
+    {
+      "key": "spectacle",
+      "label": "Аттракцион",
+      "short": "Аттракцион",
+      "group": "cinema",
+      "definition": "Опора на set-piece аттракционы (НЕ крутость VFX): 1 — двигатель, 0 — нет."
+    },
+    {
+      "key": "stylization",
+      "label": "Стилизация",
+      "short": "Стиль",
+      "group": "cinema",
+      "definition": "1 — подчёркнутая стилизация как двигатель, 0 — прозрачный реалистический стиль."
+    },
+    {
+      "key": "serialization",
+      "label": "Сериальность",
+      "short": "Сериальность",
+      "group": "serial",
+      "definition": "0 — самодостаточный фильм, 1 — продолжающийся сериал с сезонами."
+    },
+    {
+      "key": "anthology",
+      "label": "Антология",
+      "short": "Антология",
+      "group": "serial",
+      "definition": "1 — эпизоды-независимые истории, 0 — сквозное повествование."
+    },
+    {
+      "key": "arc_finiteness",
+      "label": "Конечность арки",
+      "short": "Арка",
+      "group": "serial",
+      "definition": "1 — конечная завершённая арка (мини-сериал), 0 — незавершённая продолжающаяся арка."
+    }
+  ],
+  "groups": [
+    {
+      "id": "structure",
+      "name": "Структура",
+      "hue": "#35e0ff"
+    },
+    {
+      "id": "information",
+      "name": "Информация",
+      "hue": "#5aa2ff"
+    },
+    {
+      "id": "conflict",
+      "name": "Конфликт",
+      "hue": "#ff5470"
+    },
+    {
+      "id": "tone",
+      "name": "Тон/темп",
+      "hue": "#ffb454"
+    },
+    {
+      "id": "cinema",
+      "name": "Кино-оболочка",
+      "hue": "#c77dff"
+    },
+    {
+      "id": "serial",
+      "name": "Сериальная оболочка",
+      "hue": "#4de3c2"
+    }
+  ],
+  "profileFile": {
+    "path": "data/films/items/<id>.json",
+    "idPattern": "^q[0-9]+$",
+    "idNote": "lowercase Wikidata QID, например q184843",
+    "required": [
+      "id",
+      "title",
+      "year",
+      "director",
+      "genres",
+      "description",
+      "features",
+      "rationale",
+      "sources",
+      "confidence",
+      "ru_localization",
+      "distribution"
+    ],
+    "featuresNote": "объект ровно с 25 ключами из featureOrder, значения 0..1 с шагом 0.1",
+    "optional": [
+      "runtime",
+      "ratings"
+    ]
+  },
+  "gates": [
+    "Нарративное кино для широкого зрителя; потолок экспериментальности — Тарковский; экспериментальный авангард исключается",
+    "RU-доступность: официальный дубляж/субтитры ИЛИ устоявшийся сценовый закадр (whitelist студий) ИЛИ ru-оригинал"
+  ],
+  "localization": {
+    "kinds": [
+      "дубляж",
+      "закадр",
+      "субтитры",
+      "оригинал"
+    ],
+    "whitelistFile": "domains/films/ru_studios.json",
+    "rule": "kind=закадр → studio обязательна и из whitelist; флаг локализации только по подтверждению, с confidence",
+    "note": "ru-название/синопсис в каталогах ≠ наличие дубляжа"
+  },
+  "aggregationNote": "Правила агрегации по осям (max по хронометражу vs дозировка) — черновик рубрики, фаза 3; сериальные оси у фильмов вырождены: serialization 0, anthology 0, arc_finiteness 1",
+  "contribution": {
+    "voluntary": "Участие добровольное: добавляйте столько реально существующих фильмов, сколько считаете нужным (один, несколько или ни одного). Никаких обязательств и вознаграждения. Технические требования к данным обязательны для целостности.",
+    "realOnly": "Только реальные существующие фильмы; выдуманные не добавляются",
+    "path": "PR с файлом data/films/items/<id>.json",
+    "sources": "Источники должны подтверждать существование фильма и описывать его повествование; honest confidence"
+  },
+  "validation": "node tools/validate_films.mjs"
+}

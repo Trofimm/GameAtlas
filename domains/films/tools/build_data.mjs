@@ -1,7 +1,7 @@
 /**
  * Сборщик данных домена films: исходники data/films/items/*.json →
- * агрегат data/films/items.json, метаданные, заглушка проекции и компактный
- * API-индекс api/films/items-index.json.
+ * агрегат data/films/items.json, метаданные, заглушка проекции, компактный
+ * API-индекс api/films/items-index.json и машинная модель api/films/schema.json.
  *
  * Детерминированно, без временных меток. Генерации гипотез в домене films
  * нет: аргумент --seed игнорируется. Реальная t-SNE-проекция появится в
@@ -14,14 +14,26 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadAndValidate } from "./validate_films.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
 const rubric = JSON.parse(readFileSync(join(root, "domains/films/rubric.json"), "utf8"));
+const manifest = JSON.parse(readFileSync(join(root, "domains/films/manifest.json"), "utf8"));
+const schema = JSON.parse(readFileSync(join(root, "domains/films/schema.json"), "utf8"));
 const featureOrder = rubric.axes.map((axis) => axis.id);
 
 // Исходники: одна запись = один файл data/films/items/<id>.json.
 const itemsDir = join(root, "data/films/items");
+
+// Валидация исходников до агрегации: битые профили останавливают сборку.
+const { problems } = loadAndValidate(itemsDir);
+if (problems.length) {
+  console.error("Сборка остановлена, ошибки валидации:");
+  for (const p of problems) console.error("  " + p);
+  process.exit(1);
+}
+
 const sources = existsSync(itemsDir)
   ? readdirSync(itemsDir)
       .filter((name) => name.endsWith(".json"))
@@ -113,6 +125,55 @@ writeFileSync(
   ) + "\n",
 );
 
+// Машинная модель и формат вклада для ИИ-агентов: детерминированно,
+// из рубрики + схемы + манифеста.
+writeFileSync(
+  join(apiDir, "schema.json"),
+  JSON.stringify(
+    {
+      schema: "films-profile-1.0.0",
+      modelVersion: rubric.modelVersion,
+      featureCount: featureOrder.length,
+      featureOrder,
+      scale: {
+        range: [0, 1],
+        step: schema.features.step,
+        anchors: { "0.0": "отсутствует", "0.3": "приправа", "0.6": "заметный элемент", "1.0": "двигатель" },
+      },
+      features: rubric.axes.map((a) => ({ key: a.id, label: a.name, short: a.short, group: a.group, definition: a.description })),
+      groups: rubric.groups,
+      profileFile: {
+        path: "data/films/items/<id>.json",
+        idPattern: manifest.item.idPattern,
+        idNote: "lowercase Wikidata QID, например q184843",
+        required: ["id", "title", "year", "director", "genres", "description", "features", "rationale", "sources", "confidence", "ru_localization", "distribution"],
+        featuresNote: "объект ровно с 25 ключами из featureOrder, значения 0..1 с шагом 0.1",
+        optional: ["runtime", "ratings"],
+      },
+      gates: [
+        "Нарративное кино для широкого зрителя; потолок экспериментальности — Тарковский; экспериментальный авангард исключается",
+        "RU-доступность: официальный дубляж/субтитры ИЛИ устоявшийся сценовый закадр (whitelist студий) ИЛИ ru-оригинал",
+      ],
+      localization: {
+        kinds: schema.vocabularies.localizationKind,
+        whitelistFile: "domains/films/ru_studios.json",
+        rule: "kind=закадр → studio обязательна и из whitelist; флаг локализации только по подтверждению, с confidence",
+        note: "ru-название/синопсис в каталогах ≠ наличие дубляжа",
+      },
+      aggregationNote: "Правила агрегации по осям (max по хронометражу vs дозировка) — черновик рубрики, фаза 3; сериальные оси у фильмов вырождены: serialization 0, anthology 0, arc_finiteness 1",
+      contribution: {
+        voluntary: "Участие добровольное: добавляйте столько реально существующих фильмов, сколько считаете нужным (один, несколько или ни одного). Никаких обязательств и вознаграждения. Технические требования к данным обязательны для целостности.",
+        realOnly: "Только реальные существующие фильмы; выдуманные не добавляются",
+        path: "PR с файлом data/films/items/<id>.json",
+        sources: "Источники должны подтверждать существование фильма и описывать его повествование; honest confidence",
+      },
+      validation: "node tools/validate_films.mjs",
+    },
+    null,
+    2,
+  ) + "\n",
+);
+
 console.log(
-  `films: фильмов ${items.length}, осей ${featureOrder.length} → data/films/items.json, data/films/meta.json, api/films/items-index.json`,
+  `films: фильмов ${items.length}, осей ${featureOrder.length} → data/films/items.json, data/films/meta.json, api/films/items-index.json, api/films/schema.json`,
 );

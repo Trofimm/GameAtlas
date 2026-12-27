@@ -1,0 +1,25 @@
+{
+  "schema": "games-profile-1.1.0",
+  "note": "Декларативные правила профиля игр для общего валидатора build/validate_items.mjs. Базовый контракт (id, title, year, developer, features, confidence, description, rationale, sources) проверяет движок; здесь — доменные поля и закрытые словари. Слой механик подключается хуком в domains/games/tools/validate_games.mjs.",
+  "features": {},
+  "fields": {
+    "platforms": { "type": "string[]", "nonEmpty": true, "vocabulary": "platforms" },
+    "genres": { "type": "string[]", "nonEmpty": true },
+    "modes": { "type": "string[]", "optional": true },
+    "mode": { "type": "string", "nonEmpty": true, "optional": true },
+    "parent": { "type": "id", "optional": true },
+    "activity": {
+      "type": "object",
+      "optional": true,
+      "fields": {
+        "hours": { "type": "number", "min": 0, "nullable": true },
+        "period": { "type": "string", "nonEmpty": true },
+        "source": { "type": "string", "nonEmpty": true },
+        "coverage": { "type": "string", "nonEmpty": true }
+      }
+    }
+  },
+  "vocabularies": {
+    "platforms": ["аркадный автомат", "Console", "Mobile", "PC", "VR", "настольная", "онлайн"]
+  }
+}

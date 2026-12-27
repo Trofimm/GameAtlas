@@ -1,0 +1,21 @@
+{
+  "schema": "films-profile-1.0.0",
+  "note": "Декларативные правила профиля фильмов для общего валидатора build/validate_items.mjs. Базовый контракт проверяет движок; здесь — доменные поля и закрытые словари. Whitelist студий закадра подключается хуком в domains/films/tools/validate_films.mjs.",
+  "features": { "step": 0.1 },
+  "fields": {
+    "genres": { "type": "string[]", "nonEmpty": true },
+    "runtime": { "type": "number", "min": 1, "optional": true },
+    "ratings": { "type": "object", "values": "number", "optional": true },
+    "distribution": { "type": "string[]", "nonEmpty": true, "vocabulary": "distribution" },
+    "ru_localization": { "type": "object", "fields": {
+      "kind": { "type": "string", "vocabulary": "localizationKind" },
+      "studio": { "type": "string", "nonEmpty": true, "optional": true },
+      "source": { "type": "string", "nonEmpty": true },
+      "confidence": { "type": "number", "min": 0, "max": 1 }
+    } }
+  },
+  "vocabularies": {
+    "localizationKind": ["дубляж", "закадр", "субтитры", "оригинал"],
+    "distribution": ["прокат", "стриминг", "телевидение", "фестиваль", "цифровой релиз"]
+  }
+}
