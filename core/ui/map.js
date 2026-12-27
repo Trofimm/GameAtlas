@@ -426,7 +426,7 @@ function drawGroupLabels(ctx, state, t, rects) {
  * Общие для отрисовки групп и для обхода их подписями объектов:
  * иначе подпись объекта, нарисованная поверх, перекрывает ориентир.
  */
-function groupLabelRects(ctx, state, t) {
+export function groupLabelRects(ctx, state, t) {
   if (!state.layers.groupLabels) return [];
   const centers = groupCenters(state);
 
@@ -457,12 +457,14 @@ function groupLabelRects(ctx, state, t) {
  * отдельно стоящие точки.
  *
  * Плашки не должны накрывать друг друга и ориентиры групп: у каждой
- * подписи четыре позиции-кандидата (выше, ниже, правее, левее точки),
+ * подписи позиции-кандидаты — четыре стороны точки, второе кольцо
+ * выше/ниже (за плашкой соседа, занявшей сторону) и четыре диагонали;
  * берётся первая свободная. Приоритет — выбранный объект, затем
  * крупнейшие по метрике. Совпадающие точки подписываются одной группой
  * раньше остальных: иначе соседняя крупная точка занимает единственную
  * свободную сторону и название второго объекта пропадает (жалоба:
- * фильтр «wa» — Warcraft I пропадал, оставался только Warcraft II).
+ * фильтр «wa» — Warcraft I пропадал, оставался только Warcraft II;
+ * ориентир группы над точкой закрывал обе стороны пары).
  * Если свободного места нет, подпись пропускается (кроме выбранного
  * объекта — он виден всегда).
  */
@@ -512,11 +514,19 @@ export function drawLabels(ctx, state, t, points, selected, groupRects = []) {
     const hw = w / 2 + padX;
 
     const radius = pointRadius(sizeOf(model.items[index], state), model.hoursExtent) + (index === selected ? 3 : 0);
+    const gap = radius + 4;
+    const diag = (gap + hw) * Math.SQRT1_2;
     const candidates = [
-      [sx, sy - radius - h / 2 - 4],
-      [sx, sy + radius + h / 2 + 4],
-      [sx + radius + 4 + hw, sy],
-      [sx - radius - 4 - hw, sy],
+      [sx, sy - gap - h / 2],
+      [sx, sy + gap + h / 2],
+      [sx + gap + hw, sy],
+      [sx - gap - hw, sy],
+      [sx, sy - gap - h / 2 - h - 4],
+      [sx, sy + gap + h / 2 + h + 4],
+      [sx + diag, sy - diag],
+      [sx + diag, sy + diag],
+      [sx - diag, sy + diag],
+      [sx - diag, sy - diag],
     ];
     const rectAt = ([lx, ly]) => ({ x0: lx - hw, y0: ly - h / 2, x1: lx + hw, y1: ly + h / 2 });
 

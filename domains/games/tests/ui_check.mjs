@@ -4,7 +4,7 @@
  */
 import { readFileSync } from "node:fs";
 import { buildModel, createState, visibleIndices, neighborsOf, groupCenters } from "../../../core/ui/state.js";
-import { computeMarkers, pointRadius, sizeOf, drawLabels, pickLabel, makeTransform } from "../../../core/ui/map.js";
+import { computeMarkers, pointRadius, sizeOf, drawLabels, groupLabelRects, pickLabel, makeTransform } from "../../../core/ui/map.js";
 import { placeAmongAnchors, convexHull, seedSpace } from "../../../core/math/projection.js";
 import { sobolPoints } from "../../../core/math/sobol.js";
 import { makeRandom } from "../../../core/math/metrics.js";
@@ -122,31 +122,44 @@ for (const scale of [2, 4, 8]) {
 }
 state.view.scale = 1;
 
-// Регрессия: фильтр «wa» — совпадающие Warcraft I/II подписываются оба.
-// Раньше соседний Warcraft III занимал свободную сторону раньше пары,
-// и плашка Warcraft I пропускалась (виден только Warcraft II).
+// Регрессия: фильтр «wa» — совпадающие Warcraft I/II подписываются оба,
+// в том числе когда ориентир группы («rts») стоит над точкой и закрывает
+// сторону «выше». Раньше плашка Warcraft I пропускалась (виден только II).
 {
   const w1 = model.items.findIndex((g) => g.id === "warcraft-1");
   const w2 = model.items.findIndex((g) => g.id === "warcraft-2");
   if (w1 < 0 || w2 < 0) throw new Error("Warcraft I/II не найдены в агрегате");
   state.search = "wa";
   state.layers.clusters = false;
+  state.layers.groupLabels = true;
   state.view.scale = 2;
+  const t = makeTransform(state, 1200, 800);
   const { points } = computeMarkers(state, 1200, 800);
+  const rects = [];
   const stubCtx = {
     font: "", textAlign: "", textBaseline: "", fillStyle: "",
     measureText: (s) => ({ width: s.length * 6.2 }),
-    fillRect: () => {}, fillText: () => {},
+    fillRect: (x, y, w, h) => rects.push({ x0: x, y0: y, x1: x + w, y1: y + h }),
+    fillText: () => {},
   };
-  const hits = drawLabels(stubCtx, state, makeTransform(state, 1200, 800), points, null, []);
+  const groupRects = groupLabelRects(stubCtx, state, t);
+  if (!groupRects.some((g) => g.group === "rts")) throw new Error("Ориентир rts должен быть в кадре");
+  const hits = drawLabels(stubCtx, state, t, points, null, groupRects);
   const labeledIds = new Set(hits.map((h) => h.index));
   if (!labeledIds.has(w1) || !labeledIds.has(w2)) {
     throw new Error("Фильтр «wa»: плашки совпадающих Warcraft I/II должны рисоваться обе");
   }
+  for (let i = 0; i < rects.length; i += 1)
+    for (let j = i + 1; j < rects.length; j += 1) {
+      const a = rects[i], b = rects[j];
+      if (a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0) {
+        throw new Error("Фильтр «wa»: плашки пересекаются");
+      }
+    }
   state.search = "";
   state.layers.clusters = true;
   state.view.scale = 1;
-  console.log("\nФильтр «wa»: обе плашки совпадающих Warcraft I/II на месте: OK");
+  console.log("\nФильтр «wa»: обе плашки совпадающих Warcraft I/II на месте, пересечений нет: OK");
 }
 
 // Размер точек по часам (лог-шкала от диапазона датасета).
