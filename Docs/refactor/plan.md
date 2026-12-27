@@ -658,7 +658,7 @@ workflow-условия на месте; grep-инвариант и golden зе�
   `data/`/`api/` без диффа; `make_idea` (обёртка) работает;
   `contribute`/`build_projection` — синтаксис OK (не запускались: побочные эффекты).
 
-### Шаг 8b — grep-инвариант и нейтрализация доменных слов (завершён)
+### Шаг 8b — grep-инвариант и нейтрализация доменных слов (завершён, коммит `14edd75`)
 
 - `build/checks/grep_invariant.mjs` + словари `domain_words.json` /
   `domain_words.allow.json`: RU-основы — подстрокой, EN — целым словом после
@@ -703,6 +703,26 @@ workflow-условия на месте; grep-инвариант и golden зе�
   без диффа; `golden_snapshot` идемпотентен на текущих данных; `make_idea`
   (JSON и `--prompt --board`) — OK; YAML всех workflow валиден. Ручная проверка
   сайта — за пользователем (`run.bat`).
+
+### Фикс после шага 8b — карточка игры на агрегате (завершён)
+
+- Ручная проверка пользователя: при выборе игры не было профиля (характеристики,
+  механики) и кнопок промпта. Причина: generic `buildModel` больше не проставляет
+  дефолты доменных полей (`modes ?? []`, `sources ?? []` — это делал старый
+  `src/ui/state.js`), а карточка обращалась к ним напрямую: `game.sources.length`
+  бросал TypeError на каждой карточке (sources нет в агрегате), рендер обрывался
+  до секций профиля/механик/промпта.
+- `domains/games/card.js`: защиты `(game.modes ?? []).join` и `game.sources?.length`;
+  устаревшие ключи `selection.type === "game"` → `"item"` (перерисовка после
+  догрузки деталей не срабатывала) и `mapMode === "mechanics"` → `"tags"`
+  (заголовок соседей в режиме тегов).
+- Новый регрессионный тест `domains/games/tests/card_check.mjs` (+ обёртка
+  `tools/card_check.mjs`): DOM-стаб, рендер всех 400 карточек агрегата, секции
+  профиля/механик/кнопок промпта, догрузка деталей и перерисовка, игра без
+  modes, заголовок соседей в режиме тегов. Добавлен в Core checks `validate.yml`.
+- Проверки: `imports_check`, `grep_invariant`, `validate_games/lexicon/mechanics`,
+  `core_check`, `ui_check`, `card_check`, `golden_check` — зелёные; `build_data`
+  без диффа `data/`/`api/`. Ручная проверка сайта — за пользователем (`run.bat`).
 
 ### Дальше по плану
 

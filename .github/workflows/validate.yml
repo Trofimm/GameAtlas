@@ -43,6 +43,7 @@ jobs:
           node tools/imports_check.mjs
           node tools/core_check.mjs
           node tools/ui_check.mjs
+          node tools/card_check.mjs
           node tools/validate_lexicon.mjs
           node build/checks/grep_invariant.mjs
 

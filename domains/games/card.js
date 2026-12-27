@@ -106,7 +106,7 @@ export function renderItemCard(root, state, index, onSelect, actions = {}) {
         game.rationale = detail.rationale ?? "";
         game.sources = detail.sources ?? [];
         game.detailsLoaded = true;
-        if (state.selection?.type === "game" && state.selection.index === index) {
+        if (state.selection?.type === "item" && state.selection.index === index) {
           renderItemCard(root, state, index, onSelect, actions);
         }
       })
@@ -119,7 +119,7 @@ export function renderItemCard(root, state, index, onSelect, actions = {}) {
   meta.className = "kv";
   meta.innerHTML = `
     <dt>${TEXTS.platforms}</dt><dd>${escapeHtml(game.platforms.join(", ") || "—")}</dd>
-    <dt>${TEXTS.modes}</dt><dd>${escapeHtml(game.modes.join(", ") || "—")}</dd>
+    <dt>${TEXTS.modes}</dt><dd>${escapeHtml((game.modes ?? []).join(", ") || "—")}</dd>
     ${game.mode ? `<dt>${TEXTS.modeVariant}</dt><dd>${escapeHtml(game.mode)}</dd>` : ""}
     ${parentGame ? `<dt>${TEXTS.baseGame}</dt><dd><a href="#" data-parent style="color:var(--accent)">${escapeHtml(parentGame.title)}</a></dd>` : ""}
     <dt>${TEXTS.confidence}<span class="ps-help" tabindex="0" aria-label="Подсказка: уверенность">?<span class="ps-tooltip" role="tooltip">${TEXTS.confidenceTip}</span></span></dt><dd>${game.confidence !== null ? `${(game.confidence * 100).toFixed(0)}%` : "—"}</dd>
@@ -156,7 +156,7 @@ export function renderItemCard(root, state, index, onSelect, actions = {}) {
   const neighborSection = document.createElement("div");
   neighborSection.className = "section";
   const neighborTitle =
-    state.mapMode === "mechanics" ? TEXTS.neighborsMechanics : TEXTS.neighborsRules;
+    state.mapMode === "tags" ? TEXTS.neighborsMechanics : TEXTS.neighborsRules;
   neighborSection.innerHTML = `<div class="section-title">${neighborTitle}</div>`;
 
   for (const [rank, neighbor] of neighbors.entries()) {
@@ -176,7 +176,7 @@ export function renderItemCard(root, state, index, onSelect, actions = {}) {
   root.appendChild(neighborSection);
 
   // Источники.
-  if (game.sources.length) {
+  if (game.sources?.length) {
     const section = document.createElement("div");
     section.className = "section";
     section.innerHTML = `<div class="section-title">${TEXTS.sources}</div>`;
