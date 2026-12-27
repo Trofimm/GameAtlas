@@ -7,7 +7,15 @@ on:
       - "data/games/**"
       - "data/meta.json"
       - "src/core/features.js"
-      - "src/core/hypotheses.js"
+      - "domains/games/rubric.json"
+      - "domains/games/lexicon.json"
+      - "domains/games/mechanics.json"
+      - "domains/games/platformRules.js"
+      - "domains/games/promptTexts.js"
+      - "core/lexicon.js"
+      - "core/hypotheses.js"
+      - "domains/games/tools/build_data.mjs"
+      - "build/build_data.mjs"
 
 permissions:
   contents: write

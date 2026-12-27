@@ -623,7 +623,7 @@ workflow-условия на месте; grep-инвариант и golden зе�
 Ручная проверка сайта (карточка, «Настроить промпт», лаборатория) — за пользователем
 (`run.bat`).
 
-### Шаг 7 — localStorage namespace (завершён)
+### Шаг 7 — localStorage namespace (завершён, коммит `532d915`)
 
 - `core/storage.js`: `nsKey(domainId, key)` → `atlas:<domainId>:<key>`, `read`/`write`
   с JSON-сериализацией; кэш сессии (Map) + localStorage; при недоступном хранилище —
@@ -633,10 +633,36 @@ workflow-условия на месте; grep-инвариант и golden зе�
   через localStorage (стаб), чтение чужого ключа, fallback при бросаемом хранилище.
 - Проверки: `imports_check`, `ui_check` — зелёные.
 
+### Шаг 8a — сборка/инструменты (завершён)
+
+- `git mv`: `tools/{build_data,validate_games,validate_lexicon,validate_mechanics,
+  make_idea,contribute,build_projection}.mjs` → `domains/games/tools/`;
+  `tools/{core_check,ui_check}.mjs` → `domains/games/tests/` (это доменные тесты
+  с id игр; generic-часть проверок — `build/checks/`);
+  `tools/imports_check.mjs` → `build/checks/imports_check.mjs` (сканирует также
+  `build/`); `tools/lib.mjs` → `build/lib.mjs`.
+- `build/build_data.mjs` — generic-раннер: обходит `domains/<id>/manifest.json`,
+  запускает `domains/<id>/tools/build_data.mjs` (конвенция пути сборщика).
+- `tools/*` — тонкие совместимые обёртки (все прежние пути запуска работают).
+  У `validate_games`/`validate_mechanics` обёртка подменяет `process.argv[1]`,
+  чтобы CLI-блок модуля срабатывал при запуске обёртки.
+- `build/checks/golden_check.mjs` — побайтовая сверка `data/games.json`,
+  `data/projection.json`, `api/{prompt.txt,schema.json,ideas.json}` с
+  `domains/games/tests/golden/` + контрольные соседи (kNN тех же метрик).
+- `.github/workflows/rebuild.yml` — пути триггеров обновлены (`core/lexicon.js`,
+  `core/hypotheses.js`, `domains/games/{rubric,lexicon,mechanics}.json`,
+  `platformRules.js`, `promptTexts.js`, сборщики). Regex game-only PR не меняется
+  (URL `data/games/**` сохранены). `run.bat` → `cd /d "%~dp0"`.
+- Проверки: `imports_check`, `validate_games/lexicon/mechanics`, `core_check`,
+  `ui_check`, `build_data` (обёртка) — зелёные; `golden_check` — совпадение;
+  `data/`/`api/` без диффа; `make_idea` (обёртка) работает;
+  `contribute`/`build_projection` — синтаксис OK (не запускались: побочные эффекты).
+
 ### Дальше по плану
 
-- **Шаг 8** — `build/build_data.mjs`, `domains/games/tools/*`, обёртки `tools/*`,
-  workflow, `build/checks/grep_invariant.mjs`, golden-тесты.
+- **Шаг 8b** — `build/checks/grep_invariant.mjs` + `domain_words.json`/
+  `domain_words.allow.json`, зачистка доменных слов в `core/**` (тексты →
+  `texts.json`, поля → манифест), добавление grep-инварианта и golden в CI.
 - **Шаг 9** — `Docs/refactor/contract.md`, чеклист нового домена, обновление Docs.
 - **Шаг 10** — синхронизация `main` → ветка, перезафиксировать golden, все проверки,
   атомарный мерж в `main`.

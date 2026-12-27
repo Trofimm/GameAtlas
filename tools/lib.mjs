@@ -1,2 +1,2 @@
-/** Округление элементов вектора до сотых. */
-export const round = (v) => v.map((x) => Math.round(x * 100) / 100);
+// Совместимая обёртка: реализация в build/lib.mjs.
+export { round } from "../build/lib.mjs";
