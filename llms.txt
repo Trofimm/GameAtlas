@@ -19,7 +19,7 @@
 - `data/games/<id>.json`: one full profile per game.
 - [api/ideas.json](api/ideas.json): pool of 50 hypotheses about possible new games. These are not real games — do not add them to the dataset. Each `vector` has 22 numbers in `featureOrder` (same order as the numbered feature list 1–22 in `api/prompt.txt`); `spec` gives the decoded profile — `invariants` (index in `vector`, key, label, value, band, invariant, `reading` interpretation; `value === vector[index]`) and `pairs` (feature pairings that must work together: both keys, their indices, labels and profile values, plus `text`), the same recommendations the site's prompt settings show. Genres and platforms are not prescribed. Some ideas (~20%) are board-only: `platforms: ["настольная"]`, `platformAdjustments` ({index,key,label,from,to}) and ready prompt fragments `platformBlock`, `adjustmentsBlock`, `formatLine` — include them in the prompt after the profile block; mechanics are not blocked.
 - [api/prompt.txt](api/prompt.txt): prompt template "design the rules of a new game from a profile" — replace `X.XX` sequentially with `vector[0]` … `vector[21]`.
-- [data/games.json](data/games.json): compact aggregate of all profiles (large; prefer `api/games-index.json` for listing). Contains `mechanicOrder` and per-game `mechanics` (indices or `null`); the dictionary lives in `src/core/mechanics.js`.
+- [data/games.json](data/games.json): compact aggregate of all profiles (large; prefer `api/games-index.json` for listing). Contains `mechanicOrder` and per-game `mechanics` (indices or `null`); the dictionary lives in `domains/games/mechanics.json`.
 
 ## Tools
 

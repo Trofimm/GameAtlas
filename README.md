@@ -75,6 +75,29 @@
 | Машиночитаемая модель: 22 характеристики, определения, якоря, формат профиля | [`api/schema.json`](api/schema.json) |
 | Справка для пользователей сайта | кнопка «?» на сайте |
 
+## Архитектура и новый домен
+
+Проект мультидоменный: общий движок `core/` (без доменных слов) + домены в
+`domains/<id>/` (манифест, рубрика, тексты, плагины). Первый домен — `games`;
+его данные и API остаются на прежних URL. Полный контракт —
+[`Docs/refactor/contract.md`](Docs/refactor/contract.md), устройство —
+[`Docs/architecture.md`](Docs/architecture.md).
+
+Чеклист «как добавить новый домен» (кратко; подробности — в
+[`Docs/architecture.md`](Docs/architecture.md#как-добавить-новый-домен)):
+
+1. Рубрика осей `domains/<id>/rubric.json` (порядок осей = порядок вектора).
+2. Манифест `domains/<id>/manifest.json` (обязательны `id`, `axes.file`,
+   `data.items`; образец — `domains/games/manifest.json`).
+3. Данные по канону путей: `data/<domain>/items/<id>.json` → агрегат
+   `data/<domain>/items.json` (массив `items[]`), проекция, meta; API — `api/<domain>/`.
+4. Тексты `domains/<id>/texts.json`; опционально плагины `card.js` /
+   `promptBridge.js` и `adapters.js`.
+5. Сборщик домена `domains/<id>/tools/build_data.mjs` (generic-раннер
+   `build/build_data.mjs` подхватит его по манифесту).
+6. Вход: HTML-страница с `data-domain="<id>"` у `#app` и `core/ui/main.js`.
+7. Проверки: `imports_check`, grep-инвариант, валидаторы и тесты домена.
+
 ## Быстрый старт
 
 - Готовый сайт уже опубликован: https://trofimm.github.io/GameAtlas/ — запускать ничего не нужно.

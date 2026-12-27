@@ -1,0 +1,52 @@
+{
+  "id": "movies",
+  "title": "Movie Atlas",
+  "subtitle": "карта фильмов по сходству устройства",
+  "description": "Интерактивный атлас фильмов: каждый фильм описан профилем характеристик устройства (0..1), карта — проекция этого пространства; сходство считается по устройству, а не по жанру.",
+  "verbs": { "done": "смотрел", "want": "хочу" },
+  "axes": {
+    "file": "domains/movies/rubric.json",
+    "count": 3
+  },
+  "data": {
+    "items": "data/movies/items.json",
+    "itemsKey": "items",
+    "itemFile": "data/movies/items/{id}.json",
+    "projection": "data/movies/projection.json",
+    "lexicon": "domains/movies/lexicon.json",
+    "meta": "data/movies/meta.json",
+    "apiDir": "api/movies/",
+    "order": "data/movies/meta.json#order"
+  },
+  "item": {
+    "id": "id",
+    "idPattern": "^Q[0-9]+$",
+    "title": "title",
+    "year": "year",
+    "by": "director",
+    "searchFields": ["title", "director", "genres"],
+    "detailFields": ["description", "rationale", "sources"],
+    "tags": ["genres"],
+    "facets": ["countries"]
+  },
+  "links": {
+    "repo": "https://github.com/Trofimm/GameAtlas",
+    "site": "https://trofimm.github.io/GameAtlas/movies/",
+    "itemLinks": {
+      "kinopoisk": "https://www.kinopoisk.ru/film/{kinopoiskId}/",
+      "wikipedia": "https://ru.wikipedia.org/wiki/{wikiTitle}"
+    }
+  },
+  "colorBy": { "groups": "genres", "theme": "domains/movies/theme.json" },
+  "sizeBy": null,
+  "plugins": {
+    "card": "domains/movies/card.js",
+    "promptBridge": "domains/movies/promptBridge.js"
+  },
+  "texts": "domains/movies/texts.json",
+  "filters": {
+    "year": { "field": "year", "eras": [] },
+    "chips": ["genres", "countries"],
+    "groups": "genres"
+  }
+}
