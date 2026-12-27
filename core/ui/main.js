@@ -14,7 +14,7 @@ import { loadPlugin } from "../plugins.js";
 import { isMobile, mobileMQ } from "./mobile.js";
 import { escapeHtml } from "./dom.js";
 import { renderSidebar, setMapMode } from "./sidebar.js";
-import { renderLegend, renderHelpScreen, showInfo } from "./help.js";
+import { renderLegend, showInfo } from "./help.js";
 import { loadPromptBridge } from "./promptBridge.js";
 import { session } from "./session.js";
 import { loadDomain } from "./domain.js";
@@ -183,8 +183,6 @@ function layout() {
       <div class="inspector-empty">${state.domain.texts.inspector?.empty ?? ""}</div>
     </aside>
 
-    <section class="help-screen" id="help-screen" aria-label="${escapeHtml(tabs.help ?? "")}"></section>
-
     <nav class="tabbar" id="tabbar" aria-label="${escapeHtml(tabs.label ?? "")}">
       <button class="tab" data-tab="filters">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
@@ -194,13 +192,13 @@ function layout() {
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
         <span>${escapeHtml(tabs.map ?? "")}</span>
       </button>
+      <button class="tab" data-tab="profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10M7 17h6"/></svg>
+        <span>${escapeHtml(tabs.profile ?? "")}</span>
+      </button>
       <button class="tab" data-tab="lab">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7l-5.5 10a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V2"/><path d="M8.5 2h7"/><path d="M7 15h10"/></svg>
         <span>${escapeHtml(tabs.lab ?? "")}</span>
-      </button>
-      <button class="tab" data-tab="help">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.5 1-1.5 1.9v.2"/><path d="M11.6 17h.01"/></svg>
-        <span>${escapeHtml(tabs.help ?? "")}</span>
       </button>
     </nav>
   `;
@@ -217,7 +215,6 @@ function layout() {
   document.body.dataset.tab = "map";
   renderSidebar(state, { requestRender, focusOn, renderInspector });
   renderLegend(state);
-  renderHelpScreen(state);
   syncTabbar();
   resizeCanvas();
 }
@@ -280,10 +277,8 @@ function bindEvents() {
     requestRender();
   });
 
-  document.getElementById("btn-info").addEventListener("click", () => {
-    if (isMobile()) setTab("help");
-    else showInfo(state);
-  });
+  // Справка — модальное окно на всех экранах: отдельной вкладки нет.
+  document.getElementById("btn-info").addEventListener("click", () => showInfo(state));
 
   // Нижняя панель вкладок (мобильные): переключение панелей экрана.
   document.querySelectorAll("#tabbar .tab").forEach((btn) => {
@@ -318,11 +313,11 @@ function renderInspector() {
   const selection = state.selection;
   const texts = state.domain.texts ?? {};
 
-  // Мобильные: карточка — полноэкранный лист поверх карты; выбор из любой
-  // панели (поиск, список лаборатории) переводит на вкладку «Карта».
-  if (isMobile()) {
-    document.body.classList.toggle("has-selection", Boolean(selection));
-    if (selection && document.body.dataset.tab !== "map") setTab("map");
+  // Мобильные: карточка живёт на вкладке «Профиль» (правая колонка
+  // десктопа); выбор из любой панели (карта, поиск, лаборатория)
+  // переводит на неё.
+  if (isMobile() && selection && document.body.dataset.tab !== "profile") {
+    setTab("profile");
   }
 
   if (!selection) {

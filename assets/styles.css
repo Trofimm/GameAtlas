@@ -2141,10 +2141,6 @@ input[type="checkbox"] {
   display: none;
 }
 
-.help-screen {
-  display: none;
-}
-
 .tabbar,
 .ps-tabbar {
   display: none;
@@ -2281,8 +2277,7 @@ input[type="checkbox"] {
   }
 
   /* Панели-вкладки: занимают экран между шапкой и нижней панелью. */
-  .sidebar,
-  .help-screen {
+  .sidebar {
     position: fixed;
     inset: var(--m-header-h) 0 var(--tabbar-h) 0;
     z-index: 15;
@@ -2293,76 +2288,8 @@ input[type="checkbox"] {
     padding: 0.75rem;
   }
 
-  .help-screen {
-    display: block;
-  }
-
   body[data-tab="filters"] .sidebar {
     visibility: visible;
-  }
-
-  body[data-tab="help"] .help-screen {
-    visibility: visible;
-  }
-
-  .help-screen .panel {
-    margin-bottom: 0.75rem;
-  }
-
-  .legend-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3125rem;
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-
-  .help-panel h2 {
-    margin: 0 0 0.5rem;
-    font-size: 1.0625rem;
-  }
-
-  .help-panel h3 {
-    margin: 1rem 0 0.375rem;
-    font-size: 0.8125rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--muted-2);
-  }
-
-  .help-panel p,
-  .help-panel li {
-    color: var(--muted);
-    font-size: 0.84375rem;
-  }
-
-  .help-panel code {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    background: rgba(255, 255, 255, 0.06);
-    padding: 0.0625rem 0.3125rem;
-    border-radius: 0.25rem;
-  }
-
-  .help-panel table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.75rem;
-  }
-
-  .help-panel th,
-  .help-panel td {
-    text-align: left;
-    padding: 0.3125rem 0.5rem;
-    border-bottom: 1px solid var(--border-soft);
-    color: var(--muted);
-  }
-
-  .help-panel th {
-    color: var(--muted-2);
-    text-transform: uppercase;
-    font-size: 0.65625rem;
-    letter-spacing: 0.08em;
   }
 
   .lab {
@@ -2407,25 +2334,19 @@ input[type="checkbox"] {
     max-height: 45vh;
   }
 
-  /* Карточка выбранного объекта — полноэкранный лист поверх карты. */
+  /* Вкладка «Профиль»: правая колонка десктопа как обычная панель-вкладка. */
   .inspector {
     position: fixed;
     inset: var(--m-header-h) 0 var(--tabbar-h) 0;
     width: auto;
-    z-index: 25;
+    z-index: 15;
     border-left: none;
     visibility: hidden;
-    background: rgba(11, 16, 30, 0.97);
+    background: var(--bg-soft);
   }
 
-  body.has-selection .inspector {
+  body[data-tab="profile"] .inspector {
     visibility: visible;
-    animation: sheet-rise 0.25s both;
-  }
-
-  /* Ушли с вкладки «Карта» — лист скрыт, выделение сохраняется. */
-  body:not([data-tab="map"]) .inspector {
-    visibility: hidden;
   }
 
   .tabbar {
@@ -2532,13 +2453,3 @@ input[type="checkbox"] {
   }
 }
 
-@keyframes sheet-rise {
-  from {
-    transform: translateY(1.5rem);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}

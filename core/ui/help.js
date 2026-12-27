@@ -1,6 +1,6 @@
 /**
  * Справка и легенда карты: строки легенды, отрисовка легенды,
- * текст справки, мобильная вкладка «Справка» и модальное окно справки.
+ * текст справки и модальное окно справки (кнопка «?» в шапке).
  *
  * Все тексты берутся из текстов домена (state.domain.texts.help),
  * поэтому core не содержит доменных слов.
@@ -24,19 +24,6 @@ export function legendHtml(state) {
 /** Содержимое справки: общее для модального окна и мобильной вкладки. */
 function helpContentHtml(state) {
   return textsOf(state).help?.contentHtml ?? "";
-}
-
-/** Вкладка «Справка» на мобильных: легенда карты + полный текст справки. */
-export function renderHelpScreen(state) {
-  const screen = document.getElementById("help-screen");
-  const texts = textsOf(state);
-  screen.innerHTML = `
-    <div class="panel">
-      <div class="panel-title">${escapeHtml(texts.help?.title ?? "")}</div>
-      <div class="legend-rows">${legendHtml(state)}</div>
-    </div>
-    <div class="panel help-panel">${helpContentHtml(state)}</div>
-  `;
 }
 
 /** Справка для пользователя сайта: что это, зачем и как пользоваться. */
