@@ -58,7 +58,7 @@
         { "label": "2020–", "from": 2020, "to": 2100 }
       ]
     },
-    "chips": ["genres", "platforms"],
-    "groups": "genres"
+    "chips": ["genres", "autoGenres", "platforms"],
+    "groups": { "field": "autoGenres", "top": 1 }
   }
 }

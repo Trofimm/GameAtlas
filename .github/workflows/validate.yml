@@ -45,6 +45,8 @@ jobs:
           node tools/ui_check.mjs
           node tools/card_check.mjs
           node tools/validate_lexicon.mjs
+          node tools/validate_genres.mjs
+          node tools/genres_check.mjs
           node build/checks/grep_invariant.mjs
 
       # Golden-сверка: пересборка должна побайтово воспроизвести эталоны

@@ -12,6 +12,7 @@ import { FEATURES, GROUP_HUES } from "../../src/core/features.js";
 import { MECHANICS } from "./mechanics.js";
 import { decodeSpec, randomSeed } from "../../core/lexicon.js";
 import { PLATFORM_RULES, clampVectorForPlatform, isBoardOnly } from "./platformRules.js";
+import { describeAutoGenres, loadGenrePrototypes } from "./genres.js";
 import { nearestVectors } from "../../core/math/metrics.js";
 import { copyText } from "../../core/ui/clipboard.js";
 import { escapeHtml } from "../../core/ui/dom.js";
@@ -34,7 +35,6 @@ export function openPromptSettings(state, hypothesis, callbacks) {
   let prevSpec = null;
   let undoVector = null;
   let undoMechanics = null;
-  let undoGenres = null;
   let undoPlatforms = null;
   let toastTimer = null;
 
@@ -108,11 +108,11 @@ export function openPromptSettings(state, hypothesis, callbacks) {
           <div class="ps-ctl">
             <div class="ps-ctl-head">
               <span class="ps-ctl-name">
-                <span>Жанры</span>
-                <span class="ps-help" tabindex="0" aria-label="Подсказка: жанры">?<span class="ps-tooltip" role="tooltip">Отметь один или несколько жанров — ИИ придумает правила в них, сочетание жанров допустимо. Ничего не отмечено — жанр свободен, ИИ сам предложит 2–3 разных ядра механики.</span></span>
+                <span>Автожанр</span>
+                <span class="ps-help" tabindex="0" aria-label="Подсказка: автожанр">?<span class="ps-tooltip" role="tooltip">Вычисляется от профиля правил: близость к эталонным описаниям жанров. Меняется вместе с ползунками профиля. Не редактируется и не передаётся в промпт — ИИ сам предложит ядро механики под профиль.</span></span>
               </span>
             </div>
-            <div class="chips" data-genre-tags></div>
+            <div class="chips" data-auto-genres></div>
           </div>
           <div class="ps-ctl">
             <div class="ps-ctl-head">
@@ -237,6 +237,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
       q(`[data-fv="${i}"]`).textContent = vector[i].toFixed(2);
       callbacks.onVectorChange(vector);
       renderCard(false);
+      renderAutoGenres();
       renderNeighbors();
       updatePreview();
     });
@@ -388,6 +389,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
 
   function refreshAll(flash) {
     renderCard(flash);
+    renderAutoGenres();
     renderNeighbors();
     updatePreview();
     callbacks.refresh();
@@ -412,11 +414,6 @@ export function openPromptSettings(state, hypothesis, callbacks) {
         promptSettings.mechanics.splice(0, promptSettings.mechanics.length, ...undoMechanics);
         undoMechanics = null;
         syncMechanicChips();
-      }
-      if (undoGenres) {
-        promptSettings.genres.splice(0, promptSettings.genres.length, ...undoGenres);
-        undoGenres = null;
-        syncTagChips(genreTags);
       }
       if (undoPlatforms) {
         promptSettings.platforms.splice(0, promptSettings.platforms.length, ...undoPlatforms);
@@ -452,8 +449,8 @@ export function openPromptSettings(state, hypothesis, callbacks) {
     refreshAll(false);
   });
 
-  // Теги жанров и платформ — из реальной базы; выбор множественный,
-  // повторный клик снимает отметку. Пусто = свобода жанра/носителя.
+  // Теги платформ — из реальной базы; выбор множественный,
+  // повторный клик снимает отметку. Пусто = свобода носителя.
   function syncTagChips(container) {
     const key = container.dataset.key;
     const selected = promptSettings[key];
@@ -486,10 +483,33 @@ export function openPromptSettings(state, hypothesis, callbacks) {
       refreshAll(false);
     });
   }
-  const genreTags = q("[data-genre-tags]");
   const platformTags = q("[data-platform-tags]");
-  wireTags(genreTags, model.facets.genres ?? [], "genres");
   wireTags(platformTags, model.facets.platforms ?? [], "platforms");
+
+  /* ---------- автожанр: только для чтения, пересчитывается от профиля ---------- */
+
+  function renderAutoGenres() {
+    const container = q("[data-auto-genres]");
+    const desc = describeAutoGenres(hypothesis.vector);
+    if (!desc) {
+      container.innerHTML = '<span class="desc">Прототипы жанров не загрузились.</span>';
+      loadGenrePrototypes().then((doc) => {
+        if (doc) renderAutoGenres();
+      });
+      return;
+    }
+    if (desc.outOfRange) {
+      container.innerHTML =
+        '<span class="tag accent" title="Профиль слишком далёк от всех эталонных жанров — возможная новая ниша.">вне жанров / новая ниша</span>';
+      return;
+    }
+    container.innerHTML = desc.labels
+      .map(
+        (l) =>
+          `<span class="tag" title="${escapeHtml(l.tip)}">${escapeHtml(l.label)} ${Math.round(l.weight * 100)}%</span>`,
+      )
+      .join("");
+  }
 
   // Механики — по семействам, множественный выбор; повторный клик снимает.
   const mechanicTags = q("[data-mechanic-tags]");
@@ -561,7 +581,6 @@ export function openPromptSettings(state, hypothesis, callbacks) {
     const before = hypothesis.vector.slice();
     undoVector = before;
     undoMechanics = promptSettings.mechanics.slice();
-    undoGenres = promptSettings.genres.slice();
     undoPlatforms = null;
     // Крайние значения чаще середины: профиль выразительнее для трактовок.
     const vector = FEATURES.map(() => {
@@ -577,11 +596,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
     const count = 2 + Math.floor(Math.random() * 6);
     promptSettings.mechanics.splice(0, promptSettings.mechanics.length, ...shuffled.slice(0, count));
     syncMechanicChips();
-    // Случайный набор жанров: 1–3 из базы; платформы не трогаем.
-    const shuffledGenres = (model.facets.genres ?? []).slice().sort(() => Math.random() - 0.5);
-    const genreCount = 1 + Math.floor(Math.random() * 3);
-    promptSettings.genres.splice(0, promptSettings.genres.length, ...shuffledGenres.slice(0, genreCount));
-    syncTagChips(genreTags);
+    // Жанры не подбираются: автожанр пересчитается от нового профиля.
     enforcePlatformCaps();
     syncProfile();
     undoVector = before;
@@ -636,6 +651,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
   buildProfile();
   enforcePlatformCaps();
   renderCard(false);
+  renderAutoGenres();
   renderNeighbors();
   updatePreview();
   modal.focus();

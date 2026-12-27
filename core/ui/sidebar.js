@@ -26,7 +26,7 @@ export function renderSidebar(state, callbacks) {
     .map(
       (field) => `
     <div class="panel">
-      <div class="panel-title">${escapeHtml(panel.panelTitles?.[field] ?? field)}</div>
+      <div class="panel-title">${escapeHtml(panel.panels?.[field] ?? field)}</div>
       <div class="chips" id="facet-chips-${escapeHtml(field)}"></div>
     </div>`,
     )

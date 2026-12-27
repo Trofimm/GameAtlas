@@ -204,6 +204,12 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
   origin.appendChild(originList);
   root.appendChild(origin);
 
+  // Производная классификация профиля (если домен её посчитал): ярлыки с
+  // весами и подсказками либо статус «вне классов». Только для чтения.
+  if (hypothesis.classification) {
+    renderClassificationSection(root, state, hypothesis.classification);
+  }
+
   // Почему комбинация необычна: задействованные оси, редкие характеристики
   // (которых мало у существующих систем) и противоречия (редкие пары).
   const whySection = document.createElement("div");
@@ -323,6 +329,47 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
 
   // Промпт для внешнего ИИ: настройка над копированием.
   renderPromptSection(root, state, hypothesis.vector, hypothesis.seed, actions);
+}
+
+/**
+ * Блок производной классификации профиля: ярлыки с весами и подсказками
+ * либо статус «вне классов». Данные считает домен (hypothesis.classification),
+ * надписи — из texts.inspector.classification. Только для чтения.
+ */
+function renderClassificationSection(root, state, classification) {
+  const t = state.domain?.texts?.inspector?.classification ?? {};
+  const section = document.createElement("div");
+  section.className = "section";
+  section.innerHTML = `
+    <div class="section-title">${escapeHtml(t.title ?? "")}<span class="ps-help" tabindex="0" aria-label="${escapeHtml(t.title ?? "")}">?<span class="ps-tooltip" role="tooltip">${escapeHtml(t.help ?? "")}</span></span></div>
+  `;
+  const chips = document.createElement("div");
+  chips.className = "chips";
+  if (classification.outOfRange) {
+    const badge = document.createElement("span");
+    badge.className = "tag accent";
+    badge.textContent = t.outLabel ?? "";
+    badge.title = t.outHelp ?? "";
+    chips.appendChild(badge);
+  } else {
+    for (const label of classification.labels ?? []) {
+      const chip = document.createElement("span");
+      chip.className = "tag";
+      chip.textContent = `${label.label} ${(label.weight * 100).toFixed(0)}%`;
+      chip.title = label.tip ?? "";
+      chips.appendChild(chip);
+    }
+  }
+  section.appendChild(chips);
+  if (classification.nearest?.length && t.nearest) {
+    const nearest = document.createElement("div");
+    nearest.className = "desc";
+    nearest.style.marginTop = "0.375rem";
+    nearest.textContent =
+      t.nearest + ": " + classification.nearest.map((n) => `${n.label} ${n.distance.toFixed(2)}`).join(" · ");
+    section.appendChild(nearest);
+  }
+  root.appendChild(section);
 }
 
 /**

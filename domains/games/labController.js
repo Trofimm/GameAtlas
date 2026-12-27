@@ -16,6 +16,7 @@ import {
   tensionReport,
 } from "../../core/hypotheses.js";
 import { mutateMechanics, combineMechanics, suggestStrengths } from "./promptTexts.js";
+import { loadGenrePrototypes, describeAutoGenres } from "./genres.js";
 import { randomSeed } from "../../core/lexicon.js";
 import { clampVectorForPlatform } from "./platformRules.js";
 import { makeRandom } from "../../core/math/metrics.js";
@@ -45,7 +46,10 @@ export function createLabController(state, hooks) {
       }
       requestRender();
     },
-    onGenerate: () => {
+    onGenerate: async () => {
+      // Автожанры гипотез считаются той же функцией, что и у игр базы;
+      // ждём прототипы, чтобы классификация была доступна сразу.
+      await loadGenrePrototypes();
       generateHypotheses();
       if (labHost) refreshLabResults(labHost, state, labCallbacks);
     },
@@ -90,6 +94,7 @@ export function createLabController(state, hooks) {
 
   function openLab() {
     closeLab();
+    loadGenrePrototypes();
     labHost = document.createElement("div");
     labHost.id = "lab-host";
     document.getElementById("map").appendChild(labHost);
@@ -146,10 +151,10 @@ export function createLabController(state, hooks) {
     const gameMechanicIds = (game) =>
       Array.isArray(game.tags) ? game.tags.map((m) => m.id) : null;
 
-    // Жанры и платформы гипотеза наследует от исходных систем без мутации —
-    // просто объединяет наборы родителей.
+    // Платформы гипотеза наследует от исходных систем без мутации —
+    // просто объединяет наборы родителей. Жанры не наследуются:
+    // автожанр вычисляется от профиля (classification).
     const unionSorted = (lists) => [...new Set(lists.flat())].sort((a, b) => String(a).localeCompare(String(b), "ru"));
-    const gameGenres = (game) => game.genres ?? [];
     const gamePlatforms = (game) => game.platforms ?? [];
 
     if (state.lab.mode === "mutate") {
@@ -167,7 +172,6 @@ export function createLabController(state, hooks) {
             sourceMechanics === null
               ? null
               : mutateMechanics(sourceMechanics, state.lab.tagMutation, random),
-          genres: gameGenres(model.items[i]).slice(),
           platforms: gamePlatforms(model.items[i]).slice(),
         });
       }
@@ -181,7 +185,6 @@ export function createLabController(state, hooks) {
         const tags = parentMechanics.some((ids) => ids !== null)
           ? combineMechanics(parentMechanics)
           : null;
-        const genres = unionSorted(parents.map((p) => gameGenres(model.items[p])));
         const platforms = unionSorted(parents.map((p) => gamePlatforms(model.items[p])));
         for (let i = 0; i < 12; i += 1) {
           const result = combine(parents.map((p) => model.vectors[p]), random);
@@ -191,7 +194,6 @@ export function createLabController(state, hooks) {
             deltas: result.deltas,
             origins: parents,
             tags,
-            genres,
             platforms,
           });
         }
@@ -205,7 +207,6 @@ export function createLabController(state, hooks) {
           deltas: candidate.vector.map((v, i) => v - model.vectors[candidate.origin][i]),
           origins: [candidate.origin],
           tags: gameMechanicIds(model.items[candidate.origin]),
-          genres: gameGenres(model.items[candidate.origin]).slice(),
           platforms: gamePlatforms(model.items[candidate.origin]).slice(),
         });
       }
@@ -244,8 +245,9 @@ export function createLabController(state, hooks) {
         origins: result.origins,
         // Набор тегов гипотезы (id словаря) или null, если не размечен.
         tags: result.tags ?? null,
-        // Унаследованные жанры и платформы исходных систем (без мутации).
-        genres: result.genres ?? [],
+        // Автожанры — производный атрибут профиля (та же функция, что в сборке).
+        classification: describeAutoGenres(vector),
+        // Унаследованные платформы исходных систем (без мутации).
         platforms: result.platforms ?? [],
         // Размещение на ФИКСИРОВАННОЙ совместной карте интерполяцией по
         // якорям: карта не пересчитывается и не «уезжает» при генерации.
@@ -484,7 +486,17 @@ export function createLabController(state, hooks) {
       tensionSum: sp.tensionSum[index],
       tensionCount: sp.tensionCount[index],
       strengths: suggestStrengths(vector),
+      classification: describeAutoGenres(vector),
     };
+
+    // Прототипы могли ещё не загрузиться: догружаем и перерисовываем карточку.
+    if (!card.classification) {
+      loadGenrePrototypes().then((doc) => {
+        if (!doc) return;
+        card.classification = describeAutoGenres(vector);
+        renderInspector();
+      });
+    }
 
     sp.cards.set(index, card);
     return card;

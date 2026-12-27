@@ -126,6 +126,33 @@ const buttons = promptBlock.children.filter((el) => el.tagName === "button");
 if (buttons.length !== 2) throw new Error(`Кнопки промпта: ожидалось 2, получено ${buttons.length}`);
 console.log(`  профиль 22 оси, механик ${mechChips}, кнопок промпта ${buttons.length}: OK`);
 
+/* ---------- 2b. Жанровые поля: исторические теги и автожанр ---------- */
+
+console.log("\nЖанровые поля карточки:");
+const kvHtml = elements.filter((el) => el.className === "kv").map((el) => el._html).join("\n");
+if (!kvHtml.includes("Жанр") || !kvHtml.includes("Автожанр")) {
+  throw new Error("Карточка: нет полей «Жанр» и «Автожанр»");
+}
+if (!kvHtml.includes("Как игру называют источники")) {
+  throw new Error("Карточка: нет подсказки к историческим тегам");
+}
+const chessAuto = model.items[chessIndex].autoGenres;
+if (!Array.isArray(chessAuto) || !chessAuto.length) throw new Error("Агрегат: у chess нет autoGenres");
+for (const g of chessAuto) {
+  if (!kvHtml.includes(`${g} `)) throw new Error(`Карточка: автожанр ${g} не показан`);
+}
+if (!kvHtml.includes("%")) throw new Error("Карточка: автожанры без весов");
+// Вне жанров: бейдж вместо ярлыков.
+const chessItem = model.items[chessIndex];
+const savedAuto = chessItem.autoGenres;
+chessItem.autoGenres = [];
+const outRoot = new El("div");
+renderItemCard(outRoot, state, chessIndex, () => {}, actions);
+const outHtml = all(outRoot).filter((el) => el.className === "kv").map((el) => el._html).join("\n");
+if (!outHtml.includes("вне жанров / новая ниша")) throw new Error("Карточка: нет бейджа «вне жанров / новая ниша»");
+chessItem.autoGenres = savedAuto;
+console.log("  «Жанр» (теги) и «Автожанр» (ярлыки с весами), бейдж вне жанров: OK");
+
 /* ---------- 3. Догрузка деталей перерисовывает карточку ---------- */
 
 console.log("\nДогрузка деталей (description/rationale/sources):");

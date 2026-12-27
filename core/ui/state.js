@@ -72,6 +72,12 @@ export function buildModel(rawItems, savedProjection = null, manifest = null, ta
 
   const years = items.map((item) => item.year).filter((y) => Number.isFinite(y));
 
+  // Группировка ориентиров: поле из манифеста; объект {field, top} задаёт
+  // лимит значений на объект (top: 1 — только первое/главное значение).
+  const groupsConfig = manifest?.filters?.groups ?? null;
+  const groupField = typeof groupsConfig === "string" ? groupsConfig : groupsConfig?.field ?? null;
+  const groupTop = typeof groupsConfig === "object" && groupsConfig !== null ? groupsConfig.top ?? null : null;
+
   // Фильтры-чипы: набор значений каждого поля домена (sorted unique).
   const facetFields = manifest?.filters?.chips ?? [];
   const facets = {};
@@ -100,7 +106,8 @@ export function buildModel(rawItems, savedProjection = null, manifest = null, ta
     tree,
     facetFields,
     facets,
-    groupField: manifest?.filters?.groups ?? null,
+    groupField,
+    groupTop,
     sizeField,
     yearRange: years.length ? [Math.min(...years), Math.max(...years)] : [0, 0],
     hoursExtent: knownSizes.length ? [Math.min(...knownSizes), Math.max(...knownSizes)] : null,
@@ -250,7 +257,8 @@ export function neighborsOf(state, index, k = 6) {
  * попадает в пустоту между кластерами — ориентир «не совпадал» с объектами;
  * привязка к якорному объекту это исправляет.
  *
- * Поле группировки — model.groupField (из манифеста домена).
+ * Поле группировки — model.groupField, лимит значений на объект —
+ * model.groupTop (из манифеста домена; top: 1 — только главное значение).
  */
 export function groupCenters(state) {
   const { model } = state;
@@ -260,7 +268,9 @@ export function groupCenters(state) {
   const members = new Map();
 
   for (const index of visible) {
-    for (const value of model.items[index][field] ?? []) {
+    let values = model.items[index][field] ?? [];
+    if (model.groupTop != null) values = values.slice(0, model.groupTop);
+    for (const value of values) {
       const list = members.get(value) ?? [];
       list.push(index);
       members.set(value, list);

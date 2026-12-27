@@ -55,6 +55,21 @@ state.filters.genres.add("puzzle");
 console.log("  жанр puzzle:", visibleIndices(state).length);
 state.filters.genres.clear();
 
+// Автожанры — производный атрибут профиля: есть у каждой игры агрегата.
+const noAuto = model.items.filter(
+  (g) => !Array.isArray(g.autoGenres) || !Array.isArray(g.autoWeights) || !Number.isFinite(g.autoDistance),
+);
+if (noAuto.length) throw new Error(`Игры без автожанров: ${noAuto.map((g) => g.id).join(", ")}`);
+console.log("  автожанры у всех игр агрегата: OK");
+
+// Фильтр по автожанру: совпадение по любому показанному ярлыку (.some()).
+state.filters.autoGenres.add("shooter");
+const autoShooter = visibleIndices(state).length;
+const expectShooter = model.items.filter((g) => g.autoGenres.includes("shooter")).length;
+if (autoShooter !== expectShooter) throw new Error(`Фильтр автожанра shooter: ${autoShooter} ≠ ${expectShooter}`);
+console.log("  автожанр shooter:", autoShooter);
+state.filters.autoGenres.clear();
+
 // Слияние точек в маркеры на разных масштабах (окно 1200×800).
 console.log("\nАдаптивное слияние по масштабу:");
 for (const scale of [0.5, 1, 2, 4, 8]) {
@@ -122,9 +137,21 @@ for (const n of neighborsOf(state, dotaIndex, 4)) {
   console.log(`  ${n.item.title} — ${n.distance.toFixed(3)}`);
 }
 
-// Жанровые центры.
+// Ориентиры автожанров: группировка по top-1 ярлыку, подпись на реальной игре.
 const centers = groupCenters(state);
-console.log(`\nЖанровых центров: ${centers.length}`);
+const topCounts = new Map();
+for (const g of model.items) {
+  const top = g.autoGenres[0];
+  if (top) topCounts.set(top, (topCounts.get(top) ?? 0) + 1);
+}
+const expectedCovered = [...topCounts.values()].filter((c) => c >= 2).reduce((acc, c) => acc + c, 0);
+const covered = centers.reduce((acc, c) => acc + c.count, 0);
+if (covered !== expectedCovered) throw new Error(`Ориентиры автожанров: покрытие ${covered} ≠ ${expectedCovered}`);
+const genresDoc = JSON.parse(readFileSync(new URL("../genres.json", import.meta.url), "utf8"));
+for (const c of centers) {
+  if (!genresDoc.genres[c.group]) throw new Error(`Ориентир ${c.group}: не прототип жанра`);
+}
+console.log(`\nОриентиров автожанров (top-1): ${centers.length}, покрытие ${covered}`);
 console.log("  крупнейшие:", centers.sort((a, b) => b.count - a.count).slice(0, 5).map((c) => `${c.group}(${c.count})`).join(", "));
 
 // Размещение гипотез на фиксированной совместной карте интерполяцией по якорям.
@@ -303,10 +330,10 @@ if (JSON.stringify(specA) !== JSON.stringify(specB)) throw new Error("Один s
 const promptWithSpec = buildDesignPrompt(mutated.vector, model.items, model.vectors, 3, { spec: specA, genreFreedom: true });
 if (!promptWithSpec.includes("РАСШИФРОВКА ПРОФИЛЯ")) throw new Error("Промпт со spec не содержит блок инвариантов");
 if (!promptWithSpec.includes("8. Жанр, сеттинг и носитель")) throw new Error("Свобода жанра не добавила пункт 8");
-const promptGenre = buildDesignPrompt(mutated.vector, model.items, model.vectors, 3, { spec: specA, genres: ["strategy", "board"] });
-if (!promptGenre.includes("ЖАНРЫ (ЗАДАНЫ ПОЛЬЗОВАТЕЛЕМ)")) throw new Error("Заданные жанры не попали в промпт");
-if (!promptGenre.includes("«strategy», «board»")) throw new Error("Список заданных жанров не попал в промпт");
-if (promptGenre.includes("Жанр, сеттинг и носитель")) throw new Error("Заданные жанры должны вытеснять свободу жанра");
+// Жанр в промпт не передаётся: опция genres удалена, блок жанров не появляется.
+const promptGenre = buildDesignPrompt(mutated.vector, model.items, model.vectors, 3, { spec: specA, genreFreedom: true, genres: ["strategy", "board"] });
+if (promptGenre.includes("ЖАНРЫ (ЗАДАНЫ ПОЛЬЗОВАТЕЛЕМ)")) throw new Error("Жанр не должен попадать в промпт");
+if (!promptGenre.includes("Жанр, сеттинг и носитель")) throw new Error("Без платформ свобода жанра должна сохраняться");
 const promptPlatform = buildDesignPrompt(mutated.vector, model.items, model.vectors, 3, { spec: specA, platforms: ["PC", "настольная"] });
 if (!promptPlatform.includes("НОСИТЕЛИ (ЗАДАНЫ ПОЛЬЗОВАТЕЛЕМ)")) throw new Error("Заданные платформы не попали в промпт");
 if (!promptPlatform.includes("«PC», «настольная»")) throw new Error("Список заданных платформ не попал в промпт");

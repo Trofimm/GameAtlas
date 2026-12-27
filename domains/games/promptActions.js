@@ -10,6 +10,7 @@ import { describeHypothesis, tensionReport, buildTensionModel } from "../../core
 import { buildDesignPrompt, suggestStrengths } from "./promptTexts.js";
 import { placeAmongAnchorsWithNovelty } from "../../core/math/projection.js";
 import { openPromptSettings } from "./promptSettings.js";
+import { describeAutoGenres } from "./genres.js";
 import { isBoardOnly } from "./platformRules.js";
 
 /**
@@ -29,12 +30,12 @@ export function createPromptActions(state, hooks) {
 
   /**
    * Промпт по вектору и seed с текущими настройками трактовки.
-   * settings (необязательно) — контекстный набор жанров/платформ (для игры);
+   * settings (необязательно) — контекстный набор платформ/механик (для игры);
    * без него берутся общие настройки сессии (для гипотез).
+   * Жанр в промпт не передаётся: автожанр — производный атрибут профиля.
    */
   function buildPromptFor(vector, seed, settings = null) {
     const { model, promptSettings, lexicon } = state;
-    const genres = settings?.genres ?? promptSettings.genres;
     const platforms = settings?.platforms ?? promptSettings.platforms;
     const platformAdjustments = settings?.platformAdjustments ?? [];
     const excludedTargets = platforms.length && isBoardOnly(platforms) ? ["настольная"] : [];
@@ -47,18 +48,16 @@ export function createPromptActions(state, hooks) {
       spec,
       // Сырой вектор всегда в промпте (includeRaw по умолчанию true).
       includeNeighbors: promptSettings.includeNeighbors,
-      genres,
       platforms,
       mechanics,
       platformAdjustments,
-      genreFreedom: !genres.length && !platforms.length,
+      genreFreedom: !platforms.length,
     });
   }
 
-  /** Промпт гипотезы с её унаследованными жанрами, платформами и механиками. */
+  /** Промпт гипотезы с её унаследованными платформами и механиками. */
   function buildHypothesisPrompt(hypothesis) {
     return buildPromptFor(hypothesis.vector, hypothesis.seed, {
-      genres: hypothesis.genres ?? [],
       platforms: hypothesis.platforms ?? [],
       mechanics: hypothesis.tags ?? [],
       platformAdjustments: hypothesis.platformAdjustments ?? [],
@@ -81,10 +80,9 @@ export function createPromptActions(state, hooks) {
         // Стабильная трактовка игры: одинаковый seed при каждом открытии.
         seed: hash32(game.id),
         baseGame: true,
-        // Контекстные выборы для промпта на основе игры: её жанры, платформы
+        // Контекстные выборы для промпта на основе игры: её платформы
         // и механики. Массивы общие со state.promptSettings во время окна.
         settings: {
-          genres: game.genres.slice(),
           platforms: game.platforms.slice(),
           mechanics: (game.tags ?? []).map((m) => m.id),
         },
@@ -99,11 +97,10 @@ export function createPromptActions(state, hooks) {
           platformAdjustments: draft.platformAdjustments ?? [],
         }),
       onConfigure: () => {
-        // Прокидываем выборы игры в окно настроек: жанры, платформы, механики.
+        // Прокидываем выборы игры в окно настроек: платформы, механики.
         // Прежние ссылки (контекст гипотез) восстанавливаем при закрытии окна.
         const ps = state.promptSettings;
-        const prev = { genres: ps.genres, platforms: ps.platforms, mechanics: ps.mechanics };
-        ps.genres = draft.settings.genres;
+        const prev = { platforms: ps.platforms, mechanics: ps.mechanics };
         ps.platforms = draft.settings.platforms;
         ps.mechanics = draft.settings.mechanics;
         openPromptSettings(state, draft, {
@@ -117,7 +114,6 @@ export function createPromptActions(state, hooks) {
           },
           refresh: () => {},
           onClose: () => {
-            ps.genres = prev.genres;
             ps.platforms = prev.platforms;
             ps.mechanics = prev.mechanics;
           },
@@ -131,17 +127,15 @@ export function createPromptActions(state, hooks) {
     return {
       buildPrompt: () => buildHypothesisPrompt(hypothesis),
       onConfigure: () => {
-        // Жанры, платформы и механики гипотезы наследуются от исходных систем
+        // Платформы и механики гипотезы наследуются от исходных систем
         // и прокидываются в окно настроек. Правки сохраняются в гипотезу.
         const ps = state.promptSettings;
-        const prev = { genres: ps.genres, platforms: ps.platforms, mechanics: ps.mechanics };
-        ps.genres = hypothesis.genres ? [...hypothesis.genres] : [];
+        const prev = { platforms: ps.platforms, mechanics: ps.mechanics };
         ps.platforms = hypothesis.platforms ? [...hypothesis.platforms] : [];
         ps.mechanics = hypothesis.tags ? [...hypothesis.tags] : [];
         openPromptSettings(state, hypothesis, {
           buildPrompt: () =>
             buildPromptFor(hypothesis.vector, hypothesis.seed, {
-              genres: ps.genres,
               platforms: ps.platforms,
               mechanics: ps.mechanics,
               platformAdjustments: hypothesis.platformAdjustments ?? [],
@@ -152,10 +146,8 @@ export function createPromptActions(state, hooks) {
             requestRender();
           },
           onClose: () => {
-            hypothesis.genres = ps.genres.slice();
             hypothesis.platforms = ps.platforms.slice();
             hypothesis.tags = ps.mechanics.slice();
-            ps.genres = prev.genres;
             ps.platforms = prev.platforms;
             ps.mechanics = prev.mechanics;
           },
@@ -196,6 +188,8 @@ export function createPromptActions(state, hooks) {
     hypothesis.tensionSum = tension.sum;
     hypothesis.tensionCount = tension.count;
     hypothesis.strengths = suggestStrengths(vector);
+    // Автожанр — производный атрибут: пересчитывается от нового профиля.
+    hypothesis.classification = describeAutoGenres(vector);
 
     const spacePoints = getSpacePoints();
     if (hypothesis.fromSpace && spacePoints) {

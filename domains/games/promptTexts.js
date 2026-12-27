@@ -150,18 +150,18 @@ export function formatSpecBlock(spec) {
  * значения и ближайших существующих соседей как ориентир. Человек копирует
  * его и вставляет в любой ИИ-чат.
  *
- * options (необязательно): { spec, includeRaw, includeNeighbors, genreFreedom, genres, platforms, mechanics, platformAdjustments }
+ * options (необязательно): { spec, includeRaw, includeNeighbors, genreFreedom, platforms, mechanics, platformAdjustments }
  *   spec — спецификация трактовок из decodeSpec (core/lexicon.js);
  *   includeRaw — показывать ли сырой вектор в блоке профиля;
  *   includeNeighbors — включать ли блок ближайших существующих игр;
- *   genres — заданные пользователем жанры (массив, допустимо несколько);
  *   platforms — заданные пользователем носители (массив);
  *   mechanics — заданные пользователем механики (массив {label, desc} или строк);
  *     если пусто — механики ИИ придумывает сам;
  *   platformAdjustments — корректировки профиля под настольный формат
  *     (массив {label, from, to} из clampVectorForPlatform);
  *   genreFreedom — свобода жанра/сеттинга/носителя + 2–3 ядра механики
- *     (только если genres и platforms пусты).
+ *     (только если platforms пусты). Жанр в промпт не передаётся:
+ *     автожанр — производный атрибут профиля, только для чтения.
  * Без options вывод совпадает с базовым промптом (обратная совместимость).
  */
 export function buildDesignPrompt(vector, games = null, vectors = null, k = 3, options = {}) {
@@ -177,7 +177,7 @@ export function buildDesignPromptTemplate() {
 }
 
 function designPromptText(vector, fmt, games = null, vectors = null, k = 3, options = {}) {
-  const { spec = null, includeRaw = true, includeNeighbors = true, genreFreedom = false, genres = [], platforms = [], mechanics = [], platformAdjustments = [] } = options;
+  const { spec = null, includeRaw = true, includeNeighbors = true, genreFreedom = false, platforms = [], mechanics = [], platformAdjustments = [] } = options;
   const frag = platformPromptFragments(platforms, platformAdjustments);
   const lines = FEATURES.map(
     (f, i) => `${i + 1}. ${f.label} — ${fmt(i)}. ${f.desc}`,
@@ -221,14 +221,6 @@ ${neighborLines.join("\n")}`;
 ${platforms.map((p) => `«${p}»`).join(", ")}.
 Правила новой игры должны быть реализуемы на этих носителях.${tail}`;
   }
-  let genresBlock = "";
-  if (genres.length) {
-    genresBlock = `
-
-ЖАНРЫ (ЗАДАНЫ ПОЛЬЗОВАТЕЛЕМ)
-${genres.map((g) => `«${g}»`).join(", ")}.
-Реализуй профиль именно в этих жанрах; сочетание жанров допустимо, сеттинг свободен.`;
-  }
   let mechanicsBlock = "";
   if (mechanics.length) {
     const list = mechanics
@@ -251,11 +243,11 @@ ${list}
     specBlock = `\n\n${formatSpecBlock(spec)}`;
     extras.push("Спецификация инвариантов обязательна: каждая выбранная трактовка должна быть узнаваема в правилах.");
   }
-  if (platforms.length || genres.length || mechanics.length) {
-    extras.push("Учитывай заданные пользователем носители, жанры и механики (блоки выше): они обязательны наравне с профилем.");
+  if (platforms.length || mechanics.length) {
+    extras.push("Учитывай заданные пользователем носители и механики (блоки выше): они обязательны наравне с профилем.");
     if (frag.extra) extras.push(frag.extra);
   }
-  if (!genres.length && !platforms.length && genreFreedom) {
+  if (!platforms.length && genreFreedom) {
     extras.push("Жанр, сеттинг и носитель (настольная/цифровая/гибрид) свободны: сначала предложи 2–3 принципиально разных ядра механики, затем разверни лучшее по формату ниже.");
   }
   const taskExtra = extras.map((text, i) => `\n${7 + i}. ${text}`).join("");
@@ -276,7 +268,7 @@ ${list}
 Оценивается типичный игровой процесс в стандартной конфигурации правил. Характеристики описывают свойства самих правил, а не графику, тематику, сюжет или навыки игрока. Косвенные последствия одной механики не должны повышать другие характеристики. Пространство профиля описывает только правила игры и не включает слой механик: механики — отдельный словарь тегов, они не входят в эти 22 характеристики.
 
 ЦЕЛЕВОЙ ПРОФИЛЬ НОВОЙ ИГРЫ
-${profileBlock}${neighborsBlock}${specBlock}${platformsBlock}${genresBlock}${mechanicsBlock}
+${profileBlock}${neighborsBlock}${specBlock}${platformsBlock}${mechanicsBlock}
 
 ЗАДАЧА
 1. Опиши ядро игры: цель игрока, игровой цикл, основные действия и способ победы/завершения.

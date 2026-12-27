@@ -7,7 +7,9 @@
 
 ## 1. Слои и инварианты
 
-- `core/` — общий движок: математика (`core/math/`), слой тегов (`core/tags/`),
+- `core/` — общий движок: математика (`core/math/`), классификация профилей
+  по эталонным прототипам (`core/math/prototypes.js`, медиа-агностична),
+  слой тегов (`core/tags/`),
   состояние (`core/ui/state.js`), UI-каркас (`core/ui/`), реестр плагинов
   (`core/plugins.js`), манифест/рубрика (`core/manifest.js`), хранилище
   (`core/storage.js`), лексикон-декодер (`core/lexicon.js`), алгоритмы гипотез
@@ -74,7 +76,7 @@ domains/<domain>/               # манифест, рубрика, лексик
 | `plugins` `{card, promptBridge}` | слоты плагинов (§7) |
 | `adapters` | путь к модулю адаптеров домена (§8). **Отклонение:** поле добавлено в шаге 6, в черновике плана его не было |
 | `texts` | путь к `texts.json` (подписи, справка, легенда, бренд) |
-| `filters` `{year{field, eras}, chips, groups}` | фильтры-чипы (`chips`), диапазоны года, поле группировки ориентиров |
+| `filters` `{year{field, eras}, chips, groups}` | фильтры-чипы (`chips`), диапазоны года, группировка ориентиров: `groups` — имя поля или `{field, top}` (`top: 1` — только первое значение поля у объекта; games: `{field: "autoGenres", top: 1}`) |
 
 **Отклонение:** `sizeBy.emptyColor` из черновика не реализован (не используется).
 
@@ -118,9 +120,26 @@ domains/<domain>/               # манифест, рубрика, лексик
 - **Агрегат** (`data/games.json`): `{schema, methodology, modelVersion,
   featureOrder, mechanicsVersion, mechanicOrder, note, games[]}`;
   `compactItem`: `id, title, year, developer, platforms, genres, modes?, mode?,
-  parent?, confidence, activity?, features: number[], mechanics: number[]|null`.
+  parent?, confidence, activity?, features: number[], mechanics: number[]|null,
+  autoGenres: string[], autoWeights: number[], autoDistance: number`.
   Тяжёлые тексты (`description`, `rationale`, `sources`) в агрегат не входят и
   догружаются карточкой по шаблону `data.itemFile`.
+- **Производная классификация (автожанры).** `autoGenres`/`autoWeights`/
+  `autoDistance` вычисляются сборкой домена из профиля: чистая функция ядра
+  `classifyByPrototypes(vector, prototypes, opts)` (`core/math/prototypes.js`,
+  RMS по объявленным осям прототипа, веса `softmax(-d/T)`; параметры T, ratio,
+  maxLabels, dMax). Доменная обёртка games — `classifyGenres`
+  (`domains/games/genres.js`), прототипы — `domains/games/genres.json`
+  (частичные профили, значения на сетке 0.1; служебные теги без прототипов
+  объявлены в `_meta.excluded`). Исторические теги `genres` и слой механик
+  в классификацию не входят; классификация никогда не опирается на жанры
+  соседей. Пусто `autoGenres` при `autoDistance > dMax` — статус
+  «вне жанров / новая ниша». Гипотезы лаборатории классифицируются той же
+  функцией в рантайме (`hypothesis.classification`, рендер —
+  `texts.inspector.classification`). Жанр в промпт не передаётся; в окне
+  настройки промпта автожанр только для чтения. Проверки —
+  `validate_genres`, `genres_check`; калибровка — `genres_report` →
+  `Docs/genres-calibration.md`.
 - **Проекция** (`data/projection.json`): `{schema, version, modelVersion,
   algorithm{…}, generatedAt, ids[], coords[][], seeds{vectors[][], coords[][]}}`;
   порядок `ids` = порядок агрегата; новые объекты — интерполяция по якорям
@@ -206,6 +225,7 @@ legacy-ключей не делается (старых ключей в коде
 
 - `tools/*.mjs` — тонкие обёртки, прежние пути запуска работают:
   `build_data`, `validate_games`, `validate_lexicon`, `validate_mechanics`,
+  `validate_genres`, `genres_check`, `genres_report`,
   `make_idea`, `contribute`, `build_projection`, `core_check`, `ui_check`,
   `card_check`, `imports_check`, `lib.mjs`. Реализация — в
   `domains/games/tools/`, `domains/games/tests/`, `build/`.
@@ -215,4 +235,4 @@ legacy-ключей не делается (старых ключей в коде
   (конвенция пути сборщика домена).
 - Проверки: generic — `build/checks/` (`imports_check`, `grep_invariant`);
   доменные — `domains/games/tests/` (`core_check`, `ui_check`, `card_check`,
-  `golden_check`, `golden_snapshot`).
+  `genres_check`, `golden_check`, `golden_snapshot`).

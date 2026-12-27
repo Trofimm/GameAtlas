@@ -8,6 +8,7 @@
 
 import { FEATURES, GROUP_HUES } from "../../src/core/features.js";
 import { MECHANICS } from "./mechanics.js";
+import { classifyGenres, getGenrePrototypes, loadGenrePrototypes } from "./genres.js";
 import { buildDesignPrompt } from "./promptTexts.js";
 import { decodeSpec, hash32 } from "../../core/lexicon.js";
 import { isBoardOnly } from "./platformRules.js";
@@ -20,6 +21,15 @@ import { renderProfile } from "../../core/ui/inspector.js";
 /** Игровые тексты карточки (шаблон домена). */
 const TEXTS = {
   closeTitle: "Закрыть",
+  genres: "Жанр",
+  genresTip:
+    "Как игру называют источники: исторические жанровые теги. Не влияют на положение точки и не участвуют в вычислении автожанра.",
+  autoGenres: "Автожанр",
+  autoTip:
+    "Вычисленный жанр: насколько профиль правил похож на эталонные описания жанров. Показаны самые близкие ярлыки с весами. Только для чтения — не редактируется.",
+  autoOut: "вне жанров / новая ниша",
+  autoOutTip: "Профиль слишком далёк от всех эталонных жанров — возможная новая ниша.",
+  autoNearest: "Ближайшие прототипы",
   platforms: "Платформы",
   modes: "Режимы",
   modeVariant: "Вариант",
@@ -82,11 +92,56 @@ export function renderItemCard(root, state, index, onSelect, actions = {}) {
     onSelect(null);
   });
 
-  const tags = document.createElement("div");
-  tags.className = "chips";
-  tags.style.marginBottom = "0.625rem";
-  tags.innerHTML = game.genres.map((g) => `<span class="tag">${escapeHtml(g)}</span>`).join("");
-  root.appendChild(tags);
+  // Два жанровых поля: исторические теги источников и вычисленный автожанр
+  // (производный атрибут профиля, только для чтения).
+  const prototypes = getGenrePrototypes();
+  const autoLabels = game.autoGenres ?? [];
+  const autoWeights = game.autoWeights ?? [];
+  const outOfGenres = !autoLabels.length;
+
+  let autoTipHtml = escapeHtml(TEXTS.autoTip);
+  let autoChipsHtml;
+  if (outOfGenres) {
+    autoChipsHtml = `<span class="tag accent" title="${escapeHtml(TEXTS.autoOutTip)}">${escapeHtml(TEXTS.autoOut)}</span>`;
+    autoTipHtml += `<br>${escapeHtml(TEXTS.autoOutTip)}`;
+  } else {
+    autoChipsHtml = autoLabels
+      .map((g, i) => {
+        const note = prototypes?.genres?.[g]?.note ?? "";
+        const weight = Math.round((autoWeights[i] ?? 0) * 100);
+        return `<span class="tag" title="${escapeHtml(note)}">${escapeHtml(g)} ${weight}%</span>`;
+      })
+      .join("");
+    if (prototypes) {
+      const notes = autoLabels.map((g) => prototypes.genres[g]?.note).filter(Boolean);
+      if (notes.length) autoTipHtml += "<br>" + notes.map((n) => escapeHtml(n)).join("<br>");
+    }
+  }
+  if (prototypes) {
+    const nearest = classifyGenres(game.vector, prototypes).nearest;
+    autoTipHtml +=
+      `<br>${escapeHtml(TEXTS.autoNearest)}: ` +
+      nearest.map((n) => `${escapeHtml(n.genre)} ${n.distance.toFixed(2)}`).join(" · ");
+  } else if (Number.isFinite(game.autoDistance)) {
+    autoTipHtml += `<br>${escapeHtml(TEXTS.autoNearest)}: ${game.autoDistance.toFixed(2)}`;
+    // Прототипы ещё не загрузились: догружаем и перерисовываем карточку.
+    loadGenrePrototypes().then((doc) => {
+      if (doc && state.selection?.type === "item" && state.selection.index === index) {
+        renderItemCard(root, state, index, onSelect, actions);
+      }
+    });
+  }
+
+  const genreFields = document.createElement("dl");
+  genreFields.className = "kv";
+  genreFields.style.marginBottom = "0.625rem";
+  genreFields.innerHTML = `
+    <dt>${TEXTS.genres}<span class="ps-help" tabindex="0" aria-label="Подсказка: жанр">?<span class="ps-tooltip" role="tooltip">${escapeHtml(TEXTS.genresTip)}</span></span></dt>
+    <dd><div class="chips">${game.genres.map((g) => `<span class="tag">${escapeHtml(g)}</span>`).join("")}</div></dd>
+    <dt>${TEXTS.autoGenres}<span class="ps-help" tabindex="0" aria-label="Подсказка: автожанр">?<span class="ps-tooltip" role="tooltip">${autoTipHtml}</span></span></dt>
+    <dd><div class="chips">${autoChipsHtml}</div></dd>
+  `;
+  root.appendChild(genreFields);
 
   if (game.description) {
     const desc = document.createElement("p");

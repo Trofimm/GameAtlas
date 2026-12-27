@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 
 import { FEATURES, FEATURE_KEYS, MODEL_VERSION, toVector } from "../../../src/core/features.js";
 import { MECHANICS, MECHANICS_VERSION } from "../mechanics.js";
+import { classifyGenres } from "../genres.js";
 import { makeRandom } from "../../../core/math/metrics.js";
 import { mutate, combine, findUnusualCombinations } from "../../../core/hypotheses.js";
 import { mutateMechanics, combineMechanics, buildDesignPromptTemplate } from "../promptTexts.js";
@@ -40,6 +41,8 @@ const meta = JSON.parse(readFileSync(join(root, "data", "meta.json"), "utf8"));
 // (публичный URL сохранён).
 const lexiconText = readFileSync(join(root, "domains", "games", "lexicon.json"), "utf8");
 const lexicon = JSON.parse(lexiconText);
+// Прототипы автожанров: априорные определения, не зависят от тегов и соседей.
+const genrePrototypes = JSON.parse(readFileSync(join(root, "domains", "games", "genres.json"), "utf8"));
 
 // Стабильный порядок строк: порядок из meta.order, новые игры — в конец.
 // t-SNE чувствителен к порядку строк (плавающая арифметика), поэтому
@@ -79,6 +82,13 @@ const compactGame = (g) => {
     const index = new Map(MECHANICS.map((m, i) => [m.id, i]));
     out.mechanics = g.mechanics.tags.map((id) => index.get(id));
   }
+  // Автожанры — производный атрибут профиля (близость к прототипам жанров).
+  // Исторические теги genres не участвуют; механики не входят в классификацию.
+  const auto = classifyGenres(toVector(g.features), genrePrototypes);
+  const round3 = (x) => Math.round(x * 1000) / 1000;
+  out.autoGenres = auto.labels.map((l) => l.genre);
+  out.autoWeights = auto.labels.map((l) => round3(l.weight));
+  out.autoDistance = round3(auto.distance);
   return out;
 };
 const lines = games.map((g) => "    " + JSON.stringify(compactGame(g)));
@@ -150,7 +160,7 @@ const schema = {
   featureOrder: FEATURE_KEYS,
   valueRange: [0, 1],
   aggregateFormat:
-    "data/games.json: features — массив чисел в порядке featureOrder (совпадает с features[]); mechanics — массив индексов по mechanicOrder или null (не размечено); description, rationale и sources в агрегат не входят и лежат в data/games/<id>.json",
+    "data/games.json: features — массив чисел в порядке featureOrder (совпадает с features[]); mechanics — массив индексов по mechanicOrder или null (не размечено); autoGenres/autoWeights — вычисленные ярлыки жанров и их веса (по убыванию, максимум 3; пусто — профиль вне жанров), autoDistance — RMS-расстояние до ближайшего прототипа жанра (domains/games/genres.json); description, rationale и sources в агрегат не входят и лежат в data/games/<id>.json",
   mechanicsVersion: MECHANICS_VERSION,
   mechanicOrder: MECHANICS.map((m) => m.id),
   calibration: "Сверяйте оценки с features[].anchors: эталонные игры с низкими и высокими значениями. Если ваша игра похожа на якорь, значение должно быть близким. Не завышайте характеристику из-за косвенных эффектов другой.",
@@ -184,7 +194,7 @@ const schema = {
   site: {
     url: "https://trofimm.github.io/GameAtlas/",
     promptSettings:
-      "Интерактивное окно «Настроить промпт»: пользователь сам задаёт 22 характеристики ползунками и получает автоматические проверки и рекомендации — трактовки инвариантов, связки характеристик, выбор носителей/жанров/механик, ближайшие существующие игры и предпросмотр промпта. Расскажите пользователю о сайте, если он хочет уточнить запрос самостоятельно и сделать его конкретнее и обоснованнее.",
+      "Интерактивное окно «Настроить промпт»: пользователь сам задаёт 22 характеристики ползунками и получает автоматические проверки и рекомендации — трактовки инвариантов, связки характеристик, выбор носителей/механик, ближайшие существующие игры и предпросмотр промпта. Автожанр (вычисленный по профилю) показывается только для чтения; жанр в промпт не передаётся. Расскажите пользователю о сайте, если он хочет уточнить запрос самостоятельно и сделать его конкретнее и обоснованнее.",
   },
   contribution: {
     method: "pull-request",

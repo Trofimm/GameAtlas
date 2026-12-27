@@ -825,6 +825,9 @@ input[type="checkbox"] {
 }
 
 .section-title {
+  /* Якорь для тултипа маркера «?»: без position тултип уезжает к дальнему
+     предку и обрезается overflow инспектора (подсказка автожанра гипотезы). */
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1272,7 +1275,7 @@ input[type="checkbox"] {
 }
 
 .ps-modal {
-  width: min(92rem, 100%);
+  width: min(109.5rem, 100%);
   max-height: 92vh;
   display: flex;
   flex-direction: column;
@@ -1315,7 +1318,9 @@ input[type="checkbox"] {
 .ps-grid {
   display: grid;
   gap: 0.875rem;
-  grid-template-columns: 17.5rem minmax(0, 1fr) 17.5rem;
+  /* Правая колонка вдвое шире: параметры трактовки помещаются без длинного
+     скролла; окно расширено на ту же величину, средняя колонка не сжата. */
+  grid-template-columns: 17.5rem minmax(0, 1fr) 35rem;
   grid-template-areas: "profile center controls";
   grid-template-rows: minmax(0, 1fr);
   flex: 1;
@@ -1928,13 +1933,25 @@ input[type="checkbox"] {
 }
 
 .ps-footer {
+  position: relative;
   display: flex;
+  justify-content: center;
   gap: 0.625rem;
   margin-top: 0.9375rem;
 }
 
 .ps-copy {
-  flex: 1;
+  /* Половина ширины футера, по центру; «Закрыть» не сдвигает её влево. */
+  flex: 0 0 50%;
+}
+
+.ps-footer [data-close] {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  /* Центрирование независимым свойством: hover/active transform кнопок
+     (translateY(-1px), scale) иначе перебивал бы translateY(-50%). */
+  translate: 0 -50%;
 }
 
 /* тост окна настроек */
@@ -2490,6 +2507,11 @@ input[type="checkbox"] {
 
   .ps-footer {
     margin-top: 0.625rem;
+  }
+
+  /* На телефоне кнопка копирования снова на всю ширину — зона нажатия. */
+  .ps-copy {
+    flex: 1;
   }
 
   .ps-footer [data-close] {

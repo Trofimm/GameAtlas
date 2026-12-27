@@ -50,9 +50,9 @@ Creative).
   комбинация нескольких систем, поиск необычных сочетаний и равномерный посев всего
   пространства возможных систем. В режиме мутации два ползунка (1–100%): «Мутация
   правил» регулирует отклонение в 22-мерном пространстве, «Мутация механик» —
-  изменение набора тегов механик (`mutateMechanics`). Жанры и платформы гипотеза
-  наследует от исходных систем без мутации (в комбинации — объединение наборов
-  родителей). Комбинация плавно смешивает параметры родителей без мутаций;
+  изменение набора тегов механик (`mutateMechanics`). Платформы гипотеза наследует от исходных систем без мутации (в комбинации —
+  объединение наборов родителей); автожанр вычисляется от профиля той же функцией,
+  что и в сборке (`core/math/prototypes.js`). Комбинация плавно смешивает параметры родителей без мутаций;
   в режиме посева — число точек (1К–50K, по умолчанию 10К):
   точки — последовательность Соболя (QMC) со случайным цифровым сдвигом,
   равномерно покрывают гиперкуб [0,1]²² без комков и пустот (10К точек Соболя
@@ -79,6 +79,9 @@ Creative).
 `features` — массив чисел в порядке `featureOrder`, `mechanics` — массив индексов
 по `mechanicOrder` или `null`, а текстовые поля `description`, `rationale`,
 `sources` остаются в исходных файлах и подгружаются карточкой игры по требованию.
+Там же лежат производные `autoGenres`/`autoWeights`/`autoDistance` — вычисленные
+жанровые ярлыки, их веса и расстояние до ближайшего прототипа (классификация
+профиля по `domains/games/genres.json`, только для чтения).
 
 - `activity` — приблизительные оценки человеко-часов за год (порядок величины,
   источник и охват указаны явно).
@@ -116,7 +119,8 @@ core/       manifest.js      — загрузка и валидация мани
             lexicon.js       — generic-декодер трактовок профиля
             hypotheses.js    — алгоритмы мутаций, комбинаций, редких сочетаний, новизны
             math/            metrics.js (расстояния, kNN), pca.js, projection.js (совместный t-SNE,
-                             resolveProjection, якоря, контур), clustering.js (Уорд), density.js, sobol.js
+                             resolveProjection, якоря, контур), clustering.js (Уорд), density.js, sobol.js,
+                             prototypes.js (классификация профиля по эталонным прототипам)
             tags/            overlap.js (взвешенный Жаккар), tagSpace.js (раскладка тегов, Жаккар → MDS)
             state/vector.js  — toVector по рубрике домена
             ui/              main.js (точка входа), domain.js (loadDomain), state.js (модель/фильтры/состояние),
@@ -129,6 +133,7 @@ domains/games/
             rubric.json      — 22 оси: единый источник правды (порядок = порядок вектора)
             lexicon.json     — трактовки/связки (источник; data/lexicon.json — генерируемая копия)
             mechanics.json   — словарь механик (данные); mechanics.js — загрузчик MECHANICS/MECHANICS_VERSION
+            genres.json      — прототипы автожанров (данные); genres.js — classifyGenres + загрузка прототипов
             platformRules.js — настольные ограничения/тексты
             texts.json       — подписи, справка, легенда, бренд
             adapters.js      — слой тегов, исключённые носители, дефолты настроек промпта
@@ -136,8 +141,8 @@ domains/games/
             promptBridge.js  — плагин слота promptBridge (фабрика promptActions + labController)
             promptTexts.js   — тексты промпта, сборка промпта
             promptActions.js, promptSettings.js, lab.js, labController.js — промпты и лаборатория
-            tools/           — сборщики и валидаторы домена (build_data, validate_*, make_idea, contribute, build_projection)
-            tests/           — core_check, ui_check, card_check, golden_check, golden_snapshot, golden/ (эталоны)
+            tools/           — сборщики и валидаторы домена (build_data, validate_*, make_idea, contribute, build_projection, genres_report)
+            tests/           — core_check, ui_check, card_check, genres_check, golden_check, golden_snapshot, golden/ (эталоны)
 build/      build_data.mjs   — generic-раннер сборки по манифестам доменов
             lib.mjs          — общие утилиты скриптов
             checks/          imports_check.mjs, grep_invariant.mjs (доменные слова в core/build), словари инварианта
@@ -203,6 +208,9 @@ ES-модули по протоколу `file://`, поэтому нужен л�
 node tools/validate_games.mjs     # схема профилей: ключи, диапазоны, обязательные поля
 node tools/validate_lexicon.mjs   # лексикон трактовок
 node tools/validate_mechanics.mjs # слой механик: id, сортировка, обоснования, версия
+node tools/validate_genres.mjs    # прототипы автожанров: оси, сетка 0.1, словарь тегов
+node tools/genres_check.mjs       # классификатор: RMS/softmax/пороги + дымовые тесты консенсуса
+node tools/genres_report.mjs      # калибровочный отчёт → Docs/genres-calibration.md
 node tools/build_data.mjs         # пересборка data/games.json и api/
 node tools/build_projection.mjs   # осознанная пересборка карты (фиксация проекции)
 node tools/imports_check.mjs      # согласованность графа импортов
