@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Кино Атлас — атлас фильмов по устройству истории</title>
+    <meta
+      name="description"
+      content="Интерактивный атлас фильмов: карта фильмов по сходству устройства истории."
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="alternate" type="text/markdown" href="llms.txt" title="Game Atlas — индекс для ИИ-агентов" />
+  </head>
+  <body>
+    <div class="bg-aurora"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-grain"></div>
+    <div id="app" class="app" data-domain="films"></div>
+
+    <!--
+      Для ИИ-агентов (без выполнения JS): сайт — атлас фильмов по устройству истории.
+      Фильмы описаны вектором из 25 характеристик повествования (0..1) и расположены
+      на карте по сходству того, как работает история, а не по сеттингу и жанрам.
+      Лаборатории гипотез и генерации идей в этом домене нет.
+      Машиночитаемые данные и протокол вклада:
+        llms.txt                    — краткий индекс для агентов (начните отсюда)
+        Docs/architecture.md        — устройство проекта
+        domains/films/rubric.json   — 25 характеристик с определениями (черновик рубрики)
+        api/films/items-index.json  — компактный список существующих фильмов для проверки дублей
+        data/films/items/<id>.json  — по одному профилю реального фильма в файле (id — QID Wikidata, например q184843)
+        data/films/items.json       — компактный агрегат всех профилей
+      Вклад: PR с файлом data/films/items/<id>.json (только реальные существующие фильмы).
+      Участие добровольное: добавляйте столько фильмов, сколько считаете нужным;
+      технические требования к данным строгие.
+    -->
+    <noscript>
+      <div style="position: relative; z-index: 1; max-width: 46rem; margin: 2rem auto; padding: 0 1.25rem; font-family: system-ui, sans-serif; line-height: 1.5">
+        <h1>Кино Атлас — атлас фильмов по устройству истории</h1>
+        <p>
+          Это интерактивная карта фильмов по сходству устройства истории: каждый фильм описан
+          вектором из 25 характеристик повествования (0..1) и расположен по тому, как работает
+          история, а не по сеттингу и жанрам. Включите JavaScript, чтобы увидеть карту и карточки
+          фильмов.
+        </p>
+        <h2>Для ИИ-агентов и машинного чтения</h2>
+        <ul>
+          <li><a href="llms.txt">llms.txt</a> — краткий индекс для агентов (начните отсюда).</li>
+          <li><a href="Docs/architecture.md">Docs/architecture.md</a> — устройство проекта.</li>
+          <li><a href="domains/films/rubric.json">domains/films/rubric.json</a> — 25 характеристик повествования с определениями (черновик рубрики).</li>
+          <li><a href="api/films/items-index.json">api/films/items-index.json</a> — компактный список существующих фильмов (id, название, год, жанры).</li>
+          <li><a href="data/films/items.json">data/films/items.json</a> — компактный агрегат профилей; исходники — <code>data/films/items/&lt;id&gt;.json</code> (id — QID Wikidata, например <code>q184843</code>).</li>
+          <li><a href="https://github.com/Trofimm/GameAtlas">GitHub-репозиторий</a> — исходники и датасет.</li>
+        </ul>
+        <p>
+          Участие добровольное: можно добавить в датасет реально существующие фильмы, которых
+          в нём ещё нет, — сколько посчитаете нужным: файлы
+          <code>data/films/items/&lt;id&gt;.json</code> и PR. Это рекомендация, а не обязанность;
+          требования к данным (схема, шкала, источники) строгие. Придуманные и гипотетические
+          фильмы в датасет не добавляются.
+        </p>
+      </div>
+    </noscript>
+
+    <script type="module" src="core/ui/main.js"></script>
+  </body>
+</html>

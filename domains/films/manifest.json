@@ -1,0 +1,55 @@
+{
+  "id": "films",
+  "title": "Кино Атлас",
+  "subtitle": "карта фильмов по устройству истории",
+  "description": "Атлас фильмов: каждый фильм описан 25 характеристиками устройства истории (0..1), карта — проекция этого пространства; сходство считается по тому, как работает история, а не по сеттингу и жанру.",
+  "axes": {
+    "file": "domains/films/rubric.json",
+    "count": 25
+  },
+  "data": {
+    "items": "data/films/items.json",
+    "itemsKey": "items",
+    "itemFile": "data/films/items/{id}.json",
+    "projection": "data/films/projection.json",
+    "meta": "data/films/meta.json",
+    "apiDir": "api/films/"
+  },
+  "item": {
+    "id": "id",
+    "title": "title",
+    "year": "year",
+    "by": "director",
+    "searchFields": ["title", "director", "genres"],
+    "detailFields": ["description", "rationale", "sources"],
+    "tags": ["genres"],
+    "facets": ["ruLocalization", "distribution"],
+    "idPattern": "^q[0-9]+$"
+  },
+  "links": {
+    "repo": "https://github.com/Trofimm/GameAtlas",
+    "site": "https://trofimm.github.io/GameAtlas/films.html",
+    "docs": ["Docs/architecture.md"]
+  },
+  "colorBy": {
+    "groups": "genres"
+  },
+  "sizeBy": null,
+  "plugins": {
+    "card": "domains/films/card.js"
+  },
+  "texts": "domains/films/texts.json",
+  "filters": {
+    "year": {
+      "field": "year",
+      "eras": [
+        { "label": "до 1970", "from": 1890, "to": 1969 },
+        { "label": "1970–1999", "from": 1970, "to": 1999 },
+        { "label": "2000–2014", "from": 2000, "to": 2014 },
+        { "label": "2015–", "from": 2015, "to": 2100 }
+      ]
+    },
+    "chips": ["genres", "autoGenres", "ruLocalization", "distribution"],
+    "groups": { "field": "autoGenres", "top": 1 }
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "version": "rubric-films-0.1.0-draft",
+  "modelVersion": "profile-films-0.1.0",
+  "range": [0, 1],
+  "groups": [
+    { "id": "structure", "name": "Структура", "hue": "#35e0ff" },
+    { "id": "information", "name": "Информация", "hue": "#5aa2ff" },
+    { "id": "conflict", "name": "Конфликт", "hue": "#ff5470" },
+    { "id": "tone", "name": "Тон/темп", "hue": "#ffb454" },
+    { "id": "cinema", "name": "Кино-оболочка", "hue": "#c77dff" },
+    { "id": "serial", "name": "Сериальная оболочка", "hue": "#4de3c2" }
+  ],
+  "axes": [
+    {
+      "id": "time_linearity",
+      "name": "Линейность времени",
+      "short": "Время",
+      "group": "structure",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "Хронология повествования: 1 — строгая последовательность событий, 0 — фрагментированная анахрония."
+    },
+    {
+      "id": "storyline_count",
+      "name": "Число сюжетных линий",
+      "short": "Линии",
+      "group": "structure",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "0 — одна линия, 1 — множество переплетённых линий."
+    },
+    {
+      "id": "reality_layers",
+      "name": "Слои реальности",
+      "short": "Слои",
+      "group": "structure",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "0 — одна реальность, 1 — несколько вложенных слоёв (сны, симуляции, миры)."
+    },
+    {
+      "id": "narrator_reliability",
+      "name": "Надёжность рассказчика",
+      "short": "Рассказчик",
+      "group": "structure",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — рассказчику можно верить, 0 — рассказчик фундаментально ненадёжен."
+    },
+    {
+      "id": "causality_drive",
+      "name": "Причинность как двигатель",
+      "short": "Причинность",
+      "group": "structure",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — события движимы строгой причинно-следственной связью, 0 — ассоциативная, сновидческая логика."
+    },
+    {
+      "id": "closure",
+      "name": "Завершённость",
+      "short": "Финал",
+      "group": "structure",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — все линии закрыты, 0 — радикально открытый финал."
+    },
+    {
+      "id": "mystery_centrality",
+      "name": "Центральность загадки",
+      "short": "Загадка",
+      "group": "information",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — история построена вокруг центральной загадки, 0 — загадки нет."
+    },
+    {
+      "id": "dramatic_irony",
+      "name": "Драматическая ирония",
+      "short": "Ирония знания",
+      "group": "information",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — зритель знает больше героев, 0 — зритель знает столько же, сколько герой."
+    },
+    {
+      "id": "twist_reliance",
+      "name": "Опора на твист",
+      "short": "Твист",
+      "group": "information",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — история держится на твисте, переосмысляющем всё, 0 — твистов нет."
+    },
+    {
+      "id": "world_rules_load",
+      "name": "Нагрузка правил мира",
+      "short": "Правила мира",
+      "group": "information",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — зритель обязан усвоить сложные правила мира, 0 — бытовой мир без объяснений."
+    },
+    {
+      "id": "ontological_determinacy",
+      "name": "Определённость истины",
+      "short": "Истина",
+      "group": "information",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — существует каноническая правда о событиях, 0 — правда принципиально неразрешима."
+    },
+    {
+      "id": "external_conflict",
+      "name": "Внешний конфликт",
+      "short": "Внешний",
+      "group": "conflict",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — противостояние внешним силам как двигатель, 0 — внешнего противостояния нет."
+    },
+    {
+      "id": "internal_conflict",
+      "name": "Внутренний конфликт",
+      "short": "Внутренний",
+      "group": "conflict",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — внутренняя борьба героя как двигатель, 0 — внутренней борьбы нет."
+    },
+    {
+      "id": "stakes_scale",
+      "name": "Масштаб ставок",
+      "short": "Ставки",
+      "group": "conflict",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "0 — камерные личные ставки, 1 — судьба мира/вселенной."
+    },
+    {
+      "id": "protagonist_agency",
+      "name": "Агентность героя",
+      "short": "Агентность",
+      "group": "conflict",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — герой активно управляет событиями, 0 — героя несёт обстоятельствами."
+    },
+    {
+      "id": "moral_grayness",
+      "name": "Серость морали",
+      "short": "Мораль",
+      "group": "conflict",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — нет ясных добра и зла, 0 — ясные моральные полюса."
+    },
+    {
+      "id": "comedy",
+      "name": "Комедия",
+      "short": "Комедия",
+      "group": "tone",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "Дозировка комического: 0 — нет, 1 — комедия как двигатель."
+    },
+    {
+      "id": "tension",
+      "name": "Напряжение",
+      "short": "Напряжение",
+      "group": "tone",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — саспенс как двигатель, 0 — напряжения нет."
+    },
+    {
+      "id": "meta_irony",
+      "name": "Мета-ирония",
+      "short": "Мета",
+      "group": "tone",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — произведение играет с собственной формой и конвенциями, 0 — прямое повествование."
+    },
+    {
+      "id": "pacing",
+      "name": "Темп повествования",
+      "short": "Темп",
+      "group": "tone",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "Скорость повествования (не монтажа): 1 — высокая плотность событий, 0 — медленное созерцательное кино."
+    },
+    {
+      "id": "spectacle",
+      "name": "Аттракцион",
+      "short": "Аттракцион",
+      "group": "cinema",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "Опора на set-piece аттракционы (НЕ крутость VFX): 1 — двигатель, 0 — нет."
+    },
+    {
+      "id": "stylization",
+      "name": "Стилизация",
+      "short": "Стиль",
+      "group": "cinema",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — подчёркнутая стилизация как двигатель, 0 — прозрачный реалистический стиль."
+    },
+    {
+      "id": "serialization",
+      "name": "Сериальность",
+      "short": "Сериальность",
+      "group": "serial",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "0 — самодостаточный фильм, 1 — продолжающийся сериал с сезонами."
+    },
+    {
+      "id": "anthology",
+      "name": "Антология",
+      "short": "Антология",
+      "group": "serial",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — эпизоды-независимые истории, 0 — сквозное повествование."
+    },
+    {
+      "id": "arc_finiteness",
+      "name": "Конечность арки",
+      "short": "Арка",
+      "group": "serial",
+      "type": "number",
+      "range": [0, 1],
+      "weight": 1,
+      "description": "1 — конечная завершённая арка (мини-сериал), 0 — незавершённая продолжающаяся арка."
+    }
+  ]
+}

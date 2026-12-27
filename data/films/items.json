@@ -1,0 +1,33 @@
+{
+  "schema": "films-items-0.1.0",
+  "modelVersion": "profile-films-0.1.0",
+  "featureOrder": [
+    "time_linearity",
+    "storyline_count",
+    "reality_layers",
+    "narrator_reliability",
+    "causality_drive",
+    "closure",
+    "mystery_centrality",
+    "dramatic_irony",
+    "twist_reliance",
+    "world_rules_load",
+    "ontological_determinacy",
+    "external_conflict",
+    "internal_conflict",
+    "stakes_scale",
+    "protagonist_agency",
+    "moral_grayness",
+    "comedy",
+    "tension",
+    "meta_irony",
+    "pacing",
+    "spectacle",
+    "stylization",
+    "serialization",
+    "anthology",
+    "arc_finiteness"
+  ],
+  "note": "Компактный агрегат профилей фильмов (25 характеристик устройства истории, 0..1). Тяжёлые тексты — в исходниках data/films/items/<id>.json.",
+  "items": []
+}

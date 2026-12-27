@@ -1,0 +1,14 @@
+{
+  "schema": "projection-1",
+  "version": 1,
+  "modelVersion": "profile-films-0.1.0",
+  "algorithm": {
+    "placeK": 4
+  },
+  "ids": [],
+  "coords": [],
+  "seeds": {
+    "vectors": [],
+    "coords": []
+  }
+}
