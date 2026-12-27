@@ -9,12 +9,12 @@
  */
 
 import { FEATURES, GROUP_HUES } from "../../src/core/features.js";
-import { MECHANICS } from "../../domains/games/mechanics.js";
-import { decodeSpec, randomSeed } from "../../src/core/lexicon.js";
-import { PLATFORM_RULES, clampVectorForPlatform, isBoardOnly } from "../../domains/games/platformRules.js";
+import { MECHANICS } from "./mechanics.js";
+import { decodeSpec, randomSeed } from "../../core/lexicon.js";
+import { PLATFORM_RULES, clampVectorForPlatform, isBoardOnly } from "./platformRules.js";
 import { nearestVectors } from "../../core/math/metrics.js";
-import { copyText } from "./clipboard.js";
-import { escapeHtml } from "./dom.js";
+import { copyText } from "../../core/ui/clipboard.js";
+import { escapeHtml } from "../../core/ui/dom.js";
 
 /** Один рычаг детализации вместо двух лимитов: расшифровки + связки вместе. */
 const DETAIL_LEVELS = [
@@ -304,7 +304,8 @@ export function openPromptSettings(state, hypothesis, callbacks) {
 
   function currentSpec() {
     if (!state.lexicon) return null;
-    return decodeSpec(hypothesis.vector, state.lexicon, hypothesis.seed, promptSettings);
+    const excludedPlatforms = isBoardOnly(promptSettings.platforms) ? ["настольная"] : [];
+    return decodeSpec(hypothesis.vector, state.lexicon, hypothesis.seed, { ...promptSettings, excludedPlatforms });
   }
 
   function renderCard(flash) {

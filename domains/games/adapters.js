@@ -6,6 +6,15 @@
  */
 
 import { MECHANICS } from "./mechanics.js";
+import { isBoardOnly } from "./platformRules.js";
+
+/**
+ * Носители, исключаемые из трактовок лексикона: режим «только настольная»
+ * отбрасывает чтения, несовместимые с настольным форматом.
+ */
+export function excludedPlatformsFor(platforms) {
+  return isBoardOnly(platforms) ? ["настольная"] : [];
+}
 
 /**
  * Слой тегов домена: поле объекта с тегами, словарь и ключи надписей.

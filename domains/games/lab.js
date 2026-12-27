@@ -8,7 +8,7 @@
  * в режиме посева вместо них — ползунок числа точек.
  */
 
-import { escapeHtml } from "./dom.js";
+import { escapeHtml } from "../../core/ui/dom.js";
 
 /**
  * @param {HTMLElement} host контейнер

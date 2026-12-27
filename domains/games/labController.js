@@ -5,21 +5,19 @@
  */
 
 import { renderLab, refreshLabResults } from "./lab.js";
-import { spaceFill } from "./map.js";
-import { session } from "./session.js";
+import { spaceFill } from "../../core/ui/map.js";
+import { session } from "../../core/ui/session.js";
 import {
   mutate,
-  mutateMechanics,
   combine,
-  combineMechanics,
   findUnusualCombinations,
   describeHypothesis,
-  suggestStrengths,
   detectTensions,
   tensionReport,
-} from "../../src/core/hypotheses.js";
-import { randomSeed } from "../../src/core/lexicon.js";
-import { clampVectorForPlatform } from "../../domains/games/platformRules.js";
+} from "../../core/hypotheses.js";
+import { mutateMechanics, combineMechanics, suggestStrengths } from "./promptTexts.js";
+import { randomSeed } from "../../core/lexicon.js";
+import { clampVectorForPlatform } from "./platformRules.js";
 import { makeRandom } from "../../core/math/metrics.js";
 import { placeAmongAnchorsWithNovelty, seedSpace } from "../../core/math/projection.js";
 import { novelty } from "../../core/math/density.js";
@@ -312,7 +310,7 @@ export function createLabController(state, hooks) {
     // точек. Если Worker недоступен (например, file://) — синхронный расчёт.
     let worker = null;
     try {
-      worker = new Worker(new URL("./seedWorker.js", import.meta.url), { type: "module" });
+      worker = new Worker(new URL("../../core/ui/seedWorker.js", import.meta.url), { type: "module" });
     } catch {
       worker = null;
     }

@@ -562,3 +562,83 @@ workflow-условия на месте; grep-инвариант и golden зе�
    единственный источник правды (фиксируется в `contract.md`).
 
 После подтверждения — начать с шага 0 (baseline) и шага 1.
+
+---
+
+## Ход выполнения (для продолжения работы)
+
+Ветка: `refactor/multidomain` (main не трогать). Все шаги — отдельными коммитами.
+
+### Сделано и закоммичено
+
+- **Шаг 0** — baseline golden в `domains/games/tests/golden/` — коммит `3546522`.
+- **Шаг 1** — `core/` каркас, `domains/games/manifest.json`, `domains/games/rubric.json`,
+  `core/manifest.js`, `core/state/vector.js` — коммит `144ce29`.
+- **Шаг 2** — `src/core/{metrics,pca,sobol,projection,clustering,density}.js` → `core/math/`,
+  `overlap.js`, `mechanicsSpace.js` → `core/tags/{overlap,tagSpace}.js` — коммит `ce98c31`.
+- **Шаг 3** — `domains/games/{mechanics.json,mechanics.js,platformRules.js,lexicon.json}`,
+  `data/lexicon.json` — генерируемая копия, импорты обновлены — коммит `58c0a19`.
+- **Шаг 4** — `src/ui/*` → `core/ui/*`, `core/ui/domain.js`, `domains/games/texts.json`,
+  `domains/games/adapters.js`, generic-поля из манифеста (`model.facets`, `model.groupField`,
+  `model.sizeField`, `state.domain`), `index.html` (`data-domain="games"`, `core/ui/main.js`) —
+  коммит `8dc32b8`; фиксы после ручной проверки: меточный `continue gameLoop` в
+  `visibleIndices` и `model.facets.genres/platforms` в `promptSettings.js` — коммит `08eb71b`.
+- **Шаг 5** — `core/plugins.js` (`loadPlugin(manifest, slot)`, путь `../${path}` от `core/`),
+  `domains/games/card.js` (`renderGameCard` + тексты), `core/ui/clipboard.js` (`copyText`),
+  `core/ui/inspector.js` — только generic-каркас (`renderProfile`, `renderClusterCard`,
+  `renderHypothesisCard`, `renderMechanicsSection` по `state.domain.tagLayer`),
+  `main.js` грузит плагин `card` — коммит `212d97b`.
+
+Проверки на момент шага 5: `imports_check`, `core_check`, `ui_check` — зелёные;
+`validate_games/lexicon/mechanics` — exit 0; `build_data` не меняет `data/`/`api/`.
+
+### Шаг 6 — слот `promptBridge` (завершён)
+
+- `core/lexicon.js`, `core/hypotheses.js` — перенесены из `src/core/`. В лексиконе
+  `opts.platforms` заменён на `opts.excludedPlatforms` (чтения с `notPlatforms` ∩
+  excluded отбрасываются); в hypotheses остались только алгоритмы.
+- `domains/games/promptTexts.js` — тексты промпта, `STRENGTH_NAMES`, `suggestStrengths`,
+  `mutateMechanics`, `combineMechanics`, `buildDesignPrompt`, `buildDesignPromptTemplate`.
+- `domains/games/{promptActions,promptSettings,lab,labController}.js` — перенесены из
+  `core/ui/`; `domains/games/promptBridge.js` — фабрика `createPromptBridge(state, hooks)`;
+  `core/ui/promptBridge.js` — оболочка `loadPromptBridge` через `loadPlugin`.
+- `core/ui/main.js` грузит слот динамически; без плагина кнопка и вкладка лаборатории
+  не показываются, карточки получают пустые actions. Адаптеры домена подгружаются
+  модулем (`loadAdaptersFrom`) и кладутся в `state.domain.adapters`.
+- Отклонение от черновика: fallback `buildDesignPrompt` в `core/ui/inspector.js` не
+  заменялся импортом домена (core не импортирует домен статически) — удалён как
+  недостижимый: кнопка копирования рендерится только при `actions.buildPrompt`,
+  который всегда даёт плагин.
+- Фильтр настольных чтений в сводке карточек: `domains/games/adapters.js` экспортирует
+  `excludedPlatformsFor(platforms)` (inspector вызывает через `state.domain.adapters`);
+  card.js использует `isBoardOnly` напрямую.
+- `core/math/projection.js`: импорт `buildTensionModel/tensionScore` → `../hypotheses.js`.
+- `tools/{build_data,make_idea,ui_check,core_check,validate_lexicon}.mjs` — импорты из
+  `core/` и `domains/games/promptTexts.js`; board-спеки через `excludedPlatforms`.
+
+Проверки шага 6: `imports_check`, `core_check`, `ui_check` — зелёные;
+`validate_games/lexicon/mechanics` — exit 0; `build_data` не меняет `data/`/`api/`;
+`api/prompt.txt` и `api/ideas.json` байт-в-байт совпадают с golden; Node-смоук
+`loadPromptBridge` (фабрика, промпты игры/гипотезы, board-блок, null-слот) — OK.
+Ручная проверка сайта (карточка, «Настроить промпт», лаборатория) — за пользователем
+(`run.bat`).
+
+### Дальше по плану
+
+- **Шаг 7** — `core/storage.js` (`nsKey`/`read`/`write`, fallback в память, без `migrateLegacy`).
+- **Шаг 8** — `build/build_data.mjs`, `domains/games/tools/*`, обёртки `tools/*`,
+  workflow, `build/checks/grep_invariant.mjs`, golden-тесты.
+- **Шаг 9** — `Docs/refactor/contract.md`, чеклист нового домена, обновление Docs.
+- **Шаг 10** — синхронизация `main` → ветка, перезафиксировать golden, все проверки,
+  атомарный мерж в `main`.
+
+### Важные договорённости
+
+- CRLF: файлы репозитория с CRLF; при пакетных заменах нормализовать `\r\n` → `\n` при
+  чтении и обратно при записи.
+- `create_new_file` не перезаписывает существующие файлы — для замены использовать
+  временный `*.new` + `Move-Item -Force` или `edit_file`.
+- PowerShell плохо экранирует многострочный `node -e` — сложные замены выносить в
+  временные `.mjs`-скрипты и удалять их.
+- `core/plugins.js` импортирует плагины как `` `../${path}` `` (от каталога `core/`);
+  `manifest.plugins` содержит пути от корня сайта (`domains/games/...`).

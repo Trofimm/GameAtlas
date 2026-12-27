@@ -14,7 +14,7 @@ import { pairwiseDistances, knnIndices, trustworthiness } from "../core/math/met
 import { projectTo2D, resolveProjection } from "../core/math/projection.js";
 import { buildWardTree, sliceAtHeight, heightForClusterCount } from "../core/math/clustering.js";
 import { knnDensity, novelty } from "../core/math/density.js";
-import { mutate, combine, findUnusualCombinations, detectTensions } from "../src/core/hypotheses.js";
+import { mutate, combine, findUnusualCombinations, detectTensions } from "../core/hypotheses.js";
 import { makeRandom } from "../core/math/metrics.js";
 
 const raw = JSON.parse(readFileSync(new URL("../data/games.json", import.meta.url), "utf8"));

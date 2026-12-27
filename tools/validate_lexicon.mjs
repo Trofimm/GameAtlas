@@ -6,7 +6,7 @@
  */
 import { readFileSync } from "node:fs";
 import { FEATURES, MODEL_VERSION } from "../src/core/features.js";
-import { LEXICON_VERSION } from "../src/core/lexicon.js";
+import { LEXICON_VERSION } from "../core/lexicon.js";
 import { PLATFORM_RULES } from "../domains/games/platformRules.js";
 
 const errors = [];

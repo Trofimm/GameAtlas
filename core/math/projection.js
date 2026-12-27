@@ -20,7 +20,7 @@
 import { makeRandom, pairwiseDistances, sqDistance } from "./metrics.js";
 import { project as pcaProject } from "./pca.js";
 // Временно: алгоритмы гипотез ещё не перенесены в core (отдельный шаг).
-import { buildTensionModel, tensionScore } from "../../src/core/hypotheses.js";
+import { buildTensionModel, tensionScore } from "../hypotheses.js";
 import { sobolPoints } from "./sobol.js";
 
 /**

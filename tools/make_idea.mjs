@@ -21,15 +21,9 @@ import { fileURLToPath } from "node:url";
 import { toVector } from "../src/core/features.js";
 import { MECHANICS } from "../domains/games/mechanics.js";
 import { makeRandom } from "../core/math/metrics.js";
-import {
-  mutate,
-  mutateMechanics,
-  combine,
-  combineMechanics,
-  findUnusualCombinations,
-  buildDesignPrompt,
-} from "../src/core/hypotheses.js";
-import { decodeSpec, buildIdeaSpec } from "../src/core/lexicon.js";
+import { mutate, combine, findUnusualCombinations } from "../core/hypotheses.js";
+import { mutateMechanics, combineMechanics, buildDesignPrompt } from "../domains/games/promptTexts.js";
+import { decodeSpec, buildIdeaSpec } from "../core/lexicon.js";
 import { novelty } from "../core/math/density.js";
 import { clampVectorForPlatform, platformPromptFragments } from "../domains/games/platformRules.js";
 import { round } from "./lib.mjs";
@@ -102,7 +96,7 @@ const near = novelty(roundedVector, vectors);
 // то же, что сайт показывает в окне «Настроить промпт». Для JSON каждая
 // цифра подписана (index, key, label, value), для промпта — текстовый блок.
 const ideaSeed = randomInt(0, 2 ** 31) >>> 0;
-const specOpts = { maxFeatures: 7, maxPairs: 3, threshold: 0.3, platforms };
+const specOpts = { maxFeatures: 7, maxPairs: 3, threshold: 0.3, excludedPlatforms: platforms };
 const promptSpec = decodeSpec(roundedVector, lexicon, ideaSeed, specOpts);
 const spec = buildIdeaSpec(roundedVector, lexicon, ideaSeed, specOpts);
 const idea = {

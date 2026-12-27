@@ -6,8 +6,7 @@
  * сдвиг одного ползунка не перетасовывает трактовки остальных характеристик.
  */
 
-import { FEATURES } from "./features.js";
-import { isBoardOnly } from "../../domains/games/platformRules.js";
+import { FEATURES } from "../src/core/features.js";
 
 export const LEXICON_VERSION = "lexicon-1.1.0";
 
@@ -63,7 +62,7 @@ export function bandFor(value, threshold) {
  * @param {number[]} vector профиль (порядок FEATURES)
  * @param {object} lexicon матрица из data/lexicon.json
  * @param {number} seed seed трактовки
- * @param {object} opts { maxFeatures = 7, maxPairs = 3, threshold = 0.30, platforms = [] }
+ * @param {object} opts { maxFeatures = 7, maxPairs = 3, threshold = 0.30, excludedPlatforms = [] }
  * @returns {{seed:number, invariants:object[], pairs:object[]}}
  */
 export function decodeSpec(vector, lexicon, seed, opts) {
@@ -71,8 +70,8 @@ export function decodeSpec(vector, lexicon, seed, opts) {
   const maxFeatures = o.maxFeatures == null ? 7 : o.maxFeatures;
   const maxPairs = o.maxPairs == null ? 3 : o.maxPairs;
   const threshold = o.threshold == null ? 0.3 : o.threshold;
-  // Режим A (только настольная): чтения, несовместимые с настолом, отбрасываются.
-  const boardOnly = isBoardOnly(o.platforms);
+  // Исключённые носители: чтения, несовместимые с ними, отбрасываются.
+  const excludedPlatforms = Array.isArray(o.excludedPlatforms) ? o.excludedPlatforms : [];
 
   const keyIndex = {};
   FEATURES.forEach((f, i) => {
@@ -93,7 +92,7 @@ export function decodeSpec(vector, lexicon, seed, opts) {
     if (!cell || !band || !cell[band]) continue;
     const rng = mulberry32((seed ^ hash32(f.key)) >>> 0);
     const allowed = cell[band].readings.map(normalizeReading).filter(
-      (r) => !boardOnly || !r.notPlatforms.includes("настольная"),
+      (r) => !excludedPlatforms.some((platform) => r.notPlatforms.includes(platform)),
     );
     // Пустым список быть не должен (данные проверяются tools/validate_lexicon.mjs);
     // страховка — fallback на первое нормализованное чтение.
@@ -143,7 +142,7 @@ export function decodeSpec(vector, lexicon, seed, opts) {
  * @param {number[]} vector профиль (порядок FEATURES)
  * @param {object} lexicon матрица из data/lexicon.json
  * @param {number} seed seed трактовки
- * @param {object} opts { maxFeatures, maxPairs, threshold, platforms }
+ * @param {object} opts { maxFeatures, maxPairs, threshold, excludedPlatforms }
  * @returns {{invariants:object[], pairs:object[]}}
  */
 export function buildIdeaSpec(vector, lexicon, seed, opts) {

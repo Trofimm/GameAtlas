@@ -15,8 +15,7 @@ import { isMobile, mobileMQ } from "./mobile.js";
 import { escapeHtml } from "./dom.js";
 import { renderSidebar, setMapMode } from "./sidebar.js";
 import { renderLegend, renderHelpScreen, showInfo } from "./help.js";
-import { createPromptActions } from "./promptActions.js";
-import { createLabController } from "./labController.js";
+import { loadPromptBridge } from "./promptBridge.js";
 import { session } from "./session.js";
 import { loadDomain } from "./domain.js";
 
@@ -88,7 +87,8 @@ async function boot() {
     savedProjection = null;
   }
 
-  const tagLayerAdapter = await resolveTagLayerFrom(manifest, texts);
+  const adapters = await loadAdaptersFrom(manifest);
+  const tagLayerAdapter = adapters?.resolveTagLayer ? adapters.resolveTagLayer(texts) : null;
   // Плагин слота `card`: карточка игрового объекта (домен).
   cardPlugin = await loadPlugin(manifest, "card");
 
@@ -98,13 +98,16 @@ async function boot() {
     manifest,
     tagLayerAdapter?.dictionary ?? null,
   );
-  state = createState(model, { ...domain, tagLayer: tagLayerAdapter });
-  promptActions = createPromptActions(state, {
+  state = createState(model, { ...domain, tagLayer: tagLayerAdapter, adapters });
+  // Плагин слота `promptBridge`: промпты и лаборатория домена. Без плагина
+  // лаборатория не показывается (generic-поведение).
+  const bridge = await loadPromptBridge(manifest, state, {
     renderInspector,
     requestRender,
     getSpacePoints: () => session.spacePoints,
   });
-  labController = createLabController(state, { renderInspector, requestRender, promptActions });
+  promptActions = bridge?.promptActions ?? null;
+  labController = bridge?.labController ?? null;
   // Сенсорный экран: крупнее зона захвата точек и раньше появляются подписи.
   state.isTouch = window.matchMedia("(pointer: coarse)").matches;
   // Узкий экран: старт с отдаления, чтобы точки слились в читаемые кластеры;
@@ -129,14 +132,13 @@ async function boot() {
 }
 
 /**
- * Дескриптор слоя тегов: подгружается из адаптеров домена, если манифест
- * их указывает (manifest.adapters). Core не импортирует домен статически.
+ * Адаптеры домена: модуль подгружается динамически, если манифест его
+ * указывает (manifest.adapters). Core не импортирует домен статически.
  */
-async function resolveTagLayerFrom(manifest, texts) {
+async function loadAdaptersFrom(manifest) {
   if (!manifest.adapters) return null;
   try {
-    const module = await import(`../../${manifest.adapters}`);
-    return module.resolveTagLayer(texts);
+    return await import(`../../${manifest.adapters}`);
   } catch {
     return null;
   }
@@ -206,6 +208,12 @@ function layout() {
   canvas = document.getElementById("canvas");
   ctx = canvas.getContext("2d");
 
+  // Без плагина promptBridge лаборатории нет: кнопка и вкладка не показываются.
+  if (!labController) {
+    document.getElementById("btn-lab")?.remove();
+    document.querySelector('#tabbar .tab[data-tab="lab"]')?.remove();
+  }
+
   document.body.dataset.tab = "map";
   renderSidebar(state, { requestRender, focusOn, renderInspector });
   renderLegend(state);
@@ -257,7 +265,7 @@ function focusOn(index) {
 function bindEvents() {
   bindCanvasInput(canvas, state, { renderInspector, requestRender });
 
-  document.getElementById("btn-lab").addEventListener("click", () => {
+  document.getElementById("btn-lab")?.addEventListener("click", () => {
     if (isMobile()) {
       setTab("lab");
       return;
@@ -326,7 +334,7 @@ function renderInspector() {
 
   if (selection.type === "game") {
     if (cardPlugin?.renderGameCard) {
-      cardPlugin.renderGameCard(inspector, state, selection.index, renderInspector, promptActions.gameActions(selection.index));
+      cardPlugin.renderGameCard(inspector, state, selection.index, renderInspector, promptActions?.gameActions(selection.index) ?? {});
     } else {
       inspector.innerHTML = `<div class="inspector-empty">${texts.inspector?.empty ?? ""}</div>`;
     }
@@ -334,10 +342,10 @@ function renderInspector() {
     renderClusterCard(inspector, state, selection.cluster, renderInspector);
   } else if (selection.type === "hypothesis") {
     const hypothesis = session.hypotheses.find((h) => h.index === selection.index);
-    if (hypothesis) renderHypothesisCard(inspector, state, hypothesis, renderInspector, promptActions.hypothesisActions(hypothesis));
+    if (hypothesis) renderHypothesisCard(inspector, state, hypothesis, renderInspector, promptActions?.hypothesisActions(hypothesis) ?? {});
   } else if (selection.type === "space") {
-    const point = labController.spacePointCard(selection.index);
-    if (point) renderHypothesisCard(inspector, state, point, renderInspector, promptActions.hypothesisActions(point));
+    const point = labController?.spacePointCard(selection.index);
+    if (point) renderHypothesisCard(inspector, state, point, renderInspector, promptActions?.hypothesisActions(point) ?? {});
   }
 
   // Выбор мог измениться из самой карточки (клик по соседу, происхождению,

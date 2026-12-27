@@ -17,15 +17,9 @@ import { fileURLToPath } from "node:url";
 import { FEATURES, FEATURE_KEYS, MODEL_VERSION, toVector } from "../src/core/features.js";
 import { MECHANICS, MECHANICS_VERSION } from "../domains/games/mechanics.js";
 import { makeRandom } from "../core/math/metrics.js";
-import {
-  mutate,
-  mutateMechanics,
-  combine,
-  combineMechanics,
-  findUnusualCombinations,
-  buildDesignPromptTemplate,
-} from "../src/core/hypotheses.js";
-import { buildIdeaSpec } from "../src/core/lexicon.js";
+import { mutate, combine, findUnusualCombinations } from "../core/hypotheses.js";
+import { mutateMechanics, combineMechanics, buildDesignPromptTemplate } from "../domains/games/promptTexts.js";
+import { buildIdeaSpec } from "../core/lexicon.js";
 import { novelty } from "../core/math/density.js";
 import { clampVectorForPlatform, platformPromptFragments } from "../domains/games/platformRules.js";
 import { loadAndValidate } from "./validate_games.mjs";
@@ -258,7 +252,7 @@ const pushIdea = (idea, rawVector, ideaSeed) => {
     out.formatLine = frag.formatLine;
   }
   out.vector = vector;
-  out.spec = specOf(vector, ideaSeed, isBoard ? { ...SPEC_OPTIONS, platforms: BOARD_PLATFORMS } : SPEC_OPTIONS);
+  out.spec = specOf(vector, ideaSeed, isBoard ? { ...SPEC_OPTIONS, excludedPlatforms: BOARD_PLATFORMS } : SPEC_OPTIONS);
   out.nearest = nearestOf(vector);
   ideas.push(out);
 };

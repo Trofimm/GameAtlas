@@ -4,17 +4,13 @@
  * трактовки (state.promptSettings, state.lexicon) и датасета.
  */
 
-import { MECHANICS } from "../../domains/games/mechanics.js";
-import { decodeSpec, hash32 } from "../../src/core/lexicon.js";
-import {
-  buildDesignPrompt,
-  describeHypothesis,
-  tensionReport,
-  buildTensionModel,
-  suggestStrengths,
-} from "../../src/core/hypotheses.js";
+import { MECHANICS } from "./mechanics.js";
+import { decodeSpec, hash32 } from "../../core/lexicon.js";
+import { describeHypothesis, tensionReport, buildTensionModel } from "../../core/hypotheses.js";
+import { buildDesignPrompt, suggestStrengths } from "./promptTexts.js";
 import { placeAmongAnchorsWithNovelty } from "../../core/math/projection.js";
 import { openPromptSettings } from "./promptSettings.js";
+import { isBoardOnly } from "./platformRules.js";
 
 /**
  * @param {object} state состояние приложения
@@ -41,7 +37,8 @@ export function createPromptActions(state, hooks) {
     const genres = settings?.genres ?? promptSettings.genres;
     const platforms = settings?.platforms ?? promptSettings.platforms;
     const platformAdjustments = settings?.platformAdjustments ?? [];
-    const spec = lexicon ? decodeSpec(vector, lexicon, seed, { ...promptSettings, platforms }) : null;
+    const excludedPlatforms = platforms.length && isBoardOnly(platforms) ? ["настольная"] : [];
+    const spec = lexicon ? decodeSpec(vector, lexicon, seed, { ...promptSettings, platforms, excludedPlatforms }) : null;
     const mechanicIds = settings?.mechanics ?? promptSettings.mechanics;
     const mechanics = mechanicIds
       .map((id) => MECHANICS.find((m) => m.id === id))

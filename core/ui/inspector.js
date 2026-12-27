@@ -8,8 +8,7 @@
  */
 
 import { FEATURES, GROUP_HUES } from "../../src/core/features.js";
-import { buildDesignPrompt } from "../../src/core/hypotheses.js";
-import { decodeSpec } from "../../src/core/lexicon.js";
+import { decodeSpec } from "../lexicon.js";
 import { copyText } from "./clipboard.js";
 import { escapeHtml } from "./dom.js";
 import { formatHours } from "./format.js";
@@ -356,13 +355,16 @@ function renderMechanicsSection(root, mechanics, tagLayer = null) {
  * actions: { onConfigure(), buildPrompt() }.
  */
 function renderPromptSection(root, state, vector, seed, actions = {}) {
-  const { model } = state;
   const promptSection = document.createElement("div");
   promptSection.className = "section";
 
-  // Краткая сводка текущей трактовки (seed воспроизводим).
+  // Краткая сводка текущей трактовки (seed воспроизводим). Исключённые
+  // носители задаёт домен через адаптеры (фильтр чтений лексикона).
   if (state.lexicon) {
-    const spec = decodeSpec(vector, state.lexicon, seed, state.promptSettings);
+    const settings = state.promptSettings ?? {};
+    const excludedPlatforms =
+      state.domain?.adapters?.excludedPlatformsFor?.(settings.platforms) ?? [];
+    const spec = decodeSpec(vector, state.lexicon, seed, { ...settings, excludedPlatforms });
     const summary = document.createElement("div");
     summary.className = "chips";
     summary.style.marginBottom = "0.5rem";
@@ -389,21 +391,21 @@ function renderPromptSection(root, state, vector, seed, actions = {}) {
     promptActions.appendChild(configureBtn);
   }
 
-  const promptBtn = document.createElement("button");
-  promptBtn.className = "btn primary";
-  promptBtn.textContent = "Скопировать промпт";
-  promptBtn.title = "Промпт для любого ИИ: придумать правила новой игры по этому профилю";
-  promptBtn.addEventListener("click", async () => {
-    const text = actions.buildPrompt
-      ? actions.buildPrompt()
-      : buildDesignPrompt(vector, model.games, model.vectors);
-    const ok = await copyText(text);
-    promptBtn.textContent = ok ? "Скопировано ✓" : "Не удалось скопировать";
-    setTimeout(() => {
-      promptBtn.textContent = "Скопировать промпт";
-    }, 2000);
-  });
-  promptActions.appendChild(promptBtn);
+  // Сборку промпта задаёт домен (actions.buildPrompt); без неё кнопки нет.
+  if (actions.buildPrompt) {
+    const promptBtn = document.createElement("button");
+    promptBtn.className = "btn primary";
+    promptBtn.textContent = "Скопировать промпт";
+    promptBtn.title = "Промпт для любого ИИ: придумать правила новой игры по этому профилю";
+    promptBtn.addEventListener("click", async () => {
+      const ok = await copyText(actions.buildPrompt());
+      promptBtn.textContent = ok ? "Скопировано ✓" : "Не удалось скопировать";
+      setTimeout(() => {
+        promptBtn.textContent = "Скопировать промпт";
+      }, 2000);
+    });
+    promptActions.appendChild(promptBtn);
+  }
   promptSection.appendChild(promptActions);
 
   const hint = document.createElement("div");

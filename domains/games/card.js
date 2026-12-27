@@ -8,8 +8,9 @@
 
 import { FEATURES, GROUP_HUES } from "../../src/core/features.js";
 import { MECHANICS } from "./mechanics.js";
-import { buildDesignPrompt } from "../../src/core/hypotheses.js";
-import { decodeSpec, hash32 } from "../../src/core/lexicon.js";
+import { buildDesignPrompt } from "./promptTexts.js";
+import { decodeSpec, hash32 } from "../../core/lexicon.js";
+import { isBoardOnly } from "./platformRules.js";
 import { neighborsOf } from "../../core/ui/state.js";
 import { escapeHtml } from "../../core/ui/dom.js";
 import { formatHours } from "../../core/ui/format.js";
@@ -264,9 +265,12 @@ function renderPromptSection(root, state, vector, seed, actions = {}) {
   const promptSection = document.createElement("div");
   promptSection.className = "section";
 
-  // Краткая сводка текущей трактовки (seed воспроизводим).
+  // Краткая сводка текущей трактовки (seed воспроизводим). Настольный
+  // формат (режим A) отбрасывает несовместимые чтения лексикона.
   if (state.lexicon) {
-    const spec = decodeSpec(vector, state.lexicon, seed, state.promptSettings);
+    const settings = state.promptSettings ?? {};
+    const excludedPlatforms = isBoardOnly(settings.platforms) ? ["настольная"] : [];
+    const spec = decodeSpec(vector, state.lexicon, seed, { ...settings, excludedPlatforms });
     const summary = document.createElement("div");
     summary.className = "chips";
     summary.style.marginBottom = "0.5rem";

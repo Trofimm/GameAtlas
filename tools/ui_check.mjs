@@ -8,8 +8,9 @@ import { computeMarkers, pointRadius, sizeOf, drawLabels, pickLabel, makeTransfo
 import { placeAmongAnchors, convexHull, seedSpace } from "../core/math/projection.js";
 import { sobolPoints } from "../core/math/sobol.js";
 import { makeRandom } from "../core/math/metrics.js";
-import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildTensionModel, tensionScore, buildDesignPrompt, buildDesignPromptTemplate } from "../src/core/hypotheses.js";
-import { decodeSpec } from "../src/core/lexicon.js";
+import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildTensionModel, tensionScore } from "../core/hypotheses.js";
+import { buildDesignPrompt, buildDesignPromptTemplate } from "../domains/games/promptTexts.js";
+import { decodeSpec } from "../core/lexicon.js";
 import { matchesSearch, searchGames } from "../core/ui/search.js";
 import { MECHANICS } from "../domains/games/mechanics.js";
 
