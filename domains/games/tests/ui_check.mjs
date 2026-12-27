@@ -122,6 +122,33 @@ for (const scale of [2, 4, 8]) {
 }
 state.view.scale = 1;
 
+// Регрессия: фильтр «wa» — совпадающие Warcraft I/II подписываются оба.
+// Раньше соседний Warcraft III занимал свободную сторону раньше пары,
+// и плашка Warcraft I пропускалась (виден только Warcraft II).
+{
+  const w1 = model.items.findIndex((g) => g.id === "warcraft-1");
+  const w2 = model.items.findIndex((g) => g.id === "warcraft-2");
+  if (w1 < 0 || w2 < 0) throw new Error("Warcraft I/II не найдены в агрегате");
+  state.search = "wa";
+  state.layers.clusters = false;
+  state.view.scale = 2;
+  const { points } = computeMarkers(state, 1200, 800);
+  const stubCtx = {
+    font: "", textAlign: "", textBaseline: "", fillStyle: "",
+    measureText: (s) => ({ width: s.length * 6.2 }),
+    fillRect: () => {}, fillText: () => {},
+  };
+  const hits = drawLabels(stubCtx, state, makeTransform(state, 1200, 800), points, null, []);
+  const labeledIds = new Set(hits.map((h) => h.index));
+  if (!labeledIds.has(w1) || !labeledIds.has(w2)) {
+    throw new Error("Фильтр «wa»: плашки совпадающих Warcraft I/II должны рисоваться обе");
+  }
+  state.search = "";
+  state.layers.clusters = true;
+  state.view.scale = 1;
+  console.log("\nФильтр «wa»: обе плашки совпадающих Warcraft I/II на месте: OK");
+}
+
 // Размер точек по часам (лог-шкала от диапазона датасета).
 console.log("\nРазмер точек по активности:");
 console.log(`  диапазон часов: ${model.hoursExtent[0]} .. ${model.hoursExtent[1]}`);

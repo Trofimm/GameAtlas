@@ -459,9 +459,12 @@ function groupLabelRects(ctx, state, t) {
  * Плашки не должны накрывать друг друга и ориентиры групп: у каждой
  * подписи четыре позиции-кандидата (выше, ниже, правее, левее точки),
  * берётся первая свободная. Приоритет — выбранный объект, затем
- * крупнейшие по метрике: у совпадающих точек метки разъезжаются по
- * разные стороны. Если свободного места нет, подпись пропускается
- * (кроме выбранного объекта — он виден всегда).
+ * крупнейшие по метрике. Совпадающие точки подписываются одной группой
+ * раньше остальных: иначе соседняя крупная точка занимает единственную
+ * свободную сторону и название второго объекта пропадает (жалоба:
+ * фильтр «wa» — Warcraft I пропадал, оставался только Warcraft II).
+ * Если свободного места нет, подпись пропускается (кроме выбранного
+ * объекта — он виден всегда).
  */
 export function drawLabels(ctx, state, t, points, selected, groupRects = []) {
   const { model } = state;
@@ -481,11 +484,27 @@ export function drawLabels(ctx, state, t, points, selected, groupRects = []) {
     return sizeOf(model.items[b], state) - sizeOf(model.items[a], state) || a - b;
   });
 
+  // Совпадающие на экране точки — одной группой, в порядке приоритета.
+  const screen = new Map(labeled.map((i) => [i, t.toScreen(state.coords[i])]));
+  const groups = [];
+  for (const i of labeled) {
+    const [x, y] = screen.get(i);
+    const group = groups.find((g) => {
+      const [gx, gy] = screen.get(g[0]);
+      return Math.hypot(x - gx, y - gy) < 2;
+    });
+    if (group) group.push(i);
+    else groups.push([i]);
+  }
+  const ordered = [];
+  for (const g of groups) if (g.length > 1 || g[0] === selected) ordered.push(...g);
+  for (const g of groups) if (g.length === 1 && g[0] !== selected) ordered.push(g[0]);
+
   const placed = [...groupRects];
   const hits = (r) => placed.some((k) => r.x0 < k.x1 && r.x1 > k.x0 && r.y0 < k.y1 && r.y1 > k.y0);
 
-  for (const index of labeled) {
-    const [sx, sy] = t.toScreen(state.coords[index]);
+  for (const index of ordered) {
+    const [sx, sy] = screen.get(index);
     const text = model.items[index].title;
     const w = ctx.measureText(text).width;
     const padX = 5;
