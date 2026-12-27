@@ -21,10 +21,13 @@ jobs:
         run: node tools/build_data.mjs --seed $(date +%s)
 
       # Коммитим только пул идей: агрегат и схема не зависят от seed.
+      # Эталон golden/ideas.json следует за ротацией, чтобы golden-сверка
+      # в CI не блокировала PR из-за легитимной смены seed.
       - name: Commit rotated ideas
         run: |
+          node domains/games/tests/golden_snapshot.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add api/ideas.json
+          git add api/ideas.json domains/games/tests/golden/
           git diff --cached --quiet || git commit -m "chore: rotate ideas [skip ci]"
           git push

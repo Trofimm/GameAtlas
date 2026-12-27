@@ -3,7 +3,7 @@
  * с эталонами domains/games/tests/golden/, контрольные соседи — с эталонным
  * kNN. Ловит непреднамеренный дрейф алгоритмов при рефакторинге.
  *
- * Запуск: node build/checks/golden_check.mjs (после build_data).
+ * Запуск: node domains/games/tests/golden_check.mjs (после build_data).
  * Если данные main изменились легитимно (новые игры, ротация идей),
  * эталоны перезафиксируются от текущего main — не подгоняются под ветку.
  */
@@ -11,10 +11,10 @@ import { readFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { toVector } from "../../src/core/features.js";
-import { pairwiseDistances, knnIndices } from "../../core/math/metrics.js";
+import { toVector } from "../../../src/core/features.js";
+import { pairwiseDistances, knnIndices } from "../../../core/math/metrics.js";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const goldenDir = join(root, "domains", "games", "tests", "golden");
 
 const pairs = [

@@ -89,14 +89,14 @@ async function boot() {
 
   const adapters = await loadAdaptersFrom(manifest);
   const tagLayerAdapter = adapters?.resolveTagLayer ? adapters.resolveTagLayer(texts) : null;
-  // Плагин слота `card`: карточка игрового объекта (домен).
+  // Плагин слота `card`: карточка объекта (домен).
   cardPlugin = await loadPlugin(manifest, "card");
 
   const model = buildModel(
     raw[manifest.data.itemsKey] ?? [],
     savedProjection,
     manifest,
-    tagLayerAdapter?.dictionary ?? null,
+    tagLayerAdapter,
   );
   state = createState(model, { ...domain, tagLayer: tagLayerAdapter, adapters });
   // Плагин слота `promptBridge`: промпты и лаборатория домена. Без плагина
@@ -332,9 +332,9 @@ function renderInspector() {
 
   inspector.innerHTML = "";
 
-  if (selection.type === "game") {
-    if (cardPlugin?.renderGameCard) {
-      cardPlugin.renderGameCard(inspector, state, selection.index, renderInspector, promptActions?.gameActions(selection.index) ?? {});
+  if (selection.type === "item") {
+    if (cardPlugin?.renderItemCard) {
+      cardPlugin.renderItemCard(inspector, state, selection.index, renderInspector, promptActions?.itemActions(selection.index) ?? {});
     } else {
       inspector.innerHTML = `<div class="inspector-empty">${texts.inspector?.empty ?? ""}</div>`;
     }
@@ -362,7 +362,7 @@ function updateStatus() {
     String(template ?? "").replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""));
   document.getElementById("stat-count").textContent = fill(status.count, {
     visible: visible.length,
-    total: state.model.games.length,
+    total: state.model.items.length,
   });
   document.getElementById("status").textContent =
     fill(status.line, {

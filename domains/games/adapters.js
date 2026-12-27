@@ -11,10 +11,26 @@ import { isBoardOnly } from "./platformRules.js";
 /**
  * Носители, исключаемые из трактовок лексикона: режим «только настольная»
  * отбрасывает чтения, несовместимые с настольным форматом.
+ * settings — настройки промпта (поле platforms).
  */
-export function excludedPlatformsFor(platforms) {
-  return isBoardOnly(platforms) ? ["настольная"] : [];
+export function excludedTargetsFor(settings) {
+  return isBoardOnly(settings?.platforms) ? ["настольная"] : [];
 }
+
+/**
+ * Дефолты настроек промпта (core хранит их как есть, не зная имён полей).
+ * Пустые массивы — жанр и носитель свободны; теги слоя не выбраны.
+ * Порог трактовки в UI не вынесен: декодер использует дефолт 0.30.
+ * Сырой вектор включён всегда; детализация по умолчанию максимальная.
+ */
+export const promptSettingsDefaults = {
+  maxFeatures: 10,
+  maxPairs: 5,
+  includeNeighbors: true,
+  genres: [],
+  platforms: [],
+  mechanics: [],
+};
 
 /**
  * Слой тегов домена: поле объекта с тегами, словарь и ключи надписей.

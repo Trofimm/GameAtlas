@@ -144,7 +144,7 @@ export function createLabController(state, hooks) {
     // Механики игры в модели — массив объектов словаря (или null, если запись
     // не размечена). Для мутации и промпта удобнее массив id.
     const gameMechanicIds = (game) =>
-      Array.isArray(game.mechanics) ? game.mechanics.map((m) => m.id) : null;
+      Array.isArray(game.tags) ? game.tags.map((m) => m.id) : null;
 
     // Жанры и платформы гипотеза наследует от исходных систем без мутации —
     // просто объединяет наборы родителей.
@@ -155,20 +155,20 @@ export function createLabController(state, hooks) {
     if (state.lab.mode === "mutate") {
       // Посев от всех игр сразу: каждая система порождает одну мутировавшую
       // гипотезу — «новые территории» по всему пространству правил.
-      for (let i = 0; i < model.games.length; i += 1) {
+      for (let i = 0; i < model.items.length; i += 1) {
         const result = mutate(model.vectors[i], state.lab.mutation, random);
-        const sourceMechanics = gameMechanicIds(model.games[i]);
+        const sourceMechanics = gameMechanicIds(model.items[i]);
         results.push({
           vector: result.vector,
           changed: result.changed,
           deltas: result.deltas,
           origins: [i],
-          mechanics:
+          tags:
             sourceMechanics === null
               ? null
-              : mutateMechanics(sourceMechanics, state.lab.mechanicMutation, random),
-          genres: gameGenres(model.games[i]).slice(),
-          platforms: gamePlatforms(model.games[i]).slice(),
+              : mutateMechanics(sourceMechanics, state.lab.tagMutation, random),
+          genres: gameGenres(model.items[i]).slice(),
+          platforms: gamePlatforms(model.items[i]).slice(),
         });
       }
     } else if (state.lab.mode === "combine") {
@@ -176,13 +176,13 @@ export function createLabController(state, hooks) {
       // а в правом столбце показывается подсказка.
       if (state.lab.parents.length >= 2) {
         const parents = state.lab.parents;
-        const parentMechanics = parents.map((p) => gameMechanicIds(model.games[p]));
-        // Комбинация без мутаций: механики родителей объединяются как есть.
-        const mechanics = parentMechanics.some((ids) => ids !== null)
+        const parentMechanics = parents.map((p) => gameMechanicIds(model.items[p]));
+        // Комбинация без мутаций: теги родителей объединяются как есть.
+        const tags = parentMechanics.some((ids) => ids !== null)
           ? combineMechanics(parentMechanics)
           : null;
-        const genres = unionSorted(parents.map((p) => gameGenres(model.games[p])));
-        const platforms = unionSorted(parents.map((p) => gamePlatforms(model.games[p])));
+        const genres = unionSorted(parents.map((p) => gameGenres(model.items[p])));
+        const platforms = unionSorted(parents.map((p) => gamePlatforms(model.items[p])));
         for (let i = 0; i < 12; i += 1) {
           const result = combine(parents.map((p) => model.vectors[p]), random);
           results.push({
@@ -190,7 +190,7 @@ export function createLabController(state, hooks) {
             changed: result.changed,
             deltas: result.deltas,
             origins: parents,
-            mechanics,
+            tags,
             genres,
             platforms,
           });
@@ -204,9 +204,9 @@ export function createLabController(state, hooks) {
           changed: candidate.changed,
           deltas: candidate.vector.map((v, i) => v - model.vectors[candidate.origin][i]),
           origins: [candidate.origin],
-          mechanics: gameMechanicIds(model.games[candidate.origin]),
-          genres: gameGenres(model.games[candidate.origin]).slice(),
-          platforms: gamePlatforms(model.games[candidate.origin]).slice(),
+          tags: gameMechanicIds(model.items[candidate.origin]),
+          genres: gameGenres(model.items[candidate.origin]).slice(),
+          platforms: gamePlatforms(model.items[candidate.origin]).slice(),
         });
       }
     }
@@ -221,7 +221,7 @@ export function createLabController(state, hooks) {
       const vector = clamp.vector;
       // Размещение на карте и новизна — одним проходом по якорям.
       const placed = placeAmongAnchorsWithNovelty(vector, model.anchors, model.vectors.length);
-      const noveltyInfo = describeHypothesis(vector, model.games, model.vectors, result.origins, {
+      const noveltyInfo = describeHypothesis(vector, model.items, model.vectors, result.origins, {
         nearest: placed.nearest,
         nearestDistance: placed.nearestDistance,
         meanDistance: placed.meanDistance,
@@ -242,8 +242,8 @@ export function createLabController(state, hooks) {
         changed: result.changed,
         deltas: result.deltas,
         origins: result.origins,
-        // Набор механик гипотезы (id словаря) или null, если не размечен.
-        mechanics: result.mechanics ?? null,
+        // Набор тегов гипотезы (id словаря) или null, если не размечен.
+        tags: result.tags ?? null,
         // Унаследованные жанры и платформы исходных систем (без мутации).
         genres: result.genres ?? [],
         platforms: result.platforms ?? [],
@@ -477,7 +477,7 @@ export function createLabController(state, hooks) {
       novelty: {
         nearestDistance: sp.nearestDist[index],
         meanDistance: near.meanDistance,
-        nearestGame: model.games[near.nearest]?.title ?? null,
+        nearestItem: model.items[near.nearest]?.title ?? null,
         activeAxes: vector.filter((v) => v >= 0.5).length,
       },
       tensions: detectTensions(vector, model.vectors, promptActions.getTensionModel()),

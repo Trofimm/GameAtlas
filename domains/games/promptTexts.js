@@ -9,7 +9,6 @@
 import { FEATURES } from "../../src/core/features.js";
 import { MECHANICS } from "./mechanics.js";
 import { nearestVectors } from "../../core/math/metrics.js";
-import { formatSpecBlock } from "../../core/lexicon.js";
 import { platformPromptFragments } from "./platformRules.js";
 
 /** Ограничение значения характеристики диапазоном [0, 1]. */
@@ -120,6 +119,30 @@ export function combineMechanics(parentsIds) {
   return [...out].sort((a, b) => (MECHANIC_ORDER.get(a) ?? Infinity) - (MECHANIC_ORDER.get(b) ?? Infinity));
 }
 
+
+/** Текстовый блок спецификации для промпта проектирования игры. */
+export function formatSpecBlock(spec) {
+  const L = [];
+  L.push("РАСШИФРОВКА ПРОФИЛЯ — ОБЯЗАТЕЛЬНЫЕ ИНВАРИАНТЫ");
+  L.push(
+    "Случайная трактовка вектора (seed 0x" +
+      (spec.seed >>> 0).toString(16) +
+      "). Инварианты описывают свойства правил, а не жанр; выбранная трактовка — один из способов обеспечить инвариант. Выполни все инварианты и сделай трактовки узнаваемыми в правилах.",
+  );
+  spec.invariants.forEach((it, i) => {
+    L.push(
+      `${i + 1}. ${it.label} — ${it.value.toFixed(2)} (${it.band === "high" ? "высоко" : "низко"}).`,
+    );
+    L.push(`   Инвариант: ${it.invariant}`);
+    L.push(`   Трактовка: ${it.reading}`);
+  });
+  if (spec.pairs.length) {
+    L.push("");
+    L.push("СВЯЗКИ ХАРАКТЕРИСТИК (должны работать вместе)");
+    spec.pairs.forEach((p) => L.push(`- ${p.text}`));
+  }
+  return L.join("\n");
+}
 
 /**
  * Промпт для внешнего ИИ: придумать правила новой игры по профилю гипотезы.

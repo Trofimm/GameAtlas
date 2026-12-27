@@ -62,7 +62,7 @@ export function bandFor(value, threshold) {
  * @param {number[]} vector профиль (порядок FEATURES)
  * @param {object} lexicon матрица из data/lexicon.json
  * @param {number} seed seed трактовки
- * @param {object} opts { maxFeatures = 7, maxPairs = 3, threshold = 0.30, excludedPlatforms = [] }
+ * @param {object} opts { maxFeatures = 7, maxPairs = 3, threshold = 0.30, excludedTargets = [] }
  * @returns {{seed:number, invariants:object[], pairs:object[]}}
  */
 export function decodeSpec(vector, lexicon, seed, opts) {
@@ -71,7 +71,7 @@ export function decodeSpec(vector, lexicon, seed, opts) {
   const maxPairs = o.maxPairs == null ? 3 : o.maxPairs;
   const threshold = o.threshold == null ? 0.3 : o.threshold;
   // Исключённые носители: чтения, несовместимые с ними, отбрасываются.
-  const excludedPlatforms = Array.isArray(o.excludedPlatforms) ? o.excludedPlatforms : [];
+  const excludedTargets = Array.isArray(o.excludedTargets) ? o.excludedTargets : [];
 
   const keyIndex = {};
   FEATURES.forEach((f, i) => {
@@ -92,7 +92,7 @@ export function decodeSpec(vector, lexicon, seed, opts) {
     if (!cell || !band || !cell[band]) continue;
     const rng = mulberry32((seed ^ hash32(f.key)) >>> 0);
     const allowed = cell[band].readings.map(normalizeReading).filter(
-      (r) => !excludedPlatforms.some((platform) => r.notPlatforms.includes(platform)),
+      (r) => !excludedTargets.some((target) => r.notPlatforms.includes(target)),
     );
     // Пустым список быть не должен (данные проверяются tools/validate_lexicon.mjs);
     // страховка — fallback на первое нормализованное чтение.
@@ -142,7 +142,7 @@ export function decodeSpec(vector, lexicon, seed, opts) {
  * @param {number[]} vector профиль (порядок FEATURES)
  * @param {object} lexicon матрица из data/lexicon.json
  * @param {number} seed seed трактовки
- * @param {object} opts { maxFeatures, maxPairs, threshold, excludedPlatforms }
+ * @param {object} opts { maxFeatures, maxPairs, threshold, excludedTargets }
  * @returns {{invariants:object[], pairs:object[]}}
  */
 export function buildIdeaSpec(vector, lexicon, seed, opts) {
@@ -176,28 +176,4 @@ export function buildIdeaSpec(vector, lexicon, seed, opts) {
       text: p.text,
     })),
   };
-}
-
-/** Текстовый блок спецификации для промпта проектирования игры. */
-export function formatSpecBlock(spec) {
-  const L = [];
-  L.push("РАСШИФРОВКА ПРОФИЛЯ — ОБЯЗАТЕЛЬНЫЕ ИНВАРИАНТЫ");
-  L.push(
-    "Случайная трактовка вектора (seed 0x" +
-      (spec.seed >>> 0).toString(16) +
-      "). Инварианты описывают свойства правил, а не жанр; выбранная трактовка — один из способов обеспечить инвариант. Выполни все инварианты и сделай трактовки узнаваемыми в правилах.",
-  );
-  spec.invariants.forEach((it, i) => {
-    L.push(
-      `${i + 1}. ${it.label} — ${it.value.toFixed(2)} (${it.band === "high" ? "высоко" : "низко"}).`,
-    );
-    L.push(`   Инвариант: ${it.invariant}`);
-    L.push(`   Трактовка: ${it.reading}`);
-  });
-  if (spec.pairs.length) {
-    L.push("");
-    L.push("СВЯЗКИ ХАРАКТЕРИСТИК (должны работать вместе)");
-    spec.pairs.forEach((p) => L.push(`- ${p.text}`));
-  }
-  return L.join("\n");
 }

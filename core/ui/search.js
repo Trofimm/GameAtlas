@@ -53,7 +53,7 @@ export function matchesSearch(item, query, fields = []) {
  * затем название содержит запрос, затем совпадения по остальным полям.
  * Внутри группы сохраняется порядок датасета.
  */
-export function searchGames(items, query, limit = 12, fields = []) {
+export function searchItems(items, query, limit = 12, fields = []) {
   const tokens = words(query);
   if (!tokens.length) return [];
   const lower = query.trim().toLowerCase();
@@ -66,8 +66,8 @@ export function searchGames(items, query, limit = 12, fields = []) {
     let rank = 2;
     if (title.toLowerCase().startsWith(lower)) rank = 0;
     else if (matchesSubstring(title, tokens)) rank = 1;
-    scored.push({ game: item, rank });
+    scored.push({ item, rank });
   }
   scored.sort((a, b) => a.rank - b.rank);
-  return scored.slice(0, limit).map((entry) => entry.game);
+  return scored.slice(0, limit).map((entry) => entry.item);
 }

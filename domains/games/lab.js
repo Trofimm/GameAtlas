@@ -135,25 +135,25 @@ function renderBody(body, state, callbacks) {
       mechanicField.innerHTML = `
         <div class="field-label">
           <span>Мутация механик</span>
-          <b>${(lab.mechanicMutation * 100).toFixed(0)}%</b>
+          <b>${(lab.tagMutation * 100).toFixed(0)}%</b>
         </div>
-        <input type="range" id="lab-mechanic-mutation" min="1" max="100" value="${lab.mechanicMutation * 100}" />
+        <input type="range" id="lab-mechanic-mutation" min="1" max="100" value="${lab.tagMutation * 100}" />
         <div class="desc" style="margin-top:0.25rem">
-          ${lab.mechanicMutation < 0.33 ? "Пара тегов добавлена или убрана" : lab.mechanicMutation < 0.66 ? "Заметная перестройка набора механик" : "Почти полностью новый набор механик"}
+          ${lab.tagMutation < 0.33 ? "Пара тегов добавлена или убрана" : lab.tagMutation < 0.66 ? "Заметная перестройка набора механик" : "Почти полностью новый набор механик"}
         </div>
       `;
       left.appendChild(mechanicField);
 
       const mechanicSlider = mechanicField.querySelector("#lab-mechanic-mutation");
       mechanicSlider.addEventListener("input", (event) => {
-        lab.mechanicMutation = Math.max(0.01, Number(event.target.value) / 100);
+        lab.tagMutation = Math.max(0.01, Number(event.target.value) / 100);
         const label = mechanicField.querySelector("b");
-        label.textContent = `${(lab.mechanicMutation * 100).toFixed(0)}%`;
+        label.textContent = `${(lab.tagMutation * 100).toFixed(0)}%`;
         const hint = mechanicField.querySelector(".desc");
         hint.textContent =
-          lab.mechanicMutation < 0.33
+          lab.tagMutation < 0.33
             ? "Пара тегов добавлена или убрана"
-            : lab.mechanicMutation < 0.66
+            : lab.tagMutation < 0.66
               ? "Заметная перестройка набора механик"
               : "Почти полностью новый набор механик";
         callbacks.onMutationChange();
@@ -166,7 +166,7 @@ function renderBody(body, state, callbacks) {
       const note = document.createElement("div");
       note.className = "callout";
       note.textContent =
-        `Посев от всех ${model.games.length} систем сразу: каждая игра порождает одну мутировавшую гипотезу — ` +
+        `Посев от всех ${model.items.length} систем сразу: каждая игра порождает одну мутировавшую гипотезу — ` +
         "«новые территории» по всему пространству правил. «Мутация правил» меняет характеристики профиля, " +
         "«Мутация механик» — набор тегов механик.";
       left.appendChild(note);
@@ -224,7 +224,7 @@ function renderResults(results, state, callbacks) {
   for (const hypothesis of lab.results) {
     const item = document.createElement("div");
     item.className = "lab-hist-item";
-    const origin = model.games[hypothesis.origins[0]]?.title ?? "?";
+    const origin = model.items[hypothesis.origins[0]]?.title ?? "?";
     // В режиме посева origins — ближайшая существующая система, а не родитель.
     const originText = lab.mode === "space" ? `ближайшая: ${origin}` : `от ${origin}`;
     item.innerHTML = `
@@ -330,7 +330,7 @@ function buildParentPicker(state, callbacks) {
     for (const index of state.lab.parents) {
       const chip = document.createElement("span");
       chip.className = "chip on";
-      chip.textContent = state.model.games[index].title;
+      chip.textContent = state.model.items[index].title;
       chip.addEventListener("click", () => {
         state.lab.parents = state.lab.parents.filter((p) => p !== index);
         refreshChips();
@@ -342,7 +342,7 @@ function buildParentPicker(state, callbacks) {
 
   const showList = () => {
     const query = input.value.trim().toLowerCase();
-    const matches = state.model.games
+    const matches = state.model.items
       .filter((game) => !query || game.title.toLowerCase().includes(query))
       .filter((game) => !state.lab.parents.includes(game.index))
       .slice(0, 20);

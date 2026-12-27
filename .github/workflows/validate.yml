@@ -44,6 +44,17 @@ jobs:
           node tools/core_check.mjs
           node tools/ui_check.mjs
           node tools/validate_lexicon.mjs
+          node build/checks/grep_invariant.mjs
+
+      # Golden-сверка: пересборка должна побайтово воспроизвести эталоны
+      # (ловит дрейф алгоритмов). Game-only PR меняют данные легитимно —
+      # для них сверка пропускается, эталоны обновляются после мержа.
+      - name: Golden check
+        if: steps.pr.outputs.game_only != 'true'
+        run: |
+          node tools/build_data.mjs
+          git checkout -- api/ideas.json
+          node domains/games/tests/golden_check.mjs
 
       # Автомерж для PR из этого же репозитория. Для PR из форков токен
       # GITHUB_TOKEN доступен только на чтение — их обрабатывает
@@ -67,7 +78,9 @@ jobs:
           # Пул идей ротируется отдельным workflow (rotate-ideas.yml), чтобы
           # пересборка данных не сбрасывала его на seed по умолчанию.
           git checkout -- api/ideas.json
-          git add data/games.json api/
+          # Эталоны golden следуют за легитимными изменениями данных main.
+          node domains/games/tests/golden_snapshot.mjs
+          git add data/games.json api/ domains/games/tests/golden/
           git diff --cached --quiet || git commit -m "chore: rebuild data and api [skip ci]"
           git push origin main
 

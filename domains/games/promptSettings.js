@@ -304,8 +304,8 @@ export function openPromptSettings(state, hypothesis, callbacks) {
 
   function currentSpec() {
     if (!state.lexicon) return null;
-    const excludedPlatforms = isBoardOnly(promptSettings.platforms) ? ["настольная"] : [];
-    return decodeSpec(hypothesis.vector, state.lexicon, hypothesis.seed, { ...promptSettings, excludedPlatforms });
+    const excludedTargets = isBoardOnly(promptSettings.platforms) ? ["настольная"] : [];
+    return decodeSpec(hypothesis.vector, state.lexicon, hypothesis.seed, { ...promptSettings, excludedTargets });
   }
 
   function renderCard(flash) {
@@ -362,7 +362,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
 
     q("[data-neighbors]").innerHTML = nearest
       .map(({ index: i, distance: d }) => {
-        const game = model.games[i];
+        const game = model.items[i];
         const top = model.vectors[i]
           .map((x, j) => ({ x, j }))
           .sort((a, b) => b.x - a.x)

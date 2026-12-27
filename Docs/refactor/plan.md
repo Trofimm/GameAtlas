@@ -47,7 +47,7 @@ api/                       # сгенерированные артефакты g
 build/                     # общие сборщики/проверки (без доменных слов)
   build_data.mjs           # generic-раннер по манифестам
   validate.mjs             # generic-валидатор по рубрике/манифесту
-  checks/                  # imports_check.mjs, grep_invariant.mjs, golden/
+  checks/                  # imports_check.mjs, grep_invariant.mjs, domain_words*.json
 tools/                     # тонкие обёртки для обратной совместимости путей
                            # (make_idea.mjs, contribute.mjs, build_data.mjs → делегируют в domains/games/tools)
 Docs/                      # остаётся Docs/ (существующая папка; lowercase docs/ из ТЗ — это она)
@@ -633,7 +633,7 @@ workflow-условия на месте; grep-инвариант и golden зе�
   через localStorage (стаб), чтение чужого ключа, fallback при бросаемом хранилище.
 - Проверки: `imports_check`, `ui_check` — зелёные.
 
-### Шаг 8a — сборка/инструменты (завершён)
+### Шаг 8a — сборка/инструменты (завершён, коммит `902cb45`)
 
 - `git mv`: `tools/{build_data,validate_games,validate_lexicon,validate_mechanics,
   make_idea,contribute,build_projection}.mjs` → `domains/games/tools/`;
@@ -658,11 +658,54 @@ workflow-условия на месте; grep-инвариант и golden зе�
   `data/`/`api/` без диффа; `make_idea` (обёртка) работает;
   `contribute`/`build_projection` — синтаксис OK (не запускались: побочные эффекты).
 
+### Шаг 8b — grep-инвариант и нейтрализация доменных слов (завершён)
+
+- `build/checks/grep_invariant.mjs` + словари `domain_words.json` /
+  `domain_words.allow.json`: RU-основы — подстрокой, EN — целым словом после
+  токенизации camelCase/snake/kebab; сканируются `core/**` и `build/**`
+  (.js/.mjs). Allow-лист — файл+слово+причина (без номеров строк); единственная
+  запись: `core/lexicon.js` / `platforms` — поле данных чтений `notPlatforms`
+  (формат лексикона, публичный URL).
+- Нейтрализация core (поведение и данные байт-в-байт прежние):
+  - `state.js`: `model.items`, `item.tags`, `state.tagFilter`, `tagCoords`,
+    `tagWeights`, `lab.tagMutation`; selection.type `"item"`; mapMode
+    `"rules"|"tags"`; дефолты promptSettings — из `adapters.promptSettingsDefaults`.
+  - `main.js`/`sidebar.js`/`search.js`/`map.js`/`inspector.js`: item-терминология;
+    тексты инспектора — `texts.inspector.*` (шаблоны `{placeholder}`);
+    `renderTagsSection` по `state.domain.tagLayer`; без promptBridge лаборатория
+    скрыта (generic).
+  - `lexicon.js`: `opts.excludedTargets`; `formatSpecBlock` →
+    `domains/games/promptTexts.js`.
+  - `hypotheses.js`: `describeHypothesis` → `nearestItem`, соседи `{index,item}`.
+  - `adapters.js`: `resolveTagLayer`, `excludedTargetsFor`, `promptSettingsDefaults`.
+  - Домен: `card/promptActions/promptSettings/lab/labController` — `model.items`,
+    `item.tags`, `excludedTargets`, ключ результата `tags`.
+- Часть переименований делал пользователь через VS Code F2; свойства, доступные
+  через точку (`renderItemCard`, `excludedTargets` и т.п.), F2 не переименовал —
+  добрано вручную по grep-инвентаризации. Ключи форматов данных (`games`,
+  `mechanics`, `genres`, `platforms`, `notPlatforms`) не переименовываются.
+- `golden_check.mjs` перенесён `build/checks/` → `domains/games/tests/`
+  (доменный тест с id игр); обёртки и импорты обновлены.
+- CI: `validate.yml` — grep-инвариант в блоке Core checks; отдельный шаг
+  Golden check (пересборка + побайтовая сверка) для не-game-only PR. Game-only
+  PR меняют данные легитимно — для них сверка пропускается (пересборка после мержа).
+- `domains/games/tests/golden_snapshot.mjs` — перезафиксация эталонов от текущих
+  данных (артефакты + контрольные соседи тем же kNN). Вызывается в automerge
+  (`validate.yml`), `rebuild.yml`, `merge-fork-pr.yml`, `rotate-ideas.yml`:
+  эталоны следуют за легитимными изменениями main (новые игры, еженедельная
+  ротация идей), иначе golden блокировал бы автомерж. Отклонение от черновика:
+  план не уточнял механизм синхронизации; при рефакторинге эталоны не
+  обновляются — расхождение означает дрейф алгоритмов.
+- `ui_check.mjs`: ассерты на item-терминологии (`picked.type === "item"`,
+  `frozenModel.items`, `nearestItem`).
+- Проверки: `imports_check`, `grep_invariant`, `core_check`, `ui_check`,
+  `validate_lexicon`, `build_data`, `golden_check` — зелёные; `data/`/`api/`
+  без диффа; `golden_snapshot` идемпотентен на текущих данных; `make_idea`
+  (JSON и `--prompt --board`) — OK; YAML всех workflow валиден. Ручная проверка
+  сайта — за пользователем (`run.bat`).
+
 ### Дальше по плану
 
-- **Шаг 8b** — `build/checks/grep_invariant.mjs` + `domain_words.json`/
-  `domain_words.allow.json`, зачистка доменных слов в `core/**` (тексты →
-  `texts.json`, поля → манифест), добавление grep-инварианта и golden в CI.
 - **Шаг 9** — `Docs/refactor/contract.md`, чеклист нового домена, обновление Docs.
 - **Шаг 10** — синхронизация `main` → ветка, перезафиксировать golden, все проверки,
   атомарный мерж в `main`.

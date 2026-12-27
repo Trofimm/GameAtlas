@@ -1,7 +1,7 @@
 /**
  * Плагин слота `card` домена games: карточка игровой системы.
  *
- * Core вызывает renderGameCard из main.js через реестр плагинов; каркасные
+ * Core вызывает renderItemCard из main.js через реестр плагинов; каркасные
  * части карточки (кластер, гипотеза) остаются в core/ui/inspector.js и
  * используют общий renderProfile.
  */
@@ -56,13 +56,13 @@ const TEXTS = {
  * Карточка игровой системы (слот `card` манифеста домена).
  * @param {HTMLElement} root контейнер инспектора
  * @param {object} state состояние приложения
- * @param {number} index индекс игры в model.games
+ * @param {number} index индекс игры в model.items
  * @param {Function} onSelect перерисовать инспектор
  * @param {object} actions { onConfigure?, buildPrompt?, seed? }
  */
-export function renderGameCard(root, state, index, onSelect, actions = {}) {
+export function renderItemCard(root, state, index, onSelect, actions = {}) {
   const { model } = state;
-  const game = model.games[index];
+  const game = model.items[index];
 
   root.innerHTML = "";
 
@@ -107,14 +107,14 @@ export function renderGameCard(root, state, index, onSelect, actions = {}) {
         game.sources = detail.sources ?? [];
         game.detailsLoaded = true;
         if (state.selection?.type === "game" && state.selection.index === index) {
-          renderGameCard(root, state, index, onSelect, actions);
+          renderItemCard(root, state, index, onSelect, actions);
         }
       })
       .catch(() => {});
   }
 
   // Метаданные.
-  const parentGame = game.parent ? model.games.find((g) => g.id === game.parent) : null;
+  const parentGame = game.parent ? model.items.find((g) => g.id === game.parent) : null;
   const meta = document.createElement("dl");
   meta.className = "kv";
   meta.innerHTML = `
@@ -130,7 +130,7 @@ export function renderGameCard(root, state, index, onSelect, actions = {}) {
   if (parentLink && parentGame) {
     parentLink.addEventListener("click", (event) => {
       event.preventDefault();
-      state.selection = { type: "game", index: parentGame.index };
+      state.selection = { type: "item", index: parentGame.index };
       onSelect(state.selection);
     });
   }
@@ -164,11 +164,11 @@ export function renderGameCard(root, state, index, onSelect, actions = {}) {
     row.className = "neighbor";
     row.innerHTML = `
       <span class="rank">${rank + 1}</span>
-      <span class="name">${escapeHtml(neighbor.game.title)}</span>
+      <span class="name">${escapeHtml(neighbor.item.title)}</span>
       <span class="dist">${neighbor.distance.toFixed(3)}</span>
     `;
     row.addEventListener("click", () => {
-      state.selection = { type: "game", index: neighbor.index };
+      state.selection = { type: "item", index: neighbor.index };
       onSelect(state.selection);
     });
     neighborSection.appendChild(row);
@@ -204,7 +204,7 @@ export function renderGameCard(root, state, index, onSelect, actions = {}) {
   renderProfile(profile, game.vector);
 
   // Слой механик: теги устройства правил (не входят в 22-мерный профиль).
-  renderMechanicsSection(root, game.mechanics);
+  renderTagsSection(root, game.tags);
 
   // Обоснование профиля — под механиками, перед кнопками промпта.
   if (game.rationale) {
@@ -226,7 +226,7 @@ export function renderGameCard(root, state, index, onSelect, actions = {}) {
  * Блок механик: чипы тегов (или пометка, что механики не отмечены).
  * Общий для карточек игры и гипотезы. null/undefined — запись не размечена.
  */
-function renderMechanicsSection(root, mechanics) {
+function renderTagsSection(root, mechanics) {
   if (mechanics === null || mechanics === undefined) return;
 
   const section = document.createElement("div");
@@ -269,8 +269,8 @@ function renderPromptSection(root, state, vector, seed, actions = {}) {
   // формат (режим A) отбрасывает несовместимые чтения лексикона.
   if (state.lexicon) {
     const settings = state.promptSettings ?? {};
-    const excludedPlatforms = isBoardOnly(settings.platforms) ? ["настольная"] : [];
-    const spec = decodeSpec(vector, state.lexicon, seed, { ...settings, excludedPlatforms });
+    const excludedTargets = isBoardOnly(settings.platforms) ? ["настольная"] : [];
+    const spec = decodeSpec(vector, state.lexicon, seed, { ...settings, excludedTargets });
     const summary = document.createElement("div");
     summary.className = "chips";
     summary.style.marginBottom = "0.5rem";
@@ -304,7 +304,7 @@ function renderPromptSection(root, state, vector, seed, actions = {}) {
   promptBtn.addEventListener("click", async () => {
     const text = actions.buildPrompt
       ? actions.buildPrompt()
-      : buildDesignPrompt(vector, model.games, model.vectors);
+      : buildDesignPrompt(vector, model.items, model.vectors);
     const ok = await copyText(text);
     promptBtn.textContent = ok ? TEXTS.promptCopied : TEXTS.promptCopyFailed;
     setTimeout(() => {

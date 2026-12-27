@@ -7,7 +7,8 @@
  *
  * Поля объекта, группировки и метрика размера берутся из манифеста домена
  * (filters.chips / filters.groups / sizeBy.field); доменные имена полей
- * в этом модуле не зашиты.
+ * в этом модуле не зашиты. Сырые поля объекта сохраняются как есть —
+ * доменные плагины читают их по именам из манифеста.
  */
 
 import { FEATURES, FEATURE_KEYS, toVector, MODEL_VERSION } from "../../src/core/features.js";
@@ -30,83 +31,71 @@ import { matchesSearch } from "./search.js";
  *
  * manifest — манифест домена: facetFields (фильтры-чипы), groupField
  * (группировка ориентиров), sizeField (метрика размера).
- * tagDictionary — словарь тегов домена (массив объектов с id); null, если
- * слоя тегов нет.
+ * tagLayer — дескриптор слоя тегов домена { field, dictionary }; null,
+ * если слоя тегов нет.
  */
-export function buildModel(rawGames, savedProjection = null, manifest = null, tagDictionary = null) {
-  const games = rawGames.map((game, index) => ({
+export function buildModel(rawItems, savedProjection = null, manifest = null, tagLayer = null) {
+  const tagField = tagLayer?.field ?? null;
+  const tagDictionary = tagLayer?.dictionary ?? null;
+  const items = rawItems.map((raw, index) => ({
+    ...raw,
     index,
-    id: game.id,
-    title: game.title,
-    year: game.year,
-    developer: game.developer,
-    platforms: game.platforms ?? [],
-    genres: game.genres ?? [],
-    modes: game.modes ?? [],
-    mode: game.mode ?? null,
-    parent: game.parent ?? null,
-    description: game.description ?? "",
-    rationale: game.rationale ?? "",
-    sources: game.sources ?? [],
+    vector: toVector(raw.features),
     // В агрегате текстовые поля опущены — карточка догружает их из
     // исходного профиля (data.itemFile из манифеста).
-    detailsLoaded: Boolean(game.description || game.rationale || game.sources?.length),
-    confidence: game.confidence ?? null,
-    activity: game.activity ?? null,
-    features: game.features,
-    vector: toVector(game.features),
+    detailsLoaded: Boolean(raw.description || raw.rationale || raw.sources?.length),
     // Слой тегов: в агрегате — индексы по порядку словаря домена
     // или null, если запись не размечена. Разворачиваем в описания тегов.
-    mechanics:
-      Array.isArray(game.mechanics)
-        ? game.mechanics.map((i) => tagDictionary?.[i] ?? null).filter(Boolean)
-        : game.mechanics === undefined
-          ? null
-          : game.mechanics,
+    tags:
+      tagField == null
+        ? null
+        : Array.isArray(raw[tagField])
+          ? raw[tagField].map((i) => tagDictionary?.[i] ?? null).filter(Boolean)
+          : raw[tagField] ?? null,
   }));
 
-  const vectors = games.map((game) => game.vector);
+  const vectors = items.map((item) => item.vector);
   const dist = pairwiseDistances(vectors);
-  const neighbors = knnIndices(dist, games.length, 8);
+  const neighbors = knnIndices(dist, items.length, 8);
 
-  const { coords, anchors, info: projectionInfo } = resolveProjection(games, vectors, savedProjection);
+  const { coords, anchors, info: projectionInfo } = resolveProjection(items, vectors, savedProjection);
 
   // Слой тегов: отдельная раскладка по тегам (взвешенный Жаккар → MDS).
   // Не смешивается с проекцией осей и считается по своим наборам id тегов.
-  const tagLists = games.map((game) =>
-    Array.isArray(game.mechanics) ? game.mechanics.map((m) => m.id).filter(Boolean) : [],
+  const tagLists = items.map((item) =>
+    Array.isArray(item.tags) ? item.tags.map((t) => t.id).filter(Boolean) : [],
   );
-  const mechanicsCoords = projectTags(tagLists);
-  const mechanicsWeights = buildTagWeights(tagLists);
+  const tagCoords = projectTags(tagLists);
+  const tagWeights = buildTagWeights(tagLists);
 
   const tree = buildWardTree(vectors);
 
-  const years = games.map((game) => game.year).filter((y) => Number.isFinite(y));
+  const years = items.map((item) => item.year).filter((y) => Number.isFinite(y));
 
   // Фильтры-чипы: набор значений каждого поля домена (sorted unique).
   const facetFields = manifest?.filters?.chips ?? [];
   const facets = {};
   for (const field of facetFields) {
-    facets[field] = uniqueSorted(games.flatMap((game) => game[field] ?? []));
+    facets[field] = uniqueSorted(items.flatMap((item) => item[field] ?? []));
   }
 
   // Диапазон и сумма значений метрики размера — шкала площадей точек.
   const sizeField = manifest?.sizeBy?.field ?? null;
   const knownSizes = sizeField
-    ? games.map((game) => fieldOf(game, sizeField) ?? 0).filter((h) => h > 0)
+    ? items.map((item) => fieldOf(item, sizeField) ?? 0).filter((h) => h > 0)
     : [];
   const hoursTotal = knownSizes.reduce((acc, h) => acc + h, 0);
 
   return {
     modelVersion: MODEL_VERSION,
-    games,
+    items,
     vectors,
     dist,
     neighbors,
     projection: projectionInfo,
     coords,
-    mechanicsCoords,
-    mechanicsWeights,
+    tagCoords,
+    tagWeights,
     anchors,
     tree,
     facetFields,
@@ -145,32 +134,19 @@ export function createState(model, domain = null) {
     // Матрица трактовок; null, если не загрузилась.
     lexicon: null,
 
-    // Настройки промпта окна «Настроить промпт» (общие для сессии).
-    // Порог трактовки в UI не вынесен: декодер использует дефолт 0.30.
-    // Сырой вектор включён всегда (выключателя нет). Детализация по умолчанию
-    // максимальная — пользователь хочет дать ИИ максимум информации.
-    promptSettings: {
-      maxFeatures: 10,
-      maxPairs: 5,
-      includeNeighbors: true,
-      // Пустые массивы — жанр и носитель свободны (свобода + 2–3 ядра);
-      // иначе выбранные тегами значения из model.facets.
-      genres: [],
-      platforms: [],
-      // Выбранные теги слоя (id из словаря домена). Для промпта на основе
-      // объекта заполняются его тегами, для гипотез остаются пустыми.
-      mechanics: [],
-    },
+    // Настройки промпта (общие для сессии). Состав и дефолты задаёт домен
+    // через адаптеры (promptSettingsDefaults); core хранит их как есть.
+    promptSettings: { ...(domain?.adapters?.promptSettingsDefaults ?? {}) },
 
     // Режим карты: "rules" — пространство осей (t-SNE),
-    // "mechanics" — пространство тегов (взвешенный Жаккар → MDS).
+    // "tags" — пространство тегов (взвешенный Жаккар → MDS).
     mapMode: "rules",
 
     // Координаты точек на карте (активная проекция режима).
     coords: model.coords,
 
     // Что выбрано.
-    selection: null, // { type: 'game' | 'cluster' | 'hypothesis' | 'space', index }
+    selection: null, // { type: 'item' | 'cluster' | 'hypothesis' | 'space', index }
     hover: null,
 
     // Фильтры.
@@ -178,7 +154,7 @@ export function createState(model, domain = null) {
     yearFrom: model.yearRange[0],
     yearTo: model.yearRange[1],
     filters,
-    mechanics: new Set(),
+    tagFilter: new Set(),
     onlyHighConfidence: false,
 
     // Слои. Точки — база карты, не отключаются.
@@ -199,7 +175,7 @@ export function createState(model, domain = null) {
       // Мутация профиля — отклонение N-мерного профиля характеристик.
       mutation: 0.35,
       // Мутация тегов — изменение набора тегов.
-      mechanicMutation: 0.35,
+      tagMutation: 0.35,
       parents: [],
       results: [],
       // Все сгенерированные гипотезы до фильтра противоречий.
@@ -220,49 +196,50 @@ export function visibleIndices(state) {
   const searchFields = state.domain?.manifest?.item?.searchFields ?? [];
 
   const out = [];
-  gameLoop: for (const game of model.games) {
+  itemLoop: for (const item of model.items) {
     // В пространстве тегов объекты без тегов не имеют координат и скрыты.
-    if (state.mapMode === "mechanics" && !(Array.isArray(game.mechanics) && game.mechanics.length)) continue;
-    if (game.year < state.yearFrom || game.year > state.yearTo) continue;
+    if (state.mapMode === "tags" && !(Array.isArray(item.tags) && item.tags.length)) continue;
+    if (item.year < state.yearFrom || item.year > state.yearTo) continue;
     for (const [field, selected] of Object.entries(state.filters)) {
-      if (selected.size && !(game[field] ?? []).some((value) => selected.has(value))) continue gameLoop;
+      if (selected.size && !(item[field] ?? []).some((value) => selected.has(value))) continue itemLoop;
     }
-    if (state.mechanics.size && !(game.mechanics ?? []).some((m) => state.mechanics.has(m.id))) continue;
-    if (state.onlyHighConfidence && (game.confidence ?? 1) < 0.85) continue;
+    if (state.tagFilter.size && !(item.tags ?? []).some((t) => state.tagFilter.has(t.id))) continue;
+    if (state.onlyHighConfidence && (item.confidence ?? 1) < 0.85) continue;
 
-    if (query && !matchesSearch(game, query, searchFields)) continue;
+    if (query && !matchesSearch(item, query, searchFields)) continue;
 
-    out.push(game.index);
+    out.push(item.index);
   }
   return out;
 }
 
 /**
- * Ближайшие соседи выбранной игры: в режиме правил — в ИСХОДНОМ 22-мерном
- * пространстве, в режиме механик — по взвешенному Жаккару (1 - перекрытие).
+ * Ближайшие соседи выбранного объекта: в режиме правил — в ИСХОДНОМ
+ * N-мерном пространстве, в режиме тегов — по взвешенному Жаккару
+ * (1 - перекрытие). Результат: { index, item, distance }.
  */
 export function neighborsOf(state, index, k = 6) {
   const { model } = state;
-  if (state.mapMode === "mechanics") {
-    const tagsOf = (game) =>
-      Array.isArray(game.mechanics) ? game.mechanics.map((m) => m.id).filter(Boolean) : [];
-    const own = tagsOf(model.games[index]);
+  if (state.mapMode === "tags") {
+    const tagsOf = (item) =>
+      Array.isArray(item.tags) ? item.tags.map((t) => t.id).filter(Boolean) : [];
+    const own = tagsOf(model.items[index]);
     if (!own.length) return [];
     const out = [];
-    for (const other of model.games) {
+    for (const other of model.items) {
       if (other.index === index) continue;
       const tags = tagsOf(other);
       if (!tags.length) continue;
-      const overlap = weightedJaccard(own, tags, model.mechanicsWeights);
-      out.push({ index: other.index, game: other, distance: 1 - overlap });
+      const overlap = weightedJaccard(own, tags, model.tagWeights);
+      out.push({ index: other.index, item: other, distance: 1 - overlap });
     }
     out.sort((a, b) => a.distance - b.distance || a.index - b.index);
     return out.slice(0, k);
   }
-  const n = model.games.length;
+  const n = model.items.length;
   return model.neighbors[index].slice(0, k).map((i) => ({
     index: i,
-    game: model.games[i],
+    item: model.items[i],
     distance: Math.sqrt(model.dist.values[index * n + i]),
   }));
 }
@@ -283,7 +260,7 @@ export function groupCenters(state) {
   const members = new Map();
 
   for (const index of visible) {
-    for (const value of model.games[index][field] ?? []) {
+    for (const value of model.items[index][field] ?? []) {
       const list = members.get(value) ?? [];
       list.push(index);
       members.set(value, list);

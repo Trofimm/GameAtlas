@@ -37,13 +37,13 @@ export function createPromptActions(state, hooks) {
     const genres = settings?.genres ?? promptSettings.genres;
     const platforms = settings?.platforms ?? promptSettings.platforms;
     const platformAdjustments = settings?.platformAdjustments ?? [];
-    const excludedPlatforms = platforms.length && isBoardOnly(platforms) ? ["настольная"] : [];
-    const spec = lexicon ? decodeSpec(vector, lexicon, seed, { ...promptSettings, platforms, excludedPlatforms }) : null;
+    const excludedTargets = platforms.length && isBoardOnly(platforms) ? ["настольная"] : [];
+    const spec = lexicon ? decodeSpec(vector, lexicon, seed, { ...promptSettings, platforms, excludedTargets }) : null;
     const mechanicIds = settings?.mechanics ?? promptSettings.mechanics;
     const mechanics = mechanicIds
       .map((id) => MECHANICS.find((m) => m.id === id))
       .filter(Boolean);
-    return buildDesignPrompt(vector, model.games, model.vectors, 3, {
+    return buildDesignPrompt(vector, model.items, model.vectors, 3, {
       spec,
       // Сырой вектор всегда в промпте (includeRaw по умолчанию true).
       includeNeighbors: promptSettings.includeNeighbors,
@@ -60,7 +60,7 @@ export function createPromptActions(state, hooks) {
     return buildPromptFor(hypothesis.vector, hypothesis.seed, {
       genres: hypothesis.genres ?? [],
       platforms: hypothesis.platforms ?? [],
-      mechanics: hypothesis.mechanics ?? [],
+      mechanics: hypothesis.tags ?? [],
       platformAdjustments: hypothesis.platformAdjustments ?? [],
     });
   }
@@ -70,8 +70,8 @@ export function createPromptActions(state, hooks) {
   const gameDrafts = new Map();
 
   /** Колбэки карточки игры: окно настроек и копирование промпта от игры. */
-  function gameActions(index) {
-    const game = state.model.games[index];
+  function itemActions(index) {
+    const game = state.model.items[index];
     let draft = gameDrafts.get(game.id);
     if (!draft) {
       draft = {
@@ -86,7 +86,7 @@ export function createPromptActions(state, hooks) {
         settings: {
           genres: game.genres.slice(),
           platforms: game.platforms.slice(),
-          mechanics: (game.mechanics ?? []).map((m) => m.id),
+          mechanics: (game.tags ?? []).map((m) => m.id),
         },
       };
       gameDrafts.set(game.id, draft);
@@ -137,7 +137,7 @@ export function createPromptActions(state, hooks) {
         const prev = { genres: ps.genres, platforms: ps.platforms, mechanics: ps.mechanics };
         ps.genres = hypothesis.genres ? [...hypothesis.genres] : [];
         ps.platforms = hypothesis.platforms ? [...hypothesis.platforms] : [];
-        ps.mechanics = hypothesis.mechanics ? [...hypothesis.mechanics] : [];
+        ps.mechanics = hypothesis.tags ? [...hypothesis.tags] : [];
         openPromptSettings(state, hypothesis, {
           buildPrompt: () =>
             buildPromptFor(hypothesis.vector, hypothesis.seed, {
@@ -154,7 +154,7 @@ export function createPromptActions(state, hooks) {
           onClose: () => {
             hypothesis.genres = ps.genres.slice();
             hypothesis.platforms = ps.platforms.slice();
-            hypothesis.mechanics = ps.mechanics.slice();
+            hypothesis.tags = ps.mechanics.slice();
             ps.genres = prev.genres;
             ps.platforms = prev.platforms;
             ps.mechanics = prev.mechanics;
@@ -183,7 +183,7 @@ export function createPromptActions(state, hooks) {
     // Размещение на карте и новизна — одним проходом по якорям.
     const placed = placeAmongAnchorsWithNovelty(vector, model.anchors, model.vectors.length);
     hypothesis.coords = placed.coords;
-    hypothesis.novelty = describeHypothesis(vector, model.games, model.vectors, hypothesis.origins, {
+    hypothesis.novelty = describeHypothesis(vector, model.items, model.vectors, hypothesis.origins, {
       nearest: placed.nearest,
       nearestDistance: placed.nearestDistance,
       meanDistance: placed.meanDistance,
@@ -207,5 +207,5 @@ export function createPromptActions(state, hooks) {
     requestRender();
   }
 
-  return { getTensionModel, gameActions, hypothesisActions };
+  return { getTensionModel, itemActions, hypothesisActions };
 }

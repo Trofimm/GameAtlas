@@ -11,7 +11,7 @@ import { makeRandom } from "../../../core/math/metrics.js";
 import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTensions, buildTensionModel, tensionScore } from "../../../core/hypotheses.js";
 import { buildDesignPrompt, buildDesignPromptTemplate } from "../promptTexts.js";
 import { decodeSpec } from "../../../core/lexicon.js";
-import { matchesSearch, searchGames } from "../../../core/ui/search.js";
+import { matchesSearch, searchItems } from "../../../core/ui/search.js";
 import { nsKey, read, write } from "../../../core/storage.js";
 import { MECHANICS } from "../mechanics.js";
 
@@ -35,9 +35,9 @@ const raw = JSON.parse(readFileSync(new URL("../../../data/games.json", import.m
 console.log("Построение модели (совместная t-SNE-карта + дерево Уорда)...");
 const t0 = Date.now();
 const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"));
-const model = buildModel(raw.games, null, manifest, MECHANICS);
+const model = buildModel(raw.games, null, manifest, { field: "mechanics", dictionary: MECHANICS });
 console.log(`  заняло ${Date.now() - t0} мс`);
-console.log(`  игр: ${model.games.length}, жанров: ${model.facets.genres.length}, узлов дерева: ${model.tree.nodes.length}`);
+console.log(`  игр: ${model.items.length}, жанров: ${model.facets.genres.length}, узлов дерева: ${model.tree.nodes.length}`);
 
 const state = createState(model, { manifest, texts: JSON.parse(readFileSync(new URL("../texts.json", import.meta.url), "utf8")) });
 
@@ -63,10 +63,10 @@ for (const scale of [0.5, 1, 2, 4, 8]) {
   const covered = markers.reduce((acc, m) => acc + m.members.length, 0) + points.length;
   const top = markers.slice().sort((a, b) => b.hours - a.hours)[0];
   console.log(
-    `  масштаб ${scale}× → маркеров ${markers.length}, точек ${points.length}, покрытие ${covered}/${model.games.length}` +
+    `  масштаб ${scale}× → маркеров ${markers.length}, точек ${points.length}, покрытие ${covered}/${model.items.length}` +
       (top ? `, крупнейшая группа: ${top.members.length} систем / ${top.hours} ч` : ""),
   );
-  if (covered !== model.games.length) throw new Error(`Нарушено покрытие видимых игр на масштабе ${scale}`);
+  if (covered !== model.items.length) throw new Error(`Нарушено покрытие видимых игр на масштабе ${scale}`);
 }
 state.view.scale = 1;
 
@@ -100,7 +100,7 @@ for (const scale of [2, 4, 8]) {
   // Клик по центру плашки выделяет именно её игру.
   for (const h of hits) {
     const picked = pickLabel((h.x0 + h.x1) / 2, (h.y0 + h.y1) / 2);
-    if (!picked || picked.type !== "game" || picked.index !== h.index) {
+    if (!picked || picked.type !== "item" || picked.index !== h.index) {
       throw new Error(`Клик по плашке не выделяет свою игру на масштабе ${scale}`);
     }
   }
@@ -111,15 +111,15 @@ state.view.scale = 1;
 console.log("\nРазмер точек по активности:");
 console.log(`  диапазон часов: ${model.hoursExtent[0]} .. ${model.hoursExtent[1]}`);
 for (const id of ["minecraft", "chess", "counter-strike-2", "outer-wilds", "journey"]) {
-  const game = model.games.find((g) => g.id === id);
+  const game = model.items.find((g) => g.id === id);
   console.log(`  ${game.title}: ${sizeOf(game, state)} ч → радиус ${pointRadius(sizeOf(game, state), model.hoursExtent).toFixed(1)} px`);
 }
 
 // Соседи.
 console.log("\nСоседи Dota 2 (22-мерное пространство):");
-const dotaIndex = model.games.findIndex((g) => g.id === "dota-2");
+const dotaIndex = model.items.findIndex((g) => g.id === "dota-2");
 for (const n of neighborsOf(state, dotaIndex, 4)) {
-  console.log(`  ${n.game.title} — ${n.distance.toFixed(3)}`);
+  console.log(`  ${n.item.title} — ${n.distance.toFixed(3)}`);
 }
 
 // Жанровые центры.
@@ -129,7 +129,7 @@ console.log("  крупнейшие:", centers.sort((a, b) => b.count - a.count)
 
 // Размещение гипотез на фиксированной совместной карте интерполяцией по якорям.
 console.log("\nРазмещение гипотез на фиксированной карте:");
-const factorioIndex = model.games.findIndex((g) => g.id === "factorio");
+const factorioIndex = model.items.findIndex((g) => g.id === "factorio");
 const mutatedForPlace = mutate(model.vectors[factorioIndex], 0.3, makeRandom(5));
 const placed = placeAmongAnchors(mutatedForPlace.vector, model.anchors);
 const originCoords = model.coords[factorioIndex];
@@ -151,12 +151,12 @@ console.log("  детерминированность размещения:", pl
 // Гипотезы.
 console.log("\nГенерация гипотез:");
 const random = makeRandom(777);
-const baseIndex = model.games.findIndex((g) => g.id === "factorio");
+const baseIndex = model.items.findIndex((g) => g.id === "factorio");
 
 const mutated = mutate(model.vectors[baseIndex], 0.6, random);
-const noveltyInfo = describeHypothesis(mutated.vector, model.games, model.vectors, [baseIndex]);
+const noveltyInfo = describeHypothesis(mutated.vector, model.items, model.vectors, [baseIndex]);
 console.log(`  Мутация Factorio: изменено ${mutated.changed.length} осей, до ближайшей ${noveltyInfo.nearestDistance.toFixed(3)}`);
-console.log(`  Ближайшая система: ${noveltyInfo.nearestGame}`);
+console.log(`  Ближайшая система: ${noveltyInfo.nearestItem}`);
 console.log(`  Задействовано осей: ${noveltyInfo.activeAxes}/22`);
 
 const tensions = detectTensions(mutated.vector, model.vectors);
@@ -168,18 +168,18 @@ for (const t of tensions.slice(0, 2)) {
 const unusual = findUnusualCombinations(model.vectors, { count: 5, random: makeRandom(31) });
 console.log(`  Необычные сочетания: ${unusual.length}`);
 for (const c of unusual.slice(0, 3)) {
-  console.log(`    от ${model.games[c.origin].title}: ${c.nearestDistance.toFixed(3)}`);
+  console.log(`    от ${model.items[c.origin].title}: ${c.nearestDistance.toFixed(3)}`);
 }
 
 const combo = combine(
-  [model.vectors[baseIndex], model.vectors[model.games.findIndex((g) => g.id === "chess")]],
+  [model.vectors[baseIndex], model.vectors[model.items.findIndex((g) => g.id === "chess")]],
   random,
 );
 console.log(`  Комбинация Factorio + Шахматы: изменено ${combo.changed.length} осей`);
 
 // Проверка стабильности: тот же seed должен давать тот же результат.
 console.log("\nДетерминизм:");
-const model2 = buildModel(raw.games, null, manifest, MECHANICS);
+const model2 = buildModel(raw.games, null, manifest, { field: "mechanics", dictionary: MECHANICS });
 const same = model2.coords.every(
   (c, i) => Math.abs(c[0] - model.coords[i][0]) < 1e-9 && Math.abs(c[1] - model.coords[i][1]) < 1e-9,
 );
@@ -191,18 +191,18 @@ const saved = JSON.parse(readFileSync(new URL("../../../data/projection.json", i
 const frozenModel = buildModel(raw.games, saved);
 // Координаты из файла проверяются только для игр, есть в проекции;
 // новые игры (база выросла) размещаются той же формулой и в файле отсутствуют.
-const coordsFromFile = frozenModel.games.every((g, i) => {
+const coordsFromFile = frozenModel.items.every((g, i) => {
   const j = saved.ids.indexOf(g.id);
   if (j < 0) return true;
   return frozenModel.coords[i][0] === saved.coords[j][0] && frozenModel.coords[i][1] === saved.coords[j][1];
 });
-const extendedCount = frozenModel.games.filter((g) => !saved.ids.includes(g.id)).length;
+const extendedCount = frozenModel.items.filter((g) => !saved.ids.includes(g.id)).length;
 console.log("  координаты известных игр из файла:", coordsFromFile, "| frozen:", frozenModel.projection.frozen, "| новых интерполяцией:", extendedCount);
 if (!coordsFromFile || !frozenModel.projection.frozen) throw new Error("Зафиксированная проекция не использована");
 if (frozenModel.projection.extended !== extendedCount) throw new Error("Счётчик новых игр не совпадает");
 
 // Единая карта: интерполяция по якорям воспроизводит координаты каждой игры.
-const singleRule = frozenModel.games.every((g, i) => {
+const singleRule = frozenModel.items.every((g, i) => {
   const [x, y] = placeAmongAnchors(g.vector, frozenModel.anchors);
   return x === frozenModel.coords[i][0] && y === frozenModel.coords[i][1];
 });
@@ -300,18 +300,18 @@ console.log(`  инвариантов: ${specA.invariants.length}, связок:
 if (!specA.invariants.length) throw new Error("Спецификация без инвариантов");
 if (JSON.stringify(specA) !== JSON.stringify(specB)) throw new Error("Один seed должен давать одну спецификацию");
 
-const promptWithSpec = buildDesignPrompt(mutated.vector, model.games, model.vectors, 3, { spec: specA, genreFreedom: true });
+const promptWithSpec = buildDesignPrompt(mutated.vector, model.items, model.vectors, 3, { spec: specA, genreFreedom: true });
 if (!promptWithSpec.includes("РАСШИФРОВКА ПРОФИЛЯ")) throw new Error("Промпт со spec не содержит блок инвариантов");
 if (!promptWithSpec.includes("8. Жанр, сеттинг и носитель")) throw new Error("Свобода жанра не добавила пункт 8");
-const promptGenre = buildDesignPrompt(mutated.vector, model.games, model.vectors, 3, { spec: specA, genres: ["strategy", "board"] });
+const promptGenre = buildDesignPrompt(mutated.vector, model.items, model.vectors, 3, { spec: specA, genres: ["strategy", "board"] });
 if (!promptGenre.includes("ЖАНРЫ (ЗАДАНЫ ПОЛЬЗОВАТЕЛЕМ)")) throw new Error("Заданные жанры не попали в промпт");
 if (!promptGenre.includes("«strategy», «board»")) throw new Error("Список заданных жанров не попал в промпт");
 if (promptGenre.includes("Жанр, сеттинг и носитель")) throw new Error("Заданные жанры должны вытеснять свободу жанра");
-const promptPlatform = buildDesignPrompt(mutated.vector, model.games, model.vectors, 3, { spec: specA, platforms: ["PC", "настольная"] });
+const promptPlatform = buildDesignPrompt(mutated.vector, model.items, model.vectors, 3, { spec: specA, platforms: ["PC", "настольная"] });
 if (!promptPlatform.includes("НОСИТЕЛИ (ЗАДАНЫ ПОЛЬЗОВАТЕЛЕМ)")) throw new Error("Заданные платформы не попали в промпт");
 if (!promptPlatform.includes("«PC», «настольная»")) throw new Error("Список заданных платформ не попал в промпт");
 if (promptPlatform.includes("Жанр, сеттинг и носитель")) throw new Error("Заданные платформы должны вытеснять свободу жанра");
-const promptBase = buildDesignPrompt(mutated.vector, model.games, model.vectors);
+const promptBase = buildDesignPrompt(mutated.vector, model.items, model.vectors);
 if (promptBase.includes("РАСШИФРОВКА ПРОФИЛЯ")) throw new Error("Базовый промпт не должен содержать блок трактовок");
 console.log("  детерминизм seed и блок инвариантов: OK");
 
@@ -323,7 +323,7 @@ console.log("  шаблон api/prompt.txt неизменен: OK");
 // Поиск: «war» больше не находит студии «... Software» и BioWare.
 console.log("\nПоиск игр:");
 const searchFields = manifest.item.searchFields;
-const searchWar = searchGames(model.games, "war", 12, searchFields);
+const searchWar = searchItems(model.items, "war", 12, searchFields);
 const warIds = searchWar.map((g) => g.id);
 const warExcluded = ["doom", "dark-souls", "sekiro", "factorio"];
 const warIncluded = ["total-war-wh3", "warcraft-3"];
@@ -332,40 +332,40 @@ const warOk =
 console.log("  «war»: без DOOM/Dark Souls/Sekiro/Factorio, есть Total War и Warcraft:", warOk);
 if (!warOk) throw new Error(`Поиск «war» вернул неверный набор: ${warIds.join(", ")}`);
 
-const searchW = searchGames(model.games, "w", 12, searchFields).map((g) => g.id);
+const searchW = searchItems(model.items, "w", 12, searchFields).map((g) => g.id);
 const wOk = !searchW.includes("doom") && !searchW.includes("dark-souls");
 console.log("  «w»: без DOOM и Dark Souls:", wOk);
 if (!wOk) throw new Error(`Поиск «w» вернул лишнее: ${searchW.join(", ")}`);
 
-const doom = model.games.find((g) => g.id === "doom");
+const doom = model.items.find((g) => g.id === "doom");
 const doomWar = matchesSearch(doom, "war", searchFields);
 const doomW = matchesSearch(doom, "w", searchFields);
 const doomDoom = matchesSearch(doom, "doom", searchFields);
 console.log(`  matchesSearch(DOOM, 'war'/'w'/'doom'): ${doomWar}/${doomW}/${doomDoom}`);
 if (doomWar !== false || doomW !== false || doomDoom !== true) throw new Error("matchesSearch неверно обрабатывает DOOM");
 
-const darkSoulsFirst = searchGames(model.games, "dark souls", 12, searchFields)[0]?.id === "dark-souls";
+const darkSoulsFirst = searchItems(model.items, "dark souls", 12, searchFields)[0]?.id === "dark-souls";
 console.log("  «dark souls»: первым Dark Souls:", darkSoulsFirst);
 if (!darkSoulsFirst) throw new Error("Ранжирование поиска: Dark Souls не первый");
 
-const fromHasDarkSouls = searchGames(model.games, "from", 12, searchFields).some((g) => g.id === "dark-souls");
+const fromHasDarkSouls = searchItems(model.items, "from", 12, searchFields).some((g) => g.id === "dark-souls");
 console.log("  «from»: находит Dark Souls по разработчику:", fromHasDarkSouls);
 if (!fromHasDarkSouls) throw new Error("Поиск «from» не находит Dark Souls");
 
-const blankEmpty = searchGames(model.games, "   ", 12, searchFields).length === 0;
+const blankEmpty = searchItems(model.items, "   ", 12, searchFields).length === 0;
 console.log("  пробельный запрос: пусто:", blankEmpty);
 if (!blankEmpty) throw new Error("Пробельный запрос должен возвращать пустой список");
 
 // Пространство механик: отдельная раскладка (Жаккар → MDS) и переключение режимов.
 console.log("\nПространство механик:");
-if (model.mechanicsCoords.length !== model.games.length) {
-  throw new Error("mechanicsCoords: длина не совпадает с числом игр");
+if (model.tagCoords.length !== model.items.length) {
+  throw new Error("tagCoords: длина не совпадает с числом игр");
 }
 let taggedGames = 0;
-for (let i = 0; i < model.games.length; i += 1) {
-  const game = model.games[i];
-  const coord = model.mechanicsCoords[i];
-  if (Array.isArray(game.mechanics) && game.mechanics.length) {
+for (let i = 0; i < model.items.length; i += 1) {
+  const game = model.items[i];
+  const coord = model.tagCoords[i];
+  if (Array.isArray(game.tags) && game.tags.length) {
     taggedGames += 1;
     if (
       !coord ||
@@ -374,22 +374,22 @@ for (let i = 0; i < model.games.length; i += 1) {
       Math.abs(coord[0]) > 1 ||
       Math.abs(coord[1]) > 1
     ) {
-      throw new Error(`mechanicsCoords: недопустимые координаты у игры ${game.id}`);
+      throw new Error(`tagCoords: недопустимые координаты у игры ${game.id}`);
     }
   }
 }
-console.log(`  размечено игр: ${taggedGames} из ${model.games.length}`);
+console.log(`  размечено игр: ${taggedGames} из ${model.items.length}`);
 
-const mechanicsDeterministic = model2.mechanicsCoords.every((coord, i) => {
-  const other = model.mechanicsCoords[i];
+const mechanicsDeterministic = model2.tagCoords.every((coord, i) => {
+  const other = model.tagCoords[i];
   if (coord === null || other === null) return coord === other;
   return Math.abs(coord[0] - other[0]) < 1e-9 && Math.abs(coord[1] - other[1]) < 1e-9;
 });
 console.log("  повторное построение даёт ту же раскладку механик:", mechanicsDeterministic);
 if (!mechanicsDeterministic) throw new Error("Раскладка механик не детерминирована");
 
-state.mapMode = "mechanics";
-state.coords = model.mechanicsCoords;
+state.mapMode = "tags";
+state.coords = model.tagCoords;
 const visibleMechanics = visibleIndices(state);
 console.log(`  видимых игр в пространстве механик: ${visibleMechanics.length}`);
 if (visibleMechanics.length !== taggedGames) {
@@ -402,7 +402,7 @@ console.log(
 if (mechanicsMarkers.markers.length !== 0 || mechanicsMarkers.points.length !== visibleMechanics.length) {
   throw new Error("В пространстве механик кластеры недоступны, все видимые игры — точки");
 }
-const chessIndex = model.games.findIndex((g) => g.id === "chess");
+const chessIndex = model.items.findIndex((g) => g.id === "chess");
 const mechanicsNeighbors = neighborsOf(state, chessIndex, 4);
 if (mechanicsNeighbors.length !== 4) throw new Error("Соседи по механикам: ожидалось 4 соседа");
 let prevDistance = -Infinity;
@@ -417,7 +417,7 @@ for (const neighbor of mechanicsNeighbors) {
 }
 console.log(
   "  соседи шахмат по механикам:",
-  mechanicsNeighbors.map((n) => `${n.game.title} (${n.distance.toFixed(3)})`).join(", "),
+  mechanicsNeighbors.map((n) => `${n.item.title} (${n.distance.toFixed(3)})`).join(", "),
 );
 state.mapMode = "rules";
 state.coords = model.coords;

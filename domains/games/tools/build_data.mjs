@@ -252,7 +252,7 @@ const pushIdea = (idea, rawVector, ideaSeed) => {
     out.formatLine = frag.formatLine;
   }
   out.vector = vector;
-  out.spec = specOf(vector, ideaSeed, isBoard ? { ...SPEC_OPTIONS, excludedPlatforms: BOARD_PLATFORMS } : SPEC_OPTIONS);
+  out.spec = specOf(vector, ideaSeed, isBoard ? { ...SPEC_OPTIONS, excludedTargets: BOARD_PLATFORMS } : SPEC_OPTIONS);
   out.nearest = nearestOf(vector);
   ideas.push(out);
 };

@@ -1,10 +1,11 @@
 /**
  * Инспектор: каркасные карточки и общий рендер профиля.
  *
- * Карточка игрового объекта — плагин слота `card` домена (манифест,
+ * Карточка объекта — плагин слота `card` домена (манифест,
  * manifest.plugins.card); core вызывает его через реестр плагинов и не
  * содержит доменных слов. Для кластера — состав и возможность исследовать
  * содержимое. Для гипотезы — явно помеченный статус гипотезы и происхождение.
+ * Все надписи — из текстов домена (texts.inspector).
  */
 
 import { FEATURES, GROUP_HUES } from "../../src/core/features.js";
@@ -12,6 +13,12 @@ import { decodeSpec } from "../lexicon.js";
 import { copyText } from "./clipboard.js";
 import { escapeHtml } from "./dom.js";
 import { formatHours } from "./format.js";
+import { sizeOf } from "./map.js";
+
+/** Подстановка {placeholder} в шаблон текста домена. */
+function fill(template, values) {
+  return String(template ?? "").replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""));
+}
 
 /** Профиль характеристик сгруппированными блоками, цвет группы — по GROUP_HUES. */
 export function renderProfile(container, vector, options = {}) {
@@ -56,6 +63,9 @@ export function renderProfile(container, vector, options = {}) {
 /** Карточка кластера: состав и вход в содержимое. */
 export function renderClusterCard(root, state, cluster, onSelect) {
   const { model } = state;
+  const texts = state.domain?.texts?.inspector ?? {};
+  const t = texts.cluster ?? {};
+  const dim = model.vectors[0]?.length ?? 0;
 
   root.innerHTML = "";
 
@@ -63,10 +73,10 @@ export function renderClusterCard(root, state, cluster, onSelect) {
   head.className = "card-head";
   head.innerHTML = `
     <div>
-      <div class="card-title">Кластер · ${cluster.members.length} систем</div>
-      <div class="card-sub">Высота слияния ${cluster.height.toFixed(3)} в 22-мерном пространстве</div>
+      <div class="card-title">${escapeHtml(fill(t.title, { count: cluster.members.length }))}</div>
+      <div class="card-sub">${escapeHtml(fill(t.subtitle, { height: cluster.height.toFixed(3), dim }))}</div>
     </div>
-    <button class="btn ghost small card-close" data-close title="Закрыть">✕</button>
+    <button class="btn ghost small card-close" data-close title="${escapeHtml(texts.closeTitle ?? "")}">✕</button>
   `;
   root.appendChild(head);
   head.querySelector("[data-close]").addEventListener("click", () => {
@@ -76,41 +86,42 @@ export function renderClusterCard(root, state, cluster, onSelect) {
 
   const note = document.createElement("div");
   note.className = "callout";
-  note.textContent =
-    "Границы кластеров мягкие: системы могут относиться к нескольким смысловым областям. Название задаёт человек, геометрия определяется данными.";
+  note.textContent = t.note ?? "";
   root.appendChild(note);
 
-  const totalHours = cluster.members.reduce((acc, i) => acc + (model.games[i].activity?.hours ?? 0), 0);
-  const knownCount = cluster.members.filter((i) => model.games[i].activity?.hours).length;
+  const totalHours = cluster.members.reduce((acc, i) => acc + (sizeOf(model.items[i], state) ?? 0), 0);
+  const knownCount = cluster.members.filter((i) => sizeOf(model.items[i], state) > 0).length;
   const act = document.createElement("dl");
   act.className = "kv";
   act.style.marginTop = "0.625rem";
   act.innerHTML = `
-    <dt>Активность</dt><dd>${totalHours ? `${formatHours(totalHours)} человеко-часов` : "нет данных"}</dd>
-    <dt>С данными</dt><dd>${knownCount} из ${cluster.members.length} систем</dd>
+    <dt>${escapeHtml(t.activity ?? "")}</dt><dd>${
+      totalHours ? escapeHtml(fill(t.hoursValue, { hours: formatHours(totalHours) })) : escapeHtml(t.noData ?? "")
+    }</dd>
+    <dt>${escapeHtml(t.withData ?? "")}</dt><dd>${escapeHtml(fill(t.withDataValue, { known: knownCount, total: cluster.members.length }))}</dd>
   `;
   root.appendChild(act);
 
   const section = document.createElement("div");
   section.className = "section";
-  section.innerHTML = `<div class="section-title">Содержимое</div>`;
+  section.innerHTML = `<div class="section-title">${escapeHtml(t.content ?? "")}</div>`;
 
   const sorted = [...cluster.members].sort(
-    (a, b) => model.games[a].title.localeCompare(model.games[b].title, "ru"),
+    (a, b) => model.items[a].title.localeCompare(model.items[b].title, "ru"),
   );
 
   for (const index of sorted) {
-    const game = model.games[index];
-    const hours = game.activity?.hours;
+    const item = model.items[index];
+    const hours = sizeOf(item, state);
     const row = document.createElement("div");
     row.className = "neighbor";
     row.innerHTML = `
       <span class="rank">·</span>
-      <span class="name">${escapeHtml(game.title)}</span>
+      <span class="name">${escapeHtml(item.title)}</span>
       <span class="dist">${hours ? formatHours(hours) : "—"}</span>
     `;
     row.addEventListener("click", () => {
-      state.selection = { type: "game", index };
+      state.selection = { type: "item", index };
       onSelect(state.selection);
     });
     section.appendChild(row);
@@ -119,7 +130,7 @@ export function renderClusterCard(root, state, cluster, onSelect) {
 }
 
 /**
- * Частота характеристик среди существующих систем: сколько игр имеют
+ * Частота характеристик среди существующих систем: сколько объектов имеют
  * характеристику «существенной» (>= 0.5). По ней определяются редкие
  * характеристики профиля.
  */
@@ -137,10 +148,13 @@ function featureFrequencies(model) {
 /**
  * Карточка гипотетической системы.
  * actions (необязательно): { onConfigure(hypothesis), buildPrompt(hypothesis) }
- * — окно «Настроить промпт» и копирование настроенного промпта.
+ * — окно настройки промпта и копирование настроенного промпта (домен).
  */
 export function renderHypothesisCard(root, state, hypothesis, onSelect, actions = {}) {
   const { model } = state;
+  const texts = state.domain?.texts?.inspector ?? {};
+  const t = texts.hypothesis ?? {};
+  const dim = model.vectors[0]?.length ?? 0;
 
   root.innerHTML = "";
 
@@ -149,9 +163,9 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
   head.innerHTML = `
     <div>
       <div class="card-title">${escapeHtml(hypothesis.title)}</div>
-      <div class="card-sub">${hypothesis.fromSpace ? "Точка пространства · случайный профиль" : "Гипотеза · не существует как игра"}</div>
+      <div class="card-sub">${escapeHtml(hypothesis.fromSpace ? (t.spaceSub ?? "") : (t.hypoSub ?? ""))}</div>
     </div>
-    <button class="btn ghost small card-close" data-close title="Закрыть">✕</button>
+    <button class="btn ghost small card-close" data-close title="${escapeHtml(texts.closeTitle ?? "")}">✕</button>
   `;
   root.appendChild(head);
   head.querySelector("[data-close]").addEventListener("click", () => {
@@ -161,30 +175,28 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
 
   const warning = document.createElement("div");
   warning.className = "callout purple";
-  warning.textContent = hypothesis.fromSpace
-    ? "Случайная точка 22-мерного пространства возможных систем: каждая характеристика — независимая случайная величина 0..1. Это не игра и не готовая идея; её ценность — в профиле и сочетаниях характеристик."
-    : "Это гипотеза о возможной игровой системе, а не описание существующей игры.";
+  warning.textContent = hypothesis.fromSpace ? (t.spaceWarning ?? "") : (t.hypoWarning ?? "");
   root.appendChild(warning);
 
   // Происхождение (для точки посева — ближайшая существующая система).
   const origin = document.createElement("div");
   origin.className = "section";
-  origin.innerHTML = `<div class="section-title">${hypothesis.fromSpace ? "Ближайшая система" : "Происхождение"}</div>`;
+  origin.innerHTML = `<div class="section-title">${escapeHtml(hypothesis.fromSpace ? (t.nearestTitle ?? "") : (t.originTitle ?? ""))}</div>`;
 
   const originList = document.createElement("div");
   originList.className = "src-list";
   for (const sourceIndex of hypothesis.origins) {
-    const game = model.games[sourceIndex];
-    if (!game) continue;
+    const item = model.items[sourceIndex];
+    if (!item) continue;
     const row = document.createElement("div");
     row.className = "neighbor";
     row.innerHTML = `
       <span class="rank">·</span>
-      <span class="name">${escapeHtml(game.title)}</span>
-      <span class="dist">${game.year > 0 ? game.year : ""}</span>
+      <span class="name">${escapeHtml(item.title)}</span>
+      <span class="dist">${item.year > 0 ? item.year : ""}</span>
     `;
     row.addEventListener("click", () => {
-      state.selection = { type: "game", index: sourceIndex };
+      state.selection = { type: "item", index: sourceIndex };
       onSelect(state.selection);
     });
     originList.appendChild(row);
@@ -196,34 +208,36 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
   // (которых мало у существующих систем) и противоречия (редкие пары).
   const whySection = document.createElement("div");
   whySection.className = "section";
-  whySection.innerHTML = `<div class="section-title">Почему это необычно</div>`;
+  whySection.innerHTML = `<div class="section-title">${escapeHtml(t.whyTitle ?? "")}</div>`;
 
   const totals = featureFrequencies(model);
-  const totalGames = model.games.length;
+  const totalItems = model.items.length;
 
-  // Редкие среди игр характеристики, ярко выраженные у этой точки.
+  // Редкие среди объектов характеристики, ярко выраженные у этой точки.
   const rare = [];
   for (let i = 0; i < FEATURES.length; i += 1) {
     if (hypothesis.vector[i] < 0.6) continue;
-    if (totals[i] / totalGames < 0.33) rare.push(i);
+    if (totals[i] / totalItems < 0.33) rare.push(i);
   }
   rare.sort((a, b) => totals[a] - totals[b]);
 
   const tensionCount = hypothesis.tensionCount ?? hypothesis.tensions?.length ?? 0;
   const tensionSum =
-    hypothesis.tensionSum ?? (hypothesis.tensions ?? []).reduce((acc, t) => acc + t.tension, 0);
+    hypothesis.tensionSum ?? (hypothesis.tensions ?? []).reduce((acc, x) => acc + x.tension, 0);
 
   const stats = document.createElement("div");
   stats.className = "kv";
   stats.innerHTML = `
-    <dt>Задействовано осей</dt><dd>${hypothesis.novelty.activeAxes} из 22</dd>
-    <dt>Редкие характеристики</dt><dd>${
+    <dt>${escapeHtml(t.activeAxes ?? "")}</dt><dd>${escapeHtml(fill(t.activeAxesValue, { active: hypothesis.novelty.activeAxes, dim }))}</dd>
+    <dt>${escapeHtml(t.rareTitle ?? "")}</dt><dd>${
       rare.length
-        ? rare.slice(0, 3).map((i) => `${escapeHtml(FEATURES[i].short)} (${totals[i]} из ${totalGames})`).join(", ")
-        : "нет"
+        ? rare.slice(0, 3).map((i) => escapeHtml(fill(t.rareItem, { short: FEATURES[i].short, count: totals[i], total: totalItems }))).join(", ")
+        : escapeHtml(t.rareNone ?? "")
     }</dd>
-    <dt>Сила противоречий</dt><dd>${
-      tensionCount ? `${tensionSum.toFixed(2)} (${tensionCount} редк. ${tensionCount === 1 ? "пара" : "пар"})` : "не найдено"
+    <dt>${escapeHtml(t.tensionTitle ?? "")}</dt><dd>${
+      tensionCount
+        ? escapeHtml(fill(t.tensionValue, { sum: tensionSum.toFixed(2), count: tensionCount, pairs: tensionCount === 1 ? (t.pairsOne ?? "") : (t.pairsMany ?? "") }))
+        : escapeHtml(t.tensionNone ?? "")
     }</dd>
   `;
   whySection.appendChild(stats);
@@ -233,11 +247,11 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
   if (!hypothesis.fromSpace) {
     const changedSection = document.createElement("div");
     changedSection.className = "section";
-    changedSection.innerHTML = `<div class="section-title">Изменённые характеристики</div>`;
+    changedSection.innerHTML = `<div class="section-title">${escapeHtml(t.changedTitle ?? "")}</div>`;
     const changedList = document.createElement("div");
     changedList.className = "desc";
     changedList.textContent = hypothesis.changed
-      .map((i) => `${FEATURES[i].label} → ${hypothesis.vector[i].toFixed(2)}`)
+      .map((i) => fill(t.changedItem, { label: FEATURES[i].label, value: hypothesis.vector[i].toFixed(2) }))
       .join("; ");
     changedList.style.color = "var(--muted)";
     changedSection.appendChild(changedList);
@@ -248,35 +262,33 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
   if (hypothesis.tensions?.length) {
     const tensionSection = document.createElement("div");
     tensionSection.className = "section";
-    tensionSection.innerHTML = `<div class="section-title">Возможные противоречия правил</div>`;
+    tensionSection.innerHTML = `<div class="section-title">${escapeHtml(t.tensionsTitle ?? "")}</div>`;
     const tensionHint = document.createElement("div");
     tensionHint.className = "desc";
     tensionHint.style.marginBottom = "0.375rem";
-    tensionHint.textContent =
-      "Сила противоречий — сумма напряжений редких пар (0–1 у каждой пары): чем выше, тем больше сочетаний, которые почти не встречаются вместе в существующих играх.";
+    tensionHint.textContent = t.tensionsHint ?? "";
     tensionSection.appendChild(tensionHint);
     for (const tension of hypothesis.tensions) {
       const row = document.createElement("div");
       row.className = "note";
       row.style.marginBottom = "0.375rem";
-      row.textContent = `${tension.a} × ${tension.b} — редкое сочетание (напряжение ${(tension.tension * 100).toFixed(0)}%)`;
+      row.textContent = fill(t.tensionRow, { a: tension.a, b: tension.b, percent: (tension.tension * 100).toFixed(0) });
       tensionSection.appendChild(row);
     }
     if (tensionCount > hypothesis.tensions.length) {
       const more = document.createElement("div");
       more.className = "desc";
-      more.textContent = `Показаны ${hypothesis.tensions.length} сильнейших из ${tensionCount}.`;
+      more.textContent = fill(t.tensionsMore, { shown: hypothesis.tensions.length, total: tensionCount });
       tensionSection.appendChild(more);
     }
     root.appendChild(tensionSection);
   } else {
     const tensionSection = document.createElement("div");
     tensionSection.className = "section";
-    tensionSection.innerHTML = `<div class="section-title">Противоречия правил</div>`;
+    tensionSection.innerHTML = `<div class="section-title">${escapeHtml(t.noTensionsTitle ?? "")}</div>`;
     const note = document.createElement("div");
     note.className = "note";
-    note.textContent =
-      "Редких сочетаний характеристик не найдено: активные характеристики этой точки встречаются вместе у существующих систем.";
+    note.textContent = t.noTensionsNote ?? "";
     tensionSection.appendChild(note);
     root.appendChild(tensionSection);
   }
@@ -285,7 +297,7 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
   if (hypothesis.strengths?.length) {
     const strengthSection = document.createElement("div");
     strengthSection.className = "section";
-    strengthSection.innerHTML = `<div class="section-title">Предполагаемые сильные стороны</div>`;
+    strengthSection.innerHTML = `<div class="section-title">${escapeHtml(t.strengthsTitle ?? "")}</div>`;
     for (const strength of hypothesis.strengths) {
       const row = document.createElement("div");
       row.className = "note";
@@ -296,18 +308,18 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
     root.appendChild(strengthSection);
   }
 
-  // Характеристики и механики — в конце, после всей справочной информации.
+  // Характеристики и теги — в конце, после всей справочной информации.
   // Профиль с дельтами относительно исходной системы (у точки посева — ближайшей).
   const profileSection = document.createElement("div");
   profileSection.className = "section";
-  profileSection.innerHTML = `<div class="section-title">${hypothesis.fromSpace ? "Профиль · дельты к ближайшей системе" : "Профиль характеристик"}</div>`;
+  profileSection.innerHTML = `<div class="section-title">${escapeHtml(hypothesis.fromSpace ? (t.profileSpace ?? "") : (t.profileTitle ?? ""))}</div>`;
   const profile = document.createElement("div");
   profileSection.appendChild(profile);
   root.appendChild(profileSection);
   renderProfile(profile, hypothesis.vector, { deltas: hypothesis.deltas, hypothesis: true });
 
-  // Механики гипотезы: мутированный набор тегов исходной системы.
-  renderMechanicsSection(root, hypothesis.mechanics, state.domain?.tagLayer ?? null);
+  // Теги гипотезы: мутированный набор тегов исходной системы.
+  renderTagsSection(root, hypothesis.tags, state.domain?.tagLayer ?? null);
 
   // Промпт для внешнего ИИ: настройка над копированием.
   renderPromptSection(root, state, hypothesis.vector, hypothesis.seed, actions);
@@ -317,8 +329,8 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
  * Блок тегов объекта: чипы тегов (или пометка, что теги не отмечены).
  * Общий для карточек объекта и гипотезы. null/undefined — запись не размечена.
  */
-function renderMechanicsSection(root, mechanics, tagLayer = null) {
-  if (mechanics === null || mechanics === undefined) return;
+function renderTagsSection(root, tags, tagLayer = null) {
+  if (tags === null || tags === undefined) return;
 
   const section = document.createElement("div");
   section.className = "section";
@@ -326,7 +338,7 @@ function renderMechanicsSection(root, mechanics, tagLayer = null) {
   const dictionary = tagLayer?.dictionary ?? [];
   const labelKey = tagLayer?.labelKey ?? "label";
   const descKey = tagLayer?.descKey ?? "desc";
-  const list = mechanics
+  const list = tags
     .map((m) => (typeof m === "string" ? dictionary.find((x) => x.id === m) : m))
     .filter(Boolean);
   if (list.length) {
@@ -350,11 +362,13 @@ function renderMechanicsSection(root, mechanics, tagLayer = null) {
 }
 
 /**
- * Блок промпта: сводка трактовки, кнопки «Настроить промпт» и «Скопировать
- * промпт». Общий для карточек гипотезы и объекта.
- * actions: { onConfigure(), buildPrompt() }.
+ * Блок промпта: сводка трактовки, кнопки настройки и копирования.
+ * Общий для карточек гипотезы и объекта. Сборку промпта и окно настроек
+ * задаёт домен через actions: { onConfigure(), buildPrompt() }.
  */
 function renderPromptSection(root, state, vector, seed, actions = {}) {
+  const texts = state.domain?.texts?.inspector ?? {};
+  const t = texts.prompt ?? {};
   const promptSection = document.createElement("div");
   promptSection.className = "section";
 
@@ -362,16 +376,15 @@ function renderPromptSection(root, state, vector, seed, actions = {}) {
   // носители задаёт домен через адаптеры (фильтр чтений лексикона).
   if (state.lexicon) {
     const settings = state.promptSettings ?? {};
-    const excludedPlatforms =
-      state.domain?.adapters?.excludedPlatformsFor?.(settings.platforms) ?? [];
-    const spec = decodeSpec(vector, state.lexicon, seed, { ...settings, excludedPlatforms });
+    const excludedTargets = state.domain?.adapters?.excludedTargetsFor?.(settings) ?? [];
+    const spec = decodeSpec(vector, state.lexicon, seed, { ...settings, excludedTargets });
     const summary = document.createElement("div");
     summary.className = "chips";
     summary.style.marginBottom = "0.5rem";
     summary.innerHTML = `
-      <span class="tag accent">трактовка 0x${(seed >>> 0).toString(16)}</span>
-      <span class="tag">${spec.invariants.length} инвариантов</span>
-      <span class="tag">${spec.pairs.length} связок</span>
+      <span class="tag accent">${escapeHtml(fill(t.specTag, { seed: (seed >>> 0).toString(16) }))}</span>
+      <span class="tag">${escapeHtml(fill(t.invariantsTag, { count: spec.invariants.length }))}</span>
+      <span class="tag">${escapeHtml(fill(t.pairsTag, { count: spec.pairs.length }))}</span>
     `;
     promptSection.appendChild(summary);
   }
@@ -384,9 +397,9 @@ function renderPromptSection(root, state, vector, seed, actions = {}) {
     configureBtn.className = "btn warm";
     configureBtn.innerHTML = `
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg>
-      Настроить промпт
+      ${escapeHtml(t.configure ?? "")}
     `;
-    configureBtn.title = "Профиль, трактовки и параметры промпта — в отдельном окне";
+    configureBtn.title = t.configureTitle ?? "";
     configureBtn.addEventListener("click", () => actions.onConfigure());
     promptActions.appendChild(configureBtn);
   }
@@ -395,13 +408,13 @@ function renderPromptSection(root, state, vector, seed, actions = {}) {
   if (actions.buildPrompt) {
     const promptBtn = document.createElement("button");
     promptBtn.className = "btn primary";
-    promptBtn.textContent = "Скопировать промпт";
-    promptBtn.title = "Промпт для любого ИИ: придумать правила новой игры по этому профилю";
+    promptBtn.textContent = t.copy ?? "";
+    promptBtn.title = t.copyTitle ?? "";
     promptBtn.addEventListener("click", async () => {
       const ok = await copyText(actions.buildPrompt());
-      promptBtn.textContent = ok ? "Скопировано ✓" : "Не удалось скопировать";
+      promptBtn.textContent = ok ? (t.copied ?? "") : (t.copyFailed ?? "");
       setTimeout(() => {
-        promptBtn.textContent = "Скопировать промпт";
+        promptBtn.textContent = t.copy ?? "";
       }, 2000);
     });
     promptActions.appendChild(promptBtn);
@@ -411,8 +424,7 @@ function renderPromptSection(root, state, vector, seed, actions = {}) {
   const hint = document.createElement("div");
   hint.className = "desc";
   hint.style.marginTop = "0.375rem";
-  hint.textContent =
-    "Вставьте промпт в любой ИИ-чат — он попытается придумать правила новой игры по этим характеристикам.";
+  hint.textContent = t.hint ?? "";
   promptSection.appendChild(hint);
   root.appendChild(promptSection);
 }

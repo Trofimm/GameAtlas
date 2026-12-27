@@ -126,7 +126,7 @@ export function computeMarkers(state, width, height) {
 
   // Дерево Уорда построено в исходном пространстве и в пространстве тегов
   // неприменимо: там все видимые объекты показываются отдельными точками.
-  if (state.mapMode === "mechanics") return { markers, points: visible };
+  if (state.mapMode === "tags") return { markers, points: visible };
 
   if (!state.layers.clusters) return { markers, points: visible };
 
@@ -152,7 +152,7 @@ export function computeMarkers(state, width, height) {
     let spread = 0;
     for (const [px, py] of pts) spread = Math.max(spread, Math.hypot(px - cx, py - cy));
 
-    const totalHours = members.reduce((acc, i) => acc + sizeOf(model.games[i], state), 0);
+    const totalHours = members.reduce((acc, i) => acc + sizeOf(model.items[i], state), 0);
     const radius = markerRadius(totalHours, model.hoursTotal);
 
     if (!node || spread + 6 <= Math.max(radius, 30)) {
@@ -192,7 +192,7 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
   const groupRects = groupLabelRects(ctx, state, t);
   drawGroupLabels(ctx, state, t, groupRects);
 
-  const selected = state.selection?.type === "game" ? state.selection.index : null;
+  const selected = state.selection?.type === "item" ? state.selection.index : null;
 
   // Отдельные точки: размер — по метрике размера. Все объекты всегда
   // голубые, выбранный — выделен цветом и кольцом (ближайшие не
@@ -202,7 +202,7 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
     const [sx, sy] = t.toScreen(state.coords[index]);
     if (sx < -60 || sy < -60 || sx > width + 60 || sy > height + 60) continue;
 
-    const hours = sizeOf(model.games[index], state);
+    const hours = sizeOf(model.items[index], state);
     const color = hours ? PALETTE.point : PALETTE.pointNoData;
     const radius = pointRadius(hours, model.hoursExtent);
 
@@ -230,7 +230,7 @@ export function renderMap(ctx, state, width, height, hypotheses = [], spacePoint
 
   // Выбранный объект — поверх маркеров: при отдалении он может попасть
   // внутрь слитой группы, но выделение должно быть видно всегда.
-  if (selected !== null) drawSelectedGame(ctx, state, t, selected);
+  if (selected !== null) drawSelectedItem(ctx, state, t, selected);
 
   // Гипотетические объекты — визуально отличимы от существующих.
   if (state.mapMode === "rules" && state.layers.hypotheses && hypotheses.length) {
@@ -278,10 +278,10 @@ function drawSelectedHypothesis(ctx, t, hypothesis) {
 }
 
 /** Выбранный объект: жёлтая точка с кольцом поверх всех слоёв карты. */
-function drawSelectedGame(ctx, state, t, index) {
+function drawSelectedItem(ctx, state, t, index) {
   const { model } = state;
   const [sx, sy] = t.toScreen(state.coords[index]);
-  const radius = pointRadius(sizeOf(model.games[index], state), model.hoursExtent) + 3;
+  const radius = pointRadius(sizeOf(model.items[index], state), model.hoursExtent) + 3;
 
   ctx.beginPath();
   ctx.arc(sx, sy, radius, 0, Math.PI * 2);
@@ -478,7 +478,7 @@ export function drawLabels(ctx, state, t, points, selected, groupRects = []) {
   labeled.sort((a, b) => {
     if (a === selected) return -1;
     if (b === selected) return 1;
-    return sizeOf(model.games[b], state) - sizeOf(model.games[a], state) || a - b;
+    return sizeOf(model.items[b], state) - sizeOf(model.items[a], state) || a - b;
   });
 
   const placed = [...groupRects];
@@ -486,13 +486,13 @@ export function drawLabels(ctx, state, t, points, selected, groupRects = []) {
 
   for (const index of labeled) {
     const [sx, sy] = t.toScreen(state.coords[index]);
-    const text = model.games[index].title;
+    const text = model.items[index].title;
     const w = ctx.measureText(text).width;
     const padX = 5;
     const h = 17;
     const hw = w / 2 + padX;
 
-    const radius = pointRadius(sizeOf(model.games[index], state), model.hoursExtent) + (index === selected ? 3 : 0);
+    const radius = pointRadius(sizeOf(model.items[index], state), model.hoursExtent) + (index === selected ? 3 : 0);
     const candidates = [
       [sx, sy - radius - h / 2 - 4],
       [sx, sy + radius + h / 2 + 4],
@@ -535,7 +535,7 @@ let labelHits = [];
 export function pickLabel(sx, sy) {
   for (let i = labelHits.length - 1; i >= 0; i -= 1) {
     const r = labelHits[i];
-    if (sx >= r.x0 && sx <= r.x1 && sy >= r.y0 && sy <= r.y1) return { type: "game", index: r.index };
+    if (sx >= r.x0 && sx <= r.x1 && sy >= r.y0 && sy <= r.y1) return { type: "item", index: r.index };
   }
   return null;
 }
@@ -551,11 +551,11 @@ export function pickPoint(state, sx, sy, width, height, hypotheses = [], spacePo
 
   for (const index of points) {
     const [px, py] = t.toScreen(state.coords[index]);
-    const capture = pointRadius(sizeOf(model.games[index], state), model.hoursExtent) + (state.isTouch ? 12 : 6);
+    const capture = pointRadius(sizeOf(model.items[index], state), model.hoursExtent) + (state.isTouch ? 12 : 6);
     const d = Math.hypot(px - sx, py - sy);
     if (d < capture && d < bestDist) {
       bestDist = d;
-      best = { type: "game", index };
+      best = { type: "item", index };
     }
   }
 

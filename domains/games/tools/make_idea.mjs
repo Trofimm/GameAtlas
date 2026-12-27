@@ -96,7 +96,7 @@ const near = novelty(roundedVector, vectors);
 // то же, что сайт показывает в окне «Настроить промпт». Для JSON каждая
 // цифра подписана (index, key, label, value), для промпта — текстовый блок.
 const ideaSeed = randomInt(0, 2 ** 31) >>> 0;
-const specOpts = { maxFeatures: 7, maxPairs: 3, threshold: 0.3, excludedPlatforms: platforms };
+const specOpts = { maxFeatures: 7, maxPairs: 3, threshold: 0.3, excludedTargets: platforms };
 const promptSpec = decodeSpec(roundedVector, lexicon, ideaSeed, specOpts);
 const spec = buildIdeaSpec(roundedVector, lexicon, ideaSeed, specOpts);
 const idea = {

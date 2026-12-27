@@ -8,7 +8,7 @@
  */
 
 import { escapeHtml } from "./dom.js";
-import { searchGames } from "./search.js";
+import { searchItems } from "./search.js";
 
 /**
  * Разметка и привязка событий боковой панели.
@@ -96,7 +96,7 @@ export function renderSidebar(state, callbacks) {
 export function setMapMode(state, mode, callbacks) {
   if (state.mapMode === mode) return false;
   state.mapMode = mode;
-  state.coords = mode === "mechanics" ? state.model.mechanicsCoords : state.model.coords;
+  state.coords = mode === "tags" ? state.model.tagCoords : state.model.coords;
   state.selection = null;
   state.view = { x: 0, y: 0, scale: 1 };
   renderSidebar(state, callbacks);
@@ -111,7 +111,7 @@ function renderMapModeChips(state, callbacks) {
   if (!container) return;
   container.innerHTML = "";
   const labels = state.domain?.texts?.sidebar?.mapModes ?? {};
-  const modes = ["rules", "mechanics"];
+  const modes = ["rules", "tags"];
   for (const mode of modes) {
     const chip = document.createElement("span");
     chip.className = `chip ${state.mapMode === mode ? "on" : ""}`;
@@ -199,9 +199,9 @@ function renderTagChips(state, callbacks) {
 
   const { model } = state;
   const used = new Map();
-  for (const item of model.games) {
-    if (!Array.isArray(item[layer.field])) continue;
-    for (const tag of item[layer.field]) used.set(tag.id, (used.get(tag.id) ?? 0) + 1);
+  for (const item of model.items) {
+    if (!Array.isArray(item.tags)) continue;
+    for (const tag of item.tags) used.set(tag.id, (used.get(tag.id) ?? 0) + 1);
   }
 
   const families = new Map();
@@ -232,12 +232,12 @@ function renderTagChips(state, callbacks) {
     chips.className = "chips";
     for (const tag of list) {
       const chip = document.createElement("span");
-      chip.className = `chip ${state.mechanics.has(tag.id) ? "on" : ""}`;
+      chip.className = `chip ${state.tagFilter.has(tag.id) ? "on" : ""}`;
       chip.textContent = tag[layer.labelKey] ?? tag.id;
       chip.title = tag[layer.descKey] ?? "";
       chip.addEventListener("click", () => {
-        if (state.mechanics.has(tag.id)) state.mechanics.delete(tag.id);
-        else state.mechanics.add(tag.id);
+        if (state.tagFilter.has(tag.id)) state.tagFilter.delete(tag.id);
+        else state.tagFilter.add(tag.id);
         chip.classList.toggle("on");
         requestRender();
       });
@@ -260,7 +260,7 @@ function renderLayers(state, callbacks) {
     row.className = "layer-row switch";
     // Кластеры и гипотезы привязаны к исходному пространству —
     // в пространстве тегов недоступны.
-    const rulesOnly = state.mapMode === "mechanics" && (def.key === "clusters" || def.key === "hypotheses");
+    const rulesOnly = state.mapMode === "tags" && (def.key === "clusters" || def.key === "hypotheses");
     row.innerHTML = `
       <input type="checkbox" ${state.layers[def.key] ? "checked" : ""} ${rulesOnly ? "disabled" : ""} />
       <span class="track"></span>
@@ -283,19 +283,19 @@ function renderSearchResults(state, callbacks) {
   container.innerHTML = "";
 
   const fields = state.domain?.manifest?.item?.searchFields ?? [];
-  const matches = searchGames(state.model.games, state.search, 12, fields);
+  const matches = searchItems(state.model.items, state.search, 12, fields);
   if (!matches.length) return;
 
-  for (const game of matches) {
+  for (const match of matches) {
     const item = document.createElement("div");
     item.className = "search-item";
     item.innerHTML = `
-      <span>${escapeHtml(game.title)}</span>
-      <span class="year">${game.year > 0 ? game.year : `−${Math.abs(game.year)}`}</span>
+      <span>${escapeHtml(match.title)}</span>
+      <span class="year">${match.year > 0 ? match.year : `−${Math.abs(match.year)}`}</span>
     `;
     item.addEventListener("click", () => {
-      state.selection = { type: "game", index: game.index };
-      focusOn(game.index);
+      state.selection = { type: "item", index: match.index };
+      focusOn(match.index);
       renderInspector();
       requestRender();
     });

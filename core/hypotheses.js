@@ -1,15 +1,15 @@
 /**
- * Генерация гипотетических игровых систем.
+ * Генерация гипотетических систем.
  *
  * Три направления из концепции:
  *   A. Мутация существующей системы
  *   B. Комбинация нескольких систем
  *   C. Поиск необычных сочетаний характеристик
  *
- * Все операции идут по ИСХОДНЫМ 22-мерным векторам. Ползунок «Мутация
+ * Все операции идут по ИСХОДНЫМ N-мерным векторам. Ползунок «Мутация
  * правил» масштабирует отклонение в многомерном пространстве, а не
- * перемещение точки по 2D-карте; «Мутация механик» меняет набор тегов
- * механик (см. mutateMechanics).
+ * перемещение точки по 2D-карте; мутация тегов меняет набор тегов слоя
+ * (реализация — в домене).
  */
 
 import { FEATURES } from "../src/core/features.js";
@@ -173,13 +173,13 @@ export function findUnusualCombinations(vectors, options = {}) {
  * Оценка «необычности» готового вектора относительно датасета.
  * Используется для карточки гипотезы.
  */
-export function describeHypothesis(vector, games, vectors, originIndexes, precomputed = null) {
+export function describeHypothesis(vector, items, vectors, originIndexes, precomputed = null) {
   // precomputed (необязательно) — уже посчитанная новизна из объединённого
   // прохода placeAmongAnchorsWithNovelty: { nearest, nearestDistance, meanDistance }.
   const near = precomputed ?? novelty(vector, vectors);
 
   const neighbors = originIndexes
-    .map((i) => ({ index: i, game: games[i] }))
+    .map((i) => ({ index: i, item: items[i] }))
     .filter(Boolean)
     .sort((a, b) => distance(vector, vectors[a.index]) - distance(vector, vectors[b.index]))
     .slice(0, 3);
@@ -190,7 +190,7 @@ export function describeHypothesis(vector, games, vectors, originIndexes, precom
   return {
     nearestDistance: near.nearestDistance,
     meanDistance: near.meanDistance,
-    nearestGame: games[near.nearest]?.title ?? null,
+    nearestItem: items[near.nearest]?.title ?? null,
     closestOrigins: neighbors,
     activeAxes: active,
   };
