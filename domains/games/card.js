@@ -256,7 +256,7 @@ export function renderItemCard(root, state, index, onSelect, actions = {}) {
   const profile = document.createElement("div");
   profileSection.appendChild(profile);
   root.appendChild(profileSection);
-  renderProfile(profile, game.vector);
+  renderProfile(profile, game.vector, { rubric: state.domain.rubric });
 
   // Слой механик: теги устройства правил (не входят в 22-мерный профиль).
   renderTagsSection(root, game.tags);
@@ -325,7 +325,7 @@ function renderPromptSection(root, state, vector, seed, actions = {}) {
   if (state.lexicon) {
     const settings = state.promptSettings ?? {};
     const excludedTargets = isBoardOnly(settings.platforms) ? ["настольная"] : [];
-    const spec = decodeSpec(vector, state.lexicon, seed, { ...settings, excludedTargets });
+    const spec = decodeSpec(vector, state.lexicon, seed, { ...settings, excludedTargets, features: FEATURES });
     const summary = document.createElement("div");
     summary.className = "chips";
     summary.style.marginBottom = "0.5rem";

@@ -11,26 +11,19 @@
 
 import RUBRIC from "../../domains/games/rubric.json" with { type: "json" };
 import { toVector as toVectorFromRubric } from "../../core/state/vector.js";
+import { rubricFeatures, rubricGroupHues } from "../../core/rubric.js";
 
 export const MODEL_VERSION = RUBRIC.modelVersion;
 
-const GROUPS_BY_ID = new Map(RUBRIC.groups.map((g) => [g.id, g]));
-
 /** прежняя форма: { key, label, group (имя группы), short, desc } */
-export const FEATURES = RUBRIC.axes.map((axis) => ({
-  key: axis.id,
-  label: axis.name,
-  group: GROUPS_BY_ID.get(axis.group).name,
-  short: axis.short,
-  desc: axis.description,
-}));
+export const FEATURES = rubricFeatures(RUBRIC);
 
 export const FEATURE_KEYS = FEATURES.map((f) => f.key);
 
 export const FEATURE_GROUPS = RUBRIC.groups.map((g) => g.name);
 
 /** Цвета смысловых групп: единый источник для профилей, ползунков и легенд. */
-export const GROUP_HUES = Object.fromEntries(RUBRIC.groups.map((g) => [g.name, g.hue]));
+export const GROUP_HUES = rubricGroupHues(RUBRIC);
 
 /**
  * Вектор профиля из объекта игры. Порядок строго соответствует FEATURES.

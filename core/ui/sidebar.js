@@ -42,14 +42,21 @@ export function renderSidebar(state, callbacks) {
     </div>`
     : "";
 
-  sidebar.innerHTML = `
+  // Переключатель режимов показывается только при наличии слоя тегов:
+  // без него режим один ("rules"), и панель была бы мёртвой.
+  const modePanel = tagLayer
+    ? `
     <div class="panel">
       <div class="panel-title">${escapeHtml(panel.panels?.mode ?? "Map mode")}</div>
       <div class="chips" id="map-mode-chips"></div>
       <div class="callout" style="margin-top:0.625rem">
         ${escapeHtml(panel.modeCallout?.[state.mapMode] ?? "")}
       </div>
-    </div>
+    </div>`
+    : "";
+
+  sidebar.innerHTML = `
+    ${modePanel}
 
     <div class="panel">
       <div class="panel-title">${escapeHtml(panel.panels?.search ?? "Search")}</div>

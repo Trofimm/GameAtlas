@@ -5,6 +5,7 @@
  */
 
 import { MECHANICS } from "./mechanics.js";
+import { FEATURES } from "../../src/core/features.js";
 import { decodeSpec, hash32 } from "../../core/lexicon.js";
 import { describeHypothesis, tensionReport, buildTensionModel } from "../../core/hypotheses.js";
 import { buildDesignPrompt, suggestStrengths } from "./promptTexts.js";
@@ -39,7 +40,7 @@ export function createPromptActions(state, hooks) {
     const platforms = settings?.platforms ?? promptSettings.platforms;
     const platformAdjustments = settings?.platformAdjustments ?? [];
     const excludedTargets = platforms.length && isBoardOnly(platforms) ? ["настольная"] : [];
-    const spec = lexicon ? decodeSpec(vector, lexicon, seed, { ...promptSettings, platforms, excludedTargets }) : null;
+    const spec = lexicon ? decodeSpec(vector, lexicon, seed, { ...promptSettings, platforms, excludedTargets, features: FEATURES }) : null;
     const mechanicIds = settings?.mechanics ?? promptSettings.mechanics;
     const mechanics = mechanicIds
       .map((id) => MECHANICS.find((m) => m.id === id))
@@ -183,7 +184,7 @@ export function createPromptActions(state, hooks) {
 
     // Сводка противоречий и топ-4 пар — одним проходом.
     const tensionModel = getTensionModel();
-    const tension = tensionReport(vector, tensionModel);
+    const tension = tensionReport(vector, tensionModel, FEATURES);
     hypothesis.tensions = tension.tensions;
     hypothesis.tensionSum = tension.sum;
     hypothesis.tensionCount = tension.count;

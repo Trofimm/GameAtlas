@@ -1,12 +1,11 @@
 /**
- * Лексикон трактовок: декодер 22-мерного вектора в спецификацию инвариантов.
+ * Лексикон трактовок: декодер N-мерного вектора в спецификацию инвариантов.
  *
- * Чистые функции, без UI и сети. Данные матрицы — data/lexicon.json
- * (загружает UI). Выбор трактовки детерминирован парой (seed, key):
+ * Чистые функции, без UI и сети. Данные матрицы — лексикон домена
+ * (загружает UI). Список осей (opts.features) задаёт вызывающая сторона
+ * из рубрики домена. Выбор трактовки детерминирован парой (seed, key):
  * сдвиг одного ползунка не перетасовывает трактовки остальных характеристик.
  */
-
-import { FEATURES } from "../src/core/features.js";
 
 export const LEXICON_VERSION = "lexicon-1.1.0";
 
@@ -59,14 +58,19 @@ export function bandFor(value, threshold) {
  * Декодер вектора в спецификацию: инварианты самых выраженных
  * характеристик со случайной трактовкой каждого + подходящие связки пар.
  *
- * @param {number[]} vector профиль (порядок FEATURES)
- * @param {object} lexicon матрица из data/lexicon.json
+ * @param {number[]} vector профиль (порядок opts.features)
+ * @param {object} lexicon матрица лексикона домена
  * @param {number} seed seed трактовки
- * @param {object} opts { maxFeatures = 7, maxPairs = 3, threshold = 0.30, excludedTargets = [] }
+ * @param {object} opts { features, maxFeatures = 7, maxPairs = 3, threshold = 0.30, excludedTargets = [] }
+ *   features — список осей домена { key, label, short } в порядке вектора (обязателен)
  * @returns {{seed:number, invariants:object[], pairs:object[]}}
  */
 export function decodeSpec(vector, lexicon, seed, opts) {
   const o = opts || {};
+  const features = o.features;
+  if (!Array.isArray(features) || !features.length) {
+    throw new Error("decodeSpec: opts.features (domain axis list) is required");
+  }
   const maxFeatures = o.maxFeatures == null ? 7 : o.maxFeatures;
   const maxPairs = o.maxPairs == null ? 3 : o.maxPairs;
   const threshold = o.threshold == null ? 0.3 : o.threshold;
@@ -74,7 +78,7 @@ export function decodeSpec(vector, lexicon, seed, opts) {
   const excludedTargets = Array.isArray(o.excludedTargets) ? o.excludedTargets : [];
 
   const keyIndex = {};
-  FEATURES.forEach((f, i) => {
+  features.forEach((f, i) => {
     keyIndex[f.key] = i;
   });
 
@@ -86,7 +90,7 @@ export function decodeSpec(vector, lexicon, seed, opts) {
   const invariants = [];
   for (const { i } of order) {
     if (invariants.length >= maxFeatures) break;
-    const f = FEATURES[i];
+    const f = features[i];
     const cell = lexicon.features[f.key];
     const band = bandFor(vector[i], threshold);
     if (!cell || !band || !cell[band]) continue;
@@ -139,17 +143,17 @@ export function decodeSpec(vector, lexicon, seed, opts) {
  * key и label; у связки — индексы, названия и значения обеих характеристик
  * в данном профиле. Так агент не путает, какое число к какой оси относится.
  *
- * @param {number[]} vector профиль (порядок FEATURES)
- * @param {object} lexicon матрица из data/lexicon.json
+ * @param {number[]} vector профиль (порядок opts.features)
+ * @param {object} lexicon матрица лексикона домена
  * @param {number} seed seed трактовки
- * @param {object} opts { maxFeatures, maxPairs, threshold, excludedTargets }
+ * @param {object} opts { features, maxFeatures, maxPairs, threshold, excludedTargets }
  * @returns {{invariants:object[], pairs:object[]}}
  */
 export function buildIdeaSpec(vector, lexicon, seed, opts) {
   const spec = decodeSpec(vector, lexicon, seed, opts);
   const indexOf = {};
   const labelOf = {};
-  FEATURES.forEach((f, i) => {
+  opts.features.forEach((f, i) => {
     indexOf[f.key] = i;
     labelOf[f.key] = f.label;
   });

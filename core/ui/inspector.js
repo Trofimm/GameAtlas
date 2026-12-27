@@ -8,7 +8,7 @@
  * Все надписи — из текстов домена (texts.inspector).
  */
 
-import { FEATURES, GROUP_HUES } from "../../src/core/features.js";
+import { rubricFeatures, rubricGroupHues } from "../rubric.js";
 import { decodeSpec } from "../lexicon.js";
 import { copyText } from "./clipboard.js";
 import { escapeHtml } from "./dom.js";
@@ -20,19 +20,25 @@ function fill(template, values) {
   return String(template ?? "").replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""));
 }
 
-/** Профиль характеристик сгруппированными блоками, цвет группы — по GROUP_HUES. */
+/**
+ * Профиль характеристик сгруппированными блоками. Оси и цвета групп —
+ * из рубрики домена (options.rubric); порядок осей = порядок вектора.
+ */
 export function renderProfile(container, vector, options = {}) {
-  const { deltas = null, hypothesis = false } = options;
+  const { deltas = null, hypothesis = false, rubric = null } = options;
+  if (!rubric) throw new Error("renderProfile: options.rubric (domain rubric) is required");
+  const features = rubricFeatures(rubric);
+  const groupHues = rubricGroupHues(rubric);
   container.innerHTML = "";
 
   const groups = new Map();
-  FEATURES.forEach((feature, i) => {
+  features.forEach((feature, i) => {
     if (!groups.has(feature.group)) groups.set(feature.group, []);
     groups.get(feature.group).push({ feature, i });
   });
 
   for (const [group, items] of groups) {
-    const hue = GROUP_HUES[group] ?? "var(--accent)";
+    const hue = groupHues[group] ?? "var(--accent)";
     const title = document.createElement("div");
     title.className = "group-title";
     title.style.setProperty("--h", hue);
@@ -155,6 +161,7 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
   const texts = state.domain?.texts?.inspector ?? {};
   const t = texts.hypothesis ?? {};
   const dim = model.vectors[0]?.length ?? 0;
+  const features = rubricFeatures(state.domain.rubric);
 
   root.innerHTML = "";
 
@@ -221,7 +228,7 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
 
   // Редкие среди объектов характеристики, ярко выраженные у этой точки.
   const rare = [];
-  for (let i = 0; i < FEATURES.length; i += 1) {
+  for (let i = 0; i < features.length; i += 1) {
     if (hypothesis.vector[i] < 0.6) continue;
     if (totals[i] / totalItems < 0.33) rare.push(i);
   }
@@ -237,7 +244,7 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
     <dt>${escapeHtml(t.activeAxes ?? "")}</dt><dd>${escapeHtml(fill(t.activeAxesValue, { active: hypothesis.novelty.activeAxes, dim }))}</dd>
     <dt>${escapeHtml(t.rareTitle ?? "")}</dt><dd>${
       rare.length
-        ? rare.slice(0, 3).map((i) => escapeHtml(fill(t.rareItem, { short: FEATURES[i].short, count: totals[i], total: totalItems }))).join(", ")
+        ? rare.slice(0, 3).map((i) => escapeHtml(fill(t.rareItem, { short: features[i].short, count: totals[i], total: totalItems }))).join(", ")
         : escapeHtml(t.rareNone ?? "")
     }</dd>
     <dt>${escapeHtml(t.tensionTitle ?? "")}</dt><dd>${
@@ -257,7 +264,7 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
     const changedList = document.createElement("div");
     changedList.className = "desc";
     changedList.textContent = hypothesis.changed
-      .map((i) => fill(t.changedItem, { label: FEATURES[i].label, value: hypothesis.vector[i].toFixed(2) }))
+      .map((i) => fill(t.changedItem, { label: features[i].label, value: hypothesis.vector[i].toFixed(2) }))
       .join("; ");
     changedList.style.color = "var(--muted)";
     changedSection.appendChild(changedList);
@@ -322,7 +329,7 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
   const profile = document.createElement("div");
   profileSection.appendChild(profile);
   root.appendChild(profileSection);
-  renderProfile(profile, hypothesis.vector, { deltas: hypothesis.deltas, hypothesis: true });
+  renderProfile(profile, hypothesis.vector, { deltas: hypothesis.deltas, hypothesis: true, rubric: state.domain.rubric });
 
   // Теги гипотезы: мутированный набор тегов исходной системы.
   renderTagsSection(root, hypothesis.tags, state.domain?.tagLayer ?? null);
@@ -424,7 +431,11 @@ function renderPromptSection(root, state, vector, seed, actions = {}) {
   if (state.lexicon) {
     const settings = state.promptSettings ?? {};
     const excludedTargets = state.domain?.adapters?.excludedTargetsFor?.(settings) ?? [];
-    const spec = decodeSpec(vector, state.lexicon, seed, { ...settings, excludedTargets });
+    const spec = decodeSpec(vector, state.lexicon, seed, {
+      ...settings,
+      excludedTargets,
+      features: rubricFeatures(state.domain.rubric),
+    });
     const summary = document.createElement("div");
     summary.className = "chips";
     summary.style.marginBottom = "0.5rem";

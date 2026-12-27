@@ -131,7 +131,7 @@ for (const candidate of unusual.slice(0, 3)) {
   console.log(`    от ${games[candidate.origin].title}: дистанция ${candidate.nearestDistance.toFixed(3)}`);
 }
 
-const tensions = detectTensions(combo.vector, vectors);
+const tensions = detectTensions(combo.vector, vectors, null, FEATURES);
 console.log(`  Противоречий в комбинации: ${tensions.length}`);
 
 // ---- Разрешение проекции (resolveProjection) ----

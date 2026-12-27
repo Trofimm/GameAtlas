@@ -217,7 +217,7 @@ const BOARD_COUNT = Math.round(IDEAS_COUNT * 0.2);
 const MUTATIONS_COUNT = 20;
 const COMBINATIONS_COUNT = 15;
 const UNUSUAL_COUNT = IDEAS_COUNT - MUTATIONS_COUNT - COMBINATIONS_COUNT;
-const SPEC_OPTIONS = { maxFeatures: 7, maxPairs: 3, threshold: 0.3 };
+const SPEC_OPTIONS = { maxFeatures: 7, maxPairs: 3, threshold: 0.3, features: FEATURES };
 const BOARD_PLATFORMS = ["настольная"];
 
 const seedIndex = process.argv.indexOf("--seed");

@@ -12,7 +12,6 @@
  * (реализация — в домене).
  */
 
-import { FEATURES } from "../src/core/features.js";
 import { makeRandom, distance } from "./math/metrics.js";
 import { novelty } from "./math/density.js";
 
@@ -33,10 +32,11 @@ export function mutate(vector, mutationStrength, random, options = {}) {
   const { sigma = 0.35, spread = 0.45 } = options;
 
   // При высокой мутации затрагиваем больше характеристик.
-  const affected = Math.max(1, Math.round(FEATURES.length * spread * (0.3 + mutationStrength)));
+  const dim = vector.length;
+  const affected = Math.max(1, Math.round(dim * spread * (0.3 + mutationStrength)));
   const indices = new Set();
   while (indices.size < affected) {
-    indices.add(Math.floor(random() * FEATURES.length));
+    indices.add(Math.floor(random() * dim));
   }
 
   // Сила отклонения растёт с ползунком мутации.
@@ -271,12 +271,14 @@ export function tensionScore(vector, tensionModel, threshold = TENSION_PAIR_MIN)
 /**
  * Сведение противоречий правил: пары характеристик, которые редко
  * встречаются вместе и потому образуют напряжённые комбинации.
+ * features — список осей домена { label } в порядке вектора (для подписей пар).
  */
-export function detectTensions(vector, vectors, prebuiltModel = null) {
+export function detectTensions(vector, vectors, prebuiltModel = null, features = null) {
+  if (!Array.isArray(features)) throw new Error("detectTensions: features (domain axis list) is required");
   const model = prebuiltModel ?? buildTensionModel(vectors);
   const tensions = tensionPairs(vector, model).map(({ i, j, tension }) => ({
-    a: FEATURES[i].label,
-    b: FEATURES[j].label,
+    a: features[i].label,
+    b: features[j].label,
     tension,
   }));
 
@@ -292,10 +294,12 @@ export function detectTensions(vector, vectors, prebuiltModel = null) {
  *
  * @param {number[]|Float32Array} vector профиль
  * @param {object} tensionModel результат buildTensionModel
+ * @param {{label:string}[]} features список осей домена в порядке вектора (для подписей пар)
  * @param {number} threshold порог напряжения пары
  * @returns {{sum:number, count:number, max:number, tensions:{a:string,b:string,tension:number}[]}}
  */
-export function tensionReport(vector, tensionModel, threshold = TENSION_PAIR_MIN) {
+export function tensionReport(vector, tensionModel, features, threshold = TENSION_PAIR_MIN) {
+  if (!Array.isArray(features)) throw new Error("tensionReport: features (domain axis list) is required");
   const pairs = tensionPairs(vector, tensionModel, threshold);
   let sum = 0;
   let max = 0;
@@ -303,7 +307,7 @@ export function tensionReport(vector, tensionModel, threshold = TENSION_PAIR_MIN
   for (const { i, j, tension } of pairs) {
     sum += tension;
     if (tension > max) max = tension;
-    tensions.push({ a: FEATURES[i].label, b: FEATURES[j].label, tension });
+    tensions.push({ a: features[i].label, b: features[j].label, tension });
   }
   tensions.sort((a, b) => b.tension - a.tension);
   return { sum, count: pairs.length, max, tensions: tensions.slice(0, 4) };

@@ -15,6 +15,7 @@ import {
   detectTensions,
   tensionReport,
 } from "../../core/hypotheses.js";
+import { FEATURES } from "../../src/core/features.js";
 import { mutateMechanics, combineMechanics, suggestStrengths } from "./promptTexts.js";
 import { loadGenrePrototypes, describeAutoGenres } from "./genres.js";
 import { randomSeed } from "../../core/lexicon.js";
@@ -228,7 +229,7 @@ export function createLabController(state, hooks) {
         meanDistance: placed.meanDistance,
       });
       // Сводка противоречий и топ-4 пар — одним проходом.
-      const tension = tensionReport(vector, tensionModel);
+      const tension = tensionReport(vector, tensionModel, FEATURES);
       return {
         // Устойчивый идентификатор гипотезы в пределах сессии.
         id: `h-${batch}-${state.lab.mode}-${i}`,
@@ -482,7 +483,7 @@ export function createLabController(state, hooks) {
         nearestItem: model.items[near.nearest]?.title ?? null,
         activeAxes: vector.filter((v) => v >= 0.5).length,
       },
-      tensions: detectTensions(vector, model.vectors, promptActions.getTensionModel()),
+      tensions: detectTensions(vector, model.vectors, promptActions.getTensionModel(), FEATURES),
       tensionSum: sp.tensionSum[index],
       tensionCount: sp.tensionCount[index],
       strengths: suggestStrengths(vector),

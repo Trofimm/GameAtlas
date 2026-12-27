@@ -11,7 +11,7 @@
  * доменные плагины читают их по именам из манифеста.
  */
 
-import { FEATURES, FEATURE_KEYS, toVector, MODEL_VERSION } from "../../src/core/features.js";
+import { toVector } from "../state/vector.js";
 import { pairwiseDistances, knnIndices } from "../../core/math/metrics.js";
 import { resolveProjection } from "../../core/math/projection.js";
 import { projectTags } from "../../core/tags/tagSpace.js";
@@ -33,14 +33,18 @@ import { matchesSearch } from "./search.js";
  * (группировка ориентиров), sizeField (метрика размера).
  * tagLayer — дескриптор слоя тегов домена { field, dictionary }; null,
  * если слоя тегов нет.
+ * rubric — рубрика домена (обязательна): порядок осей задаёт вектор профиля.
  */
-export function buildModel(rawItems, savedProjection = null, manifest = null, tagLayer = null) {
+export function buildModel(rawItems, savedProjection = null, manifest = null, tagLayer = null, rubric = null) {
+  if (!rubric || !Array.isArray(rubric.axes) || !rubric.axes.length) {
+    throw new Error("buildModel: domain rubric is required");
+  }
   const tagField = tagLayer?.field ?? null;
   const tagDictionary = tagLayer?.dictionary ?? null;
   const items = rawItems.map((raw, index) => ({
     ...raw,
     index,
-    vector: toVector(raw.features),
+    vector: toVector(raw.features, rubric),
     // В агрегате текстовые поля опущены — карточка догружает их из
     // исходного профиля (data.itemFile из манифеста).
     detailsLoaded: Boolean(raw.description || raw.rationale || raw.sources?.length),
@@ -93,7 +97,7 @@ export function buildModel(rawItems, savedProjection = null, manifest = null, ta
   const hoursTotal = knownSizes.reduce((acc, h) => acc + h, 0);
 
   return {
-    modelVersion: MODEL_VERSION,
+    modelVersion: rubric.modelVersion,
     items,
     vectors,
     dist,
@@ -305,4 +309,3 @@ export function groupCenters(state) {
   return out;
 }
 
-export { FEATURES, FEATURE_KEYS };

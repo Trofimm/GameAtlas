@@ -14,13 +14,16 @@ import { loadManifest } from "../manifest.js";
  * @param {string} domainId идентификатор домена (data-domain у #app)
  * @param {object} [options]
  * @param {function} [options.fetchImpl] реализация fetch (для Node-проверок)
- * @returns {Promise<{id: string, manifest: object, texts: object}>}
+ * @returns {Promise<{id: string, manifest: object, texts: object, rubric: object}>}
  */
 export async function loadDomain(domainId, options = {}) {
   if (!domainId) throw new Error("Domain id is not set (data-domain on #app)");
   const fetchImpl = options.fetchImpl ?? globalThis.fetch;
 
-  const { manifest } = await loadManifest(`domains/${domainId}/manifest.json`, { fetchImpl });
+  const { manifest, rubric } = await loadManifest(`domains/${domainId}/manifest.json`, {
+    fetchImpl,
+    withRubric: true,
+  });
 
   let texts = {};
   if (manifest.texts) {
@@ -29,7 +32,7 @@ export async function loadDomain(domainId, options = {}) {
     texts = await res.json();
   }
 
-  return { id: manifest.id, manifest, texts };
+  return { id: manifest.id, manifest, texts, rubric };
 }
 
 /**

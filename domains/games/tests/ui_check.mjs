@@ -14,6 +14,8 @@ import { decodeSpec } from "../../../core/lexicon.js";
 import { matchesSearch, searchItems } from "../../../core/ui/search.js";
 import { nsKey, read, write } from "../../../core/storage.js";
 import { MECHANICS } from "../mechanics.js";
+import { FEATURES } from "../../../src/core/features.js";
+import RUBRIC from "../rubric.json" with { type: "json" };
 
 /** Точка внутри выпуклого многоугольника (вершины по порядку обхода). */
 function pointInConvex(poly, [x, y]) {
@@ -35,11 +37,11 @@ const raw = JSON.parse(readFileSync(new URL("../../../data/games.json", import.m
 console.log("Построение модели (совместная t-SNE-карта + дерево Уорда)...");
 const t0 = Date.now();
 const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"));
-const model = buildModel(raw.games, null, manifest, { field: "mechanics", dictionary: MECHANICS });
+const model = buildModel(raw.games, null, manifest, { field: "mechanics", dictionary: MECHANICS }, RUBRIC);
 console.log(`  заняло ${Date.now() - t0} мс`);
 console.log(`  игр: ${model.items.length}, жанров: ${model.facets.genres.length}, узлов дерева: ${model.tree.nodes.length}`);
 
-const state = createState(model, { manifest, texts: JSON.parse(readFileSync(new URL("../texts.json", import.meta.url), "utf8")) });
+const state = createState(model, { manifest, texts: JSON.parse(readFileSync(new URL("../texts.json", import.meta.url), "utf8")), rubric: RUBRIC });
 
 // Видимость по фильтрам.
 console.log("\nФильтры:");
@@ -226,7 +228,7 @@ console.log(`  Мутация Factorio: изменено ${mutated.changed.lengt
 console.log(`  Ближайшая система: ${noveltyInfo.nearestItem}`);
 console.log(`  Задействовано осей: ${noveltyInfo.activeAxes}/22`);
 
-const tensions = detectTensions(mutated.vector, model.vectors);
+const tensions = detectTensions(mutated.vector, model.vectors, null, FEATURES);
 console.log(`  Противоречий: ${tensions.length}`);
 for (const t of tensions.slice(0, 2)) {
   console.log(`    ${t.a} × ${t.b} — ${(t.tension * 100).toFixed(0)}%`);
@@ -246,7 +248,7 @@ console.log(`  Комбинация Factorio + Шахматы: изменено 
 
 // Проверка стабильности: тот же seed должен давать тот же результат.
 console.log("\nДетерминизм:");
-const model2 = buildModel(raw.games, null, manifest, { field: "mechanics", dictionary: MECHANICS });
+const model2 = buildModel(raw.games, null, manifest, { field: "mechanics", dictionary: MECHANICS }, RUBRIC);
 const same = model2.coords.every(
   (c, i) => Math.abs(c[0] - model.coords[i][0]) < 1e-9 && Math.abs(c[1] - model.coords[i][1]) < 1e-9,
 );
@@ -255,7 +257,7 @@ console.log("  повторное построение даёт ту же про
 // Зафиксированная проекция: координаты из файла, пополнение без пересчёта.
 console.log("\nЗафиксированная проекция:");
 const saved = JSON.parse(readFileSync(new URL("../../../data/projection.json", import.meta.url), "utf8"));
-const frozenModel = buildModel(raw.games, saved);
+const frozenModel = buildModel(raw.games, saved, null, null, RUBRIC);
 // Координаты из файла проверяются только для игр, есть в проекции;
 // новые игры (база выросла) размещаются той же формулой и в файле отсутствуют.
 const coordsFromFile = frozenModel.items.every((g, i) => {
@@ -282,11 +284,11 @@ console.log("  якоря карты: игры + посев из файла:", a
 if (!anchorsOk) throw new Error("Якоря карты не совпадают с файлом проекции");
 
 const subset = { ...saved, ids: saved.ids.slice(0, 100), coords: saved.coords.slice(0, 100) };
-const extModel = buildModel(raw.games, subset);
+const extModel = buildModel(raw.games, subset, null, null, RUBRIC);
 console.log("  новые игры размещены без пересчёта:", extModel.projection.extended, "| frozen:", extModel.projection.frozen);
 if (extModel.projection.extended !== raw.games.length - 100 || !extModel.projection.frozen) throw new Error("Пополнение без пересчёта не работает");
 
-const removedModel = buildModel(raw.games.slice(0, 100), saved);
+const removedModel = buildModel(raw.games.slice(0, 100), saved, null, null, RUBRIC);
 console.log("  удаление игр вызывает пересчёт:", !removedModel.projection.frozen);
 if (removedModel.projection.frozen) throw new Error("Удаление игр должно вызывать пересчёт");
 
@@ -360,7 +362,7 @@ if (!sobolSame || !sobolDiff || !sobolInRange || !sobolUniform) throw new Error(
 // Лексикон трактовок: детерминизм seed и обратная совместимость промпта.
 console.log("\nЛексикон трактовок:");
 const lexicon = JSON.parse(readFileSync(new URL("../../../data/lexicon.json", import.meta.url), "utf8"));
-const specOpts = { maxFeatures: 7, maxPairs: 3, threshold: 0.3 };
+const specOpts = { maxFeatures: 7, maxPairs: 3, threshold: 0.3, features: FEATURES };
 const specA = decodeSpec(mutated.vector, lexicon, 12345, specOpts);
 const specB = decodeSpec(mutated.vector, lexicon, 12345, specOpts);
 console.log(`  инвариантов: ${specA.invariants.length}, связок: ${specA.pairs.length}`);

@@ -306,7 +306,7 @@ export function openPromptSettings(state, hypothesis, callbacks) {
   function currentSpec() {
     if (!state.lexicon) return null;
     const excludedTargets = isBoardOnly(promptSettings.platforms) ? ["настольная"] : [];
-    return decodeSpec(hypothesis.vector, state.lexicon, hypothesis.seed, { ...promptSettings, excludedTargets });
+    return decodeSpec(hypothesis.vector, state.lexicon, hypothesis.seed, { ...promptSettings, excludedTargets, features: FEATURES });
   }
 
   function renderCard(flash) {

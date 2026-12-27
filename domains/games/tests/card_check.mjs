@@ -11,6 +11,7 @@ import { buildModel, createState } from "../../../core/ui/state.js";
 import { renderItemCard } from "../card.js";
 import { MECHANICS } from "../mechanics.js";
 import * as adapters from "../adapters.js";
+import RUBRIC from "../rubric.json" with { type: "json" };
 
 /* ---------- минимальный DOM-стаб ---------- */
 
@@ -80,8 +81,8 @@ const texts = JSON.parse(readFileSync(new URL("../texts.json", import.meta.url),
 const tagLayer = adapters.resolveTagLayer(texts);
 
 console.log("Построение модели (зафиксированная проекция)...");
-const model = buildModel(raw.games, saved, manifest, tagLayer);
-const state = createState(model, { manifest, texts, tagLayer, adapters });
+const model = buildModel(raw.games, saved, manifest, tagLayer, RUBRIC);
+const state = createState(model, { manifest, texts, tagLayer, adapters, rubric: RUBRIC });
 state.lexicon = JSON.parse(readFileSync(new URL("../../../data/lexicon.json", import.meta.url), "utf8"));
 
 // Догрузка деталей: стаб fetch отдаёт исходный профиль шахмат.
