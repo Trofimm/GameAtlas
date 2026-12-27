@@ -1,7 +1,7 @@
 /**
  * Проверки валидатора профилей фильмов: синтетическая запись в памяти
  * (базовый контракт + схема) и файловый уровень loadAndValidate
- * (whitelist студий закадра, дубли id, имя файла). Без DOM.
+ * (терпимость к локализации, дубли id, имя файла). Без DOM.
  *
  * Запуск: node domains/films/tests/validate_check.mjs
  */
@@ -117,12 +117,12 @@ expectOk("валидная запись", validFilm());
   expectOk("kind=дубляж без студии", f);
 }
 
-/* ---------- 2. Whitelist студий закадра (loadAndValidate, хук домена) ---------- */
+/* ---------- 2. Терпимость к локализации (loadAndValidate) ---------- */
 
-console.log("\nWhitelist студий закадра (loadAndValidate):");
+console.log("\nТерпимость к локализации (loadAndValidate):");
 
-// Хук подключается только в loadAndValidate: пишем запись во временный
-// каталог и смотрим problems.
+// Пишем запись во временный каталог и смотрим problems: важен только
+// факт наличия русской озвучки/субтитров, студия — необязательная справка.
 const checkLocalization = (label, loc, substr) => {
   const dir = mkdtempSync(join(tmpdir(), "films-validate-"));
   try {
@@ -147,9 +147,8 @@ const zakadr = (studio) => {
   return loc;
 };
 
-checkLocalization("закадр без студии", zakadr(), "для закадра обязательна студия из whitelist");
-checkLocalization("закадр со студией вне whitelist", zakadr("UnknownStudio"), "нет в whitelist");
-checkLocalization("закадр со студией LostFilm", zakadr("LostFilm"), null);
+checkLocalization("закадр без студии", zakadr(), null);
+checkLocalization("закадр с произвольной студией", zakadr("UnknownStudio"), null);
 checkLocalization("дубляж без студии", { kind: "дубляж", source: "https://example.com", confidence: 0.9 }, null);
 
 /* ---------- 3. Файловый уровень: дубли id и имя файла ---------- */
