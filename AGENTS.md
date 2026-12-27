@@ -7,7 +7,7 @@ The full documentation has moved to the [`Docs/`](Docs) folder:
 - **[`Docs/mechanics.md`](Docs/mechanics.md)** — the mechanics layer: what it is, the dictionary, how to tag games.
 - **[`Docs/architecture.md`](Docs/architecture.md)** — project structure, including the
   "how to add a new domain" checklist.
-- **[`Docs/refactor/contract.md`](Docs/refactor/contract.md)** — multidomain architecture
+- **[`Docs/contract.md`](Docs/contract.md)** — multidomain architecture
   contract (manifest, rubric, plugins, data paths).
 - **[`api/schema.json`](api/schema.json)** — machine-readable model and profile format.
 

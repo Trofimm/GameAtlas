@@ -80,7 +80,7 @@
 Проект мультидоменный: общий движок `core/` (без доменных слов) + домены в
 `domains/<id>/` (манифест, рубрика, тексты, плагины). Первый домен — `games`;
 его данные и API остаются на прежних URL. Полный контракт —
-[`Docs/refactor/contract.md`](Docs/refactor/contract.md), устройство —
+[`Docs/contract.md`](Docs/contract.md), устройство —
 [`Docs/architecture.md`](Docs/architecture.md).
 
 Чеклист «как добавить новый домен» (кратко; подробности — в

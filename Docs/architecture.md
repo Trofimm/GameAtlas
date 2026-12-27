@@ -107,7 +107,7 @@ Creative).
 привязаны к алгоритму проекции или кластеризации. Архитектура мультидоменная:
 общий движок `core/` не знает имён доменов, всё доменное живёт в `domains/<id>/`
 и подключается через манифест (плагины и адаптеры — динамически). Полный
-контракт — [`Docs/refactor/contract.md`](refactor/contract.md).
+контракт — [`Docs/contract.md`](contract.md).
 
 ```
 core/       manifest.js      — загрузка и валидация манифеста/рубрики домена
@@ -165,8 +165,7 @@ index.html  точка входа (единственный источник п�
    `data.items`; далее `data` (пути, `itemsKey` по умолчанию `"items"`,
    `itemFile` — шаблон догрузки деталей), `item` (маппинг полей, `idPattern`),
    `filters`, `texts`, `links`, `sizeBy` (или `null`), `plugins`, `adapters`.
-   Проверка — `validateManifest`. Образец — `domains/games/manifest.json`,
-   черновик movies — `Docs/refactor/movies.manifest.draft.json`.
+   Проверка — `validateManifest`. Образец — `domains/games/manifest.json`.
 3. **Данные**: исходники по одному файлу на запись; агрегат и проекция
    генерируются сборщиком домена `domains/<id>/tools/build_data.mjs`
    (generic-раннер `build/build_data.mjs` обходит домены по манифестам).
@@ -184,7 +183,7 @@ index.html  точка входа (единственный источник п�
    доменных слов нового домена — список в `build/checks/domain_words.json`),
    валидаторы и тесты домена в `domains/<id>/tests/`.
 
-Контракт полей манифеста/рубрики и плагинов — [`Docs/refactor/contract.md`](refactor/contract.md).
+Контракт полей манифеста/рубрики и плагинов — [`Docs/contract.md`](contract.md).
 
 ## Запуск
 
