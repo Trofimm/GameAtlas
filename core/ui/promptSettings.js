@@ -13,7 +13,7 @@ import { MECHANICS } from "../../domains/games/mechanics.js";
 import { decodeSpec, randomSeed } from "../../src/core/lexicon.js";
 import { PLATFORM_RULES, clampVectorForPlatform, isBoardOnly } from "../../domains/games/platformRules.js";
 import { nearestVectors } from "../../core/math/metrics.js";
-import { copyText } from "./inspector.js";
+import { copyText } from "./clipboard.js";
 import { escapeHtml } from "./dom.js";
 
 /** Один рычаг детализации вместо двух лимитов: расшифровки + связки вместе. */

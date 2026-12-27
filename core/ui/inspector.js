@@ -1,17 +1,16 @@
 /**
- * Инспектор: карточка выбранного объекта.
+ * Инспектор: каркасные карточки и общий рендер профиля.
  *
- * Для игры — метаданные, профиль 22 характеристик, источники,
- * обоснование и ближайшие соседи в исходном пространстве.
- * Для кластера — состав и возможность исследовать содержимое.
- * Для гипотезы — явно помеченный статус гипотезы и происхождение.
+ * Карточка игрового объекта — плагин слота `card` домена (манифест,
+ * manifest.plugins.card); core вызывает его через реестр плагинов и не
+ * содержит доменных слов. Для кластера — состав и возможность исследовать
+ * содержимое. Для гипотезы — явно помеченный статус гипотезы и происхождение.
  */
 
 import { FEATURES, GROUP_HUES } from "../../src/core/features.js";
-import { MECHANICS } from "../../domains/games/mechanics.js";
 import { buildDesignPrompt } from "../../src/core/hypotheses.js";
-import { decodeSpec, hash32 } from "../../src/core/lexicon.js";
-import { neighborsOf } from "./state.js";
+import { decodeSpec } from "../../src/core/lexicon.js";
+import { copyText } from "./clipboard.js";
 import { escapeHtml } from "./dom.js";
 import { formatHours } from "./format.js";
 
@@ -53,169 +52,6 @@ export function renderProfile(container, vector, options = {}) {
       container.appendChild(row);
     }
   }
-}
-
-/** Карточка игровой системы. */
-export function renderGameCard(root, state, index, onSelect, actions = {}) {
-  const { model } = state;
-  const game = model.games[index];
-
-  root.innerHTML = "";
-
-  const head = document.createElement("div");
-  head.className = "card-head";
-  head.innerHTML = `
-    <div>
-      <div class="card-title">${escapeHtml(game.title)}</div>
-      <div class="card-sub">${game.year > 0 ? `${game.year} год` : `${Math.abs(game.year)} г. до н.э.`} · ${escapeHtml(game.developer)}</div>
-    </div>
-    <button class="btn ghost small card-close" data-close title="Закрыть">✕</button>
-  `;
-  root.appendChild(head);
-
-  head.querySelector("[data-close]").addEventListener("click", () => {
-    state.selection = null;
-    onSelect(null);
-  });
-
-  const tags = document.createElement("div");
-  tags.className = "chips";
-  tags.style.marginBottom = "0.625rem";
-  tags.innerHTML = game.genres.map((g) => `<span class="tag">${escapeHtml(g)}</span>`).join("");
-  root.appendChild(tags);
-
-  if (game.description) {
-    const desc = document.createElement("p");
-    desc.className = "desc";
-    desc.textContent = game.description;
-    root.appendChild(desc);
-  }
-
-  // Текстовые поля (описание, обоснование, источники) не входят в агрегат
-  // data/games.json — догружаем их из исходного профиля при открытии карточки.
-  if (!game.detailsLoaded) {
-    fetch(`data/games/${encodeURIComponent(game.id)}.json`, { cache: "no-cache" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((detail) => {
-        if (!detail) return;
-        game.description = detail.description ?? "";
-        game.rationale = detail.rationale ?? "";
-        game.sources = detail.sources ?? [];
-        game.detailsLoaded = true;
-        if (state.selection?.type === "game" && state.selection.index === index) {
-          renderGameCard(root, state, index, onSelect, actions);
-        }
-      })
-      .catch(() => {});
-  }
-
-  // Метаданные.
-  const parentGame = game.parent ? model.games.find((g) => g.id === game.parent) : null;
-  const meta = document.createElement("dl");
-  meta.className = "kv";
-  meta.innerHTML = `
-    <dt>Платформы</dt><dd>${escapeHtml(game.platforms.join(", ") || "—")}</dd>
-    <dt>Режимы</dt><dd>${escapeHtml(game.modes.join(", ") || "—")}</dd>
-    ${game.mode ? `<dt>Вариант</dt><dd>${escapeHtml(game.mode)}</dd>` : ""}
-    ${parentGame ? `<dt>Базовая игра</dt><dd><a href="#" data-parent style="color:var(--accent)">${escapeHtml(parentGame.title)}</a></dd>` : ""}
-    <dt>Уверенность<span class="ps-help" tabindex="0" aria-label="Подсказка: уверенность">?<span class="ps-tooltip" role="tooltip">Насколько оценки характеристик подкреплены описанием правил и источниками. Чем ниже процент, тем меньше достоверных данных и тем приблизительнее профиль.</span></span></dt><dd>${game.confidence !== null ? `${(game.confidence * 100).toFixed(0)}%` : "—"}</dd>
-  `;
-  root.appendChild(meta);
-
-  const parentLink = meta.querySelector("[data-parent]");
-  if (parentLink && parentGame) {
-    parentLink.addEventListener("click", (event) => {
-      event.preventDefault();
-      state.selection = { type: "game", index: parentGame.index };
-      onSelect(state.selection);
-    });
-  }
-
-  // Активность — отдельный слой, не влияющий на положение точки.
-  if (game.activity?.hours) {
-    const act = document.createElement("div");
-    act.className = "section";
-    act.innerHTML = `
-      <div class="section-title">Игровая активность</div>
-      <div class="kv">
-        <dt>Время</dt><dd>${formatHours(game.activity.hours)} человеко-часов</dd>
-        <dt>Период</dt><dd>${escapeHtml(game.activity.period)}</dd>
-        <dt>Источник</dt><dd>${escapeHtml(game.activity.source)}</dd>
-        <dt>Охват</dt><dd>${escapeHtml(game.activity.coverage)}</dd>
-      </div>
-    `;
-    root.appendChild(act);
-  }
-
-  // Ближайшие соседи — в пространстве правил (22D) или в пространстве механик.
-  const neighbors = neighborsOf(state, index, 6);
-  const neighborSection = document.createElement("div");
-  neighborSection.className = "section";
-  const neighborTitle =
-    state.mapMode === "mechanics" ? "Ближайшие системы по механикам" : "Ближайшие системы по правилам";
-  neighborSection.innerHTML = `<div class="section-title">${neighborTitle}</div>`;
-
-  for (const [rank, neighbor] of neighbors.entries()) {
-    const row = document.createElement("div");
-    row.className = "neighbor";
-    row.innerHTML = `
-      <span class="rank">${rank + 1}</span>
-      <span class="name">${escapeHtml(neighbor.game.title)}</span>
-      <span class="dist">${neighbor.distance.toFixed(3)}</span>
-    `;
-    row.addEventListener("click", () => {
-      state.selection = { type: "game", index: neighbor.index };
-      onSelect(state.selection);
-    });
-    neighborSection.appendChild(row);
-  }
-  root.appendChild(neighborSection);
-
-  // Источники.
-  if (game.sources.length) {
-    const section = document.createElement("div");
-    section.className = "section";
-    section.innerHTML = `<div class="section-title">Источники</div>`;
-    const list = document.createElement("div");
-    list.className = "src-list";
-    for (const url of game.sources) {
-      const a = document.createElement("a");
-      a.href = url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = url.replace(/^https?:\/\//, "");
-      list.appendChild(a);
-    }
-    section.appendChild(list);
-    root.appendChild(section);
-  }
-
-  // Характеристики и механики — в конце, после всей справочной информации.
-  const profileSection = document.createElement("div");
-  profileSection.className = "section";
-  profileSection.innerHTML = `<div class="section-title">Профиль характеристик</div>`;
-  const profile = document.createElement("div");
-  profileSection.appendChild(profile);
-  root.appendChild(profileSection);
-  renderProfile(profile, game.vector);
-
-  // Слой механик: теги устройства правил (не входят в 22-мерный профиль).
-  renderMechanicsSection(root, game.mechanics);
-
-  // Обоснование профиля — под механиками, перед кнопками промпта.
-  if (game.rationale) {
-    const section = document.createElement("div");
-    section.className = "section";
-    section.innerHTML = `<div class="section-title">Обоснование профиля</div>`;
-    const note = document.createElement("div");
-    note.className = "note";
-    note.textContent = game.rationale;
-    section.appendChild(note);
-    root.appendChild(section);
-  }
-
-  // Промпт для внешнего ИИ: игру можно взять за основу как есть.
-  renderPromptSection(root, state, game.vector, actions.seed ?? hash32(game.id), actions);
 }
 
 /** Карточка кластера: состав и вход в содержимое. */
@@ -472,40 +308,43 @@ export function renderHypothesisCard(root, state, hypothesis, onSelect, actions 
   renderProfile(profile, hypothesis.vector, { deltas: hypothesis.deltas, hypothesis: true });
 
   // Механики гипотезы: мутированный набор тегов исходной системы.
-  renderMechanicsSection(root, hypothesis.mechanics);
+  renderMechanicsSection(root, hypothesis.mechanics, state.domain?.tagLayer ?? null);
 
   // Промпт для внешнего ИИ: настройка над копированием.
   renderPromptSection(root, state, hypothesis.vector, hypothesis.seed, actions);
 }
 
 /**
- * Блок механик: чипы тегов (или пометка, что механики не отмечены).
- * Общий для карточек игры и гипотезы. null/undefined — запись не размечена.
+ * Блок тегов объекта: чипы тегов (или пометка, что теги не отмечены).
+ * Общий для карточек объекта и гипотезы. null/undefined — запись не размечена.
  */
-function renderMechanicsSection(root, mechanics) {
+function renderMechanicsSection(root, mechanics, tagLayer = null) {
   if (mechanics === null || mechanics === undefined) return;
 
   const section = document.createElement("div");
   section.className = "section";
-  section.innerHTML = `<div class="section-title">Механики</div>`;
+  section.innerHTML = `<div class="section-title">${escapeHtml(tagLayer?.title ?? "Tags")}</div>`;
+  const dictionary = tagLayer?.dictionary ?? [];
+  const labelKey = tagLayer?.labelKey ?? "label";
+  const descKey = tagLayer?.descKey ?? "desc";
   const list = mechanics
-    .map((m) => (typeof m === "string" ? MECHANICS.find((x) => x.id === m) : m))
+    .map((m) => (typeof m === "string" ? dictionary.find((x) => x.id === m) : m))
     .filter(Boolean);
   if (list.length) {
     const chips = document.createElement("div");
     chips.className = "chips";
-    for (const mechanic of list) {
+    for (const tag of list) {
       const chip = document.createElement("span");
       chip.className = "tag mech";
-      chip.textContent = mechanic.label;
-      chip.title = `${mechanic.label}: ${mechanic.desc}`;
+      chip.textContent = tag[labelKey] ?? tag.id;
+      chip.title = `${tag[labelKey] ?? tag.id}: ${tag[descKey] ?? ""}`;
       chips.appendChild(chip);
     }
     section.appendChild(chips);
   } else {
     const note = document.createElement("div");
     note.className = "desc";
-    note.textContent = "Механики не отмечены.";
+    note.textContent = tagLayer?.emptyNote ?? "";
     section.appendChild(note);
   }
   root.appendChild(section);
@@ -513,7 +352,7 @@ function renderMechanicsSection(root, mechanics) {
 
 /**
  * Блок промпта: сводка трактовки, кнопки «Настроить промпт» и «Скопировать
- * промпт». Общий для карточек гипотезы и существующей игры.
+ * промпт». Общий для карточек гипотезы и объекта.
  * actions: { onConfigure(), buildPrompt() }.
  */
 function renderPromptSection(root, state, vector, seed, actions = {}) {
@@ -574,30 +413,4 @@ function renderPromptSection(root, state, vector, seed, actions = {}) {
     "Вставьте промпт в любой ИИ-чат — он попытается придумать правила новой игры по этим характеристикам.";
   promptSection.appendChild(hint);
   root.appendChild(promptSection);
-}
-
-/** Копирование в буфер обмена с запасным вариантом для старых браузеров. */
-export async function copyText(text) {
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // переходим к запасному варианту
-    }
-  }
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  let ok = false;
-  try {
-    ok = document.execCommand("copy");
-  } catch {
-    ok = false;
-  }
-  ta.remove();
-  return ok;
 }

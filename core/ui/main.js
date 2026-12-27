@@ -9,7 +9,8 @@
 import { buildModel, createState, visibleIndices } from "./state.js";
 import { renderMap, makeTransform, computeMarkers } from "./map.js";
 import { bindCanvasInput } from "./canvasInput.js";
-import { renderGameCard, renderClusterCard, renderHypothesisCard } from "./inspector.js";
+import { renderClusterCard, renderHypothesisCard } from "./inspector.js";
+import { loadPlugin } from "../plugins.js";
 import { isMobile, mobileMQ } from "./mobile.js";
 import { escapeHtml } from "./dom.js";
 import { renderSidebar, setMapMode } from "./sidebar.js";
@@ -28,6 +29,7 @@ let ctx = null;
 let needsRender = true;
 let promptActions = null;
 let labController = null;
+let cardPlugin = null;
 
 async function boot() {
   app.innerHTML = `
@@ -87,6 +89,8 @@ async function boot() {
   }
 
   const tagLayerAdapter = await resolveTagLayerFrom(manifest, texts);
+  // Плагин слота `card`: карточка игрового объекта (домен).
+  cardPlugin = await loadPlugin(manifest, "card");
 
   const model = buildModel(
     raw[manifest.data.itemsKey] ?? [],
@@ -321,7 +325,11 @@ function renderInspector() {
   inspector.innerHTML = "";
 
   if (selection.type === "game") {
-    renderGameCard(inspector, state, selection.index, renderInspector, promptActions.gameActions(selection.index));
+    if (cardPlugin?.renderGameCard) {
+      cardPlugin.renderGameCard(inspector, state, selection.index, renderInspector, promptActions.gameActions(selection.index));
+    } else {
+      inspector.innerHTML = `<div class="inspector-empty">${texts.inspector?.empty ?? ""}</div>`;
+    }
   } else if (selection.type === "cluster") {
     renderClusterCard(inspector, state, selection.cluster, renderInspector);
   } else if (selection.type === "hypothesis") {
