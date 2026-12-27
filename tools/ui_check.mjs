@@ -12,6 +12,7 @@ import { mutate, combine, findUnusualCombinations, describeHypothesis, detectTen
 import { buildDesignPrompt, buildDesignPromptTemplate } from "../domains/games/promptTexts.js";
 import { decodeSpec } from "../core/lexicon.js";
 import { matchesSearch, searchGames } from "../core/ui/search.js";
+import { nsKey, read, write } from "../core/storage.js";
 import { MECHANICS } from "../domains/games/mechanics.js";
 
 /** Точка внутри выпуклого многоугольника (вершины по порядку обхода). */
@@ -420,5 +421,32 @@ console.log(
 );
 state.mapMode = "rules";
 state.coords = model.coords;
+
+// Общее хранилище: namespace atlas:<domain>:<key>, изоляция доменов,
+// тихий fallback в память при недоступном localStorage.
+console.log("\nХранилище настроек:");
+if (nsKey("games", "view") !== "atlas:games:view") throw new Error("nsKey: неверный формат ключа");
+if (read("games", "missing", "default") !== "default") throw new Error("storage: fallback не вернулся");
+write("games", "view", { scale: 2 });
+if (read("games", "view", null).scale !== 2) throw new Error("storage: запись в память не читается");
+write("movies", "view", { scale: 9 });
+if (read("games", "view", null).scale !== 2) throw new Error("storage: домены не изолированы");
+const store = new Map();
+globalThis.localStorage = {
+  getItem: (k) => (store.has(k) ? store.get(k) : null),
+  setItem: (k, v) => store.set(k, String(v)),
+};
+write("games", "filters", { yearFrom: 2000 });
+if (!store.has("atlas:games:filters")) throw new Error("storage: ключ не попал в localStorage");
+store.set("atlas:games:promptSettings", JSON.stringify({ maxFeatures: 7 }));
+if (read("games", "promptSettings", null).maxFeatures !== 7) throw new Error("storage: чтение из localStorage не работает");
+globalThis.localStorage = {
+  getItem: () => { throw new Error("disabled"); },
+  setItem: () => { throw new Error("disabled"); },
+};
+write("games", "lab", { mode: "space" });
+if (read("games", "lab", null).mode !== "space") throw new Error("storage: нет fallback в память при отключённом хранилище");
+delete globalThis.localStorage;
+console.log("  namespace, изоляция доменов, fallback в память: OK");
 
 console.log("\nВсе проверки пройдены.");

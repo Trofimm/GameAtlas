@@ -592,7 +592,7 @@ workflow-условия на месте; grep-инвариант и golden зе�
 Проверки на момент шага 5: `imports_check`, `core_check`, `ui_check` — зелёные;
 `validate_games/lexicon/mechanics` — exit 0; `build_data` не меняет `data/`/`api/`.
 
-### Шаг 6 — слот `promptBridge` (завершён)
+### Шаг 6 — слот `promptBridge` (завершён, коммит `5f98801`)
 
 - `core/lexicon.js`, `core/hypotheses.js` — перенесены из `src/core/`. В лексиконе
   `opts.platforms` заменён на `opts.excludedPlatforms` (чтения с `notPlatforms` ∩
@@ -623,9 +623,18 @@ workflow-условия на месте; grep-инвариант и golden зе�
 Ручная проверка сайта (карточка, «Настроить промпт», лаборатория) — за пользователем
 (`run.bat`).
 
+### Шаг 7 — localStorage namespace (завершён)
+
+- `core/storage.js`: `nsKey(domainId, key)` → `atlas:<domainId>:<key>`, `read`/`write`
+  с JSON-сериализацией; кэш сессии (Map) + localStorage; при недоступном хранилище —
+  тихий fallback в память. Без `migrateLegacy` (старых ключей в коде нет).
+- Подключений к UI пока нет — ключи games появятся позже (§7).
+- Проверка в `tools/ui_check.mjs`: формат ключа, изоляция доменов, запись/чтение
+  через localStorage (стаб), чтение чужого ключа, fallback при бросаемом хранилище.
+- Проверки: `imports_check`, `ui_check` — зелёные.
+
 ### Дальше по плану
 
-- **Шаг 7** — `core/storage.js` (`nsKey`/`read`/`write`, fallback в память, без `migrateLegacy`).
 - **Шаг 8** — `build/build_data.mjs`, `domains/games/tools/*`, обёртки `tools/*`,
   workflow, `build/checks/grep_invariant.mjs`, golden-тесты.
 - **Шаг 9** — `Docs/refactor/contract.md`, чеклист нового домена, обновление Docs.
