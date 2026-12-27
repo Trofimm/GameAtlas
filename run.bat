@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d D:\GitRepo\GameAtlas
+cd /d "%~dp0"
 
 rem If the server is already running, just open the browser.
 curl -s -o nul --max-time 2 http://127.0.0.1:8000/ && goto open

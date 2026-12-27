@@ -9,6 +9,9 @@
 отличающимися правилами — отдельные профили (например, Minecraft Survival и
 Creative).
 
+Единый источник правды об осях — рубрика домена `domains/games/rubric.json`
+(совместимый адаптер прежнего интерфейса — `src/core/features.js`).
+
 Отдельный слой механик описывает устройство правил и не входит в 22D-пространство
 (см. [mechanics.md](mechanics.md)).
 
@@ -20,11 +23,11 @@ Creative).
   где видны только 2 оси из 22. Новые точки (игры, гипотезы, интерактивный посев)
   ставятся интерполяцией по якорям той же карты. Карта — только визуализация: все
   расчёты сходства, расстояний, кластеров, новизны и мутаций выполняются в исходном
-  22-мерном пространстве (`src/core/metrics.js`).
+  22-мерном пространстве (`core/math/metrics.js`).
 - **Второй режим — пространство механик.** Переключатель режимов в сайдбаре
   («Режим карты»): «Правила (22D)» — текущая t-SNE-карта, «Механики (теги)» —
-  отдельная раскладка по тегам механик (`src/core/mechanicsSpace.js`): сходство —
-  взвешенный Жаккар (`src/core/overlap.js`), раскладка — классическое MDS (PCoA).
+  отдельная раскладка по тегам механик (`core/tags/tagSpace.js`): сходство —
+  взвешенный Жаккар (`core/tags/overlap.js`), раскладка — классическое MDS (PCoA).
   Слои не смешиваются, 22D-модель не меняется. Игры без тегов механик скрыты;
   кластеры (дерево Уорда в 22D) и гипотезы работают только в режиме правил.
 - **Стабильность карты.** Проекция зафиксирована в `data/projection.json`
@@ -35,7 +38,7 @@ Creative).
   накопилось много новых игр). Удаление игр вызывает автоматический пересчёт по
   играм с самосогласованным посевом.
 - **Кластеры и слияние.** Иерархическая кластеризация Уорда в 22-мерном
-  пространстве (`src/core/clustering.js`). При отдалении компактные группы сливаются
+  пространстве (`core/math/clustering.js`). При отдалении компактные группы сливаются
   в один маркер с суммой человеко-часов внутри; при приближении группы постепенно
   распадаются на подгруппы и отдельные точки. Состав групп определяется сходством
   правил, решение о слиянии — экранной компактностью.
@@ -82,6 +85,8 @@ Creative).
 - `mode` и `parent` — для самостоятельных режимов: название варианта и связь с
   базовой записью.
 - `mechanics` — опциональный слой механик (см. [mechanics.md](mechanics.md)).
+- Лексикон трактовок: источник — `domains/games/lexicon.json`;
+  `data/lexicon.json` — генерируемая копия (публичный URL сохранён).
 
 ## ИИ-агенты и рост базы
 
@@ -99,49 +104,87 @@ Creative).
 ## Архитектура
 
 Вычислительная модель отделена от визуального представления; исходные данные не
-привязаны к алгоритму проекции или кластеризации.
+привязаны к алгоритму проекции или кластеризации. Архитектура мультидоменная:
+общий движок `core/` не знает имён доменов, всё доменное живёт в `domains/<id>/`
+и подключается через манифест (плагины и адаптеры — динамически). Полный
+контракт — [`Docs/refactor/contract.md`](refactor/contract.md).
 
 ```
-src/core/   features.js    — определения характеристик, версия модели
-            mechanics.js   — словарь механик, версия словаря
-            overlap.js     — взвешенный Жаккар по механикам (отдельно от 22D)
-            mechanicsSpace.js — раскладка пространства механик (Жаккар → MDS)
-            metrics.js     — расстояния, kNN, trustworthiness (только 22D)
-            pca.js         — PCA (инициализация t-SNE и базовая линия)
-            projection.js  — совместный t-SNE, resolveProjection (зафиксированная карта/интерполяция), якоря, контур
-            clustering.js  — иерархический Уорд (22D)
-            density.js     — kNN-плотность, новизна вектора
-            hypotheses.js  — мутации, комбинации, редкие сочетания, промпт
-            sobol.js       — последовательность Соболя (QMC-посев гиперкуба)
-src/ui/     state.js         — модель данных, фильтры, состояние (проекция через resolveProjection из core/projection.js)
-            map.js           — canvas-рендер, слияние точек, размеры по часам, подписи
-            main.js          — точка входа, загрузка данных, раскладка, цикл отрисовки
-            canvasInput.js   — ввод на карте: масштаб, панорама, щипок, выбор тапом
-            sidebar.js       — боковая панель: поиск, фильтры, механики, слои
-            search.js        — поиск игр: название подстрокой, разработчик/жанры по началу слов
-            inspector.js     — карточки игры/кластера/гипотезы
-            promptActions.js — окно настройки промпта, копирование промпта, правка профиля гипотезы
-            promptSettings.js — окно «Настроить промпт» (профиль, трактовки, превью)
-            lab.js           — панель генерации гипотез
-            labController.js — контроллер лаборатории: генерация гипотез, посев пространства, карточка точки
-            seedWorker.js    — Web Worker посева пространства (расчёт вне главного потока, прогресс)
-            session.js       — изменяемые данные сессии (гипотезы, посев пространства)
-            help.js          — справка и легенда карты
-            dom.js           — общие DOM-утилиты (escapeHtml)
-            format.js        — форматирование человеко-часов
-            mobile.js        — определение мобильной раскладки
-tools/      validate_games.mjs     — валидация профилей (локально и в CI)
-            validate_mechanics.mjs — валидация слоя механик
-            build_data.mjs         — сборка агрегата и API из data/games/*.json
-            build_projection.mjs   — явная пересборка и фиксация проекции карты
-            make_idea.mjs          — генератор уникальной гипотезы для ИИ-агентов
-            contribute.mjs         — автоматический вклад игр (форк → ветка → PR)
-            lib.mjs                — общие утилиты скриптов (округление векторов)
-            core_check.mjs, ui_check.mjs, imports_check.mjs — проверки
-            proj_compare.py        — сравнение проекций с эталонным sklearn
-data/games/ исходные профили (одна игра = один файл)
-api/        сгенерированные schema.json, ideas.json, prompt.txt
+core/       manifest.js      — загрузка и валидация манифеста/рубрики домена
+            plugins.js       — реестр и динамическая загрузка плагинов (слоты card, promptBridge)
+            storage.js       — localStorage namespace atlas:<domain>:<key>, fallback в память
+            lexicon.js       — generic-декодер трактовок профиля
+            hypotheses.js    — алгоритмы мутаций, комбинаций, редких сочетаний, новизны
+            math/            metrics.js (расстояния, kNN), pca.js, projection.js (совместный t-SNE,
+                             resolveProjection, якоря, контур), clustering.js (Уорд), density.js, sobol.js
+            tags/            overlap.js (взвешенный Жаккар), tagSpace.js (раскладка тегов, Жаккар → MDS)
+            state/vector.js  — toVector по рубрике домена
+            ui/              main.js (точка входа), domain.js (loadDomain), state.js (модель/фильтры/состояние),
+                             map.js (canvas-рендер, слияние, подписи), canvasInput.js, sidebar.js, search.js,
+                             inspector.js (каркас карточек кластера/гипотезы, renderProfile),
+                             promptBridge.js (оболочка слота), help.js, session.js, seedWorker.js,
+                             clipboard.js, dom.js, format.js, mobile.js
+domains/games/
+            manifest.json    — манифест домена (пути, поля, фильтры, плагины)
+            rubric.json      — 22 оси: единый источник правды (порядок = порядок вектора)
+            lexicon.json     — трактовки/связки (источник; data/lexicon.json — генерируемая копия)
+            mechanics.json   — словарь механик (данные); mechanics.js — загрузчик MECHANICS/MECHANICS_VERSION
+            platformRules.js — настольные ограничения/тексты
+            texts.json       — подписи, справка, легенда, бренд
+            adapters.js      — слой тегов, исключённые носители, дефолты настроек промпта
+            card.js          — плагин слота card (карточка игры)
+            promptBridge.js  — плагин слота promptBridge (фабрика promptActions + labController)
+            promptTexts.js   — тексты промпта, сборка промпта
+            promptActions.js, promptSettings.js, lab.js, labController.js — промпты и лаборатория
+            tools/           — сборщики и валидаторы домена (build_data, validate_*, make_idea, contribute, build_projection)
+            tests/           — core_check, ui_check, card_check, golden_check, golden_snapshot, golden/ (эталоны)
+build/      build_data.mjs   — generic-раннер сборки по манифестам доменов
+            lib.mjs          — общие утилиты скриптов
+            checks/          imports_check.mjs, grep_invariant.mjs (доменные слова в core/build), словари инварианта
+tools/      тонкие совместимые обёртки прежних путей запуска (делегируют в build/ и domains/games/);
+            proj_compare.py  — сравнение проекций с эталонным sklearn
+src/core/features.js         — совместимый адаптер к рубрике (FEATURES, toVector, …)
+data/games/ исходные профили (одна игра = один файл); data/games.json, data/projection.json,
+            data/meta.json, data/lexicon.json — генерируемые
+api/        сгенерированные schema.json, ideas.json, prompt.txt, games-index.json
+index.html  точка входа (единственный источник правды для разметки входа; data-domain у #app)
 ```
+
+### Как добавить новый домен
+
+Канон путей: `data/<domain>/items/<id>.json`, агрегат `data/<domain>/items.json`
+(массив `items[]`), `data/<domain>/projection.json`, `data/<domain>/meta.json`,
+`api/<domain>/`, `domains/<domain>/`. Домен `games` — легаси-исключение: его
+данные остаются на текущих URL (`data/games*`, `api/*`), пути задаются в
+манифесте явно. Пошагово:
+
+1. **Рубрика** `domains/<id>/rubric.json`: группы `{id, name, hue}` и оси
+   `{id, name, short, group, type, range, weight, description}`; порядок осей =
+   порядок компонент вектора. Проверка — `validateRubric` (`core/manifest.js`).
+2. **Манифест** `domains/<id>/manifest.json`: обязательны `id`, `axes.file`,
+   `data.items`; далее `data` (пути, `itemsKey` по умолчанию `"items"`,
+   `itemFile` — шаблон догрузки деталей), `item` (маппинг полей, `idPattern`),
+   `filters`, `texts`, `links`, `sizeBy` (или `null`), `plugins`, `adapters`.
+   Проверка — `validateManifest`. Образец — `domains/games/manifest.json`,
+   черновик movies — `Docs/refactor/movies.manifest.draft.json`.
+3. **Данные**: исходники по одному файлу на запись; агрегат и проекция
+   генерируются сборщиком домена `domains/<id>/tools/build_data.mjs`
+   (generic-раннер `build/build_data.mjs` обходит домены по манифестам).
+4. **Тексты** `domains/<id>/texts.json` (бренд, подписи, справка, легенда) —
+   core читает только их, доменных строк в core нет.
+5. **Плагины (опционально)**: `card.js` (`renderItemCard`) и `promptBridge.js`
+   (`createPromptBridge(state, hooks)` → `{promptActions, labController}`).
+   Без них — generic-поведение: пустая карточка объекта, нет лаборатории.
+6. **Адаптеры (опционально)** `adapters.js`: `resolveTagLayer(texts)` (слой
+   тегов), `excludedTargetsFor(settings)`, `promptSettingsDefaults`.
+7. **Вход**: отдельная HTML-страница с `data-domain="<id>"` у `#app` и
+   подключением `core/ui/main.js` (корневой `index.html` games не генерируется
+   из манифеста и не меняется).
+8. **Проверки**: `imports_check`, grep-инвариант (в core/build не должно быть
+   доменных слов нового домена — список в `build/checks/domain_words.json`),
+   валидаторы и тесты домена в `domains/<id>/tests/`.
+
+Контракт полей манифеста/рубрики и плагинов — [`Docs/refactor/contract.md`](refactor/contract.md).
 
 ## Запуск
 
@@ -159,13 +202,22 @@ ES-модули по протоколу `file://`, поэтому нужен л�
 
 ```
 node tools/validate_games.mjs     # схема профилей: ключи, диапазоны, обязательные поля
+node tools/validate_lexicon.mjs   # лексикон трактовок
 node tools/validate_mechanics.mjs # слой механик: id, сортировка, обоснования, версия
 node tools/build_data.mjs         # пересборка data/games.json и api/
 node tools/build_projection.mjs   # осознанная пересборка карты (фиксация проекции)
 node tools/imports_check.mjs      # согласованность графа импортов
 node tools/core_check.mjs         # проекция, соседство, кластеры, гипотезы
 node tools/ui_check.mjs           # фильтры, поиск, слияние, размеры, размещение гипотез
+node tools/card_check.mjs         # карточка игры на агрегате: профиль, механики, промпт, догрузка деталей
+node build/checks/grep_invariant.mjs    # доменных слов в core/** и build/** нет
+node domains/games/tests/golden_check.mjs # побайтовая сверка артефактов и контрольных соседей с эталонами
 ```
+
+Пути `tools/*.mjs` — совместимые обёртки; реализация проверок домена — в
+`domains/games/tests/`, generic-проверок — в `build/checks/`. Golden-эталоны
+следуют за легитимными изменениями данных main (перезафиксация
+`golden_snapshot.mjs` в rebuild-workflow); при рефакторинге не обновляются.
 
 ## Ограничения прототипа
 

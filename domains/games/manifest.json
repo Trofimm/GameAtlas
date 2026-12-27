@@ -1,0 +1,64 @@
+{
+  "id": "games",
+  "title": "Game Atlas",
+  "subtitle": "карта игровых систем по сходству правил",
+  "description": "Атлас игровых систем: каждая система описана 22 характеристиками правил (0..1), карта — проекция этого пространства; сходство считается по правилам, а не по жанру.",
+  "verbs": { "done": "играл", "want": "хочу" },
+  "axes": {
+    "file": "domains/games/rubric.json",
+    "count": 22
+  },
+  "data": {
+    "items": "data/games.json",
+    "itemsKey": "games",
+    "itemFile": "data/games/{id}.json",
+    "projection": "data/projection.json",
+    "lexicon": "domains/games/lexicon.json",
+    "meta": "data/meta.json",
+    "apiDir": "api/",
+    "order": "data/meta.json#order"
+  },
+  "item": {
+    "id": "id",
+    "title": "title",
+    "year": "year",
+    "by": "developer",
+    "searchFields": ["title", "developer", "genres"],
+    "detailFields": ["description", "rationale", "sources"],
+    "tags": ["genres"],
+    "facets": ["platforms"],
+    "idPattern": "^[a-z0-9][a-z0-9-]*$"
+  },
+  "links": {
+    "repo": "https://github.com/Trofimm/GameAtlas",
+    "site": "https://trofimm.github.io/GameAtlas/",
+    "docs": ["Docs/agents.md", "Docs/mechanics.md", "Docs/architecture.md"]
+  },
+  "colorBy": {
+    "groups": "genres",
+    "theme": "domains/games/theme.json"
+  },
+  "sizeBy": {
+    "field": "activity.hours",
+    "scale": "sqrt"
+  },
+  "plugins": {
+    "card": "domains/games/card.js",
+    "promptBridge": "domains/games/promptBridge.js"
+  },
+  "adapters": "domains/games/adapters.js",
+  "texts": "domains/games/texts.json",
+  "filters": {
+    "year": {
+      "field": "year",
+      "eras": [
+        { "label": "до 1990", "from": -500, "to": 1989 },
+        { "label": "1990–2009", "from": 1990, "to": 2009 },
+        { "label": "2010–2019", "from": 2010, "to": 2019 },
+        { "label": "2020–", "from": 2020, "to": 2100 }
+      ]
+    },
+    "chips": ["genres", "platforms"],
+    "groups": "genres"
+  }
+}

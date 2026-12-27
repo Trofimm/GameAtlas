@@ -47,7 +47,7 @@ api/                       # сгенерированные артефакты g
 build/                     # общие сборщики/проверки (без доменных слов)
   build_data.mjs           # generic-раннер по манифестам
   validate.mjs             # generic-валидатор по рубрике/манифесту
-  checks/                  # imports_check.mjs, grep_invariant.mjs, golden/
+  checks/                  # imports_check.mjs, grep_invariant.mjs, domain_words*.json
 tools/                     # тонкие обёртки для обратной совместимости путей
                            # (make_idea.mjs, contribute.mjs, build_data.mjs → делегируют в domains/games/tools)
 Docs/                      # остаётся Docs/ (существующая папка; lowercase docs/ из ТЗ — это она)
@@ -562,3 +562,248 @@ workflow-условия на месте; grep-инвариант и golden зе�
    единственный источник правды (фиксируется в `contract.md`).
 
 После подтверждения — начать с шага 0 (baseline) и шага 1.
+
+---
+
+## Ход выполнения (для продолжения работы)
+
+Ветка: `refactor/multidomain` (main не трогать). Все шаги — отдельными коммитами.
+
+### Сделано и закоммичено
+
+- **Шаг 0** — baseline golden в `domains/games/tests/golden/` — коммит `3546522`.
+- **Шаг 1** — `core/` каркас, `domains/games/manifest.json`, `domains/games/rubric.json`,
+  `core/manifest.js`, `core/state/vector.js` — коммит `144ce29`.
+- **Шаг 2** — `src/core/{metrics,pca,sobol,projection,clustering,density}.js` → `core/math/`,
+  `overlap.js`, `mechanicsSpace.js` → `core/tags/{overlap,tagSpace}.js` — коммит `ce98c31`.
+- **Шаг 3** — `domains/games/{mechanics.json,mechanics.js,platformRules.js,lexicon.json}`,
+  `data/lexicon.json` — генерируемая копия, импорты обновлены — коммит `58c0a19`.
+- **Шаг 4** — `src/ui/*` → `core/ui/*`, `core/ui/domain.js`, `domains/games/texts.json`,
+  `domains/games/adapters.js`, generic-поля из манифеста (`model.facets`, `model.groupField`,
+  `model.sizeField`, `state.domain`), `index.html` (`data-domain="games"`, `core/ui/main.js`) —
+  коммит `8dc32b8`; фиксы после ручной проверки: меточный `continue gameLoop` в
+  `visibleIndices` и `model.facets.genres/platforms` в `promptSettings.js` — коммит `08eb71b`.
+- **Шаг 5** — `core/plugins.js` (`loadPlugin(manifest, slot)`, путь `../${path}` от `core/`),
+  `domains/games/card.js` (`renderGameCard` + тексты), `core/ui/clipboard.js` (`copyText`),
+  `core/ui/inspector.js` — только generic-каркас (`renderProfile`, `renderClusterCard`,
+  `renderHypothesisCard`, `renderMechanicsSection` по `state.domain.tagLayer`),
+  `main.js` грузит плагин `card` — коммит `212d97b`.
+
+Проверки на момент шага 5: `imports_check`, `core_check`, `ui_check` — зелёные;
+`validate_games/lexicon/mechanics` — exit 0; `build_data` не меняет `data/`/`api/`.
+
+### Шаг 6 — слот `promptBridge` (завершён, коммит `5f98801`)
+
+- `core/lexicon.js`, `core/hypotheses.js` — перенесены из `src/core/`. В лексиконе
+  `opts.platforms` заменён на `opts.excludedPlatforms` (чтения с `notPlatforms` ∩
+  excluded отбрасываются); в hypotheses остались только алгоритмы.
+- `domains/games/promptTexts.js` — тексты промпта, `STRENGTH_NAMES`, `suggestStrengths`,
+  `mutateMechanics`, `combineMechanics`, `buildDesignPrompt`, `buildDesignPromptTemplate`.
+- `domains/games/{promptActions,promptSettings,lab,labController}.js` — перенесены из
+  `core/ui/`; `domains/games/promptBridge.js` — фабрика `createPromptBridge(state, hooks)`;
+  `core/ui/promptBridge.js` — оболочка `loadPromptBridge` через `loadPlugin`.
+- `core/ui/main.js` грузит слот динамически; без плагина кнопка и вкладка лаборатории
+  не показываются, карточки получают пустые actions. Адаптеры домена подгружаются
+  модулем (`loadAdaptersFrom`) и кладутся в `state.domain.adapters`.
+- Отклонение от черновика: fallback `buildDesignPrompt` в `core/ui/inspector.js` не
+  заменялся импортом домена (core не импортирует домен статически) — удалён как
+  недостижимый: кнопка копирования рендерится только при `actions.buildPrompt`,
+  который всегда даёт плагин.
+- Фильтр настольных чтений в сводке карточек: `domains/games/adapters.js` экспортирует
+  `excludedPlatformsFor(platforms)` (inspector вызывает через `state.domain.adapters`);
+  card.js использует `isBoardOnly` напрямую.
+- `core/math/projection.js`: импорт `buildTensionModel/tensionScore` → `../hypotheses.js`.
+- `tools/{build_data,make_idea,ui_check,core_check,validate_lexicon}.mjs` — импорты из
+  `core/` и `domains/games/promptTexts.js`; board-спеки через `excludedPlatforms`.
+
+Проверки шага 6: `imports_check`, `core_check`, `ui_check` — зелёные;
+`validate_games/lexicon/mechanics` — exit 0; `build_data` не меняет `data/`/`api/`;
+`api/prompt.txt` и `api/ideas.json` байт-в-байт совпадают с golden; Node-смоук
+`loadPromptBridge` (фабрика, промпты игры/гипотезы, board-блок, null-слот) — OK.
+Ручная проверка сайта (карточка, «Настроить промпт», лаборатория) — за пользователем
+(`run.bat`).
+
+### Шаг 7 — localStorage namespace (завершён, коммит `532d915`)
+
+- `core/storage.js`: `nsKey(domainId, key)` → `atlas:<domainId>:<key>`, `read`/`write`
+  с JSON-сериализацией; кэш сессии (Map) + localStorage; при недоступном хранилище —
+  тихий fallback в память. Без `migrateLegacy` (старых ключей в коде нет).
+- Подключений к UI пока нет — ключи games появятся позже (§7).
+- Проверка в `tools/ui_check.mjs`: формат ключа, изоляция доменов, запись/чтение
+  через localStorage (стаб), чтение чужого ключа, fallback при бросаемом хранилище.
+- Проверки: `imports_check`, `ui_check` — зелёные.
+
+### Шаг 8a — сборка/инструменты (завершён, коммит `902cb45`)
+
+- `git mv`: `tools/{build_data,validate_games,validate_lexicon,validate_mechanics,
+  make_idea,contribute,build_projection}.mjs` → `domains/games/tools/`;
+  `tools/{core_check,ui_check}.mjs` → `domains/games/tests/` (это доменные тесты
+  с id игр; generic-часть проверок — `build/checks/`);
+  `tools/imports_check.mjs` → `build/checks/imports_check.mjs` (сканирует также
+  `build/`); `tools/lib.mjs` → `build/lib.mjs`.
+- `build/build_data.mjs` — generic-раннер: обходит `domains/<id>/manifest.json`,
+  запускает `domains/<id>/tools/build_data.mjs` (конвенция пути сборщика).
+- `tools/*` — тонкие совместимые обёртки (все прежние пути запуска работают).
+  У `validate_games`/`validate_mechanics` обёртка подменяет `process.argv[1]`,
+  чтобы CLI-блок модуля срабатывал при запуске обёртки.
+- `build/checks/golden_check.mjs` — побайтовая сверка `data/games.json`,
+  `data/projection.json`, `api/{prompt.txt,schema.json,ideas.json}` с
+  `domains/games/tests/golden/` + контрольные соседи (kNN тех же метрик).
+- `.github/workflows/rebuild.yml` — пути триггеров обновлены (`core/lexicon.js`,
+  `core/hypotheses.js`, `domains/games/{rubric,lexicon,mechanics}.json`,
+  `platformRules.js`, `promptTexts.js`, сборщики). Regex game-only PR не меняется
+  (URL `data/games/**` сохранены). `run.bat` → `cd /d "%~dp0"`.
+- Проверки: `imports_check`, `validate_games/lexicon/mechanics`, `core_check`,
+  `ui_check`, `build_data` (обёртка) — зелёные; `golden_check` — совпадение;
+  `data/`/`api/` без диффа; `make_idea` (обёртка) работает;
+  `contribute`/`build_projection` — синтаксис OK (не запускались: побочные эффекты).
+
+### Шаг 8b — grep-инвариант и нейтрализация доменных слов (завершён, коммит `14edd75`)
+
+- `build/checks/grep_invariant.mjs` + словари `domain_words.json` /
+  `domain_words.allow.json`: RU-основы — подстрокой, EN — целым словом после
+  токенизации camelCase/snake/kebab; сканируются `core/**` и `build/**`
+  (.js/.mjs). Allow-лист — файл+слово+причина (без номеров строк); единственная
+  запись: `core/lexicon.js` / `platforms` — поле данных чтений `notPlatforms`
+  (формат лексикона, публичный URL).
+- Нейтрализация core (поведение и данные байт-в-байт прежние):
+  - `state.js`: `model.items`, `item.tags`, `state.tagFilter`, `tagCoords`,
+    `tagWeights`, `lab.tagMutation`; selection.type `"item"`; mapMode
+    `"rules"|"tags"`; дефолты promptSettings — из `adapters.promptSettingsDefaults`.
+  - `main.js`/`sidebar.js`/`search.js`/`map.js`/`inspector.js`: item-терминология;
+    тексты инспектора — `texts.inspector.*` (шаблоны `{placeholder}`);
+    `renderTagsSection` по `state.domain.tagLayer`; без promptBridge лаборатория
+    скрыта (generic).
+  - `lexicon.js`: `opts.excludedTargets`; `formatSpecBlock` →
+    `domains/games/promptTexts.js`.
+  - `hypotheses.js`: `describeHypothesis` → `nearestItem`, соседи `{index,item}`.
+  - `adapters.js`: `resolveTagLayer`, `excludedTargetsFor`, `promptSettingsDefaults`.
+  - Домен: `card/promptActions/promptSettings/lab/labController` — `model.items`,
+    `item.tags`, `excludedTargets`, ключ результата `tags`.
+- Часть переименований делал пользователь через VS Code F2; свойства, доступные
+  через точку (`renderItemCard`, `excludedTargets` и т.п.), F2 не переименовал —
+  добрано вручную по grep-инвентаризации. Ключи форматов данных (`games`,
+  `mechanics`, `genres`, `platforms`, `notPlatforms`) не переименовываются.
+- `golden_check.mjs` перенесён `build/checks/` → `domains/games/tests/`
+  (доменный тест с id игр); обёртки и импорты обновлены.
+- CI: `validate.yml` — grep-инвариант в блоке Core checks; отдельный шаг
+  Golden check (пересборка + побайтовая сверка) для не-game-only PR. Game-only
+  PR меняют данные легитимно — для них сверка пропускается (пересборка после мержа).
+- `domains/games/tests/golden_snapshot.mjs` — перезафиксация эталонов от текущих
+  данных (артефакты + контрольные соседи тем же kNN). Вызывается в automerge
+  (`validate.yml`), `rebuild.yml`, `merge-fork-pr.yml`, `rotate-ideas.yml`:
+  эталоны следуют за легитимными изменениями main (новые игры, еженедельная
+  ротация идей), иначе golden блокировал бы автомерж. Отклонение от черновика:
+  план не уточнял механизм синхронизации; при рефакторинге эталоны не
+  обновляются — расхождение означает дрейф алгоритмов.
+- `ui_check.mjs`: ассерты на item-терминологии (`picked.type === "item"`,
+  `frozenModel.items`, `nearestItem`).
+- Проверки: `imports_check`, `grep_invariant`, `core_check`, `ui_check`,
+  `validate_lexicon`, `build_data`, `golden_check` — зелёные; `data/`/`api/`
+  без диффа; `golden_snapshot` идемпотентен на текущих данных; `make_idea`
+  (JSON и `--prompt --board`) — OK; YAML всех workflow валиден. Ручная проверка
+  сайта — за пользователем (`run.bat`).
+
+### Фикс после шага 8b — карточка игры на агрегате (завершён, коммит `c190c0d`)
+
+- Ручная проверка пользователя: при выборе игры не было профиля (характеристики,
+  механики) и кнопок промпта. Причина: generic `buildModel` больше не проставляет
+  дефолты доменных полей (`modes ?? []`, `sources ?? []` — это делал старый
+  `src/ui/state.js`), а карточка обращалась к ним напрямую: `game.sources.length`
+  бросал TypeError на каждой карточке (sources нет в агрегате), рендер обрывался
+  до секций профиля/механик/промпта.
+- `domains/games/card.js`: защиты `(game.modes ?? []).join` и `game.sources?.length`;
+  устаревшие ключи `selection.type === "game"` → `"item"` (перерисовка после
+  догрузки деталей не срабатывала) и `mapMode === "mechanics"` → `"tags"`
+  (заголовок соседей в режиме тегов).
+- Новый регрессионный тест `domains/games/tests/card_check.mjs` (+ обёртка
+  `tools/card_check.mjs`): DOM-стаб, рендер всех 400 карточек агрегата, секции
+  профиля/механик/кнопок промпта, догрузка деталей и перерисовка, игра без
+  modes, заголовок соседей в режиме тегов. Добавлен в Core checks `validate.yml`.
+- Проверки: `imports_check`, `grep_invariant`, `validate_games/lexicon/mechanics`,
+  `core_check`, `ui_check`, `card_check`, `golden_check` — зелёные; `build_data`
+  без диффа `data/`/`api/`. Ручная проверка сайта — за пользователем (`run.bat`).
+
+### Шаг 9 — документация и контракт (завершён, коммит `436bd39`)
+
+- `Docs/refactor/contract.md` — финализирован по фактической реализации: слои и
+  инварианты, точка входа (`index.html` — единственный источник правды,
+  `data-domain` у `#app`), канон путей новых доменов + легаси-исключение games,
+  схема манифеста (правила `validateManifest`) и рубрики (`validateRubric`),
+  контракт данных/проекции/соседей, слоты плагинов (`card`, `promptBridge`) и
+  actions карточек, адаптеры домена, терминология core и неприкосновенные ключи
+  данных, localStorage, grep-инвариант, golden-политика, совместимые пути и
+  generic-раннер сборки. Зафиксированы отклонения от черновика: поле
+  `manifest.adapters` (шаг 6); `anchors` осей остались в `api/schema.json`,
+  `pairs` — в лексиконе; `colorBy` декларативен (цвета групп — из
+  `rubric.groups[].hue`, `theme.json` для games не создавался);
+  `sizeBy.emptyColor` не реализован.
+- Чеклист «как добавить новый домен»: полный — в `Docs/architecture.md`
+  (каноническое место, правило «документация не дублируется»), краткий — в
+  `README.md` (исключение для README), указатель — в корневом `AGENTS.md`.
+  Отклонение: `Docs/AGENTS.md` из черновика не существует (есть корневой
+  `AGENTS.md` и `Docs/agents.md`) — чеклист не дублировался в третий файл.
+- `Docs/architecture.md`: дерево каталогов приведено к новой структуре
+  (`core/`, `domains/games/`, `build/`, обёртки `tools/`, адаптер
+  `src/core/features.js`), пути алгоритмов обновлены (`core/math/*`,
+  `core/tags/*`), секция «Проверки» дополнена (`card_check`, `grep_invariant`,
+  `golden_check`, `validate_lexicon`), добавлены рубрика/лексикон в «Модель»/
+  «Данные».
+- `Docs/mechanics.md`, `Docs/agents.md`, `llms.txt` — устаревшие пути `src/*`
+  заменены на актуальные (рубрика `domains/games/rubric.json`, словарь
+  `domains/games/mechanics.json`, `core/tags/*`, `core/math/*`); переименованные
+  функции `tagFrequencies`/`buildTagWeights` учтены. Делал сабагент fast-grunt
+  по точной инвентаризации; финальный grep — остатков `src/core|src/ui` нет.
+- Корневой `AGENTS.md`: абзац о мультидоменной структуре, ссылка на контракт,
+  `data/lexicon.json` добавлен в список генерируемых файлов.
+- Проверка чеклиста на черновике movies (без реализации):
+  `Docs/refactor/movies.manifest.draft.json` + `movies.rubric.draft.json`
+  (3 оси для самосогласованности `axes.count` — в черновике плана пример был
+  12/1). Временный Node-скрипт прогнал `loadManifest` games end-to-end (fetch
+  поверх fs, с рубрикой), `validateRubric`/`validateManifest` черновика, 11
+  пунктов канона путей/легаси-исключения и 5 негативных проверок валидатора —
+  всё зелёное; скрипт удалён.
+- Проверки: `imports_check`, `grep_invariant`, `validate_games/lexicon/mechanics`,
+  `core_check`, `ui_check`, `card_check`, `golden_check` — зелёные; `build_data`
+  без диффа `data/`/`api/`. Ручная проверка сайта — за пользователем (`run.bat`).
+
+### Шаг 10 — финальная приёмка, синхронизация и атомарный мерж (завершён)
+
+- Ручная проверка сайта пользователем после фикса карточки (`c190c0d`):
+  карточка игры работает (профиль, механики, кнопки промпта).
+- Синхронизация: `origin/main` ушёл вперёд на 1 коммит (`014586f` —
+  еженедельная ротация `api/ideas.json`); влит в ветку merge-коммитом,
+  конфликтов нет.
+- `build_data` после синхронизации: `data/`/`api/` без диффа (кроме
+  `api/ideas.json`, восстановленного из main после пересборки — ротация
+  сохраняется). Golden перезафиксирован `golden_snapshot.mjs` от текущих
+  данных: изменился только `golden/ideas.json` (легитимная ротация),
+  остальные эталоны и контрольные соседи прежние — дрейфа алгоритмов нет.
+  Повторный `golden_snapshot` идемпотентен.
+- Повторный прогон всех проверок: `imports_check`, `grep_invariant`,
+  `validate_games/lexicon/mechanics`, `core_check`, `ui_check`, `card_check`,
+  `golden_check` — зелёные.
+- Подпапка (`/GameAtlas/`): все пути относительные — в `index.html`,
+  `core/**`, `domains/**`, `assets/` нет корне-абсолютных `fetch("/…")`,
+  `src="/…"`, `href="/…"`; манифест задаёт пути от корня сайта; Worker
+  создаётся через `new URL(..., import.meta.url)`; плагины импортируются
+  относительно `core/`. Деплой Pages из подпапки не ломается.
+- Атомарный мерж `refactor/multidomain` → `main` выполнен одним
+  merge-коммитом (`--no-ff`); дерево `main` после мержа идентично дереву
+  ветки (проверено `git diff`). Хеш мержа — в `git log main`.
+
+### Дальше по плану
+
+- Фаза 2 завершена. Новые домены добавляются по чеклисту
+  `Docs/architecture.md` (контракт — `Docs/refactor/contract.md`).
+
+### Важные договорённости
+
+- CRLF: файлы репозитория с CRLF; при пакетных заменах нормализовать `\r\n` → `\n` при
+  чтении и обратно при записи.
+- `create_new_file` не перезаписывает существующие файлы — для замены использовать
+  временный `*.new` + `Move-Item -Force` или `edit_file`.
+- PowerShell плохо экранирует многострочный `node -e` — сложные замены выносить в
+  временные `.mjs`-скрипты и удалять их.
+- `core/plugins.js` импортирует плагины как `` `../${path}` `` (от каталога `core/`);
+  `manifest.plugins` содержит пути от корня сайта (`domains/games/...`).

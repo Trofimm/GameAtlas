@@ -1,0 +1,584 @@
+{
+  "model": "game-atlas",
+  "modelVersion": "profile-1.1.0",
+  "featureCount": 22,
+  "featureOrder": [
+    "tact",
+    "strat",
+    "decspace",
+    "info",
+    "history",
+    "res",
+    "spatial",
+    "random",
+    "prog",
+    "conflict",
+    "coop",
+    "social",
+    "construct",
+    "explore",
+    "goals",
+    "react",
+    "motor",
+    "precision",
+    "dynamic",
+    "variety",
+    "continuous",
+    "timepressure"
+  ],
+  "valueRange": [
+    0,
+    1
+  ],
+  "aggregateFormat": "data/games.json: features — массив чисел в порядке featureOrder (совпадает с features[]); mechanics — массив индексов по mechanicOrder или null (не размечено); description, rationale и sources в агрегат не входят и лежат в data/games/<id>.json",
+  "mechanicsVersion": "mech-1.1.0",
+  "mechanicOrder": [
+    "perfect-information",
+    "hidden-hand",
+    "fog-of-war",
+    "hidden-roles",
+    "secret-objectives",
+    "simultaneous-reveal",
+    "deduction",
+    "turn-alternating",
+    "simultaneous-action",
+    "real-time",
+    "action-points",
+    "worker-placement",
+    "rondel",
+    "initiative-order",
+    "trick-taking",
+    "ability-cooldown",
+    "grid-move",
+    "placement",
+    "capture-by-displacement",
+    "capture-by-surround",
+    "area-control",
+    "tile-placement",
+    "route-building",
+    "line-of-sight",
+    "draft",
+    "deck-building",
+    "deck-construction",
+    "hand-management",
+    "set-collection",
+    "auction",
+    "trading",
+    "resource-conversion",
+    "engine-building",
+    "market-pricing",
+    "betting",
+    "tech-tree",
+    "upgrade-track",
+    "leveling",
+    "promotion",
+    "unlock-progression",
+    "legacy-persistent",
+    "asym-factions",
+    "run-reset",
+    "meta-progression",
+    "direct-conflict",
+    "negotiation",
+    "alliance",
+    "betrayal",
+    "bluffing",
+    "voting",
+    "system-opponent",
+    "dice-resolution",
+    "card-draw-random",
+    "random-setup",
+    "push-your-luck",
+    "deterministic-combat",
+    "checkmate-win",
+    "elimination",
+    "points-race",
+    "race-to-goal",
+    "shared-market",
+    "item-gating"
+  ],
+  "calibration": "Сверяйте оценки с features[].anchors: эталонные игры с низкими и высокими значениями. Если ваша игра похожа на якорь, значение должно быть близким. Не завышайте характеристику из-за косвенных эффектов другой.",
+  "features": [
+    {
+      "key": "tact",
+      "label": "Тактическое планирование",
+      "short": "Тактика",
+      "group": "Мышление",
+      "definition": "Расчёт ближайших последствий действий, короткие цепочки ходов и контрходов в текущей ситуации.",
+      "anchors": [
+        {
+          "id": "just-dance",
+          "title": "Just Dance",
+          "value": 0.1
+        },
+        {
+          "id": "into-the-breach",
+          "title": "Into the Breach",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "strat",
+      "label": "Стратегическое планирование",
+      "short": "Стратегия",
+      "group": "Мышление",
+      "definition": "Долгосрочное планирование: построение замысла на всю партию и его адаптация к меняющимся условиям.",
+      "anchors": [
+        {
+          "id": "tetris",
+          "title": "Тетрис",
+          "value": 0.2
+        },
+        {
+          "id": "civ6",
+          "title": "Civilization VI",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "decspace",
+      "label": "Пространство решений",
+      "short": "Решения",
+      "group": "Мышление",
+      "definition": "Ширина содержательного выбора в каждый момент: сколько разумных альтернативных линий поведения существует.",
+      "anchors": [
+        {
+          "id": "just-dance",
+          "title": "Just Dance",
+          "value": 0.2
+        },
+        {
+          "id": "mtg",
+          "title": "Magic: The Gathering",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "info",
+      "label": "Информационная неопределённость",
+      "short": "Скрытая информация",
+      "group": "Информация",
+      "definition": "Объём скрытой от игрока информации о состоянии игры (карты соперника, туман войны). Не включает случайность событий.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0
+        },
+        {
+          "id": "battleship",
+          "title": "Морской бой (Battleship)",
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "key": "history",
+      "label": "Зависимость от истории игры",
+      "short": "История партии",
+      "group": "Информация",
+      "definition": "Необходимость использовать сведения о прошлых состояниях и событиях, которые нельзя восстановить из текущего состояния. Длительная партия и накопление изменений сами по себе не повышают эту характеристику.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0.2
+        },
+        {
+          "id": "dota-2",
+          "title": "Dota 2",
+          "value": 0.4
+        },
+        {
+          "id": "outer-wilds",
+          "title": "Outer Wilds",
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "key": "res",
+      "label": "Управление ресурсами",
+      "short": "Ресурсы",
+      "group": "Ресурсы",
+      "definition": "Значимость решений о распределении, накоплении и расходе ограниченных ресурсов.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0.1
+        },
+        {
+          "id": "factorio",
+          "title": "Factorio",
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "key": "spatial",
+      "label": "Пространственное мышление",
+      "short": "Пространство",
+      "group": "Пространство",
+      "definition": "Значимость геометрии, позиционирования, расстояний и пространственных отношений в правилах.",
+      "anchors": [
+        {
+          "id": "hearthstone",
+          "title": "Hearthstone",
+          "value": 0.4
+        },
+        {
+          "id": "portal-2",
+          "title": "Portal 2 (одиночная кампания)",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "random",
+      "label": "Случайность",
+      "short": "Случайность",
+      "group": "Информация",
+      "definition": "Влияние случайных механизмов на развитие типичной партии, решения и результаты. Случайная расстановка начальных условий сама по себе не делает игру случайной.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0
+        },
+        {
+          "id": "backgammon",
+          "title": "Нарды",
+          "value": 0.8
+        }
+      ]
+    },
+    {
+      "key": "prog",
+      "label": "Прогрессия",
+      "short": "Прогрессия",
+      "group": "Развитие",
+      "definition": "Накопительное развитие возможностей участника внутри игры. Временные ресурсы, изменение состояния матча и рост навыка самого игрока — не прогрессия.",
+      "anchors": [
+        {
+          "id": "counter-strike-2",
+          "title": "Counter-Strike 2",
+          "value": 0.1
+        },
+        {
+          "id": "pokemon-red",
+          "title": "Pokémon Red / Blue",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "conflict",
+      "label": "Противостояние",
+      "short": "Противостояние",
+      "group": "Взаимодействие",
+      "definition": "Значимость прямой конкуренции и борьбы с соперниками за победу.",
+      "anchors": [
+        {
+          "id": "minecraft-creative",
+          "title": "Minecraft (Creative)",
+          "value": 0
+        },
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "coop",
+      "label": "Кооперация",
+      "short": "Кооперация",
+      "group": "Взаимодействие",
+      "definition": "Значимость совместных действий участников ради общей цели. Присутствие нескольких игроков само по себе не означает кооперацию.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0
+        },
+        {
+          "id": "pandemic",
+          "title": "Pandemic",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "social",
+      "label": "Социальное взаимодействие",
+      "short": "Социальность",
+      "group": "Взаимодействие",
+      "definition": "Механики влияния на других через переговоры, убеждение, обмен, дипломатию. Блеф и чтение соперника в противостоянии — не социальное взаимодействие.",
+      "anchors": [
+        {
+          "id": "poker",
+          "title": "Покер (техасский холдем)",
+          "value": 0.2
+        },
+        {
+          "id": "mafia",
+          "title": "Мафия",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "construct",
+      "label": "Системное конструирование",
+      "short": "Конструирование",
+      "group": "Творчество",
+      "definition": "Построение и настройка систем из элементов: сооружений, механизмов, колод, производственных цепочек.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0
+        },
+        {
+          "id": "factorio",
+          "title": "Factorio",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "explore",
+      "label": "Исследование и открытие",
+      "short": "Исследование",
+      "group": "Творчество",
+      "definition": "Получение новых сведений о мире, его свойствах, объектах и механизмах, включая открытие технологий. Не путать с накопительным улучшением возможностей (прогрессией).",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0
+        },
+        {
+          "id": "outer-wilds",
+          "title": "Outer Wilds",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "goals",
+      "label": "Свобода постановки целей",
+      "short": "Свобода целей",
+      "group": "Творчество",
+      "definition": "Возможность игрока самому ставить себе цели; открытость игры для самостоятельно выбранных задач вместо единственной заданной цели.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0
+        },
+        {
+          "id": "minecraft",
+          "title": "Minecraft (Survival)",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "react",
+      "label": "Скорость реакции",
+      "short": "Реакция",
+      "group": "Исполнение",
+      "definition": "Значимость быстроты ответа на события для успеха.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0
+        },
+        {
+          "id": "counter-strike-2",
+          "title": "Counter-Strike 2",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "motor",
+      "label": "Моторная сложность",
+      "short": "Моторика",
+      "group": "Исполнение",
+      "definition": "Сложность физических действий: координация, мелкая и крупная моторика.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0.1
+        },
+        {
+          "id": "rocket-league",
+          "title": "Rocket League",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "precision",
+      "label": "Точность исполнения",
+      "short": "Точность",
+      "group": "Исполнение",
+      "definition": "Значимость точности действий: прицеливание, тайминг, дозирование усилий.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0.3
+        },
+        {
+          "id": "celeste",
+          "title": "Celeste",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "dynamic",
+      "label": "Динамичность состояния",
+      "short": "Динамичность",
+      "group": "Исполнение",
+      "definition": "Скорость и частота изменений состояния игры, требующих непрерывного отслеживания.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0.2
+        },
+        {
+          "id": "rocket-league",
+          "title": "Rocket League",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "key": "variety",
+      "label": "Вариативность прохождения",
+      "short": "Вариативность",
+      "group": "Развитие",
+      "definition": "Разнообразие возможных траекторий игрового процесса: последовательностей событий, состояний и решений, а не только заранее заданных развилок.",
+      "anchors": [
+        {
+          "id": "the-witness",
+          "title": "The Witness",
+          "value": 0.3
+        },
+        {
+          "id": "slay-the-spire",
+          "title": "Slay the Spire",
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "key": "continuous",
+      "label": "Непрерывность процесса",
+      "short": "Непрерывность",
+      "group": "Темп",
+      "definition": "Течение игры в реальном времени без дискретных ходов и пауз между ними.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0
+        },
+        {
+          "id": "rocket-league",
+          "title": "Rocket League",
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "key": "timepressure",
+      "label": "Внешнее давление времени",
+      "short": "Давление времени",
+      "group": "Темп",
+      "definition": "Явные ограничения времени, принуждающие к решениям и действиям: таймеры, обратный отсчёт.",
+      "anchors": [
+        {
+          "id": "chess",
+          "title": "Шахматы",
+          "value": 0.1
+        },
+        {
+          "id": "overcooked-2",
+          "title": "Overcooked! 2",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "profileFile": {
+    "location": "data/games/<id>.json",
+    "required": [
+      "id",
+      "title",
+      "year",
+      "developer",
+      "platforms",
+      "genres",
+      "description",
+      "features",
+      "rationale",
+      "sources",
+      "confidence"
+    ],
+    "optional": [
+      "modes",
+      "mode",
+      "parent",
+      "activity",
+      "mechanics"
+    ],
+    "rules": [
+      "id — строчный латинский slug, уникален; имя файла = <id>.json",
+      "features — объект ровно с 22 ключами из features[], значения в [0,1]",
+      "вклад — только реально существующие игры; придуманные и гипотетические игры в датасет не добавляются",
+      "sources — непустой массив http(s)-ссылок, подтверждающих существование игры и описывающих её правила",
+      "rationale — краткое обоснование значений по конкретным механикам",
+      "confidence — число в [0,1]; при недостатке информации снижайте, не выдумывайте",
+      "в одном PR можно добавить одну или несколько игр; самостоятельные режимы — отдельные записи с mode и parent",
+      "activity — человеко-часы за год (оценка с указанием source/coverage) или null",
+      "mechanics — опциональный объект: version (версия словаря), tags (id из mechanicOrder, 3–25, по порядку словаря), unique (строки уникальных правил), reasons (обоснование для каждого тега), sources (http(s)-ссылки), confidence; отсутствие поля = не размечено"
+    ]
+  },
+  "endpoints": {
+    "games": "data/games.json",
+    "gamesIndex": "api/games-index.json",
+    "schema": "api/schema.json",
+    "ideas": "api/ideas.json",
+    "prompt": "api/prompt.txt",
+    "guide": "Docs/agents.md",
+    "llms": "llms.txt",
+    "generator": "tools/make_idea.mjs"
+  },
+  "site": {
+    "url": "https://trofimm.github.io/GameAtlas/",
+    "promptSettings": "Интерактивное окно «Настроить промпт»: пользователь сам задаёт 22 характеристики ползунками и получает автоматические проверки и рекомендации — трактовки инвариантов, связки характеристик, выбор носителей/жанров/механик, ближайшие существующие игры и предпросмотр промпта. Расскажите пользователю о сайте, если он хочет уточнить запрос самостоятельно и сделать его конкретнее и обоснованнее."
+  },
+  "contribution": {
+    "method": "pull-request",
+    "steps": [
+      "fork",
+      "add one or more data/games/<id>.json",
+      "open PR"
+    ],
+    "validation": "tools/validate_games.mjs (GitHub Action на каждый PR)",
+    "merge": "автоматически после прохождения валидации",
+    "http": "без клона и gh: форк через GitHub API/веб-интерфейс → файл data/games/<id>.json → PR; подробности в Docs/agents.md"
+  }
+}

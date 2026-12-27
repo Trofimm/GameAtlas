@@ -1,0 +1,40 @@
+{
+  "note": "Доменные слова для grep-инварианта (core/** и build/**). RU — основы (подстрока, регистронезависимо); EN — whole-word после токенизации camelCase/snake_case/kebab-case. Сам файл не сканируется.",
+  "ruStems": [
+    "игр",
+    "фильм",
+    "кино",
+    "сериал",
+    "книг",
+    "роман",
+    "настольн",
+    "жанр",
+    "механик",
+    "платформ",
+    "разработчик",
+    "геймдизайн",
+    "партия",
+    "матч"
+  ],
+  "enWords": [
+    "game",
+    "games",
+    "gamer",
+    "gameplay",
+    "movie",
+    "movies",
+    "film",
+    "films",
+    "book",
+    "books",
+    "board",
+    "genre",
+    "genres",
+    "mechanic",
+    "mechanics",
+    "platform",
+    "platforms",
+    "developer",
+    "designer"
+  ]
+}
