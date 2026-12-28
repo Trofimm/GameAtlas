@@ -273,12 +273,16 @@ export function resolveProjection(items, vectors, savedProjection = null) {
   const idSet = new Set(items.map((g) => g.id));
   const noRemovals = savedById && savedProjection.ids.every((id) => idSet.has(id));
   const placeK = savedProjection?.algorithm?.placeK ?? 4;
+  // Пустая заглушка проекции (нет ни одного id) — это «проекции нет», а не
+  // «зафиксированная карта, покрывающая ничего»: иначе все объекты уезжают
+  // в [0,0] по ветке интерполяции по пустым якорям.
+  const usableSaved = savedById && (savedById.size > 0 || items.length === 0);
 
-  if (savedById && noRemovals && items.every((g) => savedById.has(g.id))) {
+  if (usableSaved && noRemovals && items.every((g) => savedById.has(g.id))) {
     // Все объекты есть в зафиксированной проекции — используем её как есть.
     coords = items.map((g) => savedById.get(g.id));
     info = { version: savedProjection.version ?? null, frozen: true, extended: 0 };
-  } else if (savedById && noRemovals) {
+  } else if (usableSaved && noRemovals) {
     // База пополнена: старые точки неподвижны, новые — интерполяцией по якорям.
     const knownIdx = items.map((g, i) => (savedById.has(g.id) ? i : -1)).filter((i) => i >= 0);
     const knownAnchors = {
