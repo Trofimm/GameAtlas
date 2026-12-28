@@ -110,7 +110,7 @@ Creative).
 привязаны к алгоритму проекции или кластеризации. Архитектура мультидоменная:
 общий движок `core/` не знает имён доменов, всё доменное живёт в `domains/<id>/`
 и подключается через манифест (плагины и адаптеры — динамически). Полный
-контракт — [`Docs/contract.md`](contract.md).
+контракт — [`docs/contract.md`](contract.md).
 
 ```
 core/       manifest.js      — загрузка и валидация манифеста/рубрики домена
@@ -188,7 +188,7 @@ index.html  точка входа (единственный источник п�
    доменных слов нового домена — список в `build/checks/domain_words.json`),
    валидаторы и тесты домена в `domains/<id>/tests/`.
 
-Контракт полей манифеста/рубрики и плагинов — [`Docs/contract.md`](contract.md).
+Контракт полей манифеста/рубрики и плагинов — [`docs/contract.md`](contract.md).
 
 ## Запуск
 
@@ -210,7 +210,7 @@ node tools/validate_lexicon.mjs   # лексикон трактовок
 node tools/validate_mechanics.mjs # слой механик: id, сортировка, обоснования, версия
 node tools/validate_genres.mjs    # прототипы автожанров: оси, сетка 0.1, словарь тегов
 node tools/genres_check.mjs       # классификатор: RMS/softmax/пороги + дымовые тесты консенсуса
-node tools/genres_report.mjs      # калибровочный отчёт → Docs/genres-calibration.md
+node tools/genres_report.mjs      # калибровочный отчёт → docs/genres-calibration.md
 node tools/build_data.mjs         # пересборка data/games.json и api/
 node tools/build_projection.mjs   # осознанная пересборка карты (фиксация проекции)
 node tools/imports_check.mjs      # согласованность графа импортов

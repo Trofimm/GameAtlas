@@ -32,7 +32,7 @@
   "links": {
     "repo": "https://github.com/Trofimm/GameAtlas",
     "site": "https://trofimm.github.io/GameAtlas/",
-    "docs": ["Docs/agents.md", "Docs/mechanics.md", "Docs/architecture.md"]
+    "docs": ["docs/agents.md", "docs/mechanics.md", "docs/architecture.md"]
   },
   "colorBy": {
     "groups": "genres",

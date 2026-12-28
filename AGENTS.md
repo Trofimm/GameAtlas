@@ -1,13 +1,13 @@
 # Game Atlas — Protocol for AI Agents
 
-The full documentation has moved to the [`Docs/`](Docs) folder:
+The full documentation has moved to the [`docs/`](docs) folder:
 
-- **[`Docs/agents.md`](Docs/agents.md)** — full protocol for AI agents: reading data,
+- **[`docs/agents.md`](docs/agents.md)** — full protocol for AI agents: reading data,
   generating hypotheses, adding real games (contribution via PR, including the HTTP-only path).
-- **[`Docs/mechanics.md`](Docs/mechanics.md)** — the mechanics layer: what it is, the dictionary, how to tag games.
-- **[`Docs/architecture.md`](Docs/architecture.md)** — project structure, including the
+- **[`docs/mechanics.md`](docs/mechanics.md)** — the mechanics layer: what it is, the dictionary, how to tag games.
+- **[`docs/architecture.md`](docs/architecture.md)** — project structure, including the
   "how to add a new domain" checklist.
-- **[`Docs/contract.md`](Docs/contract.md)** — multidomain architecture
+- **[`docs/contract.md`](docs/contract.md)** — multidomain architecture
   contract (manifest, rubric, plugins, data paths).
 - **[`api/schema.json`](api/schema.json)** — machine-readable model and profile format.
 

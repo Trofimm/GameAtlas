@@ -29,7 +29,7 @@
   "links": {
     "repo": "https://github.com/Trofimm/GameAtlas",
     "site": "https://trofimm.github.io/GameAtlas/films.html",
-    "docs": ["Docs/architecture.md"]
+    "docs": ["docs/architecture.md"]
   },
   "colorBy": {
     "groups": "genres"

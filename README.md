@@ -41,7 +41,7 @@
   «Автожанр» — вычисленный по профилю (только для чтения).
 - **Автожанры.** Производный атрибут профиля: близость к эталонным прототипам
   жанров (`domains/games/genres.json`), без опоры на теги и соседей. Фильтр и
-  ориентиры карты строятся по автожанрам; калибровка — `Docs/genres-calibration.md`.
+  ориентиры карты строятся по автожанрам; калибровка — `docs/genres-calibration.md`.
 - **Фильтры.** Поиск, год выхода, жанр, автожанр, платформа и механики.
 - **Лаборатория гипотез** (кнопка «Лаборатория гипотез»). Четыре режима: мутация
   существующих игр, комбинация нескольких систем, поиск необычных сочетаний и
@@ -63,20 +63,20 @@
   пул гипотез, шаблон промпта, машиночитаемая схема. Реальные игры можно
   добавлять через PR.
 
-Подробнее — в [`Docs/architecture.md`](Docs/architecture.md) (устройство),
-[`Docs/mechanics.md`](Docs/mechanics.md) (механики) и
-[`Docs/agents.md`](Docs/agents.md) (сценарий для ИИ-агентов).
+Подробнее — в [`docs/architecture.md`](docs/architecture.md) (устройство),
+[`docs/mechanics.md`](docs/mechanics.md) (механики) и
+[`docs/agents.md`](docs/agents.md) (сценарий для ИИ-агентов).
 
 
 ## Документация
 
-Вся подробная документация собрана в папке [`Docs/`](Docs):
+Вся подробная документация собрана в папке [`docs/`](docs):
 
 | Что | Где |
 |---|---|
-| Слой механик: что это, словарь, как размечать игры и добавлять теги | [`Docs/mechanics.md`](Docs/mechanics.md) |
-| Протокол для ИИ-агентов: чтение, гипотезы, добавление реальных игр | [`Docs/agents.md`](Docs/agents.md) |
-| Устройство проекта: модель, карта, данные, архитектура, запуск, проверки | [`Docs/architecture.md`](Docs/architecture.md) |
+| Слой механик: что это, словарь, как размечать игры и добавлять теги | [`docs/mechanics.md`](docs/mechanics.md) |
+| Протокол для ИИ-агентов: чтение, гипотезы, добавление реальных игр | [`docs/agents.md`](docs/agents.md) |
+| Устройство проекта: модель, карта, данные, архитектура, запуск, проверки | [`docs/architecture.md`](docs/architecture.md) |
 | Машиночитаемая модель: 22 характеристики, определения, якоря, формат профиля | [`api/schema.json`](api/schema.json) |
 | Справка для пользователей сайта | кнопка «?» на сайте |
 
@@ -85,11 +85,11 @@
 Проект мультидоменный: общий движок `core/` (без доменных слов) + домены в
 `domains/<id>/` (манифест, рубрика, тексты, плагины). Первый домен — `games`;
 его данные и API остаются на прежних URL. Полный контракт —
-[`Docs/contract.md`](Docs/contract.md), устройство —
-[`Docs/architecture.md`](Docs/architecture.md).
+[`docs/contract.md`](docs/contract.md), устройство —
+[`docs/architecture.md`](docs/architecture.md).
 
 Чеклист «как добавить новый домен» (кратко; подробности — в
-[`Docs/architecture.md`](Docs/architecture.md#как-добавить-новый-домен)):
+[`docs/architecture.md`](docs/architecture.md#как-добавить-новый-домен)):
 
 1. Рубрика осей `domains/<id>/rubric.json` (порядок осей = порядок вектора).
 2. Манифест `domains/<id>/manifest.json` (обязательны `id`, `axes.file`,
@@ -108,7 +108,7 @@
 - Готовый сайт уже опубликован: https://trofimm.github.io/GameAtlas/ — запускать ничего не нужно.
 - Локально: `run.bat` (Windows) или `python -m http.server 8000` в корне проекта → http://localhost:8000.
 - Проверки: `node tools/validate_games.mjs`, `node tools/validate_mechanics.mjs`,
-  `node tools/build_data.mjs` (подробнее — в [`Docs/architecture.md`](Docs/architecture.md)).
+  `node tools/build_data.mjs` (подробнее — в [`docs/architecture.md`](docs/architecture.md)).
 
 
 ## Лицензия и этика

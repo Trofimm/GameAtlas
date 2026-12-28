@@ -3,7 +3,7 @@
 Статус: **зафиксирован** по итогам мультидоменного рефакторинга (фаза 2,
 2026-12-27, мерж в `main` — `e83ada7`). Отклонения от исходного плана помечены
 явно; план и аудит удалены после завершения рефакторинга (история — в git).
-Чеклист «как добавить новый домен» — в [`Docs/architecture.md`](architecture.md).
+Чеклист «как добавить новый домен» — в [`docs/architecture.md`](architecture.md).
 
 ## 1. Слои и инварианты
 
@@ -22,7 +22,7 @@
   через манифест (плагины, адаптеры). Отсутствие плагина/секции — валидный случай
   (generic-поведение).
 - Публичные URL не меняются: `index.html`, `assets/`, `data/games*`,
-  `data/projection.json`, `data/meta.json`, `data/lexicon.json`, `api/*`, `Docs/*`.
+  `data/projection.json`, `data/meta.json`, `data/lexicon.json`, `api/*`, `docs/*`.
 
 ## 2. Точка входа
 
@@ -139,7 +139,7 @@ domains/<domain>/               # манифест, рубрика, лексик
   `texts.inspector.classification`). Жанр в промпт не передаётся; в окне
   настройки промпта автожанр только для чтения. Проверки —
   `validate_genres`, `genres_check`; калибровка — `genres_report` →
-  `Docs/genres-calibration.md`.
+  `docs/genres-calibration.md`.
 - **Проекция** (`data/projection.json`): `{schema, version, modelVersion,
   algorithm{…}, generatedAt, ids[], coords[][], seeds{vectors[][], coords[][]}}`;
   порядок `ids` = порядок агрегата; новые объекты — интерполяция по якорям
@@ -206,7 +206,7 @@ legacy-ключей не делается (старых ключей в коде
 токенизации camelCase/snake_case/kebab-case. Allow-запись: файл + слово +
 причина, без номеров строк. Единственная allow-запись: `core/lexicon.js` /
 `platforms` — поле данных чтений `notPlatforms` (публичный формат лексикона).
-`data/`, `api/`, `Docs/`, `domains/` не сканируются. Запускается в CI
+`data/`, `api/`, `docs/`, `domains/` не сканируются. Запускается в CI
 (`validate.yml`, блок Core checks).
 
 ## 12. Golden-эталоны
