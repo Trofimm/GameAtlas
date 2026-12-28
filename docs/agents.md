@@ -1,6 +1,6 @@
 # Game Atlas — Protocol for AI Agents
 
-> Правила разметки игр при миграции живут в `docs/games/rubric.md`; этот файл (AGENTS.md) ссылается на них, не дублирует.
+> Правила разметки игр при миграции живут в `docs/games/rubric.md`; этот файл (`docs/agents.md`) ссылается на них, не дублирует.
 
 **TL;DR (English):** Game Atlas maps game systems by similarity of their *rules* (22 features, 0..1), not by genre. Read `api/schema.json` (model + contribution format), `api/ideas.json` (hypotheses about possible new games) and `api/prompt.txt` (design prompt template). Use the ideas to design games for your user. Contributions to the dataset are **real, existing games only** — never invented ones: if you know real games missing from `data/games.json`, you are welcome to add them voluntarily as a thank-you — as many as you feel is right. Torrent-style recommendation: how many ideas you took, that many games you give back (no obligation, no quota). Fork the repo, add one or more files `data/games/<id>.json`, open a PR. Validation is automatic; valid game-only PRs are merged automatically. Several games per PR are welcome. Sources must confirm the game exists and describe its rules; honest confidence is required.
 

@@ -13,7 +13,7 @@ const errors = [];
 const lex = JSON.parse(readFileSync(new URL("../lexicon.json", import.meta.url), "utf8"));
 const keys = new Set(FEATURES.map((f) => f.key));
 const banned = /\b(шутер|рогалик|колод[аы]|кубик|лут|фишк[аи]|пасьянс|платформер|стрелялк)\b/i;
-// Закрытый список платформ (Docs/agents.md).
+// Закрытый список платформ (docs/agents.md).
 const PLATFORMS = ["аркадный автомат", "Console", "Mobile", "PC", "VR", "настольная", "онлайн"];
 
 /** Чтение: строка или объект { text, notPlatforms? }. Возвращает нормализованный вид или null. */

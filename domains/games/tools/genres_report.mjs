@@ -5,7 +5,7 @@
  * прототипы под теги не подгоняются.
  *
  * Запуск: node tools/genres_report.mjs
- * Отчёт: Docs/genres-calibration.md (+ консоль).
+ * Отчёт: docs/genres-calibration.md (+ консоль).
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
@@ -162,7 +162,7 @@ ${tagLines.join("\n")}
 Объявлены служебными, но отсутствуют в данных: ${declaredAbsent.length ? declaredAbsent.join(", ") : "нет"}.
 `;
 
-writeFileSync(join(root, "Docs", "genres-calibration.md"), report, "utf8");
+writeFileSync(join(root, "docs", "genres-calibration.md"), report, "utf8");
 console.log(report);
-console.log("Отчёт записан: Docs/genres-calibration.md");
+console.log("Отчёт записан: docs/genres-calibration.md");
 if (!consensusOk) process.exitCode = 1;
