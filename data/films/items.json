@@ -68,9 +68,13 @@
         0,
         1
       ],
-      "autoGenres": [],
-      "autoWeights": [],
-      "autoDistance": null,
+      "autoGenres": [
+        "экшен"
+      ],
+      "autoWeights": [
+        0.586
+      ],
+      "autoDistance": 0.16,
       "ruLocalization": [
         "дубляж"
       ],
@@ -120,9 +124,13 @@
         0,
         1
       ],
-      "autoGenres": [],
-      "autoWeights": [],
-      "autoDistance": null,
+      "autoGenres": [
+        "триллер"
+      ],
+      "autoWeights": [
+        0.45
+      ],
+      "autoDistance": 0.148,
       "ruLocalization": [
         "дубляж"
       ],
@@ -170,9 +178,13 @@
         0,
         1
       ],
-      "autoGenres": [],
-      "autoWeights": [],
-      "autoDistance": null,
+      "autoGenres": [
+        "драма"
+      ],
+      "autoWeights": [
+        0.583
+      ],
+      "autoDistance": 0.05,
       "ruLocalization": [
         "дубляж"
       ],
@@ -221,9 +233,13 @@
         0,
         1
       ],
-      "autoGenres": [],
-      "autoWeights": [],
-      "autoDistance": null,
+      "autoGenres": [
+        "драма"
+      ],
+      "autoWeights": [
+        0.516
+      ],
+      "autoDistance": 0.05,
       "ruLocalization": [
         "дубляж"
       ],
@@ -272,9 +288,15 @@
         0,
         1
       ],
-      "autoGenres": [],
-      "autoWeights": [],
-      "autoDistance": null,
+      "autoGenres": [
+        "пазл-фильм",
+        "драма"
+      ],
+      "autoWeights": [
+        0.336,
+        0.252
+      ],
+      "autoDistance": 0.129,
       "ruLocalization": [
         "дубляж"
       ],
@@ -323,9 +345,17 @@
         0,
         1
       ],
-      "autoGenres": [],
-      "autoWeights": [],
-      "autoDistance": null,
+      "autoGenres": [
+        "триллер",
+        "пазл-фильм",
+        "криминал"
+      ],
+      "autoWeights": [
+        0.269,
+        0.216,
+        0.195
+      ],
+      "autoDistance": 0.141,
       "ruLocalization": [
         "дубляж"
       ],
@@ -372,9 +402,13 @@
         0,
         1
       ],
-      "autoGenres": [],
-      "autoWeights": [],
-      "autoDistance": null,
+      "autoGenres": [
+        "камерная драма"
+      ],
+      "autoWeights": [
+        0.427
+      ],
+      "autoDistance": 0.196,
       "ruLocalization": [
         "дубляж"
       ],
@@ -423,9 +457,17 @@
         0,
         1
       ],
-      "autoGenres": [],
-      "autoWeights": [],
-      "autoDistance": null,
+      "autoGenres": [
+        "триллер",
+        "криминал",
+        "экшен"
+      ],
+      "autoWeights": [
+        0.218,
+        0.17,
+        0.166
+      ],
+      "autoDistance": 0.19,
       "ruLocalization": [
         "дубляж"
       ],
@@ -473,9 +515,13 @@
         0,
         1
       ],
-      "autoGenres": [],
-      "autoWeights": [],
-      "autoDistance": null,
+      "autoGenres": [
+        "комедия"
+      ],
+      "autoWeights": [
+        0.357
+      ],
+      "autoDistance": 0.129,
       "ruLocalization": [
         "дубляж"
       ],
@@ -525,7 +571,7 @@
       ],
       "autoGenres": [],
       "autoWeights": [],
-      "autoDistance": null,
+      "autoDistance": 0.433,
       "ruLocalization": [
         "оригинал"
       ],

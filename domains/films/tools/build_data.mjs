@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadAndValidate } from "./validate_films.mjs";
+import { classifyGenres } from "../genres.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
@@ -22,6 +23,9 @@ const rubric = JSON.parse(readFileSync(join(root, "domains/films/rubric.json"), 
 const manifest = JSON.parse(readFileSync(join(root, "domains/films/manifest.json"), "utf8"));
 const schema = JSON.parse(readFileSync(join(root, "domains/films/schema.json"), "utf8"));
 const featureOrder = rubric.axes.map((axis) => axis.id);
+// Прототипы автожанров: априорные определения, не зависят от тегов и соседей.
+const genrePrototypes = JSON.parse(readFileSync(join(root, "domains/films/genres.json"), "utf8"));
+const round3 = (x) => Math.round(x * 1000) / 1000;
 
 // Исходники: одна запись = один файл data/films/items/<id>.json.
 const itemsDir = join(root, "data/films/items");
@@ -43,22 +47,26 @@ sources.sort((a, b) => String(a.id).localeCompare(String(b.id)));
 
 // Компактная запись агрегата: тяжёлые тексты (description, rationale,
 // sources) не входят — карточка догружает их по шаблону data.itemFile.
-const items = sources.map((src) => ({
-  id: src.id,
-  title: src.title,
-  year: src.year,
-  director: src.director,
-  genres: src.genres ?? [],
-  confidence: src.confidence ?? null,
-  features: featureOrder.map((axisId) => src.features?.[axisId]),
-  autoGenres: src.autoGenres ?? [],
-  autoWeights: src.autoWeights ?? [],
-  autoDistance: src.autoDistance ?? null,
-  ruLocalization: src.ru_localization?.kind ? [src.ru_localization.kind] : [],
-  distribution: src.distribution ?? [],
-  runtime: src.runtime ?? null,
-  ratings: src.ratings ?? null,
-}));
+// autoGenres/autoWeights/autoDistance — вычисляемые по прототипам жанров.
+const items = sources.map((src) => {
+  const auto = classifyGenres(src.features ?? {}, genrePrototypes);
+  return {
+    id: src.id,
+    title: src.title,
+    year: src.year,
+    director: src.director,
+    genres: src.genres ?? [],
+    confidence: src.confidence ?? null,
+    features: featureOrder.map((axisId) => src.features?.[axisId]),
+    autoGenres: auto.labels.map((l) => l.genre),
+    autoWeights: auto.labels.map((l) => round3(l.weight)),
+    autoDistance: auto.distance === null ? null : round3(auto.distance),
+    ruLocalization: src.ru_localization?.kind ? [src.ru_localization.kind] : [],
+    distribution: src.distribution ?? [],
+    runtime: src.runtime ?? null,
+    ratings: src.ratings ?? null,
+  };
+});
 
 const dataDir = join(root, "data/films");
 mkdirSync(dataDir, { recursive: true });
