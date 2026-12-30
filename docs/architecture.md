@@ -143,6 +143,14 @@ domains/games/
             promptActions.js, promptSettings.js, lab.js, labController.js — промпты и лаборатория
             tools/           — сборщики и валидаторы домена (build_data, validate_*, make_idea, contribute, build_projection, genres_report)
             tests/           — core_check, ui_check, card_check, genres_check, golden_check, golden_snapshot, golden/ (эталоны)
+domains/films/
+            manifest.json    — манифест домена (пути, поля, фильтры, плагины)
+            rubric.json      — 25 осей устройства истории: единый источник правды (порядок = порядок вектора)
+            genres.json      — прототипы автожанров (данные); genres.js — classifyGenres + загрузка прототипов
+            texts.json       — подписи, справка, легенда, бренд
+            card.js          — плагин слота card (карточка фильма)
+            tools/           — build_data, build_projection, validate_films
+            tests/           — validate_check, ui_check
 build/      build_data.mjs   — generic-раннер сборки по манифестам доменов
             lib.mjs          — общие утилиты скриптов
             checks/          imports_check.mjs, grep_invariant.mjs (доменные слова в core/build), словари инварианта
@@ -151,17 +159,22 @@ tools/      тонкие совместимые обёртки прежних п
 src/core/features.js         — совместимый адаптер к рубрике (FEATURES, toVector, …)
 data/games/ исходные профили (одна игра = один файл); data/games.json, data/projection.json,
             data/meta.json, data/lexicon.json — генерируемые
+data/films/ исходные профили фильмов (одна запись = один файл); data/films/items.json,
+            data/films/projection.json, data/films/meta.json — генерируемые
 api/        сгенерированные schema.json, ideas.json, prompt.txt, games-index.json
+api/films/  сгенерированные schema.json, items-index.json
 index.html  точка входа (единственный источник правды для разметки входа; data-domain у #app)
+films.html  точка входа домена films (data-domain="films"; не генерируется из манифеста)
 ```
 
 ### Как добавить новый домен
 
 Канон путей: `data/<domain>/items/<id>.json`, агрегат `data/<domain>/items.json`
 (массив `items[]`), `data/<domain>/projection.json`, `data/<domain>/meta.json`,
-`api/<domain>/`, `domains/<domain>/`. Домен `games` — легаси-исключение: его
-данные остаются на текущих URL (`data/games*`, `api/*`), пути задаются в
-манифесте явно. Пошагово:
+`api/<domain>/`, `domains/<domain>/`. Домены: `games` (легаси-исключение: его
+данные остаются на текущих URL `data/games*`, `api/*`, пути заданы в манифесте
+явно) и `films` (домен «Кино», 25 осей устройства истории, точка входа
+`films.html`; пути — по канону). Пошагово:
 
 1. **Рубрика** `domains/<id>/rubric.json`: группы `{id, name, hue}` и оси
    `{id, name, short, group, type, range, weight, description}`; порядок осей =
@@ -183,7 +196,7 @@ index.html  точка входа (единственный источник п�
    тегов), `excludedTargetsFor(settings)`, `promptSettingsDefaults`.
 7. **Вход**: отдельная HTML-страница с `data-domain="<id>"` у `#app` и
    подключением `core/ui/main.js` (корневой `index.html` games не генерируется
-   из манифеста и не меняется).
+   из манифеста и не меняется; films.html — по этому же образцу).
 8. **Проверки**: `imports_check`, grep-инвариант (в core/build не должно быть
    доменных слов нового домена — список в `build/checks/domain_words.json`),
    валидаторы и тесты домена в `domains/<id>/tests/`.
@@ -218,8 +231,19 @@ node tools/core_check.mjs         # проекция, соседство, кла
 node tools/ui_check.mjs           # фильтры, поиск, слияние, размеры, размещение гипотез
 node tools/card_check.mjs         # карточка игры на агрегате: профиль, механики, промпт, догрузка деталей
 node build/checks/grep_invariant.mjs    # доменных слов в core/** и build/** нет
+node tools/validate_films.mjs     # схема профилей фильмов + прототипы автожанров (ключи осей)
+node domains/films/tools/build_projection.mjs # осознанная пересборка карты фильмов (фиксация проекции)
+node domains/films/tests/ui_check.mjs   # смоук-тест домена films: модель, фильтры, проекция
+node domains/films/tests/validate_check.mjs # синтетические записи валидатора фильмов
 node domains/games/tests/golden_check.mjs # побайтовая сверка артефактов и контрольных соседей с эталонами
 ```
+
+CI: для игр — `validate.yml` (валидация + автоматерж game-only PR),
+`merge-fork-pr.yml` (мерж PR из форков), `rebuild.yml`/`rotate-ideas.yml`
+(пересборка и ротация идей по расписанию). Для фильмов — `films-validate.yml`
+(валидация профилей + сборка + смоук-тест на PR, затрагивающем `data/films/**`
+или код домена). Автомерж для фильмов не включён: домен в активной разработке,
+мерж после ревью вручную.
 
 Пути `tools/*.mjs` — совместимые обёртки; реализация проверок домена — в
 `domains/games/tests/`, generic-проверок — в `build/checks/`. Golden-эталоны

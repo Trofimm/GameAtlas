@@ -21,6 +21,18 @@
 - [api/prompt.txt](api/prompt.txt): prompt template "design the rules of a new game from a profile" — replace `X.XX` sequentially with `vector[0]` … `vector[21]`.
 - [data/games.json](data/games.json): compact aggregate of all profiles (large; prefer `api/games-index.json` for listing). Contains `mechanicOrder` and per-game `mechanics` (indices or `null`); the dictionary lives in `domains/games/mechanics.json`.
 
+## Domain: films (Кино)
+
+A second domain of the same atlas: films mapped by the device of their story —
+25 narrative-structure features (0..1, step 0.1) instead of 22 game-rule features.
+No hypotheses/lab in this domain. Entry: [films.html](https://trofimm.github.io/GameAtlas/films.html).
+
+- [domains/films/rubric.json](domains/films/rubric.json): the 25 axes with definitions and groups — the single source of truth. Clarification rules (R1–R7) and anchors — [docs/movies/rubric.md](docs/movies/rubric.md).
+- [api/films/schema.json](api/films/schema.json): machine-readable model of the films domain (same shape as the games `api/schema.json`).
+- [api/films/items-index.json](api/films/items-index.json): compact list of existing films (`id` = QID Wikidata, `title`, `year`, `genres`) — check duplicates before contributing.
+- `data/films/items/<id>.json`: one full profile per film (QID as id). `data/films/items.json` — compact aggregate (large; prefer items-index).
+- Contribution: real, existing films only; profile file `data/films/items/<id>.json` + PR. Validation: `node tools/validate_films.mjs`. The domain is in active development — the rubric and dataset may change; treat auto-genres as hints, not tags.
+
 ## Tools
 
 - `tools/make_idea.mjs`: generator of a unique hypothesis — `node tools/make_idea.mjs --prompt` prints a ready prompt with the vector, invariant readings and pairings (`node tools/make_idea.mjs` prints JSON: `{ seed, idea }` with `vector`, `seed`, `spec`) (needs Node and repository files; HTTP-only agents use `api/ideas.json` + `api/prompt.txt` instead). By default ~20% of runs are board-only (`platforms: ["настольная"]` with clamped profile and ready prompt fragments); force the mode with `--board`/`--digital`.

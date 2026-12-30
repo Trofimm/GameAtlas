@@ -1,0 +1,32 @@
+name: Validate film profiles
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "data/films/**"
+      - "domains/films/**"
+      - "build/**"
+      - "core/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate film profiles
+        run: |
+          node tools/validate_films.mjs
+          node domains/films/tests/validate_check.mjs
+
+      - name: Build and smoke test
+        run: |
+          node domains/films/tools/build_data.mjs
+          node domains/films/tests/ui_check.mjs
