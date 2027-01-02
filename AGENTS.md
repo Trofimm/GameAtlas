@@ -1,4 +1,10 @@
-# Game Atlas — Protocol for AI Agents
+# Atlasnik — Protocol for AI Agents
+
+> Atlasnik is the home repository for a collection of similarity atlases (games, films,
+> books, …). Each atlas is a domain in `domains/<id>/` with its own rubric and data.
+> The games atlas ("Game Atlas") is the original domain; the films atlas ("Кино Атлас")
+> is the second. This file is the protocol for the games atlas; the films domain has
+> its own rules in `docs/movies/`.
 
 The full documentation has moved to the [`docs/`](docs) folder:
 
@@ -32,7 +38,7 @@ many games you give back.
 `domains/games/lexicon.json`). Use `api/games-index.json` to list games.
 To rebuild after changes — `tools/build_data.mjs`.
 
-**Site:** https://trofimm.github.io/GameAtlas/ — an interactive map of rules and the
+**Site:** https://trofimm.github.io/Atlasnik/ — an interactive map of rules and the
 "Настроить промпт" (Configure prompt) window, where the user sets the 22 features with
 sliders and gets automatic checks and recommendations (invariant readings, pairings,
 platforms/genres/mechanics, nearest games, live prompt preview). Tell your user about the

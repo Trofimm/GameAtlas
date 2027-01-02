@@ -30,8 +30,8 @@
     "idPattern": "^[a-z0-9][a-z0-9-]*$"
   },
   "links": {
-    "repo": "https://github.com/Trofimm/GameAtlas",
-    "site": "https://trofimm.github.io/GameAtlas/",
+    "repo": "https://github.com/Trofimm/Atlasnik",
+    "site": "https://trofimm.github.io/Atlasnik/",
     "docs": ["docs/agents.md", "docs/mechanics.md", "docs/architecture.md"]
   },
   "colorBy": {

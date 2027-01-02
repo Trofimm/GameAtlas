@@ -26,7 +26,7 @@ const upstreamIdx = args.indexOf("--upstream");
 const upstreamArg = upstreamIdx >= 0 ? args[upstreamIdx + 1] : null;
 const upstreamValueIndex = upstreamIdx >= 0 ? upstreamIdx + 1 : -1;
 const profilePaths = args.filter((a, i) => !a.startsWith("--") && i !== upstreamValueIndex);
-const DEFAULT_UPSTREAM = "Trofimm/GameAtlas";
+const DEFAULT_UPSTREAM = "Trofimm/Atlasnik";
 
 if (!profilePaths.length) {
   console.error("Использование: node tools/contribute.mjs <profile.json> [more.json ...] [--upstream owner/repo] [--dry-run]");

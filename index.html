@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Game Atlas — атлас игровых систем</title>
+    <title>Atlasnik — коллекция атласов сходства</title>
     <meta
       name="description"
       content="Интерактивный атлас игровых систем: карта игровых систем по сходству правил."
     />
     <link rel="stylesheet" href="assets/styles.css" />
-    <link rel="alternate" type="text/markdown" href="llms.txt" title="Game Atlas — индекс для ИИ-агентов" />
+    <link rel="alternate" type="text/markdown" href="llms.txt" title="Atlasnik — индекс для ИИ-агентов" />
   </head>
   <body>
     <div class="bg-aurora"></div>
@@ -38,7 +38,13 @@
     -->
     <noscript>
       <div style="position: relative; z-index: 1; max-width: 46rem; margin: 2rem auto; padding: 0 1.25rem; font-family: system-ui, sans-serif; line-height: 1.5">
-        <h1>Game Atlas — атлас игровых систем</h1>
+        <h1>Atlasnik — коллекция атласов сходства</h1>
+        <p>
+          Atlasnik — общий дом атласов: каждый описывает свой kind систем по сходству
+          устройства, а не по жанру и обложке. Текущие атласы: <b>Game Atlas</b> (игровые
+          системы, 22 характеристики правил) — этот сайт; <b>Кино Атлас</b> (фильмы по
+          устройству истории, 25 характеристик) — <a href="films.html">films.html</a>.
+        </p>
         <p>
           Это интерактивная карта игровых систем по сходству правил: каждая игра описана вектором из 22
           характеристик (0..1) и расположена по сходству правил, а не по жанрам.
@@ -56,7 +62,7 @@
           <li><a href="api/prompt.txt">api/prompt.txt</a> — шаблон промпта «придумай правила новой игры по профилю».</li>
           <li><a href="api/games-index.json">api/games-index.json</a> — компактный список существующих игр (id, название, год, жанры).</li>
           <li><a href="data/games.json">data/games.json</a> — компактный агрегат профилей; исходники — <code>data/games/&lt;id&gt;.json</code>.</li>
-          <li><a href="https://github.com/Trofimm/GameAtlas">GitHub-репозиторий</a> — исходники, датасет, инструменты (<code>tools/make_idea.mjs</code>, <code>tools/contribute.mjs</code>).</li>
+          <li><a href="https://github.com/Trofimm/Atlasnik">GitHub-репозиторий</a> — исходники, датасет, инструменты (<code>tools/make_idea.mjs</code>, <code>tools/contribute.mjs</code>).</li>
         </ul>
         <p>
           Сценарий: получите гипотезу (вектор характеристик) и придумайте по ней правила

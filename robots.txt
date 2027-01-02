@@ -3,4 +3,4 @@ Allow: /
 
 # Game Atlas — атлас игровых систем (22 характеристики правил, 0..1).
 # ИИ-агентам: начните с llms.txt → docs/agents.md; документация — docs/, машиночитаемая модель — api/schema.json.
-Sitemap: https://trofimm.github.io/GameAtlas/sitemap.xml
+Sitemap: https://trofimm.github.io/Atlasnik/sitemap.xml
