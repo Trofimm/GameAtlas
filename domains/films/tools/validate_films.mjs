@@ -15,10 +15,18 @@ import { validateItem, loadAndValidateItems } from "../../../build/validate_item
 import RUBRIC from "../rubric.json" with { type: "json" };
 import MANIFEST from "../manifest.json" with { type: "json" };
 import SCHEMA from "../schema.json" with { type: "json" };
+import COUNTRIES from "../countries.json" with { type: "json" };
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 
-const baseCtx = { rubric: RUBRIC, manifest: MANIFEST, schema: SCHEMA };
+// Словарь стран подставляется из countries.json (единый источник правды):
+// в schema.json поле country ссылается на vocabulary "country", а сам список
+// живёт в конфиге стран вместе с группами фильтра.
+const baseCtx = {
+  rubric: RUBRIC,
+  manifest: MANIFEST,
+  schema: { ...SCHEMA, vocabularies: { ...SCHEMA.vocabularies, country: COUNTRIES.countries } },
+};
 
 /** Проверка одной записи (профиль). Возвращает массив строк-ошибок (пустой = OK). */
 export function validateFilm(film, ctx = {}) {
@@ -52,6 +60,32 @@ export function validateGenrePrototypes() {
   return problems;
 }
 
+/**
+ * Проверка конфига стран (domains/films/countries.json): страны уникальны,
+ * группы ссылаются только на известные страны, fallbackGroup — строка.
+ * Возвращает массив строк-ошибок (пустой = OK).
+ */
+export function validateCountries() {
+  const problems = [];
+  const known = new Set();
+  for (const c of COUNTRIES.countries) {
+    if (known.has(c)) problems.push(`countries.json: дубликат страны "${c}"`);
+    known.add(c);
+  }
+  const grouped = new Set();
+  for (const group of COUNTRIES.groups) {
+    for (const c of group.countries ?? []) {
+      if (!known.has(c)) problems.push(`countries.json: группа "${group.id}" — неизвестная страна "${c}"`);
+      if (grouped.has(c)) problems.push(`countries.json: страна "${c}" входит в несколько групп`);
+      grouped.add(c);
+    }
+  }
+  if (typeof COUNTRIES.fallbackGroup !== "string" || !COUNTRIES.fallbackGroup) {
+    problems.push("countries.json: fallbackGroup — непустая строка");
+  }
+  return problems;
+}
+
 /** Загрузка и проверка всех файлов каталога. Возвращает { films, problems, warnings }. */
 export function loadAndValidate(dir) {
   const { items, problems, warnings } = loadAndValidateItems(dir, baseCtx);
@@ -63,7 +97,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const dir = process.argv[2] ? resolve(process.argv[2]) : join(root, "data", "films", "items");
   const { films, problems, warnings } = loadAndValidate(dir);
   const genreProblems = validateGenrePrototypes();
-  const allProblems = [...problems, ...genreProblems];
+  const countryProblems = validateCountries();
+  const allProblems = [...problems, ...genreProblems, ...countryProblems];
   if (warnings?.length) {
     console.warn(`Предупреждений: ${warnings.length}`);
     for (const w of warnings) console.warn("  ! " + w);
@@ -73,5 +108,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     for (const p of allProblems) console.error("  " + p);
     process.exit(1);
   }
-  console.log(`Профилей проверено: ${films.length}. Ошибок нет. Прототипы автожанров: OK.`);
+  console.log(`Профилей проверено: ${films.length}. Ошибок нет. Прототипы автожанров: OK. Страны: OK.`);
 }

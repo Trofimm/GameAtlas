@@ -32,6 +32,27 @@ export function renderSidebar(state, callbacks) {
     )
     .join("");
 
+  // Range-фильтры: числовые поля манифеста с ползунками мин/макс (как год).
+  const rangePanels = (model.rangeFields ?? [])
+    .map((range) => {
+      const field = range.field;
+      const [lo, hi] = model.rangeExtents[field] ?? [0, 0];
+      const label = panel.ranges?.[field] ?? field;
+      const current = state.rangeFilters[field] ?? { from: lo, to: hi };
+      return `
+    <div class="panel">
+      <div class="panel-title">${escapeHtml(label)}</div>
+      <div class="field">
+        <div class="field-label"><span>${escapeHtml(label)}</span><b id="range-${escapeHtml(field)}-label">${current.from} — ${current.to}</b></div>
+        <div class="row">
+          <input type="range" id="range-${escapeHtml(field)}-from" min="${lo}" max="${hi}" value="${current.from}" />
+          <input type="range" id="range-${escapeHtml(field)}-to" min="${lo}" max="${hi}" value="${current.to}" />
+        </div>
+      </div>
+    </div>`;
+    })
+    .join("");
+
   const tagLayer = state.domain?.tagLayer ?? null;
   const tagPanel = tagLayer
     ? `
@@ -76,6 +97,7 @@ export function renderSidebar(state, callbacks) {
       <div class="chips" id="era-chips"></div>
     </div>
 
+    ${rangePanels}
     ${facetPanels}
     ${tagPanel}
 
@@ -169,6 +191,24 @@ function bindSidebar(state, callbacks) {
       requestRender();
     });
     eraChips.appendChild(chip);
+  }
+
+  // Range-фильтры: два ползунка (мин/макс) на каждое числовое поле манифеста.
+  for (const { field } of state.model.rangeFields ?? []) {
+    const fromEl = document.getElementById(`range-${field}-from`);
+    const toEl = document.getElementById(`range-${field}-to`);
+    const labelEl = document.getElementById(`range-${field}-label`);
+    if (!fromEl || !toEl || !labelEl) continue;
+    const updateRange = () => {
+      let from = Number(fromEl.value);
+      let to = Number(toEl.value);
+      if (from > to) [from, to] = [to, from];
+      state.rangeFilters[field] = { from, to };
+      labelEl.textContent = `${from} — ${to}`;
+      requestRender();
+    };
+    fromEl.addEventListener("input", updateRange);
+    toEl.addEventListener("input", updateRange);
   }
 }
 

@@ -23,6 +23,9 @@ const TEXTS = {
   autoOutTip: "Профиль слишком далёк от всех эталонных жанров — возможная новая ниша.",
   autoNearest: "Ближайшие прототипы",
   autoEmpty: "—",
+  country: "Страна",
+  episodes: "Серий",
+  episodesUnit: "шт.",
   runtime: "Хронометраж",
   runtimeUnit: "мин",
   ruLocalization: "Локализация",
@@ -115,8 +118,15 @@ export function renderItemCard(root, state, index, onSelect, actions = {}) {
     : "—";
   const meta = document.createElement("dl");
   meta.className = "kv";
+  // Строка «Серий» только у сериалов: у фильмов поле episodes отсутствует.
+  const episodesRow =
+    film.episodes != null
+      ? `<dt>${TEXTS.episodes}</dt><dd>${escapeHtml(String(film.episodes))} ${TEXTS.episodesUnit}</dd>`
+      : "";
   meta.innerHTML = `
+    <dt>${TEXTS.country}</dt><dd><div class="chips">${(film.country ?? []).map((c) => `<span class="tag">${escapeHtml(c)}</span>`).join("") || "—"}</div></dd>
     <dt>${TEXTS.runtime}</dt><dd>${film.runtime != null ? `${escapeHtml(String(film.runtime))} ${TEXTS.runtimeUnit}` : "—"}</dd>
+    ${episodesRow}
     <dt>${TEXTS.ruLocalization}</dt><dd>${escapeHtml(localizationText)}</dd>
     <dt>${TEXTS.distribution}</dt><dd>${escapeHtml((film.distribution ?? []).join(", ") || "—")}</dd>
     <dt>${TEXTS.ratings}</dt><dd>${ratingsText}</dd>

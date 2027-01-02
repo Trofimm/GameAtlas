@@ -1,9 +1,11 @@
 {
-  "schema": "films-profile-1.0.0",
-  "note": "Декларативные правила профиля фильмов для общего валидатора build/validate_items.mjs. Базовый контракт проверяет движок; здесь — доменные поля и закрытые словари. Поле studio — необязательная справка о студии, не проверяется.",
+  "schema": "films-profile-1.1.0",
+  "note": "Декларативные правила профиля фильмов для общего валидатора build/validate_items.mjs. Базовый контракт проверяет движок; здесь — доменные поля и закрытые словари. Поле studio — необязательная справка о студии, не проверяется. Словарь «country» подставляется валидатором из domains/films/countries.json (единый источник правды по странам). Поле episodes — общее число серий во всех сезонах (у сериалов); у фильмов поле отсутствует.",
   "features": { "step": 0.1 },
   "fields": {
     "genres": { "type": "string[]", "nonEmpty": true },
+    "country": { "type": "string[]", "nonEmpty": true, "vocabulary": "country" },
+    "episodes": { "type": "number", "min": 1, "optional": true },
     "runtime": { "type": "number", "min": 1, "optional": true },
     "ratings": { "type": "object", "values": "number", "optional": true },
     "distribution": { "type": "string[]", "nonEmpty": true, "vocabulary": "distribution" },

@@ -1,5 +1,5 @@
 {
-  "schema": "films-profile-1.0.0",
+  "schema": "films-profile-1.1.0",
   "modelVersion": "profile-films-0.1.0",
   "featureCount": 25,
   "featureOrder": [
@@ -261,6 +261,7 @@
       "year",
       "director",
       "genres",
+      "country",
       "description",
       "features",
       "rationale",
@@ -270,10 +271,13 @@
       "distribution"
     ],
     "featuresNote": "объект ровно с 25 ключами из featureOrder, значения 0..1 с шагом 0.1",
+    "countryNote": "страны-производители (может быть несколько, со-продакции); whitelist — domains/films/countries.json",
     "optional": [
       "runtime",
-      "ratings"
-    ]
+      "ratings",
+      "episodes"
+    ],
+    "episodesNote": "общее число серий во всех сезонах — только у сериалов; у фильмов поле отсутствует"
   },
   "gates": [
     "Нарративное кино для широкого зрителя; потолок экспериментальности — Тарковский; экспериментальный авангард исключается",

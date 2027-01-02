@@ -89,6 +89,17 @@ export function buildModel(rawItems, savedProjection = null, manifest = null, ta
     facets[field] = uniqueSorted(items.flatMap((item) => item[field] ?? []));
   }
 
+  // Range-фильтры (manifest.filters.ranges): числовые поля с ползунками мин/макс.
+  // Граница сверху — максимум по данным; объекты без значения поля скрываются,
+  // только когда нижняя граница поднята выше нуля.
+  const rangeFields = (Array.isArray(manifest?.filters?.ranges) ? manifest.filters.ranges : [])
+    .filter((r) => r && typeof r.field === "string");
+  const rangeExtents = {};
+  for (const { field } of rangeFields) {
+    const values = items.map((item) => item[field]).filter((v) => Number.isFinite(v));
+    rangeExtents[field] = [0, values.length ? Math.max(...values) : 0];
+  }
+
   // Диапазон и сумма значений метрики размера — шкала площадей точек.
   const sizeField = manifest?.sizeBy?.field ?? null;
   const knownSizes = sizeField
@@ -110,6 +121,8 @@ export function buildModel(rawItems, savedProjection = null, manifest = null, ta
     tree,
     facetFields,
     facets,
+    rangeFields,
+    rangeExtents,
     groupField,
     groupTop,
     sizeField,
@@ -135,6 +148,12 @@ export function createState(model, domain = null) {
   // Фильтры-чипы: множество выбранных значений на каждое поле домена.
   const filters = {};
   for (const field of model.facetFields ?? []) filters[field] = new Set();
+
+  // Range-фильтры: { from, to } на каждое числовое поле манифеста.
+  const rangeFilters = {};
+  for (const { field, min } of model.rangeFields ?? []) {
+    rangeFilters[field] = { from: min ?? 0, to: model.rangeExtents[field]?.[1] ?? 0 };
+  }
 
   return {
     model,
@@ -165,6 +184,7 @@ export function createState(model, domain = null) {
     yearFrom: model.yearRange[0],
     yearTo: model.yearRange[1],
     filters,
+    rangeFilters,
     tagFilter: new Set(),
     onlyHighConfidence: false,
 
@@ -213,6 +233,16 @@ export function visibleIndices(state) {
     if (item.year < state.yearFrom || item.year > state.yearTo) continue;
     for (const [field, selected] of Object.entries(state.filters)) {
       if (selected.size && !(item[field] ?? []).some((value) => selected.has(value))) continue itemLoop;
+    }
+    for (const { field } of model.rangeFields ?? []) {
+      const range = state.rangeFilters[field];
+      if (!range) continue;
+      const value = item[field];
+      // Объекты без значения поля (значение null/отсутствует) скрыты, только
+      // когда нижняя граница поднята выше нуля.
+      if (value == null) {
+        if (range.from > 0) continue itemLoop;
+      } else if (value < range.from || value > range.to) continue itemLoop;
     }
     if (state.tagFilter.size && !(item.tags ?? []).some((t) => state.tagFilter.has(t.id))) continue;
     if (state.onlyHighConfidence && (item.confidence ?? 1) < 0.85) continue;

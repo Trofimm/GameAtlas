@@ -27,8 +27,8 @@
     "idPattern": "^q[0-9]+$"
   },
   "links": {
-    "repo": "https://github.com/Trofimm/GameAtlas",
-    "site": "https://trofimm.github.io/GameAtlas/films.html",
+    "repo": "https://github.com/Trofimm/Atlasnik",
+    "site": "https://trofimm.github.io/Atlasnik/films.html",
     "docs": ["docs/architecture.md"]
   },
   "colorBy": {
@@ -49,7 +49,10 @@
         { "label": "2015–", "from": 2015, "to": 2100 }
       ]
     },
-    "chips": ["genres", "autoGenres", "ruLocalization", "distribution"],
+    "chips": ["genres", "autoGenres", "ruLocalization", "distribution", "countryGroup"],
+    "ranges": [
+      { "field": "episodes", "min": 0 }
+    ],
     "groups": { "field": "autoGenres", "top": 1 }
   }
 }

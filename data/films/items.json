@@ -40,6 +40,15 @@
         "фантастика",
         "постапокалиптика"
       ],
+      "country": [
+        "Австралия",
+        "США"
+      ],
+      "countryGroup": [
+        "Другие",
+        "США"
+      ],
+      "episodes": null,
       "confidence": 0.9,
       "features": [
         1,
@@ -96,6 +105,13 @@
         "триллер",
         "неовестерн"
       ],
+      "country": [
+        "США"
+      ],
+      "countryGroup": [
+        "США"
+      ],
+      "episodes": null,
       "confidence": 0.9,
       "features": [
         1,
@@ -150,6 +166,13 @@
         "драма",
         "биография"
       ],
+      "country": [
+        "США"
+      ],
+      "countryGroup": [
+        "США"
+      ],
+      "episodes": null,
       "confidence": 0.85,
       "features": [
         0.6,
@@ -205,6 +228,15 @@
         "драма",
         "криминал"
       ],
+      "country": [
+        "США",
+        "Германия"
+      ],
+      "countryGroup": [
+        "США",
+        "Европа"
+      ],
+      "episodes": null,
       "confidence": 0.85,
       "features": [
         0.9,
@@ -260,6 +292,13 @@
         "детектив",
         "неонуар"
       ],
+      "country": [
+        "США"
+      ],
+      "countryGroup": [
+        "США"
+      ],
+      "episodes": null,
       "confidence": 0.85,
       "features": [
         0,
@@ -317,6 +356,13 @@
         "детектив",
         "драма"
       ],
+      "country": [
+        "США"
+      ],
+      "countryGroup": [
+        "США"
+      ],
+      "episodes": null,
       "confidence": 0.85,
       "features": [
         0.9,
@@ -374,6 +420,13 @@
         "драма",
         "юридическая драма"
       ],
+      "country": [
+        "США"
+      ],
+      "countryGroup": [
+        "США"
+      ],
+      "episodes": null,
       "confidence": 0.9,
       "features": [
         1,
@@ -429,6 +482,13 @@
         "триллер",
         "драма"
       ],
+      "country": [
+        "США"
+      ],
+      "countryGroup": [
+        "США"
+      ],
+      "episodes": null,
       "confidence": 0.85,
       "features": [
         0.9,
@@ -487,6 +547,15 @@
         "драма",
         "приключения"
       ],
+      "country": [
+        "Германия",
+        "США"
+      ],
+      "countryGroup": [
+        "Европа",
+        "США"
+      ],
+      "episodes": null,
       "confidence": 0.85,
       "features": [
         0.6,
@@ -541,6 +610,13 @@
         "драма",
         "автобиография"
       ],
+      "country": [
+        "СССР"
+      ],
+      "countryGroup": [
+        "СССР"
+      ],
+      "episodes": null,
       "confidence": 0.7,
       "features": [
         0,

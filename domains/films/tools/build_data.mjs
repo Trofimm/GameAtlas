@@ -22,10 +22,26 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const rubric = JSON.parse(readFileSync(join(root, "domains/films/rubric.json"), "utf8"));
 const manifest = JSON.parse(readFileSync(join(root, "domains/films/manifest.json"), "utf8"));
 const schema = JSON.parse(readFileSync(join(root, "domains/films/schema.json"), "utf8"));
+const countries = JSON.parse(readFileSync(join(root, "domains/films/countries.json"), "utf8"));
 const featureOrder = rubric.axes.map((axis) => axis.id);
 // Прототипы автожанров: априорные определения, не зависят от тегов и соседей.
 const genrePrototypes = JSON.parse(readFileSync(join(root, "domains/films/genres.json"), "utf8"));
 const round3 = (x) => Math.round(x * 1000) / 1000;
+
+// Страна → группа фильтра (countries.json — единый источник правды).
+// Страна вне всех групп попадает в fallbackGroup («Другие»).
+const countryToGroup = new Map();
+for (const group of countries.groups) {
+  for (const country of group.countries) countryToGroup.set(country, group.id);
+}
+const countryGroups = (list) => {
+  const out = [];
+  for (const country of list ?? []) {
+    const group = countryToGroup.get(country) ?? countries.fallbackGroup;
+    if (!out.includes(group)) out.push(group);
+  }
+  return out;
+};
 
 // Исходники: одна запись = один файл data/films/items/<id>.json.
 const itemsDir = join(root, "data/films/items");
@@ -56,6 +72,9 @@ const items = sources.map((src) => {
     year: src.year,
     director: src.director,
     genres: src.genres ?? [],
+    country: src.country ?? [],
+    countryGroup: countryGroups(src.country),
+    episodes: src.episodes ?? null,
     confidence: src.confidence ?? null,
     features: featureOrder.map((axisId) => src.features?.[axisId]),
     autoGenres: auto.labels.map((l) => l.genre),
@@ -139,7 +158,7 @@ writeFileSync(
   join(apiDir, "schema.json"),
   JSON.stringify(
     {
-      schema: "films-profile-1.0.0",
+      schema: schema.schema,
       modelVersion: rubric.modelVersion,
       featureCount: featureOrder.length,
       featureOrder,
@@ -154,9 +173,11 @@ writeFileSync(
         path: "data/films/items/<id>.json",
         idPattern: manifest.item.idPattern,
         idNote: "lowercase Wikidata QID, например q184843",
-        required: ["id", "title", "year", "director", "genres", "description", "features", "rationale", "sources", "confidence", "ru_localization", "distribution"],
+        required: ["id", "title", "year", "director", "genres", "country", "description", "features", "rationale", "sources", "confidence", "ru_localization", "distribution"],
         featuresNote: "объект ровно с 25 ключами из featureOrder, значения 0..1 с шагом 0.1",
-        optional: ["runtime", "ratings"],
+        countryNote: "страны-производители (может быть несколько, со-продакции); whitelist — domains/films/countries.json",
+        optional: ["runtime", "ratings", "episodes"],
+        episodesNote: "общее число серий во всех сезонах — только у сериалов; у фильмов поле отсутствует",
       },
       gates: [
         "Нарративное кино для широкого зрителя; потолок экспериментальности — Тарковский; экспериментальный авангард исключается",
